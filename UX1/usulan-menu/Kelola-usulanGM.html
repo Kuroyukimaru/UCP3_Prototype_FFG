@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF8F5">
+    <title>Usulan Menu Khusus | Eatz & Chillz</title>
+
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D95420;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --text: #302C28;
+            --muted: #85817D;
+            --border: #E8E2DC;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+
+            --shadow-raised:
+                5px 5px 12px rgba(163, 155, 148, .20),
+                -5px -5px 12px rgba(255, 255, 255, .95);
+
+            --shadow-raised-sm:
+                4px 4px 9px rgba(163, 155, 148, .18),
+                -4px -4px 9px rgba(255, 255, 255, .95);
+
+            --shadow-inset:
+                inset 4px 4px 8px rgba(163, 155, 148, .16),
+                inset -4px -4px 8px rgba(255, 255, 255, .95);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            min-height: 100vh;
+            margin-left: 250px;
+            background: var(--background);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 90px;
+            padding: 12px 34px;
+            border-bottom: 1px solid rgba(160, 150, 140, .13);
+            background: rgba(250, 248, 245, .96);
+            backdrop-filter: blur(12px);
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .breadcrumb-title {
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .breadcrumb strong {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            display: grid;
+            flex-shrink: 0;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 50%;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: var(--shadow-raised-sm);
+        }
+
+        .profile-svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .account > span {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 34px 45px;
+        }
+
+        .page-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: var(--text);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .page-heading .subtitle {
+            margin: 0;
+            color: #77716B;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .stat-card {
+            min-width: 0;
+            min-height: 112px;
+            padding: 19px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 16px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised);
+            transition: transform .2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .stat-icon {
+            display: grid;
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .stat-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .stat-value {
+            margin-top: 14px;
+            color: var(--text);
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-card.waiting .stat-icon {
+            background: var(--warning-bg);
+            color: var(--warning);
+        }
+
+        .stat-card.approved .stat-icon {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .stat-card.rejected .stat-icon {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: minmax(190px, 1.2fr) repeat(2, minmax(155px, 1fr)) 46px;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .search-wrap,
+        .filter-control {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+            min-width: 0;
+            height: 48px;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 255, 255, .7);
+            border-radius: 14px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised-sm);
+            transition: border-color .2s ease;
+        }
+
+        .search-wrap {
+            box-shadow: var(--shadow-inset);
+        }
+
+        .search-wrap:focus-within,
+        .filter-control.open {
+            border-color: rgba(233, 101, 43, .5);
+        }
+
+        .search-icon,
+        .filter-icon {
+            display: flex;
+            flex: 0 0 20px;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+            pointer-events: none;
+        }
+
+        .search-icon svg,
+        .filter-icon svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .control {
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .control::placeholder {
+            color: #A5A09A;
+            font-weight: 500;
+        }
+
+        .filter-control {
+            z-index: 5;
+            overflow: visible;
+        }
+
+        .filter-control.open {
+            z-index: 100;
+        }
+
+        .native-select {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip-path: inset(50%) !important;
+            white-space: nowrap !important;
+        }
+
+        .custom-dropdown-trigger {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .custom-dropdown-selected {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .custom-dropdown-arrow {
+            flex-shrink: 0;
+            width: 9px;
+            height: 9px;
+            margin: -5px 3px 0 5px;
+            border-right: 1.5px solid var(--primary);
+            border-bottom: 1.5px solid var(--primary);
+            transform: rotate(45deg);
+            transition: transform .2s ease, margin .2s ease;
+        }
+
+        .filter-control.open .custom-dropdown-arrow,
+        .rows-dropdown.open .custom-dropdown-arrow {
+            margin-top: 5px;
+            transform: rotate(225deg);
+        }
+
+        .custom-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            z-index: 300;
+            display: none;
+            width: 100%;
+            max-height: 270px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 17px;
+            background: var(--background);
+            box-shadow:
+                7px 7px 18px rgba(163, 155, 148, .20),
+                -7px -7px 18px rgba(255, 255, 255, .95);
+        }
+
+        .filter-control.open .custom-dropdown-menu {
+            display: block;
+            animation: dropdownOpen .2s ease;
+        }
+
+        .custom-dropdown-option {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 43px;
+            padding: 11px 13px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 500;
+            text-align: left;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .custom-dropdown-option:hover,
+        .custom-dropdown-option.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .custom-dropdown-option.active {
+            font-weight: 700;
+        }
+
+        .custom-dropdown-menu::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .custom-dropdown-menu::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            background: #D8CEC5;
+        }
+
+        @keyframes dropdownOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .refresh {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 48px;
+            padding: 0;
+            border: 0;
+            border-radius: 14px;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: var(--shadow-raised-sm);
+            transition: .2s ease;
+        }
+
+        .refresh:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .refresh:active {
+            box-shadow: var(--shadow-inset);
+            transform: translateY(0);
+        }
+
+        .refresh svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .table-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            overflow: visible;
+            border: 1px solid rgba(255, 255, 255, .7);
+            border-radius: 18px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 18px 18px 0 0;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            background: var(--background);
+        }
+
+        thead,
+        th {
+            background: var(--accent);
+        }
+
+        th {
+            height: 58px;
+            padding: 16px 15px;
+            border-bottom: 1px solid rgba(233, 101, 43, .13);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 750;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            height: 58px;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 550;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            background: var(--background);
+            transition: background .2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 242, 233, .55);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        th:first-child,
+        td:first-child {
+            width: 55px;
+        }
+
+        th:last-child,
+        td:last-child {
+            width: 85px;
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 94px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .status.waiting {
+            background: var(--warning-bg);
+            color: #A16207;
+        }
+
+        .status.approved {
+            background: var(--success-bg);
+            color: #15803D;
+        }
+
+        .status.rejected {
+            background: var(--danger-bg);
+            color: #B91C1C;
+        }
+
+        .action-btn {
+            display: inline-grid;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 12px;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: var(--shadow-raised-sm);
+            transition: .2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .empty-state {
+            padding: 35px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .table-footer {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            min-height: 61px;
+            padding: 10px 20px;
+            border-top: 1px solid var(--border);
+            border-radius: 0 0 18px 18px;
+            background: var(--background);
+        }
+
+        .table-info {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rows-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .rows-dropdown {
+            position: relative;
+            z-index: 20;
+            width: 65px;
+            height: 34px;
+        }
+
+        .rows-dropdown-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            padding: 0 9px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 9px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            box-shadow: var(--shadow-inset);
+        }
+
+        .rows-dropdown-menu {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 0;
+            z-index: 300;
+            display: none;
+            width: 100%;
+            padding: 6px;
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 12px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised);
+        }
+
+        .rows-dropdown.open .rows-dropdown-menu {
+            display: block;
+            animation: dropdownOpen .18s ease;
+        }
+
+        .rows-dropdown-option {
+            display: block;
+            width: 100%;
+            min-height: 30px;
+            padding: 5px 8px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text);
+            font-size: 11px;
+            text-align: left;
+        }
+
+        .rows-dropdown-option:hover,
+        .rows-dropdown-option.active {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .page-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            height: 42px;
+            padding: 4px 6px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 13px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised-sm);
+        }
+
+        .page-btn {
+            display: grid;
+            flex-shrink: 0;
+            width: 34px;
+            height: 32px;
+            place-items: center;
+            padding: 0;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--primary);
+            font-size: 22px;
+            line-height: 1;
+            transition: .2s ease;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--accent);
+        }
+
+        .page-btn:active:not(:disabled) {
+            box-shadow: var(--shadow-inset);
+        }
+
+        .page-btn:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .page-current {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 48px;
+            height: 32px;
+            padding: 0 8px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        /* POPUP DETAIL DARI HALAMAN detail-usulanrm.html */
+
+        .detail-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 24, 23, .42);
+            backdrop-filter: blur(5px);
+        }
+
+        .detail-overlay.show {
+            display: flex;
+        }
+
+        .detail-frame {
+            display: block;
+            width: min(1145px, 100%);
+            height: min(850px, 92vh);
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .2);
+        }
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 2000;
+            max-width: 360px;
+            padding: 13px 18px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 11px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            box-shadow: var(--shadow-raised);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: .25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        @media (max-width: 1200px) {
+            .main {
+                margin-left: 220px;
+            }
+
+            .content {
+                padding: 24px 22px 35px;
+            }
+
+            .toolbar {
+                grid-template-columns: minmax(180px, 1fr) 160px 160px 46px;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .main {
+                margin-left: 0;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 13px;
+            }
+
+            .toolbar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .search-wrap {
+                grid-column: 1 / -1;
+            }
+
+            .refresh {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .topbar {
+                min-height: 70px;
+                padding: 12px 15px;
+            }
+
+            .content {
+                padding: 20px 13px 30px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                min-height: 95px;
+                padding: 12px;
+            }
+
+            .stat-value {
+                font-size: 25px;
+            }
+
+            .stat-top {
+                font-size: 10px;
+            }
+
+            .stat-icon {
+                flex-basis: 27px;
+                width: 27px;
+                height: 27px;
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .search-wrap {
+                grid-column: auto;
+            }
+
+            .table-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .pagination {
+                width: 100%;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+            }
+
+            .detail-overlay {
+                padding: 8px;
+            }
+
+            .detail-frame {
+                height: 95vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <div id="sidebar-container"></div>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span class="breadcrumb-title">Menu</span>
+                    <strong>General Manager</strong>
+                </div>
+
+                <div class="account">
+                    <div class="avatar">
+                        <svg class="profile-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.2"/>
+                            <circle cx="12" cy="9" r="3"/>
+                            <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                        </svg>
+                    </div>
+                    <span>FFG Team's</span>
+                </div>
+            </header>
+
+            <section class="content">
+
+                <div class="page-heading">
+                    <h1>Usulan Menu Khusus Dari RM</h1>
+                    <p class="subtitle">
+                        Tinjau informasi menu khusus dari Region Manager dan lakukan
+                        perubahan jika diperlukan.
+                    </p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Usulan</span>
+                            <span class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M8 4h8M8 4v2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2V4"/>
+                                    <path d="M8 12h8M8 16h5"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="stat-value" id="totalUsulan">0</div>
+                    </div>
+
+                    <div class="stat-card waiting">
+                        <div class="stat-top">
+                            <span>Menunggu Ditinjau</span>
+                            <span class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="stat-value" id="totalMenunggu">0</div>
+                    </div>
+
+                    <div class="stat-card approved">
+                        <div class="stat-top">
+                            <span>Disetujui</span>
+                            <span class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="m5 12 5 5L20 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="stat-value" id="totalDisetujui">0</div>
+                    </div>
+
+                    <div class="stat-card rejected">
+                        <div class="stat-top">
+                            <span>Ditolak</span>
+                            <span class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="m6 6 12 12M18 6 6 18"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="stat-value" id="totalDitolak">0</div>
+                    </div>
+
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-wrap">
+                        <span class="search-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="10.8" cy="10.8" r="6.5"/>
+                                <path d="m16 16 5 5"/>
+                            </svg>
+                        </span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            class="control"
+                            placeholder="Cari Nama Menu atau Region Manager..."
+                            autocomplete="off"
+                            aria-label="Cari nama menu atau Region Manager">
+                    </div>
+
+                    <div class="filter-control custom-filter" data-select="regionFilter">
+                        <span class="filter-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </span>
+
+                        <select id="regionFilter" class="native-select" aria-label="Filter region">
+                            <option value="">Semua Region</option>
+                            <option value="Yogyakarta">Yogyakarta</option>
+                            <option value="Bandung">Bandung</option>
+                            <option value="Ambon">Ambon</option>
+                            <option value="Surabaya">Surabaya</option>
+                            <option value="Sumatra Barat">Sumatra Barat</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="custom-dropdown-trigger"
+                            aria-haspopup="listbox"
+                            aria-expanded="false">
+                            <span class="custom-dropdown-selected">Semua Region</span>
+                            <span class="custom-dropdown-arrow"></span>
+                        </button>
+
+                        <div class="custom-dropdown-menu" role="listbox"></div>
+                    </div>
+
+                    <div class="filter-control custom-filter" data-select="statusFilter">
+                        <span class="filter-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="4" y="5" width="16" height="16" rx="2"/>
+                                <path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/>
+                            </svg>
+                        </span>
+
+                        <select id="statusFilter" class="native-select" aria-label="Filter status">
+                            <option value="">Semua Status</option>
+                            <option value="Menunggu">Menunggu</option>
+                            <option value="Disetujui">Disetujui</option>
+                            <option value="Ditolak">Ditolak</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="custom-dropdown-trigger"
+                            aria-haspopup="listbox"
+                            aria-expanded="false">
+                            <span class="custom-dropdown-selected">Semua Status</span>
+                            <span class="custom-dropdown-arrow"></span>
+                        </button>
+
+                        <div class="custom-dropdown-menu" role="listbox"></div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="refresh"
+                        id="resetFilter"
+                        title="Reset Filter"
+                        aria-label="Reset filter">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 7v5h-5M4 17v-5h5M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="table-card">
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Menu</th>
+                                    <th>Region Manager</th>
+                                    <th>Region</th>
+                                    <th>Diajukan</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="proposalRows">
+                                <tr>
+                                    <td colspan="7">
+                                        <div class="empty-state">Memuat data usulan...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+
+                        <span class="table-info" id="tableInfo">
+                            Menampilkan data usulan
+                        </span>
+
+                        <div class="pagination">
+
+                            <span class="rows-label">Baris:</span>
+
+                            <div class="rows-dropdown" id="rowsDropdown">
+                                <select
+                                    id="pageSize"
+                                    class="native-select"
+                                    aria-label="Jumlah baris per halaman">
+                                    <option value="5" selected>5</option>
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+
+                                <button
+                                    type="button"
+                                    class="rows-dropdown-trigger"
+                                    aria-haspopup="listbox"
+                                    aria-expanded="false">
+                                    <span id="rowsSelected">5</span>
+                                    <span class="custom-dropdown-arrow"></span>
+                                </button>
+
+                                <div class="rows-dropdown-menu" role="listbox"></div>
+                            </div>
+
+                            <div class="page-navigation">
+                                <button
+                                    type="button"
+                                    class="page-btn"
+                                    id="prevPage"
+                                    aria-label="Halaman sebelumnya"
+                                    disabled>‹</button>
+
+                                <span class="page-current" id="pageInfo">1 / 1</span>
+
+                                <button
+                                    type="button"
+                                    class="page-btn"
+                                    id="nextPage"
+                                    aria-label="Halaman berikutnya"
+                                    disabled>›</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- POPUP DETAIL -->
+    <div class="detail-overlay" id="detailUsulanOverlay">
+        <iframe
+            id="detailUsulanFrame"
+            class="detail-frame"
+            src=""
+            title="Detail Usulan Menu">
+        </iframe>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const STORAGE_KEY = "eatz_usulan_menu";
+
+            const initialProposals = [
+                {
+                    id: 1,
+                    nama: "Ikan Lempah Kuning",
+                    manager: "Senja Yanari",
+                    region: "Yogyakarta",
+                    tanggal: "10 November 2026",
+                    kategori: "Makanan",
+                    bentuk: "Dine-in",
+                    harga: 28000,
+                    deskripsi: "Menu ikan khas dengan kuah kuning berbumbu rempah dan cita rasa segar.",
+                    status: "Menunggu"
+                },
+                {
+                    id: 2,
+                    nama: "Cheese Coin Cake",
+                    manager: "Nur Aisyah",
+                    region: "Bandung",
+                    tanggal: "9 November 2026",
+                    kategori: "Snack",
+                    bentuk: "Coffee Shop",
+                    harga: 22000,
+                    deskripsi: "Kue keju berbentuk koin dengan tekstur lembut dan rasa gurih.",
+                    status: "Menunggu"
+                },
+                {
+                    id: 3,
+                    nama: "Es Teh Manis",
+                    manager: "Steven Alexander",
+                    region: "Ambon",
+                    tanggal: "3 November 2026",
+                    kategori: "Minuman",
+                    bentuk: "Express",
+                    harga: 8000,
+                    deskripsi: "Minuman teh manis dingin untuk menu tambahan.",
+                    status: "Ditolak"
+                },
+                {
+                    id: 4,
+                    nama: "Milk Tea & Boba",
+                    manager: "Regina Rana Nabila",
+                    region: "Surabaya",
+                    tanggal: "29 Oktober 2026",
+                    kategori: "Minuman",
+                    bentuk: "Drink Stall",
+                    harga: 18000,
+                    deskripsi: "Milk tea dengan tambahan boba kenyal.",
+                    status: "Disetujui"
+                },
+                {
+                    id: 5,
+                    nama: "Jas Jus Strawberry",
+                    manager: "Senja Yanari",
+                    region: "Yogyakarta",
+                    tanggal: "19 Oktober 2026",
+                    kategori: "Minuman",
+                    bentuk: "Drink Stall",
+                    harga: 15000,
+                    deskripsi: "Minuman strawberry dengan rasa manis dan segar.",
+                    status: "Disetujui"
+                },
+                {
+                    id: 6,
+                    nama: "Nasi Ayam Sambal Matah",
+                    manager: "Nur Aisyah",
+                    region: "Bandung",
+                    tanggal: "15 Oktober 2026",
+                    kategori: "Makanan",
+                    bentuk: "Dine-in",
+                    harga: 32000,
+                    deskripsi: "Nasi dengan ayam goreng dan sambal matah.",
+                    status: "Menunggu"
+                },
+                {
+                    id: 7,
+                    nama: "Kopi Susu Aren",
+                    manager: "Steven Alexander",
+                    region: "Ambon",
+                    tanggal: "12 Oktober 2026",
+                    kategori: "Kopi",
+                    bentuk: "Coffee Shop",
+                    harga: 20000,
+                    deskripsi: "Kopi susu dengan tambahan gula aren.",
+                    status: "Disetujui"
+                },
+                {
+                    id: 8,
+                    nama: "French Fries Spicy",
+                    manager: "Regina R.",
+                    region: "Surabaya",
+                    tanggal: "8 Oktober 2026",
+                    kategori: "Snack",
+                    bentuk: "Snack Stall",
+                    harga: 17000,
+                    deskripsi: "Kentang goreng dengan bumbu pedas.",
+                    status: "Ditolak"
+                }
+            ];
+
+            const elements = {
+                sidebar: document.getElementById("sidebar-container"),
+                search: document.getElementById("searchInput"),
+                region: document.getElementById("regionFilter"),
+                status: document.getElementById("statusFilter"),
+                pageSize: document.getElementById("pageSize"),
+                rows: document.getElementById("proposalRows"),
+                tableInfo: document.getElementById("tableInfo"),
+                total: document.getElementById("totalUsulan"),
+                waiting: document.getElementById("totalMenunggu"),
+                approved: document.getElementById("totalDisetujui"),
+                rejected: document.getElementById("totalDitolak"),
+                pageInfo: document.getElementById("pageInfo"),
+                previous: document.getElementById("prevPage"),
+                next: document.getElementById("nextPage"),
+                rowsDropdown: document.getElementById("rowsDropdown"),
+                rowsSelected: document.getElementById("rowsSelected"),
+                detailOverlay: document.getElementById("detailUsulanOverlay"),
+                detailFrame: document.getElementById("detailUsulanFrame"),
+                toast: document.getElementById("toast")
+            };
+
+            let proposals = loadProposals();
+            let currentPage = 1;
+            let toastTimer = null;
+
+            function loadProposals() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+
+                    if (stored === null) {
+                        localStorage.setItem(
+                            STORAGE_KEY,
+                            JSON.stringify(initialProposals)
+                        );
+
+                        return [...initialProposals];
+                    }
+
+                    const parsed = JSON.parse(stored);
+
+                    return Array.isArray(parsed)
+                        ? parsed
+                        : [...initialProposals];
+
+                } catch (error) {
+                    console.error("Gagal membaca data usulan:", error);
+                    return [...initialProposals];
+                }
+            }
+
+            function saveProposals() {
+                try {
+                    localStorage.setItem(
+                        STORAGE_KEY,
+                        JSON.stringify(proposals)
+                    );
+
+                    return true;
+
+                } catch (error) {
+                    console.error("Gagal menyimpan data usulan:", error);
+                    showToast("Data gagal disimpan.", "error");
+                    return false;
+                }
+            }
+
+            function formatRupiah(value) {
+                return new Intl.NumberFormat("id-ID", {
+                    style: "currency",
+                    currency: "IDR",
+                    maximumFractionDigits: 0
+                }).format(Number(value) || 0);
+            }
+
+            function escapeHTML(value) {
+                return String(value ?? "").replace(/[&<>"']/g, character => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                })[character]);
+            }
+
+            function getStatusClass(status) {
+                const statusClasses = {
+                    Menunggu: "waiting",
+                    Disetujui: "approved",
+                    Ditolak: "rejected"
+                };
+
+                return statusClasses[status] || "waiting";
+            }
+
+            function loadSidebar() {
+                fetch("../../component/sidebar-GM.html")
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error("Sidebar tidak dapat dimuat.");
+                        }
+
+                        return response.text();
+                    })
+                    .then(html => {
+                        elements.sidebar.innerHTML = html;
+
+                        const sidebar = elements.sidebar.querySelector(".sidebar");
+
+                        if (!sidebar) return;
+
+                        const currentPath = window.location.pathname.toLowerCase();
+
+                        sidebar.querySelectorAll(".nav-link, .nav-subitem").forEach(link => {
+                            const href = link.getAttribute("href");
+
+                            if (!href || href === "#") return;
+
+                            const targetPath = new URL(
+                                href,
+                                window.location.href
+                            ).pathname.toLowerCase();
+
+                            if (currentPath === targetPath) {
+                                link.classList.add("active");
+
+                                const parentGroup = link.closest(".nav-group");
+
+                                if (parentGroup) {
+                                    parentGroup.open = true;
+                                }
+                            }
+                        });
+
+                        const menuGroup = sidebar.querySelector("#menuNavigation");
+
+                        if (
+                            menuGroup &&
+                            currentPath.endsWith("/ux1/usulan-menu/kelola-usulangm.html")
+                        ) {
+                            menuGroup.open = true;
+                        }
+
+                        const logoutButton = sidebar.querySelector("#logoutButton");
+
+                        if (logoutButton) {
+                            logoutButton.addEventListener("click", () => {
+                                if (confirm("Apakah kamu yakin ingin logout?")) {
+                                    window.location.href = "../../index.html";
+                                }
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Gagal memuat sidebar:", error);
+                    });
+            }
+
+            const customDropdowns = {};
+
+            function closeAllDropdowns() {
+                document.querySelectorAll(".custom-filter.open").forEach(dropdown => {
+                    dropdown.classList.remove("open");
+
+                    dropdown.querySelector(".custom-dropdown-trigger")
+                        .setAttribute("aria-expanded", "false");
+                });
+
+                elements.rowsDropdown.classList.remove("open");
+
+                elements.rowsDropdown.querySelector(".rows-dropdown-trigger")
+                    .setAttribute("aria-expanded", "false");
+            }
+
+            function initializeCustomDropdown(dropdown) {
+                const selectId = dropdown.dataset.select;
+                const selectElement = document.getElementById(selectId);
+                const trigger = dropdown.querySelector(".custom-dropdown-trigger");
+                const selectedText = dropdown.querySelector(".custom-dropdown-selected");
+                const menu = dropdown.querySelector(".custom-dropdown-menu");
+
+                menu.innerHTML = "";
+
+                function updateSelected() {
+                    const selectedOption =
+                        selectElement.options[selectElement.selectedIndex];
+
+                    selectedText.textContent = selectedOption.textContent;
+
+                    menu.querySelectorAll(".custom-dropdown-option").forEach(item => {
+                        const isActive = item.dataset.value === selectElement.value;
+
+                        item.classList.toggle("active", isActive);
+                        item.setAttribute("aria-selected", String(isActive));
+                    });
+                }
+
+                Array.from(selectElement.options).forEach(option => {
+                    const item = document.createElement("button");
+
+                    item.type = "button";
+                    item.className = "custom-dropdown-option";
+                    item.textContent = option.textContent;
+                    item.dataset.value = option.value;
+                    item.setAttribute("role", "option");
+                    item.setAttribute("aria-selected", "false");
+
+                    item.addEventListener("click", () => {
+                        selectElement.value = option.value;
+
+                        selectElement.dispatchEvent(
+                            new Event("change", { bubbles: true })
+                        );
+
+                        updateSelected();
+                        dropdown.classList.remove("open");
+                        trigger.setAttribute("aria-expanded", "false");
+                    });
+
+                    menu.appendChild(item);
+                });
+
+                trigger.addEventListener("click", event => {
+                    event.stopPropagation();
+
+                    const wasOpen = dropdown.classList.contains("open");
+
+                    closeAllDropdowns();
+
+                    if (!wasOpen) {
+                        dropdown.classList.add("open");
+                        trigger.setAttribute("aria-expanded", "true");
+                    }
+                });
+
+                selectElement.addEventListener("change", updateSelected);
+
+                updateSelected();
+
+                return updateSelected;
+            }
+
+            function initializeFilterDropdowns() {
+                document.querySelectorAll(".custom-filter").forEach(dropdown => {
+                    customDropdowns[dropdown.dataset.select] =
+                        initializeCustomDropdown(dropdown);
+                });
+            }
+
+            function updateRowsDropdown() {
+                elements.rowsSelected.textContent = elements.pageSize.value;
+
+                const options = elements.rowsDropdown.querySelectorAll(
+                    ".rows-dropdown-option"
+                );
+
+                options.forEach(item => {
+                    const isActive = item.dataset.value === elements.pageSize.value;
+
+                    item.classList.toggle("active", isActive);
+                    item.setAttribute("aria-selected", String(isActive));
+                });
+            }
+
+            function initializeRowsDropdown() {
+                const menu = elements.rowsDropdown.querySelector(
+                    ".rows-dropdown-menu"
+                );
+
+                const trigger = elements.rowsDropdown.querySelector(
+                    ".rows-dropdown-trigger"
+                );
+
+                menu.innerHTML = "";
+
+                Array.from(elements.pageSize.options).forEach(option => {
+                    const item = document.createElement("button");
+
+                    item.type = "button";
+                    item.className = "rows-dropdown-option";
+                    item.textContent = option.textContent;
+                    item.dataset.value = option.value;
+                    item.setAttribute("role", "option");
+                    item.setAttribute("aria-selected", "false");
+
+                    item.addEventListener("click", () => {
+                        elements.pageSize.value = option.value;
+
+                        elements.pageSize.dispatchEvent(
+                            new Event("change", { bubbles: true })
+                        );
+
+                        updateRowsDropdown();
+                        closeAllDropdowns();
+                    });
+
+                    menu.appendChild(item);
+                });
+
+                trigger.addEventListener("click", event => {
+                    event.stopPropagation();
+
+                    const wasOpen = elements.rowsDropdown.classList.contains("open");
+
+                    closeAllDropdowns();
+
+                    if (!wasOpen) {
+                        elements.rowsDropdown.classList.add("open");
+                        trigger.setAttribute("aria-expanded", "true");
+                    }
+                });
+
+                elements.pageSize.addEventListener("change", updateRowsDropdown);
+
+                updateRowsDropdown();
+            }
+
+            function initializeDropdownClosing() {
+                document.addEventListener("click", event => {
+                    if (
+                        !event.target.closest(".custom-filter") &&
+                        !event.target.closest(".rows-dropdown")
+                    ) {
+                        closeAllDropdowns();
+                    }
+                });
+
+                document.addEventListener("keydown", event => {
+                    if (event.key === "Escape") {
+                        closeAllDropdowns();
+                    }
+                });
+            }
+
+            function updateStatistics() {
+                elements.total.textContent = proposals.length;
+
+                elements.waiting.textContent = proposals.filter(
+                    item => item.status === "Menunggu"
+                ).length;
+
+                elements.approved.textContent = proposals.filter(
+                    item => item.status === "Disetujui"
+                ).length;
+
+                elements.rejected.textContent = proposals.filter(
+                    item => item.status === "Ditolak"
+                ).length;
+            }
+
+            function getFilteredProposals() {
+                const keyword = elements.search.value.trim().toLowerCase();
+                const region = elements.region.value;
+                const status = elements.status.value;
+
+                return proposals.filter(item => {
+                    const nama = String(item.nama || "").toLowerCase();
+                    const manager = String(item.manager || "").toLowerCase();
+
+                    const matchKeyword =
+                        nama.includes(keyword) ||
+                        manager.includes(keyword);
+
+                    const matchRegion =
+                        !region || item.region === region;
+
+                    const matchStatus =
+                        !status || item.status === status;
+
+                    return matchKeyword && matchRegion && matchStatus;
+                });
+            }
+
+            function renderTable() {
+                const filtered = getFilteredProposals();
+                const limit = Number(elements.pageSize.value);
+
+                const totalPages = Math.max(
+                    1,
+                    Math.ceil(filtered.length / limit)
+                );
+
+                currentPage = Math.min(currentPage, totalPages);
+
+                const start = (currentPage - 1) * limit;
+                const end = Math.min(start + limit, filtered.length);
+
+                const currentData = filtered.slice(start, end);
+
+                if (currentData.length === 0) {
+                    elements.rows.innerHTML = `
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    Tidak ada data usulan yang ditemukan.
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    elements.rows.innerHTML = currentData.map((item, index) => `
+                        <tr>
+                            <td>${start + index + 1}</td>
+                            <td>${escapeHTML(item.nama)}</td>
+                            <td>${escapeHTML(item.manager)}</td>
+                            <td>${escapeHTML(item.region)}</td>
+                            <td>${escapeHTML(item.tanggal)}</td>
+                            <td>
+                                <span class="status ${getStatusClass(item.status)}">
+                                    ${escapeHTML(item.status)}
+                                </span>
+                            </td>
+                            <td>
+                                <button
+                                    type="button"
+                                    class="action-btn"
+                                    data-action="detail"
+                                    data-id="${Number(item.id)}"
+                                    title="Lihat Detail"
+                                    aria-label="Lihat detail ${escapeHTML(item.nama)}">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join("");
+                }
+
+                elements.tableInfo.textContent = filtered.length === 0
+                    ? "Tidak ada data yang ditampilkan"
+                    : `Menampilkan ${start + 1} sampai ${end} dari ${filtered.length} data`;
+
+                elements.pageInfo.textContent =
+                    `${currentPage} / ${totalPages}`;
+
+                elements.previous.disabled = currentPage <= 1;
+                elements.next.disabled = currentPage >= totalPages;
+            }
+
+            /* DETAIL DIBUKA DALAM IFRAME POPUP */
+
+            function openDetail(id) {
+                const item = proposals.find(
+                    proposal => Number(proposal.id) === Number(id)
+                );
+
+                if (!item) {
+                    showToast("Data usulan tidak ditemukan.", "error");
+                    return;
+                }
+
+                elements.detailFrame.src =
+                    `detail-usulanrm.html?id=${encodeURIComponent(item.id)}`;
+
+                elements.detailOverlay.classList.add("show");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeDetail() {
+                elements.detailOverlay.classList.remove("show");
+                elements.detailFrame.src = "";
+                document.body.style.overflow = "";
+            }
+
+            function initializeDetailPopup() {
+                window.addEventListener("message", event => {
+                    if (event.source !== elements.detailFrame.contentWindow) {
+                        return;
+                    }
+
+                    if (event.data?.type === "CLOSE_DETAIL_USULAN") {
+                        closeDetail();
+                        return;
+                    }
+
+                    if (event.data?.type === "USULAN_UPDATED") {
+                        proposals = loadProposals();
+
+                        updateStatistics();
+                        renderTable();
+
+                        showToast(
+                            "Data usulan berhasil diperbarui.",
+                            "success"
+                        );
+                    }
+                });
+
+                elements.detailOverlay.addEventListener("click", event => {
+                    if (event.target === elements.detailOverlay) {
+                        closeDetail();
+                    }
+                });
+
+                document.addEventListener("keydown", event => {
+                    if (
+                        event.key === "Escape" &&
+                        elements.detailOverlay.classList.contains("show")
+                    ) {
+                        closeDetail();
+                    }
+                });
+            }
+
+            function initializeTableEvents() {
+                elements.rows.addEventListener("click", event => {
+                    const button = event.target.closest("[data-action]");
+
+                    if (!button) return;
+
+                    if (button.dataset.action === "detail") {
+                        openDetail(Number(button.dataset.id));
+                    }
+                });
+            }
+
+            function initializeFilterEvents() {
+                elements.search.addEventListener("input", () => {
+                    currentPage = 1;
+                    renderTable();
+                });
+
+                elements.region.addEventListener("change", () => {
+                    currentPage = 1;
+                    renderTable();
+                });
+
+                elements.status.addEventListener("change", () => {
+                    currentPage = 1;
+                    renderTable();
+                });
+
+                elements.pageSize.addEventListener("change", () => {
+                    currentPage = 1;
+                    renderTable();
+                });
+
+                document.getElementById("resetFilter")
+                    .addEventListener("click", () => {
+                        elements.search.value = "";
+                        elements.region.value = "";
+                        elements.status.value = "";
+                        elements.pageSize.value = "5";
+
+                        customDropdowns.regionFilter();
+                        customDropdowns.statusFilter();
+
+                        updateRowsDropdown();
+
+                        currentPage = 1;
+
+                        renderTable();
+                        closeAllDropdowns();
+
+                        showToast("Filter berhasil direset.", "success");
+                    });
+            }
+
+            function initializePaginationEvents() {
+                elements.previous.addEventListener("click", () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderTable();
+                    }
+                });
+
+                elements.next.addEventListener("click", () => {
+                    const totalPages = Math.max(
+                        1,
+                        Math.ceil(
+                            getFilteredProposals().length /
+                            Number(elements.pageSize.value)
+                        )
+                    );
+
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderTable();
+                    }
+                });
+            }
+
+            function showToast(message, type = "success") {
+                clearTimeout(toastTimer);
+
+                elements.toast.textContent = message;
+                elements.toast.className = `toast ${type} show`;
+
+                toastTimer = setTimeout(() => {
+                    elements.toast.classList.remove("show");
+                }, 2600);
+            }
+
+            function initializePage() {
+                loadSidebar();
+
+                initializeFilterDropdowns();
+                initializeRowsDropdown();
+                initializeDropdownClosing();
+
+                initializeTableEvents();
+                initializeFilterEvents();
+                initializePaginationEvents();
+                initializeDetailPopup();
+
+                updateStatistics();
+                renderTable();
+            }
+
+            initializePage();
+
+        });
+    </script>
+</body>
+</html>

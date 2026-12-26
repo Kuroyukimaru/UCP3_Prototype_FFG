@@ -1,0 +1,1426 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Tarif | Eatz & Chillz</title>
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D95420;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --text: #302C28;
+            --muted: #85817D;
+            --border: #E8E2DC;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --success-border: #BBF7D0;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+            --info: #2563EB;
+            --info-bg: #EFF6FF;
+            --shadow-dark: rgba(163,155,148,.20);
+            --shadow-light: rgba(255,255,255,.95);
+            --neu-raised: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+            --neu-inset: inset 4px 4px 8px rgba(163,155,148,.16), inset -4px -4px 8px rgba(255,255,255,.95);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, Arial, sans-serif;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .main {
+            min-height: 100vh;
+            margin-left: 250px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 90px;
+            padding: 14px 34px;
+            background: var(--background);
+            border-bottom: 1px solid rgba(160,150,140,.13);
+        }
+
+        .topbar-title h2 {
+            margin: 0 0 4px;
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .topbar-title span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .topbar-account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .account-avatar {
+            display: grid;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--primary);
+            background: var(--background);
+            box-shadow: var(--neu-raised);
+        }
+
+        .account-divider {
+            width: 1px;
+            height: 25px;
+            background: var(--border);
+        }
+
+        .account-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 25px 30px 40px;
+        }
+
+        .page-heading {
+            margin: 0 0 20px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 5px;
+            font-size: 29px;
+            font-weight: 750;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .tariff-card {
+            padding: 20px 22px 16px;
+            border: 1px solid rgba(255,255,255,.75);
+            border-radius: 17px;
+            background: var(--background);
+            box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+        }
+
+        /* INFORMASI ATURAN */
+
+        .rule-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 42px;
+            padding: 10px 16px;
+            margin: 0 0 24px;
+            border: 1px solid #BFDBFE;
+            border-radius: 10px;
+            background: var(--info-bg);
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.6;
+            box-shadow: var(--neu-raised);
+        }
+
+        .rule-icon {
+            display: grid;
+            flex: 0 0 23px;
+            width: 23px;
+            height: 23px;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(59,130,246,.12);
+            color: #3B82F6;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .rule-info strong {
+            color: #2563EB;
+        }
+
+        /* FORM SECTION */
+
+        .form-section {
+            padding: 4px 2px 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 19px;
+        }
+
+        .step-number {
+            display: grid;
+            flex: 0 0 43px;
+            width: 43px;
+            height: 43px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 750;
+            box-shadow: var(--neu-raised);
+        }
+
+        .section-title h2 {
+            margin: 0 0 3px;
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .section-title p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* REGION CUSTOM DROPDOWN */
+
+        .region-field {
+            position: relative;
+            z-index: 10;
+            width: min(510px, 100%);
+            margin-left: 55px;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+
+        .custom-select-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 56px;
+            padding: 0 18px;
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 15px;
+            outline: none;
+            background: var(--background);
+            color: #BDB8B2;
+            font-size: 13px;
+            text-align: left;
+            box-shadow: var(--neu-raised);
+            transition: .2s ease;
+        }
+
+        .custom-select-trigger:hover,
+        .custom-select.open .custom-select-trigger {
+            border-color: rgba(233,101,43,.25);
+            background: #FFF9F5;
+        }
+
+        .custom-select-trigger.has-value {
+            color: var(--primary);
+            font-weight: 650;
+        }
+
+        .custom-select-arrow {
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0;
+            margin-right: 2px;
+            border-right: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+            transform: rotate(45deg) translateY(-3px);
+            transition: transform .2s ease;
+        }
+
+        .custom-select.open .custom-select-arrow {
+            transform: rotate(225deg) translate(-2px,-2px);
+        }
+
+        .custom-select-menu {
+            position: absolute;
+            top: calc(100% + 13px);
+            left: -8px;
+            right: -8px;
+            z-index: 100;
+            display: none;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 18px;
+            background: var(--background);
+            box-shadow: 7px 7px 18px rgba(163,155,148,.20), -7px -7px 18px rgba(255,255,255,.95);
+            animation: dropdownIn .18s ease;
+        }
+
+        .custom-select.open .custom-select-menu {
+            display: block;
+        }
+
+        @keyframes dropdownIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .custom-select-option {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 46px;
+            padding: 0 14px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .custom-select-option:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .custom-select-option.selected {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .custom-select-option.placeholder-option {
+            margin-bottom: 5px;
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* BUSINESS TYPE */
+
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(110px,130px));
+            justify-content: center;
+            gap: 20px;
+            margin: 18px 0 0 50px;
+        }
+
+        .business-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 102px;
+            padding: 12px 8px;
+            border: 1.5px solid transparent;
+            border-radius: 13px;
+            background: #FFFFFF;
+            color: var(--text);
+            box-shadow: var(--neu-raised);
+            transition: .2s ease;
+        }
+
+        .business-option:hover {
+            border-color: rgba(233,101,43,.35);
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .business-option.active {
+            border-color: var(--primary);
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: var(--neu-inset);
+        }
+
+        .business-option svg {
+            width: 36px;
+            height: 36px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .business-option span {
+            font-size: 12px;
+            font-weight: 650;
+            text-align: center;
+        }
+
+        /* TARIFF INPUT */
+
+        .tariff-input-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 30px;
+            margin: 23px 15px 0 55px;
+        }
+
+        .tariff-input-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+        }
+
+        .tariff-input-label {
+            min-width: 115px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .percentage-input {
+            display: flex;
+            align-items: center;
+            width: 190px;
+            height: 45px;
+            padding: 0 12px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 11px;
+            background: #FFFFFF;
+            box-shadow: var(--neu-inset);
+            transition: .2s ease;
+        }
+
+        .percentage-input:focus-within {
+            border-color: rgba(233,101,43,.5);
+        }
+
+        .percentage-input input {
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .percentage-input input::placeholder {
+            color: #BDB8B2;
+        }
+
+        .percentage-symbol {
+            padding-left: 8px;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        .tariff-input-item.disabled .percentage-input {
+            border-color: #DDD8D2;
+            background: #E7E4E0;
+            box-shadow: none;
+        }
+
+        .tariff-input-item.disabled input,
+        .tariff-input-item.disabled .percentage-symbol {
+            color: #77716B;
+            cursor: not-allowed;
+        }
+
+        .tariff-input-item.disabled input::placeholder {
+            color: #77716B;
+        }
+
+        /* FORM FOOTER */
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 0 3px 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 110px;
+            min-height: 43px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .btn-secondary {
+            background: #FFFFFF;
+            color: var(--text);
+            box-shadow: var(--neu-raised);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 4px 4px 9px rgba(163,155,148,.18), -4px -4px 9px #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active,
+        .btn-secondary:active {
+            transform: scale(.97);
+        }
+
+        /* POPUP */
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25,24,23,.35);
+            backdrop-filter: blur(7px);
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        .success-popup {
+            width: min(570px,100%);
+            padding: 32px 35px 28px;
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 18px;
+            background: #FFFFFF;
+            box-shadow: 0 18px 55px rgba(0,0,0,.16);
+            text-align: center;
+            animation: popupIn .25s ease;
+        }
+
+        @keyframes popupIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .success-icon {
+            display: grid;
+            width: 105px;
+            height: 105px;
+            place-items: center;
+            margin: 0 auto 17px;
+            border: 4px solid var(--success);
+            border-radius: 50%;
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .success-icon svg {
+            width: 58px;
+            height: 58px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .success-popup h2 {
+            margin: 0 0 9px;
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .success-popup > p {
+            max-width: 410px;
+            margin: 0 auto 17px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .success-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 18px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--success-border);
+            border-radius: 11px;
+            background: var(--success-bg);
+            text-align: left;
+        }
+
+        .success-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .success-detail span {
+            color: #4B7555;
+            font-size: 10px;
+        }
+
+        .success-detail strong {
+            color: #166534;
+            font-size: 12px;
+        }
+
+        .success-popup .btn {
+            min-width: 150px;
+            background: var(--success);
+            color: #FFFFFF;
+            box-shadow: 3px 3px 8px rgba(22,163,74,.18);
+        }
+
+        .success-popup .btn:hover {
+            background: #15803D;
+        }
+
+        /* ERROR POPUP */
+
+        .error-popup {
+            width: min(430px,100%);
+            padding: 30px;
+            border-radius: 18px;
+            background: #FFFFFF;
+            box-shadow: 0 18px 55px rgba(0,0,0,.16);
+            text-align: center;
+            animation: popupIn .25s ease;
+        }
+
+        .error-icon {
+            display: grid;
+            width: 75px;
+            height: 75px;
+            place-items: center;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .error-icon svg {
+            width: 38px;
+            height: 38px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .error-popup h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .error-popup p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .error-popup .btn {
+            background: var(--danger);
+            color: #FFFFFF;
+        }
+
+        .error-popup .btn:hover {
+            background: #B91C1C;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width:1100px) {
+            .main {
+                margin-left: 215px;
+            }
+
+            .business-grid {
+                grid-template-columns: repeat(5,minmax(90px,1fr));
+                gap: 12px;
+                margin-left: 0;
+            }
+
+            .tariff-input-grid {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .region-field {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width:768px) {
+            .main {
+                margin-left: 0;
+            }
+
+            .topbar {
+                min-height: 75px;
+                padding: 12px 20px;
+            }
+
+            .content {
+                padding: 22px 16px 35px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .tariff-card {
+                padding: 16px;
+            }
+
+            .business-grid {
+                grid-template-columns: repeat(3,minmax(0,1fr));
+            }
+
+            .tariff-input-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .tariff-input-item {
+                justify-content: flex-start;
+            }
+
+            .tariff-input-label {
+                width: 120px;
+                min-width: 120px;
+                text-align: left;
+            }
+        }
+
+        @media (max-width:480px) {
+            .content {
+                padding: 18px 12px 30px;
+            }
+
+            .topbar {
+                padding: 12px;
+            }
+
+            .account-name,
+            .account-divider {
+                display: none;
+            }
+
+            .section-title h2 {
+                font-size: 18px;
+            }
+
+            .section-title p {
+                line-height: 1.5;
+            }
+
+            .business-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 12px;
+            }
+
+            .business-option {
+                min-height: 95px;
+            }
+
+            .tariff-input-item {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .percentage-input {
+                width: 100%;
+            }
+
+            .form-footer {
+                flex-direction: column-reverse;
+            }
+
+            .form-footer .btn {
+                width: 100%;
+            }
+
+            .success-popup {
+                padding: 25px 18px;
+            }
+
+            .success-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="topbar-title">
+                <h2>Pengaturan Tarif</h2>
+                <span>General Manager</span>
+            </div>
+
+            <div class="topbar-account">
+                <div class="account-avatar">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="9" r="3"/>
+                        <path d="M6.5 19c.8-3 2.7-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/>
+                    </svg>
+                </div>
+                <div class="account-divider"></div>
+                <span class="account-name">FFG Team’s</span>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="page-heading">
+                <h1>Service Fee & Pajak</h1>
+                <p>Atur nominal tarif berdasarkan region dan bentuk usaha</p>
+            </div>
+
+            <form id="tariffForm" class="tariff-card">
+
+                <div class="rule-info">
+                    <span class="rule-icon">i</span>
+                    <div>
+                        <strong>Aturan tarif:</strong>
+                        Dine-in dan Coffee Shop <strong>dikenai service fee serta pajak.</strong>
+                        Express, Snack Stall, dan Drink Stall <strong>hanya dikenai pajak.</strong>
+                    </div>
+                </div>
+
+                <!-- LANGKAH 1 -->
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div class="step-number">1</div>
+                        <div class="section-title">
+                            <h2>Pilih Region</h2>
+                            <p>Tentukan region yang pengaturan tarifnya ingin diperbarui</p>
+                        </div>
+                    </div>
+
+                    <div class="region-field">
+                        <label class="field-label" for="regionTrigger">
+                            Region <span class="required">*</span>
+                        </label>
+
+                        <div class="custom-select" id="regionDropdown">
+                            <button type="button" class="custom-select-trigger" id="regionTrigger" aria-expanded="false">
+                                <span id="regionSelected">Pilih Region</span>
+                                <span class="custom-select-arrow"></span>
+                            </button>
+
+                            <div class="custom-select-menu" id="regionMenu">
+                                <button type="button" class="custom-select-option placeholder-option" data-value="">
+                                    Pilih Region
+                                </button>
+                                <button type="button" class="custom-select-option" data-value="Yogyakarta">
+                                    Yogyakarta
+                                </button>
+                                <button type="button" class="custom-select-option" data-value="Jawa Barat">
+                                    Jawa Barat
+                                </button>
+                                <button type="button" class="custom-select-option" data-value="Sumatra Barat">
+                                    Sumatra Barat
+                                </button>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="region" value="">
+                    </div>
+                </section>
+
+                <!-- LANGKAH 2 -->
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div class="step-number">2</div>
+                        <div class="section-title">
+                            <h2>Pilih Bentuk Usaha</h2>
+                            <p>Pilih satu bentuk usaha yang tarifnya ingin diatur pada region tersebut</p>
+                        </div>
+                    </div>
+
+                    <div class="business-grid">
+
+                        <button type="button" class="business-option" data-business="Dine-in">
+                            <svg viewBox="0 0 40 40">
+                                <path d="M8 34V9"/>
+                                <path d="M8 13h9v12H8"/>
+                                <path d="M17 16h8l5 5"/>
+                                <path d="M24 21v12"/>
+                                <path d="M17 25h14"/>
+                                <path d="M5 34h29"/>
+                                <circle cx="18" cy="8" r="2"/>
+                            </svg>
+                            <span>Dine-in</span>
+                        </button>
+
+                        <button type="button" class="business-option" data-business="Coffee Shop">
+                            <svg viewBox="0 0 40 40">
+                                <path d="M9 15h20v13a6 6 0 01-6 6h-8a6 6 0 01-6-6z"/>
+                                <path d="M29 18h3a4 4 0 010 8h-3"/>
+                                <path d="M14 10c-3-3 3-4 0-7"/>
+                                <path d="M20 10c-3-3 3-4 0-7"/>
+                                <path d="M26 10c-3-3 3-4 0-7"/>
+                                <path d="M7 36h27"/>
+                            </svg>
+                            <span>Coffee Shop</span>
+                        </button>
+
+                        <button type="button" class="business-option" data-business="Express">
+                            <svg viewBox="0 0 40 40">
+                                <path d="M8 18h20v15H8z"/>
+                                <path d="M28 21h5l3 4v8H28"/>
+                                <path d="M11 14h17"/>
+                                <path d="M13 23h10M13 28h10"/>
+                                <path d="M16 10h11"/>
+                                <path d="M12 36h2M29 36h2"/>
+                            </svg>
+                            <span>Express</span>
+                        </button>
+
+                        <button type="button" class="business-option" data-business="Snack Stall">
+                            <svg viewBox="0 0 40 40">
+                                <circle cx="20" cy="21" r="14"/>
+                                <path d="M13 12l2 2M24 10l1 3M29 18l-3 1M12 24l-2 2"/>
+                                <circle cx="18" cy="19" r="2"/>
+                                <circle cx="24" cy="25" r="2"/>
+                                <circle cx="15" cy="29" r="1.5"/>
+                            </svg>
+                            <span>Snack Stall</span>
+                        </button>
+
+                        <button type="button" class="business-option" data-business="Drink Stall">
+                            <svg viewBox="0 0 40 40">
+                                <path d="M12 12h19l-2 23H15z"/>
+                                <path d="M14 21h16"/>
+                                <path d="M22 12l3-8h8"/>
+                                <path d="M22 18l4 3"/>
+                                <path d="M18 27h1"/>
+                            </svg>
+                            <span>Drink Stall</span>
+                        </button>
+
+                    </div>
+
+                    <input type="hidden" id="business" value="">
+                </section>
+
+                <!-- LANGKAH 3 -->
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div class="step-number">3</div>
+                        <div class="section-title">
+                            <h2>Masukkan Nominal Tarif</h2>
+                            <p>Masukkan nominal tarif untuk kombinasi region dan bentuk usaha yang dipilih</p>
+                        </div>
+                    </div>
+
+                    <div class="tariff-input-grid">
+
+                        <div class="tariff-input-item">
+                            <label class="tariff-input-label" for="tax">
+                                Pajak <span class="required">*</span>
+                            </label>
+
+                            <div class="percentage-input">
+                                <input type="number" id="tax" placeholder="Isi Persentase" min="0" max="99" step="0.01" required>
+                                <span class="percentage-symbol">%</span>
+                            </div>
+                        </div>
+
+                        <div class="tariff-input-item disabled" id="serviceFeeGroup">
+                            <label class="tariff-input-label" for="serviceFee">
+                                Service Fee <span class="required" id="serviceRequired">*</span>
+                            </label>
+
+                            <div class="percentage-input">
+                                <input type="number" id="serviceFee" placeholder="Tidak Diisi" min="0" max="99" step="0.01" disabled>
+                                <span class="percentage-symbol">%</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="form-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">
+                        Batal
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Simpan Tarif
+                    </button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- POPUP BERHASIL -->
+
+    <div class="popup-overlay" id="successPopup">
+        <div class="success-popup">
+
+            <div class="success-icon">
+                <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="25"/>
+                    <path d="M17 30l9 9 18-19"/>
+                </svg>
+            </div>
+
+            <h2>Pengaturan Tarif berhasil disimpan</h2>
+
+            <p>Tarif telah tersimpan dan ditambahkan ke daftar Tarif.</p>
+
+            <div class="success-details">
+                <div class="success-detail">
+                    <span>Region</span>
+                    <strong id="successRegion"></strong>
+                </div>
+
+                <div class="success-detail">
+                    <span>Bentuk usaha</span>
+                    <strong id="successBusiness"></strong>
+                </div>
+
+                <div class="success-detail">
+                    <span>Pajak</span>
+                    <strong id="successTax"></strong>
+                </div>
+
+                <div class="success-detail">
+                    <span>Service Fee</span>
+                    <strong id="successService"></strong>
+                </div>
+            </div>
+
+            <button type="button" class="btn" id="viewTariffsBtn">
+                Lihat Daftar Tarif
+            </button>
+
+        </div>
+    </div>
+
+    <!-- POPUP ERROR -->
+
+    <div class="popup-overlay" id="errorPopup">
+        <div class="error-popup">
+
+            <div class="error-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 8v5"/>
+                    <path d="M12 17h.01"/>
+                    <circle cx="12" cy="12" r="10"/>
+                </svg>
+            </div>
+
+            <h2>Gagal Menyimpan Tarif</h2>
+
+            <p id="errorMessage">Periksa kembali data yang kamu masukkan.</p>
+
+            <button type="button" class="btn" id="closeErrorBtn">
+                Mengerti
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        /* SIDEBAR */
+
+        fetch("../../component/sidebar-GM.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Sidebar tidak dapat dimuat.");
+                }
+
+                return response.text();
+            })
+            .then(html => {
+                const container = document.getElementById("sidebar-container");
+                container.innerHTML = html;
+
+                const currentLink = container.querySelector('a[href*="tambah-tarif.html"]');
+
+                if (currentLink) {
+                    currentLink.classList.add("active");
+                }
+
+                container.querySelectorAll(".nav-parent").forEach(parent => {
+                    parent.addEventListener("click", () => {
+                        const group = parent.closest(".nav-group");
+
+                        if (group) {
+                            group.classList.toggle("open");
+                        }
+                    });
+                });
+            })
+            .catch(error => console.error("Gagal memuat sidebar:", error));
+
+        /* ELEMENT */
+
+        const tariffForm = document.getElementById("tariffForm");
+        const regionInput = document.getElementById("region");
+        const businessInput = document.getElementById("business");
+        const taxInput = document.getElementById("tax");
+        const serviceFeeInput = document.getElementById("serviceFee");
+        const serviceFeeGroup = document.getElementById("serviceFeeGroup");
+        const serviceRequired = document.getElementById("serviceRequired");
+
+        const businessOptions = document.querySelectorAll(".business-option");
+
+        const successPopup = document.getElementById("successPopup");
+        const errorPopup = document.getElementById("errorPopup");
+
+        /* CUSTOM DROPDOWN REGION */
+
+        const regionDropdown = document.getElementById("regionDropdown");
+        const regionTrigger = document.getElementById("regionTrigger");
+        const regionSelected = document.getElementById("regionSelected");
+        const regionMenu = document.getElementById("regionMenu");
+        const regionOptions = regionMenu.querySelectorAll(".custom-select-option");
+
+        function closeRegionDropdown() {
+            regionDropdown.classList.remove("open");
+            regionTrigger.setAttribute("aria-expanded", "false");
+        }
+
+        regionTrigger.addEventListener("click", () => {
+            const isOpen = regionDropdown.classList.toggle("open");
+            regionTrigger.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        regionOptions.forEach(option => {
+            option.addEventListener("click", () => {
+                const value = option.dataset.value;
+
+                regionInput.value = value;
+                regionSelected.textContent = value || "Pilih Region";
+
+                regionTrigger.classList.toggle("has-value", Boolean(value));
+
+                regionOptions.forEach(item => {
+                    item.classList.remove("selected");
+                });
+
+                option.classList.add("selected");
+                closeRegionDropdown();
+            });
+        });
+
+        document.addEventListener("click", event => {
+            if (!regionDropdown.contains(event.target)) {
+                closeRegionDropdown();
+            }
+        });
+
+        /* STORAGE */
+
+        const STORAGE_KEY = "eatz_tariffs";
+
+        function getTariffs() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+
+                if (!stored) {
+                    return [];
+                }
+
+                const data = JSON.parse(stored);
+
+                return Array.isArray(data) ? data : [];
+            } catch (error) {
+                console.error("Gagal membaca data tarif:", error);
+                return [];
+            }
+        }
+
+        function saveTariffs(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                return true;
+            } catch (error) {
+                console.error("Gagal menyimpan tarif:", error);
+                return false;
+            }
+        }
+
+        /* ATURAN BENTUK USAHA */
+
+        function hasServiceFee(business) {
+            return business === "Dine-in" || business === "Coffee Shop";
+        }
+
+        /* PILIH BENTUK USAHA */
+
+        businessOptions.forEach(option => {
+            option.addEventListener("click", () => {
+                businessOptions.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                option.classList.add("active");
+
+                const selectedBusiness = option.dataset.business;
+                businessInput.value = selectedBusiness;
+
+                updateServiceFee(selectedBusiness);
+            });
+        });
+
+        /* SERVICE FEE ENABLE / DISABLE */
+
+        function updateServiceFee(business) {
+            const allowed = hasServiceFee(business);
+
+            serviceFeeInput.disabled = !allowed;
+            serviceFeeGroup.classList.toggle("disabled", !allowed);
+            serviceRequired.style.display = allowed ? "inline" : "none";
+
+            if (allowed) {
+                serviceFeeInput.placeholder = "Isi Persentase";
+                serviceFeeInput.required = true;
+            } else {
+                serviceFeeInput.value = "";
+                serviceFeeInput.placeholder = "Tidak Diisi";
+                serviceFeeInput.required = false;
+            }
+        }
+
+        /* VALIDASI PERSENTASE */
+
+        function validatePercentage(value) {
+            if (value === "") {
+                return false;
+            }
+
+            const number = Number(value);
+
+            return Number.isFinite(number) &&
+                number >= 0 &&
+                number <= 99 &&
+                /^\d{1,2}(\.\d{1,2})?$/.test(value);
+        }
+
+        /* POPUP ERROR */
+
+        function showError(message) {
+            document.getElementById("errorMessage").textContent = message;
+            errorPopup.classList.add("show");
+        }
+
+        function closeError() {
+            errorPopup.classList.remove("show");
+        }
+
+        document.getElementById("closeErrorBtn").addEventListener("click", closeError);
+
+        /* POPUP SUCCESS */
+
+        function showSuccess(data) {
+            document.getElementById("successRegion").textContent = data.region;
+            document.getElementById("successBusiness").textContent = data.business;
+            document.getElementById("successTax").textContent = `${data.tax}%`;
+
+            document.getElementById("successService").textContent =
+                data.service === null ? "Tidak dikenai" : `${data.service}%`;
+
+            successPopup.classList.add("show");
+        }
+
+        /* CEK DUPLIKASI */
+
+        function isDuplicate(region, business, tariffs) {
+            return tariffs.some(item =>
+                item.region === region &&
+                item.business === business
+            );
+        }
+
+        /* SUBMIT FORM */
+
+        tariffForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const region = regionInput.value;
+            const business = businessInput.value;
+            const taxValue = taxInput.value.trim();
+            const serviceValue = serviceFeeInput.value.trim();
+
+            if (!region) {
+                showError("Silakan pilih region terlebih dahulu.");
+                regionTrigger.focus();
+                return;
+            }
+
+            if (!business) {
+                showError("Silakan pilih bentuk usaha terlebih dahulu.");
+                return;
+            }
+
+            if (!validatePercentage(taxValue)) {
+                showError("Pajak wajib diisi antara 0 sampai 99% dengan maksimal 2 angka desimal.");
+                taxInput.focus();
+                return;
+            }
+
+            const tax = Number(taxValue);
+            let service = null;
+
+            if (hasServiceFee(business)) {
+                if (!validatePercentage(serviceValue)) {
+                    showError("Service Fee wajib diisi antara 0 sampai 99% dengan maksimal 2 angka desimal.");
+                    serviceFeeInput.focus();
+                    return;
+                }
+
+                service = Number(serviceValue);
+            }
+
+            const tariffs = getTariffs();
+
+            if (isDuplicate(region, business, tariffs)) {
+                showError("Tarif untuk region dan bentuk usaha tersebut sudah tersedia. Silakan gunakan menu Daftar Tarif untuk mengubah tarif yang sudah ada.");
+                return;
+            }
+
+            const newId = tariffs.length
+                ? Math.max(...tariffs.map(item => Number(item.id) || 0)) + 1
+                : 1;
+
+            const newTariff = {
+                id: newId,
+                region,
+                business,
+                tax,
+                service
+            };
+
+            const updatedTariffs = [...tariffs, newTariff];
+
+            if (!saveTariffs(updatedTariffs)) {
+                showError("Data tarif gagal disimpan. Silakan coba kembali.");
+                return;
+            }
+
+            showSuccess(newTariff);
+        });
+
+        /* BATAL */
+
+        document.getElementById("cancelBtn").addEventListener("click", () => {
+            window.location.href = "kelola-tarif.html";
+        });
+
+        /* LIHAT DAFTAR TARIF */
+
+        document.getElementById("viewTariffsBtn").addEventListener("click", () => {
+            window.location.href = "kelola-tarif.html";
+        });
+
+        /* TUTUP POPUP DENGAN ESCAPE */
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeRegionDropdown();
+                successPopup.classList.remove("show");
+                errorPopup.classList.remove("show");
+            }
+        });
+
+        /* TUTUP ERROR KLIK AREA LUAR */
+
+        errorPopup.addEventListener("click", event => {
+            if (event.target === errorPopup) {
+                closeError();
+            }
+        });
+
+        /* INITIAL STATE */
+
+        updateServiceFee("");
+    </script>
+</body>
+</html>

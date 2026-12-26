@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keuntungan Nasional - Eatz & Chillz</title>
+    <link rel="stylesheet" href="../css/eatz_and_chillz.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D95620;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
+            --text: #302C28;
+            --muted: #77716B;
+            --line: #E5DED7;
+            --success: #2E9B62;
+            --danger: #D94A45;
+            --warning: #E9A52B;
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DCD8D2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--background);
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid rgba(233, 101, 43, .55);
+            outline-offset: 2px;
+        }
+
+        .report-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            width: 275px;
+            height: 100vh;
+        }
+
+        #sidebar-container .sidebar {
+            width: 275px;
+            height: 100vh;
+        }
+
+        .report-main {
+            flex: 1;
+            min-width: 0;
+            width: calc(100% - 275px);
+            margin-left: 275px;
+        }
+
+        .report-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            min-height: 72px;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            background: var(--background);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 3px 10px rgba(25, 24, 23, .035);
+        }
+
+        .report-heading h1 {
+            color: var(--secondary);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .report-heading p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .report-profile {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--primary);
+            background: var(--surface);
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .report-content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 22px 25px 35px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .summary-card,
+        .period-panel,
+        .chart-card,
+        .ai-section {
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 13px;
+            background: var(--surface);
+            box-shadow: 5px 5px 11px var(--shadow-dark),
+                        -5px -5px 11px var(--shadow-light);
+        }
+
+        .summary-card {
+            min-height: 105px;
+            padding: 17px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .summary-value {
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 850;
+        }
+
+        .period-panel,
+        .chart-card {
+            position: relative;
+            margin-bottom: 17px;
+            padding: 17px;
+        }
+
+        .period-title {
+            margin-bottom: 13px;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .period-toolbar,
+        .period-options,
+        .period-actions,
+        .compare-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .period-toolbar {
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .period-option,
+        .report-button,
+        .period-display,
+        .detail-button,
+        .page-button {
+            transition: all .18s ease;
+        }
+
+        .period-option,
+        .report-button {
+            min-height: 38px;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 750;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .period-option:hover,
+        .report-button:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .period-option.active,
+        .report-button.primary {
+            color: #FFFFFF;
+            background: var(--primary);
+        }
+
+        .report-button.reset {
+            color: var(--muted);
+        }
+
+        .period-option:active,
+        .report-button:active,
+        .period-display:active,
+        .detail-button:active,
+        .page-button:active {
+            box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                        inset -2px -2px 5px var(--shadow-light);
+        }
+
+        .compare-area {
+            margin-top: 13px;
+            gap: 9px;
+        }
+
+        .compare-label,
+        .period-status {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .period-display {
+            min-width: 135px;
+            padding: 9px 11px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 700;
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .period-display:hover {
+            color: var(--primary);
+        }
+
+        .period-separator {
+            color: var(--primary);
+            font-size: 17px;
+            font-weight: 850;
+        }
+
+        .period-status {
+            margin-top: 9px;
+            font-size: 10px;
+        }
+
+        .period-picker {
+            display: none;
+            position: absolute;
+            z-index: 500;
+            top: calc(100% - 5px);
+            left: 12px;
+            width: min(520px, calc(100% - 24px));
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--background);
+            box-shadow: 8px 8px 18px var(--shadow-dark),
+                        -8px -8px 18px var(--shadow-light);
+        }
+
+        .period-picker.show {
+            display: block;
+        }
+
+        .picker-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .picker-box {
+            padding: 12px;
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                        inset -2px -2px 5px var(--shadow-light);
+        }
+
+        .picker-box h4 {
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--primary);
+            font-size: 11px;
+        }
+
+        .picker-box label {
+            display: block;
+            margin: 7px 0 4px;
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .picker-box input {
+            width: 100%;
+            height: 36px;
+            padding: 5px 8px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: inset 2px 2px 4px var(--shadow-dark),
+                        inset -2px -2px 4px var(--shadow-light);
+        }
+
+        .picker-done {
+            width: 100%;
+            margin-top: 11px;
+            padding: 10px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .picker-done:hover {
+            background: var(--primary-hover);
+        }
+
+        .chart-title {
+            margin-bottom: 5px;
+            text-align: center;
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 850;
+        }
+
+        .chart-subtitle {
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 245px;
+        }
+
+        .chart-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-total {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border: 1px solid rgba(233, 101, 43, .2);
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .region-section {
+            position: relative;
+            z-index: 1;
+            margin-top: 23px;
+        }
+
+        .region-title {
+            margin-bottom: 13px;
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 850;
+        }
+
+        .region-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 13px;
+        }
+
+        .search-box {
+            width: min(48%, 360px);
+            min-width: 220px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 12px;
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .search-box span {
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .sort-select {
+            width: 205px;
+            height: 40px;
+            padding: 0 11px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .table-information {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .table-wrapper {
+            position: relative;
+            z-index: 10;
+            overflow: visible;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 5px 5px 11px var(--shadow-dark),
+                        -5px -5px 11px var(--shadow-light);
+        }
+
+        .region-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .region-table th,
+        .region-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .region-table th {
+            background: #F0EDE8;
+            color: var(--secondary);
+            font-weight: 850;
+        }
+
+        .region-table th:first-child {
+            border-top-left-radius: 11px;
+        }
+
+        .region-table th:last-child {
+            border-top-right-radius: 11px;
+        }
+
+        .region-table td {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .region-table td:first-child {
+            padding-left: 24px;
+            text-align: left;
+            font-weight: 750;
+        }
+
+        .region-table tbody tr:hover td {
+            background: var(--accent);
+        }
+
+        .trend-up {
+            color: var(--success);
+            font-weight: 850;
+        }
+
+        .trend-down {
+            color: var(--danger);
+            font-weight: 850;
+        }
+
+        .detail-button {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--surface);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 3px 3px 6px var(--shadow-dark),
+                        -3px -3px 6px var(--shadow-light);
+        }
+
+        .detail-button:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .table-total td {
+            padding: 14px 10px;
+            background: #F0EDE8;
+            color: var(--secondary);
+            font-weight: 850;
+        }
+
+        .table-total td:first-child {
+            padding-left: 24px;
+        }
+
+        .table-footer {
+            position: relative;
+            z-index: 30;
+            min-height: 58px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            overflow: visible;
+            border-top: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .rows-control {
+            position: relative;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .rows-control select {
+            min-width: 65px;
+            min-height: 36px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: inset 2px 2px 4px var(--shadow-dark),
+                        inset -2px -2px 4px var(--shadow-light);
+        }
+
+        .rows-control select option {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .page-button {
+            min-width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 750;
+            box-shadow: 2px 2px 5px var(--shadow-dark),
+                        -2px -2px 5px var(--shadow-light);
+        }
+
+        .page-button.active {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .ai-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 18px;
+            overflow: hidden;
+        }
+
+        .ai-column {
+            padding: 17px;
+        }
+
+        .ai-column + .ai-column {
+            border-left: 1px solid var(--line);
+        }
+
+        .ai-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 13px;
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 850;
+        }
+
+        .ai-icon {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 2px 2px 5px var(--shadow-dark),
+                        -2px -2px 5px var(--shadow-light);
+        }
+
+        .ai-item {
+            margin-bottom: 9px;
+            padding: 11px 12px;
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                        inset -2px -2px 5px var(--shadow-light);
+        }
+
+        .ai-item h4 {
+            margin-bottom: 6px;
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 850;
+        }
+
+        .ai-item p {
+            color: var(--text);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .assistant-action {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .assistant-action button {
+            padding: 10px 17px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .assistant-action button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background: rgba(25, 24, 23, .45);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .report-modal,
+        .detail-modal {
+            position: relative;
+            border-radius: 14px;
+            background: var(--background);
+            box-shadow: 10px 10px 25px rgba(0, 0, 0, .18),
+                        -4px -4px 14px rgba(255, 255, 255, .65);
+        }
+
+        .report-modal {
+            width: min(460px, 100%);
+            padding: 27px;
+            text-align: center;
+        }
+
+        .modal-symbol {
+            margin-bottom: 13px;
+            color: var(--warning);
+            font-size: 43px;
+        }
+
+        .report-modal h2 {
+            margin-bottom: 9px;
+            color: var(--secondary);
+            font-size: 17px;
+        }
+
+        .report-modal p {
+            margin-bottom: 20px;
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 13px;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 23px;
+        }
+
+        .detail-modal {
+            width: min(650px, 100%);
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 22px;
+        }
+
+        .detail-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .detail-modal-header h2 {
+            color: var(--secondary);
+            font-size: 17px;
+        }
+
+        .detail-close {
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--primary);
+            font-size: 20px;
+            box-shadow: 3px 3px 6px var(--shadow-dark),
+                        -3px -3px 6px var(--shadow-light);
+        }
+
+        .detail-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .detail-stat {
+            padding: 14px;
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .detail-stat small {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .detail-stat strong {
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 4000;
+            padding: 12px 16px;
+            border-radius: 9px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 4px 4px 12px rgba(0, 0, 0, .2);
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .assistant-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            width: 340px;
+            height: 100vh;
+            background: var(--background);
+            border-left: 1px solid var(--line);
+            box-shadow: -5px 0 18px rgba(25, 24, 23, .09);
+            transform: translateX(105%);
+            transition: transform .25s ease;
+        }
+
+        .assistant-panel.open {
+            transform: translateX(0);
+        }
+
+        .assistant-header {
+            min-height: 70px;
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .assistant-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .assistant-brand-icon {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 20px;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .assistant-brand h3 {
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 850;
+        }
+
+        .assistant-brand p {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .assistant-close {
+            width: 27px;
+            height: 27px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 19px;
+            box-shadow: 2px 2px 5px var(--shadow-dark),
+                        -2px -2px 5px var(--shadow-light);
+        }
+
+        .assistant-conversation {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 15px 12px;
+        }
+
+        .assistant-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            margin-bottom: 13px;
+        }
+
+        .assistant-message.assistant-user {
+            justify-content: flex-end;
+        }
+
+        .assistant-avatar {
+            width: 25px;
+            height: 25px;
+            flex: 0 0 25px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .assistant-bubble {
+            max-width: 85%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 10px;
+            line-height: 1.55;
+            box-shadow: 2px 2px 5px var(--shadow-dark),
+                        -2px -2px 5px var(--shadow-light);
+        }
+
+        .assistant-user .assistant-bubble {
+            background: var(--accent);
+            border-color: rgba(233, 101, 43, .2);
+        }
+
+        .assistant-question-title {
+            margin: 15px 0 9px;
+            color: var(--secondary);
+            font-size: 10px;
+            font-weight: 850;
+        }
+
+        .assistant-suggestions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .assistant-suggestion {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 10px;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .assistant-suggestion:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .assistant-input-area {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 12px;
+            border-top: 1px solid var(--line);
+        }
+
+        .assistant-input-area input {
+            flex: 1;
+            min-width: 0;
+            height: 38px;
+            padding: 0 10px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 10px;
+            box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                        inset -2px -2px 5px var(--shadow-light);
+        }
+
+        .assistant-input-area button {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 17px;
+        }
+
+        .assistant-input-area button:hover {
+            background: var(--primary-hover);
+        }
+
+        @media (max-width: 1100px) {
+            .report-content {
+                padding: 20px 18px 30px;
+            }
+
+            .region-table th,
+            .region-table td {
+                padding: 12px 8px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            #sidebar-container,
+            #sidebar-container .sidebar {
+                width: 230px;
+            }
+
+            .report-main {
+                width: calc(100% - 230px);
+                margin-left: 230px;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .summary-card:first-child {
+                grid-column: 1 / -1;
+            }
+
+            .ai-section {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-column + .ai-column {
+                border-left: 0;
+                border-top: 1px solid var(--line);
+            }
+        }
+
+        @media (max-width: 680px) {
+            #sidebar-container {
+                width: 0;
+            }
+
+            #sidebar-container .sidebar {
+                width: 275px;
+            }
+
+            .report-main {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .report-header {
+                min-height: 64px;
+                padding: 0 14px;
+            }
+
+            .report-heading h1 {
+                font-size: 14px;
+            }
+
+            .report-heading p {
+                font-size: 10px;
+            }
+
+            .report-content {
+                padding: 16px 12px 26px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .summary-card:first-child {
+                grid-column: auto;
+            }
+
+            .summary-card {
+                min-height: 88px;
+            }
+
+            .summary-value {
+                font-size: 22px;
+            }
+
+            .period-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .period-options {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .period-option {
+                min-width: 0;
+            }
+
+            .period-actions {
+                width: 100%;
+            }
+
+            .period-actions button {
+                flex: 1;
+            }
+
+            .picker-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .period-picker {
+                left: 0;
+                width: 100%;
+            }
+
+            .chart-container {
+                height: 220px;
+            }
+
+            .region-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-box,
+            .sort-select {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            .region-table {
+                min-width: 650px;
+            }
+
+            .table-footer {
+                min-width: 650px;
+            }
+
+            .assistant-panel {
+                width: min(340px, 92vw);
+            }
+        }
+
+        @media (max-width: 420px) {
+            .report-profile > span:last-child {
+                display: none;
+            }
+
+            .table-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .pagination {
+                justify-content: flex-start;
+            }
+
+            .toast {
+                right: 12px;
+                bottom: 12px;
+                left: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="report-layout">
+
+    <div id="sidebar-container"></div>
+
+    <main class="report-main">
+
+        <header class="report-header">
+            <div class="report-heading">
+                <h1>LAPORAN KEUNTUNGAN NASIONAL</h1>
+                <p>General Manager</p>
+            </div>
+
+            <div class="report-profile">
+                <span class="profile-icon">♙</span>
+                <span>FFG Team's</span>
+            </div>
+        </header>
+
+        <div class="report-content">
+
+            <!-- RINGKASAN NASIONAL -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <span class="summary-label">Keuntungan Total Nasional</span>
+                    <strong class="summary-value" id="nationalProfit">Rp 35 jt</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-label">Jumlah Region</span>
+                    <strong class="summary-value">20</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-label">Jumlah Cabang</span>
+                    <strong class="summary-value">50</strong>
+                </div>
+
+            </section>
+
+            <!-- PILIH PERIODE -->
+            <section class="period-panel">
+
+                <div class="period-title">Pilih Periode</div>
+
+                <div class="period-toolbar">
+
+                    <div class="period-options">
+                        <button type="button" class="period-option active" data-period="weekly">Mingguan</button>
+                        <button type="button" class="period-option" data-period="monthly">Bulanan</button>
+                        <button type="button" class="period-option" data-period="yearly">Tahunan</button>
+                        <button type="button" class="period-option" data-period="custom">Custom</button>
+                    </div>
+
+                    <div class="period-actions">
+                        <button type="button" class="report-button reset" id="resetPeriod">Reset</button>
+                        <button type="button" class="report-button" id="compareToggle">⇄ &nbsp;|&nbsp; Bandingkan Periode</button>
+                    </div>
+
+                </div>
+
+                <div class="compare-area" id="compareArea">
+                    <span class="compare-label">Bandingkan</span>
+                    <button type="button" class="period-display" id="periodOneButton"></button>
+                    <span class="period-separator">—</span>
+                    <button type="button" class="period-display" id="periodTwoButton"></button>
+                </div>
+
+                <div class="period-status" id="periodStatus"></div>
+
+                <div class="period-picker" id="periodPicker">
+
+                    <div class="picker-columns">
+
+                        <div class="picker-box">
+                            <h4 id="pickerOneTitle">Periode 1</h4>
+
+                            <label for="startDate">Tanggal Mulai</label>
+                            <input type="date" id="startDate">
+
+                            <label for="endDate">Tanggal Akhir</label>
+                            <input type="date" id="endDate">
+
+                            <button type="button" class="picker-done" id="donePeriodOne">Selesai</button>
+                        </div>
+
+                        <div class="picker-box">
+                            <h4 id="pickerTwoTitle">Periode 2</h4>
+
+                            <label for="startDateTwo">Tanggal Mulai</label>
+                            <input type="date" id="startDateTwo">
+
+                            <label for="endDateTwo">Tanggal Akhir</label>
+                            <input type="date" id="endDateTwo">
+
+                            <button type="button" class="picker-done" id="donePeriodTwo">Selesai</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- GRAFIK KEUNTUNGAN NASIONAL -->
+            <section class="chart-card">
+
+                <h3 class="chart-title">
+                    PERBANDINGAN TREN KEUNTUNGAN NASIONAL
+                </h3>
+
+                <div class="chart-subtitle" id="nationalChartSubtitle"></div>
+
+                <div class="chart-container">
+                    <canvas id="nationalChart"></canvas>
+                </div>
+
+                <div class="chart-total" id="nationalChartTotal">
+                    Total Keuntungan: Rp 35 jt
+                </div>
+
+            </section>
+
+            <!-- GRAFIK BERDASARKAN BENTUK USAHA -->
+            <section class="chart-card">
+
+                <h3 class="chart-title">
+                    PERBANDINGAN TREN KEUNTUNGAN NASIONAL
+                    BERDASARKAN BENTUK USAHA
+                </h3>
+
+                <div class="chart-subtitle" id="businessChartSubtitle"></div>
+
+                <div class="chart-container">
+                    <canvas id="businessChart"></canvas>
+                </div>
+
+                <div class="chart-total" id="businessChartTotal">
+                    Total Keuntungan: Rp 35 jt
+                </div>
+
+            </section>
+
+            <!-- DAFTAR SELURUH REGION -->
+            <section class="region-section">
+
+                <h2 class="region-title">Daftar Seluruh Region</h2>
+
+                <div class="region-toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="regionSearch"
+                            placeholder="Cari nama Region"
+                            autocomplete="off">
+                    </div>
+
+                    <select class="sort-select" id="regionSort">
+                        <option value="name-asc">Nama Region (A–Z)</option>
+                        <option value="name-desc">Nama Region (Z–A)</option>
+                        <option value="profit-desc">Keuntungan Tertinggi</option>
+                        <option value="profit-asc">Keuntungan Terendah</option>
+                    </select>
+
+                </div>
+
+                <div class="table-information">
+                    <span id="tableInfo">Menampilkan 1–5 dari 20 region</span>
+                    <span>Nilai dalam Rupiah · satuan juta (jt)</span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="region-table">
+
+                        <thead>
+                            <tr>
+                                <th>Region</th>
+                                <th>Jumlah Cabang</th>
+                                <th>Keuntungan Periode</th>
+                                <th>Persentase Keuntungan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="regionTableBody"></tbody>
+
+                        <tfoot>
+                            <tr class="table-total">
+                                <td colspan="2">Total Seluruh Region (20)</td>
+                                <td id="tableGrandTotal">Rp 35 jt</td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+
+                    <div class="table-footer">
+
+                        <div class="rows-control">
+                            <span>Baris Per Halaman</span>
+
+                            <select id="rowsPerPage">
+                                <option value="5" selected>5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+
+                        <div class="pagination" id="pagination"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- AI INSIGHT DAN REKOMENDASI -->
+            <section class="ai-section">
+
+                <div class="ai-column">
+
+                    <div class="ai-heading">
+                        <span class="ai-icon">💡</span>
+                        <span>AI INSIGHT</span>
+                    </div>
+
+                    <div class="ai-item">
+                        <h4>❶ Ringkasan Keuntungan</h4>
+                        <p id="insightSummary">
+                            Pada periode terpilih, keuntungan nasional mencapai Rp 35 juta.
+                        </p>
+                    </div>
+
+                    <div class="ai-item">
+                        <h4>❷ Performa Regional</h4>
+                        <p id="insightRegion">
+                            Region dengan keuntungan tertinggi menjadi penyumbang utama terhadap keuntungan nasional.
+                        </p>
+                    </div>
+
+                    <div class="ai-item">
+                        <h4>❸ Sinyal Penjualan Menu</h4>
+                        <p>
+                            Performa penjualan menu dapat digunakan untuk menentukan strategi promosi dan pengembangan menu pada setiap region.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="ai-column">
+
+                    <div class="ai-heading">
+                        <span class="ai-icon">▣</span>
+                        <span>AI REKOMENDASI</span>
+                    </div>
+
+                    <div class="ai-item">
+                        <h4>❶ Pemulihan Keuntungan Region Sulawesi Utara</h4>
+                        <p>
+                            Periksa kinerja cabang dan bentuk usaha di Sulawesi Utara untuk menemukan sumber penurunan keuntungan. Prioritaskan cabang dengan penurunan terbesar sebelum menentukan tindakan pemulihan.
+                        </p>
+                    </div>
+
+                    <div class="ai-item">
+                        <h4>❷ Uji Promosi Ayam Bakar</h4>
+                        <p>
+                            Uji paket menu selama tujuh hari pada cabang dengan penjualan menu tersebut untuk meningkatkan performa penjualan.
+                        </p>
+                    </div>
+
+                    <div class="ai-item">
+                        <h4>❸ Jaga Momentum Yogyakarta</h4>
+                        <p>
+                            Identifikasi cabang dan bentuk usaha yang berkontribusi terhadap pertumbuhan agar performa positif dapat dipertahankan.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="assistant-action">
+                <button type="button" id="openAssistant">
+                    Buka AI Assistant &nbsp; ➜
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- EATZ AI ASSISTANT -->
+<aside class="assistant-panel" id="assistantPanel">
+
+    <div class="assistant-header">
+
+        <div class="assistant-brand">
+            <div class="assistant-brand-icon">✦</div>
+
+            <div>
+                <h3>Eatz AI Assistant</h3>
+                <p>Asisten analisis bisnis</p>
+            </div>
+        </div>
+
+        <button
+            class="assistant-close"
+            id="closeAssistant"
+            type="button"
+            aria-label="Tutup AI Assistant">
+            ×
+        </button>
+
+    </div>
+
+    <div class="assistant-conversation" id="assistantConversation">
+
+        <div class="assistant-message assistant-bot">
+            <div class="assistant-avatar">✦</div>
+
+            <div class="assistant-bubble">
+                Halo General Manager! Saya dapat membantu menganalisis tren keuntungan, membandingkan region, menemukan perubahan penjualan menu, dan menyusun rekomendasi berdasarkan data dashboard.
+            </div>
+        </div>
+
+        <div class="assistant-question-title">SARAN PERTANYAAN</div>
+
+        <div class="assistant-suggestions">
+
+            <button
+                type="button"
+                class="assistant-suggestion"
+                data-question="Apa yang perlu diperhatikan dari pertumbuhan keuntungan?">
+                Apa yang perlu diperhatikan dari pertumbuhan keuntungan?
+            </button>
+
+            <button
+                type="button"
+                class="assistant-suggestion"
+                data-question="Mengapa keuntungan di Sulawesi Utara menurun?">
+                Mengapa keuntungan di Sulawesi Utara menurun?
+            </button>
+
+            <button
+                type="button"
+                class="assistant-suggestion"
+                data-question="Bagaimana cara memulihkan penjualan Ayam Bakar di Yogyakarta?">
+                Bagaimana cara memulihkan penjualan Ayam Bakar di Yogyakarta?
+            </button>
+
+            <button
+                type="button"
+                class="assistant-suggestion"
+                data-question="Buat ringkasan dari laporan keuntungan nasional ini.">
+                Buat ringkasan dari laporan keuntungan nasional ini.
+            </button>
+
+        </div>
+
+    </div>
+
+    <form class="assistant-input-area" id="assistantForm">
+        <input
+            type="text"
+            id="assistantInput"
+            placeholder="Tanyakan sesuatu..."
+            autocomplete="off">
+
+        <button type="submit" aria-label="Kirim pesan">➤</button>
+    </form>
+
+</aside>
+
+<!-- MODAL WARNING -->
+<div class="modal-backdrop" id="warningModal">
+
+    <div class="report-modal">
+
+        <button
+            type="button"
+            class="modal-close"
+            data-close-modal="warningModal">
+            ×
+        </button>
+
+        <div class="modal-symbol">!</div>
+
+        <h2 id="warningTitle">Perhatian</h2>
+
+        <p id="warningMessage"></p>
+
+        <button
+            type="button"
+            class="report-button primary"
+            data-close-modal="warningModal">
+            Mengerti
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MODAL DETAIL REGION -->
+<div class="modal-backdrop" id="detailModal">
+
+    <div class="detail-modal">
+
+        <div class="detail-modal-header">
+            <h2>Detail Region</h2>
+
+            <button
+                type="button"
+                class="detail-close"
+                data-close-modal="detailModal">
+                ×
+            </button>
+        </div>
+
+        <h3 id="detailRegionName" style="margin-bottom:15px;color:var(--primary);"></h3>
+
+        <div class="detail-stat-grid">
+
+            <div class="detail-stat">
+                <small>Jumlah Cabang</small>
+                <strong id="detailBranches">-</strong>
+            </div>
+
+            <div class="detail-stat">
+                <small>Keuntungan Periode</small>
+                <strong id="detailProfit">-</strong>
+            </div>
+
+            <div class="detail-stat">
+                <small>Persentase Keuntungan</small>
+                <strong id="detailPercentage">-</strong>
+            </div>
+
+            <div class="detail-stat">
+                <small>Performa</small>
+                <strong id="detailPerformance">-</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================
+   DATA REGION
+========================================= */
+
+const regionData = [
+    { name: "Aceh", branches: 2, profit: 1.0, percentage: -12 },
+    { name: "Bangka Belitung", branches: 4, profit: 1.0, percentage: -8 },
+    { name: "Banten", branches: 3, profit: 1.5, percentage: 6 },
+    { name: "Bengkulu", branches: 2, profit: 0.9, percentage: 3 },
+    { name: "DKI Jakarta", branches: 3, profit: 5.2, percentage: 20 },
+    { name: "DI Yogyakarta", branches: 3, profit: 4.8, percentage: 15 },
+    { name: "Jawa Barat", branches: 4, profit: 3.5, percentage: 8 },
+    { name: "Jawa Tengah", branches: 3, profit: 2.8, percentage: 5 },
+    { name: "Jawa Timur", branches: 4, profit: 3.2, percentage: 9 },
+    { name: "Kalimantan Barat", branches: 2, profit: 1.2, percentage: 4 },
+    { name: "Kalimantan Selatan", branches: 2, profit: 1.4, percentage: 7 },
+    { name: "Kalimantan Timur", branches: 2, profit: 1.8, percentage: 10 },
+    { name: "Kepulauan Riau", branches: 2, profit: 1.1, percentage: -2 },
+    { name: "Lampung", branches: 2, profit: 1.3, percentage: 3 },
+    { name: "Sulawesi Selatan", branches: 3, profit: 1.9, percentage: 6 },
+    { name: "Sulawesi Utara", branches: 2, profit: 0.8, percentage: -5 },
+    { name: "Sumatera Barat", branches: 2, profit: 1.0, percentage: 2 },
+    { name: "Sumatera Selatan", branches: 2, profit: 1.2, percentage: 4 },
+    { name: "Sumatera Utara", branches: 3, profit: 1.5, percentage: 5 },
+    { name: "Bali", branches: 3, profit: 2.0, percentage: 11 }
+];
+
+const businessNames = [
+    "Dine-in",
+    "Coffee Shop",
+    "Express",
+    "Snack Stall",
+    "Drink Stall"
+];
+
+const businessValues = [
+    [1.2, 1.5],
+    [2.0, 1.4],
+    [5.5, 7.2],
+    [0.6, 0.5],
+    [0.7, 1.0]
+];
+
+
+/* =========================================
+   STATE
+========================================= */
+
+const state = {
+    period: "weekly",
+    compare: true,
+    page: 1,
+    rows: 5,
+    search: "",
+    sort: "name-asc",
+    start: new Date(2026, 11, 21),
+    end: new Date(2026, 11, 27),
+    startTwo: new Date(2026, 10, 30),
+    endTwo: new Date(2026, 11, 6)
+};
+
+const monthNames = [
+    "Januari", "Februari", "Maret", "April",
+    "Mei", "Juni", "Juli", "Agustus",
+    "September", "Oktober", "November", "Desember"
+];
+
+const formatMoney = value => {
+    return "Rp " + Number(value).toLocaleString("id-ID", {
+        maximumFractionDigits: 1
+    }) + " jt";
+};
+
+const dateValue = date => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+};
+
+const parseDate = value => {
+    if (!value) return null;
+
+    const [year, month, day] = value.split("-").map(Number);
+
+    return new Date(year, month - 1, day);
+};
+
+const formatDate = date => {
+    return `${date.getDate()} ${monthNames[date.getMonth()].slice(0, 3)} ${date.getFullYear()}`;
+};
+
+const daysBetween = (start, end) => {
+    return Math.round((end - start) / 86400000) + 1;
+};
+
+function formatPeriod(start, end) {
+    if (state.period === "yearly") {
+        return String(start.getFullYear());
+    }
+
+    if (state.period === "monthly") {
+        return `${monthNames[start.getMonth()]} ${start.getFullYear()}`;
+    }
+
+    return `${formatDate(start)} - ${formatDate(end)}`;
+}
+
+function getPeriodLabel() {
+    const labels = {
+        weekly: "Mingguan",
+        monthly: "Bulanan",
+        yearly: "Tahunan",
+        custom: "Custom"
+    };
+
+    return labels[state.period];
+}
+
+
+/* =========================================
+   PERIODE
+========================================= */
+
+function updatePeriodDisplay() {
+    document.getElementById("periodOneButton").textContent =
+        formatPeriod(state.start, state.end);
+
+    document.getElementById("periodTwoButton").textContent =
+        formatPeriod(state.startTwo, state.endTwo);
+
+    document.getElementById("compareArea").style.display =
+        state.compare ? "flex" : "none";
+
+    document.getElementById("periodStatus").textContent =
+        `Periode aktif: ${formatPeriod(state.start, state.end)}`;
+
+    document.getElementById("nationalChartSubtitle").textContent =
+        state.compare
+            ? `${formatPeriod(state.start, state.end)} — ${formatPeriod(state.startTwo, state.endTwo)}`
+            : `Periode terpilih: ${formatPeriod(state.start, state.end)}`;
+
+    document.getElementById("businessChartSubtitle").textContent =
+        document.getElementById("nationalChartSubtitle").textContent;
+}
+
+function updatePickerInputs() {
+    document.getElementById("startDate").value = dateValue(state.start);
+    document.getElementById("endDate").value = dateValue(state.end);
+    document.getElementById("startDateTwo").value = dateValue(state.startTwo);
+    document.getElementById("endDateTwo").value = dateValue(state.endTwo);
+
+    document.getElementById("pickerOneTitle").textContent =
+        `${getPeriodLabel()} · Periode 1`;
+
+    document.getElementById("pickerTwoTitle").textContent =
+        `${getPeriodLabel()} · Periode 2`;
+}
+
+function setPeriod(period) {
+    state.period = period;
+
+    document.querySelectorAll(".period-option").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.period === period
+        );
+    });
+
+    if (period === "weekly") {
+        state.start = new Date(2026, 11, 21);
+        state.end = new Date(2026, 11, 27);
+        state.startTwo = new Date(2026, 10, 30);
+        state.endTwo = new Date(2026, 11, 6);
+    }
+
+    if (period === "monthly") {
+        state.start = new Date(2026, 11, 1);
+        state.end = new Date(2026, 11, 31);
+        state.startTwo = new Date(2026, 10, 1);
+        state.endTwo = new Date(2026, 10, 30);
+    }
+
+    if (period === "yearly") {
+        state.start = new Date(2026, 0, 1);
+        state.end = new Date(2026, 11, 31);
+        state.startTwo = new Date(2025, 0, 1);
+        state.endTwo = new Date(2025, 11, 31);
+    }
+
+    if (period === "custom") {
+        document.getElementById("periodPicker").classList.add("show");
+    } else {
+        document.getElementById("periodPicker").classList.remove("show");
+    }
+
+    updatePickerInputs();
+    updateAll();
+}
+
+
+/* =========================================
+   WARNING DAN VALIDASI
+========================================= */
+
+function showWarning(title, message) {
+    document.getElementById("warningTitle").textContent = title;
+    document.getElementById("warningMessage").textContent = message;
+    document.getElementById("warningModal").classList.add("show");
+}
+
+function validateComparison() {
+    const firstDuration = daysBetween(state.start, state.end);
+    const secondDuration = daysBetween(state.startTwo, state.endTwo);
+
+    if (state.start > state.end || state.startTwo > state.endTwo) {
+        showWarning(
+            "Periode tidak valid",
+            "Tanggal mulai harus sebelum tanggal akhir."
+        );
+
+        return false;
+    }
+
+    if (firstDuration !== secondDuration) {
+        showWarning(
+            "Jumlah periode pembanding tidak sama",
+            `Periode pertama memiliki ${firstDuration} hari, sedangkan periode kedua memiliki ${secondDuration} hari. Samakan jumlah hari untuk membandingkan keuntungan.`
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+
+/* =========================================
+   GRAFIK
+========================================= */
+
+function drawChart(canvasId, labels, series, type = "bar") {
+    const canvas = document.getElementById(canvasId);
+    const rect = canvas.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(rect.width * ratio);
+    canvas.height = Math.round(rect.height * ratio);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const width = rect.width;
+    const height = rect.height;
+
+    const left = 75;
+    const right = width - 30;
+    const top = 25;
+    const bottom = height - 42;
+
+    const graphWidth = right - left;
+    const graphHeight = bottom - top;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const allValues = series.flatMap(item => item.values);
+    const maxValue = Math.max(...allValues, 1) * 1.15;
+
+    const colors = [
+        "#E9652B",
+        "#191817",
+        "#77716B",
+        "#AAA49D",
+        "#C5BEB7"
+    ];
+
+    const gridCount = 5;
+
+    ctx.font = "10px Arial";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#302C28";
+
+    for (let i = 0; i <= gridCount; i++) {
+        const y = bottom - (graphHeight / gridCount) * i;
+        const value = maxValue / gridCount * i;
+
+        ctx.strokeStyle = "#CFC8C0";
+        ctx.setLineDash([2, 3]);
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+        ctx.fillText(
+            `Rp ${value.toFixed(1)} jt`,
+            left - 8,
+            y
+        );
+    }
+
+    ctx.strokeStyle = "#191817";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.moveTo(left, top);
+    ctx.lineTo(left, bottom);
+    ctx.lineTo(right, bottom);
+    ctx.stroke();
+
+    if (type === "bar") {
+        const groupWidth = graphWidth / labels.length;
+        const barWidth = Math.min(45, groupWidth * 0.3);
+
+        labels.forEach((label, index) => {
+            series.forEach((item, seriesIndex) => {
+                const value = item.values[index] || 0;
+                const barHeight = (value / maxValue) * graphHeight;
+
+                const offset = series.length === 1
+                    ? 0
+                    : (seriesIndex - (series.length - 1) / 2) * barWidth;
+
+                const x = left +
+                    groupWidth * index +
+                    groupWidth / 2 +
+                    offset -
+                    barWidth / 2;
+
+                ctx.fillStyle = colors[seriesIndex];
+
+                ctx.fillRect(
+                    x,
+                    bottom - barHeight,
+                    barWidth,
+                    barHeight
+                );
+            });
+
+            ctx.fillStyle = "#302C28";
+            ctx.textAlign = "center";
+
+            ctx.fillText(
+                label,
+                left + groupWidth * index + groupWidth / 2,
+                bottom + 17
+            );
+        });
+
+    } else {
+        const xGap = labels.length > 1
+            ? graphWidth / (labels.length - 1)
+            : graphWidth;
+
+        series.forEach((item, seriesIndex) => {
+            ctx.strokeStyle = colors[seriesIndex];
+            ctx.fillStyle = colors[seriesIndex];
+            ctx.lineWidth = 2;
+
+            item.values.forEach((value, index) => {
+                const x = left + xGap * index;
+                const y = bottom - (value / maxValue) * graphHeight;
+
+                if (index === 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+
+            ctx.stroke();
+
+            item.values.forEach((value, index) => {
+                const x = left + xGap * index;
+                const y = bottom - (value / maxValue) * graphHeight;
+
+                ctx.beginPath();
+                ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        });
+
+        labels.forEach((label, index) => {
+            ctx.fillStyle = "#302C28";
+            ctx.textAlign = "center";
+            ctx.font = "9px Arial";
+
+            ctx.fillText(
+                label,
+                left + xGap * index,
+                bottom + 17
+            );
+        });
+    }
+
+    ctx.fillStyle = "#302C28";
+    ctx.font = "11px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("Waktu", left + graphWidth / 2, height - 7);
+}
+
+function createChartData() {
+    const labels = state.period === "yearly"
+        ? [
+            "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+            "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+        ]
+        : state.period === "monthly"
+            ? ["Minggu 1", "Minggu 2", "Minggu 3", "Minggu 4"]
+            : ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+
+    const first = labels.map((_, index) => {
+        if (state.period === "yearly") {
+            return [55, 48, 60, 58, 70, 62, 65, 73, 80, 90, 110, 218][index];
+        }
+
+        if (state.period === "monthly") {
+            return [38, 48, 43, 55][index];
+        }
+
+        return [8, 11, 9, 7, 0, 0, 0][index];
+    });
+
+    const second = labels.map((_, index) => {
+        if (state.period === "yearly") {
+            return [40, 45, 50, 47, 53, 55, 58, 60, 64, 68, 75, 120][index];
+        }
+
+        if (state.period === "monthly") {
+            return [30, 40, 35, 42][index];
+        }
+
+        return [5, 7, 6, 8, 0, 0, 0][index];
+    });
+
+    return { labels, first, second };
+}
+
+function updateCharts() {
+    const data = createChartData();
+
+    const nationalSeries = [
+        { values: data.first }
+    ];
+
+    if (state.compare) {
+        nationalSeries.push({ values: data.second });
+    }
+
+    drawChart("nationalChart", data.labels, nationalSeries, "bar");
+
+    const firstBusiness = businessValues.map(value => value[0]);
+    const secondBusiness = businessValues.map(value => value[1]);
+
+    const businessSeries = [
+        { values: firstBusiness }
+    ];
+
+    if (state.compare) {
+        businessSeries.push({ values: secondBusiness });
+    }
+
+    drawChart("businessChart", businessNames, businessSeries, "line");
+
+    const total = data.first.reduce((sum, value) => sum + value, 0);
+
+    document.getElementById("nationalChartTotal").textContent =
+        `Total Keuntungan : ${formatMoney(total)}`;
+
+    const businessTotal = firstBusiness.reduce(
+        (sum, value) => sum + value,
+        0
+    );
+
+    document.getElementById("businessChartTotal").textContent =
+        `Total Keuntungan : ${formatMoney(businessTotal)}`;
+}
+
+
+/* =========================================
+   TABEL REGION
+========================================= */
+
+function getFilteredRegions() {
+    let result = regionData.filter(region => {
+        return region.name
+            .toLowerCase()
+            .includes(state.search.toLowerCase());
+    });
+
+    if (state.sort === "name-asc") {
+        result.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    if (state.sort === "name-desc") {
+        result.sort((a, b) => b.name.localeCompare(a.name));
+    }
+
+    if (state.sort === "profit-desc") {
+        result.sort((a, b) => b.profit - a.profit);
+    }
+
+    if (state.sort === "profit-asc") {
+        result.sort((a, b) => a.profit - b.profit);
+    }
+
+    return result;
+}
+
+function renderTable() {
+    const filtered = getFilteredRegions();
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filtered.length / state.rows)
+    );
+
+    state.page = Math.min(state.page, totalPages);
+
+    const startIndex = (state.page - 1) * state.rows;
+
+    const visible = filtered.slice(
+        startIndex,
+        startIndex + state.rows
+    );
+
+    const tbody = document.getElementById("regionTableBody");
+
+    tbody.innerHTML = visible.map(region => {
+        const arrow = region.percentage >= 0 ? "↑" : "↓";
+
+        const trendClass = region.percentage >= 0
+            ? "trend-up"
+            : "trend-down";
+
+        return `
+            <tr>
+                <td>${region.name}</td>
+                <td>${region.branches}</td>
+                <td>${formatMoney(region.profit)}</td>
+                <td class="${trendClass}">
+                    ${arrow} ${Math.abs(region.percentage)}%
+                </td>
+                <td>
+                    <button
+                        type="button"
+                        class="detail-button"
+                        data-region="${region.name}">
+                        Lihat Detail
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+
+    const grandTotal = filtered.reduce(
+        (sum, region) => sum + region.profit,
+        0
+    );
+
+    document.getElementById("tableGrandTotal").textContent =
+        formatMoney(grandTotal);
+
+    document.getElementById("tableInfo").textContent =
+        `Menampilkan ${filtered.length ? startIndex + 1 : 0}–${Math.min(startIndex + state.rows, filtered.length)} dari ${filtered.length} region`;
+
+    renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+    const container = document.getElementById("pagination");
+
+    let html = `
+        <button
+            type="button"
+            class="page-button"
+            data-page="${Math.max(1, state.page - 1)}">
+            ‹
+        </button>
+    `;
+
+    for (let page = 1; page <= totalPages; page++) {
+        if (totalPages > 5 && page > 2 && page < totalPages - 1) {
+            if (page === 3) {
+                html += `<span>•••</span>`;
+            }
+
+            continue;
+        }
+
+        html += `
+            <button
+                type="button"
+                class="page-button ${state.page === page ? "active" : ""}"
+                data-page="${page}">
+                ${page}
+            </button>
+        `;
+    }
+
+    html += `
+        <button
+            type="button"
+            class="page-button"
+            data-page="${Math.min(totalPages, state.page + 1)}">
+            ›
+        </button>
+    `;
+
+    container.innerHTML = html;
+}
+
+
+/* =========================================
+   DETAIL REGION
+========================================= */
+
+function showRegionDetail(name) {
+    const region = regionData.find(item => item.name === name);
+
+    if (!region) return;
+
+    document.getElementById("detailRegionName").textContent =
+        region.name;
+
+    document.getElementById("detailBranches").textContent =
+        region.branches;
+
+    document.getElementById("detailProfit").textContent =
+        formatMoney(region.profit);
+
+    document.getElementById("detailPercentage").textContent =
+        `${region.percentage > 0 ? "+" : ""}${region.percentage}%`;
+
+    document.getElementById("detailPerformance").textContent =
+        region.percentage > 0
+            ? "Meningkat"
+            : region.percentage < 0
+                ? "Menurun"
+                : "Stabil";
+
+    document.getElementById("detailModal").classList.add("show");
+}
+
+
+/* =========================================
+   AI INSIGHT
+========================================= */
+
+function updateInsight() {
+    const sorted = [...regionData].sort((a, b) => b.profit - a.profit);
+
+    const highest = sorted[0];
+    const lowest = sorted[sorted.length - 1];
+
+    const total = regionData.reduce(
+        (sum, item) => sum + item.profit,
+        0
+    );
+
+    document.getElementById("insightSummary").textContent =
+        `Pada periode ${formatPeriod(state.start, state.end)}, keuntungan dari seluruh region tercatat sebesar ${formatMoney(total)}.`;
+
+    document.getElementById("insightRegion").textContent =
+        `${highest.name} menjadi region dengan keuntungan tertinggi sebesar ${formatMoney(highest.profit)}, sedangkan ${lowest.name} mencatat keuntungan terendah sebesar ${formatMoney(lowest.profit)}.`;
+}
+
+function updateAll() {
+    updatePeriodDisplay();
+    updateCharts();
+    renderTable();
+    updateInsight();
+
+    document.getElementById("nationalProfit").textContent =
+        formatMoney(
+            regionData.reduce((sum, item) => sum + item.profit, 0)
+        );
+}
+
+
+/* =========================================
+   MODAL DAN TOAST
+========================================= */
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+}
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+
+/* =========================================
+   EVENT FILTER PERIODE
+========================================= */
+
+document.querySelectorAll(".period-option").forEach(button => {
+    button.addEventListener("click", () => {
+        setPeriod(button.dataset.period);
+    });
+});
+
+document.getElementById("compareToggle").addEventListener("click", () => {
+    state.compare = !state.compare;
+
+    updateAll();
+
+    showToast(
+        state.compare
+            ? "Perbandingan periode diaktifkan"
+            : "Perbandingan periode dimatikan"
+    );
+});
+
+document.getElementById("resetPeriod").addEventListener("click", () => {
+    state.compare = true;
+    setPeriod("weekly");
+
+    showToast("Periode berhasil direset");
+});
+
+document.getElementById("periodOneButton").addEventListener("click", () => {
+    updatePickerInputs();
+
+    document.getElementById("periodPicker").classList.add("show");
+    document.getElementById("startDate").focus();
+});
+
+document.getElementById("periodTwoButton").addEventListener("click", () => {
+    updatePickerInputs();
+
+    document.getElementById("periodPicker").classList.add("show");
+    document.getElementById("startDateTwo").focus();
+});
+
+
+/* =========================================
+   SIMPAN PERIODE 1
+========================================= */
+
+document.getElementById("donePeriodOne").addEventListener("click", () => {
+    const start = parseDate(document.getElementById("startDate").value);
+    const end = parseDate(document.getElementById("endDate").value);
+
+    if (!start || !end || start > end) {
+        showWarning(
+            "Periode tidak valid",
+            "Pastikan tanggal mulai dan tanggal akhir sudah diisi dengan benar."
+        );
+
+        return;
+    }
+
+    const oldStart = state.start;
+    const oldEnd = state.end;
+
+    state.start = start;
+    state.end = end;
+
+    if (state.compare && !validateComparison()) {
+        state.start = oldStart;
+        state.end = oldEnd;
+        return;
+    }
+
+    document.getElementById("periodPicker").classList.remove("show");
+
+    updateAll();
+    showToast("Periode pertama berhasil diperbarui");
+});
+
+
+/* =========================================
+   SIMPAN PERIODE 2
+========================================= */
+
+document.getElementById("donePeriodTwo").addEventListener("click", () => {
+    const start = parseDate(document.getElementById("startDateTwo").value);
+    const end = parseDate(document.getElementById("endDateTwo").value);
+
+    if (!start || !end || start > end) {
+        showWarning(
+            "Periode tidak valid",
+            "Pastikan tanggal mulai dan tanggal akhir sudah diisi dengan benar."
+        );
+
+        return;
+    }
+
+    const oldStart = state.startTwo;
+    const oldEnd = state.endTwo;
+
+    state.startTwo = start;
+    state.endTwo = end;
+
+    if (state.compare && !validateComparison()) {
+        state.startTwo = oldStart;
+        state.endTwo = oldEnd;
+        return;
+    }
+
+    document.getElementById("periodPicker").classList.remove("show");
+
+    updateAll();
+    showToast("Periode kedua berhasil diperbarui");
+});
+
+
+/* =========================================
+   PENCARIAN REGION
+========================================= */
+
+document.getElementById("regionSearch").addEventListener("input", event => {
+    state.search = event.target.value;
+    state.page = 1;
+
+    renderTable();
+});
+
+
+/* =========================================
+   SORTING REGION
+========================================= */
+
+document.getElementById("regionSort").addEventListener("change", event => {
+    state.sort = event.target.value;
+    state.page = 1;
+
+    renderTable();
+});
+
+
+/* =========================================
+   JUMLAH BARIS PER HALAMAN
+========================================= */
+
+document.getElementById("rowsPerPage").addEventListener("change", event => {
+    const selectedRows = Number(event.target.value);
+
+    if (![5, 10, 25, 50, 100].includes(selectedRows)) {
+        event.target.value = String(state.rows);
+        return;
+    }
+
+    state.rows = selectedRows;
+    state.page = 1;
+
+    renderTable();
+});
+
+
+/* =========================================
+   DETAIL REGION
+========================================= */
+
+document.getElementById("regionTableBody").addEventListener("click", event => {
+    const button = event.target.closest("[data-region]");
+
+    if (!button) return;
+
+    showRegionDetail(button.dataset.region);
+});
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+document.getElementById("pagination").addEventListener("click", event => {
+    const button = event.target.closest("[data-page]");
+
+    if (!button) return;
+
+    state.page = Number(button.dataset.page);
+
+    renderTable();
+});
+
+
+/* =========================================
+   TUTUP MODAL
+========================================= */
+
+document.querySelectorAll("[data-close-modal]").forEach(button => {
+    button.addEventListener("click", () => {
+        closeModal(button.dataset.closeModal);
+    });
+});
+
+document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+    backdrop.addEventListener("click", event => {
+        if (event.target === backdrop) {
+            backdrop.classList.remove("show");
+        }
+    });
+});
+
+
+/* =========================================
+   KEYBOARD ESCAPE
+========================================= */
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    document.querySelectorAll(".modal-backdrop.show").forEach(modal => {
+        modal.classList.remove("show");
+    });
+
+    document.getElementById("periodPicker").classList.remove("show");
+    closeAssistant();
+});
+
+
+/* =========================================
+   EATZ AI ASSISTANT
+========================================= */
+
+const assistantPanel = document.getElementById("assistantPanel");
+const assistantConversation = document.getElementById("assistantConversation");
+const assistantInput = document.getElementById("assistantInput");
+
+function openAssistant() {
+    assistantPanel.classList.add("open");
+
+    setTimeout(() => {
+        assistantInput.focus();
+    }, 250);
+}
+
+function closeAssistant() {
+    assistantPanel.classList.remove("open");
+}
+
+document.getElementById("openAssistant").addEventListener("click", openAssistant);
+document.getElementById("closeAssistant").addEventListener("click", closeAssistant);
+
+
+/* =========================================
+   TAMBAH PESAN ASSISTANT
+========================================= */
+
+function appendAssistantMessage(message, type) {
+    const wrapper = document.createElement("div");
+
+    wrapper.className = `assistant-message ${type}`;
+
+    const bubble = document.createElement("div");
+    bubble.className = "assistant-bubble";
+    bubble.textContent = message;
+
+    const avatar = document.createElement("div");
+    avatar.className = "assistant-avatar";
+    avatar.textContent = type === "assistant-user" ? "♙" : "✦";
+
+    if (type === "assistant-user") {
+        wrapper.appendChild(bubble);
+        wrapper.appendChild(avatar);
+    } else {
+        wrapper.appendChild(avatar);
+        wrapper.appendChild(bubble);
+    }
+
+    assistantConversation.appendChild(wrapper);
+
+    assistantConversation.scrollTop =
+        assistantConversation.scrollHeight;
+}
+
+
+/* =========================================
+   GENERATE JAWABAN AI ASSISTANT
+========================================= */
+
+function generateAssistantResponse(question) {
+    const text = question.toLowerCase();
+
+    const total = regionData.reduce(
+        (sum, item) => sum + item.profit,
+        0
+    );
+
+    const highest = [...regionData].sort(
+        (a, b) => b.profit - a.profit
+    )[0];
+
+    const lowest = [...regionData].sort(
+        (a, b) => a.profit - b.profit
+    )[0];
+
+    if (
+        text.includes("sulawesi utara") ||
+        text.includes("penurunan keuntungan")
+    ) {
+        const region = regionData.find(item => {
+            return item.name === "Sulawesi Utara";
+        });
+
+        return `Sulawesi Utara mencatat keuntungan sebesar ${formatMoney(region.profit)} dengan perubahan ${region.percentage}%. Untuk mengetahui penyebab penurunan, General Manager perlu memeriksa penjualan setiap cabang, kontribusi bentuk usaha, biaya operasional, dan performa menu pada periode pembanding.`;
+    }
+
+    if (
+        text.includes("pertumbuhan keuntungan") ||
+        text.includes("tren keuntungan")
+    ) {
+        return "Dalam membaca pertumbuhan keuntungan, perhatikan perubahan antarperiode, konsistensi keuntungan setiap region, kontribusi cabang, serta bentuk usaha yang menghasilkan keuntungan tertinggi. Hindari hanya melihat total nasional karena penurunan pada region tertentu bisa tertutupi oleh kenaikan region lainnya.";
+    }
+
+    if (
+        text.includes("ayam bakar") ||
+        text.includes("promosi")
+    ) {
+        return "Untuk meningkatkan penjualan Ayam Bakar di Yogyakarta, evaluasi penjualan sebelum promosi, tentukan target kenaikan penjualan, uji paket bundling selama periode terbatas, lalu bandingkan hasil penjualan dan keuntungan setelah promosi.";
+    }
+
+    if (
+        text.includes("ringkasan") ||
+        text.includes("laporan keuntungan")
+    ) {
+        return `Berdasarkan data simulasi laporan, total keuntungan seluruh region adalah ${formatMoney(total)}. Region dengan keuntungan tertinggi adalah ${highest.name} sebesar ${formatMoney(highest.profit)}, sedangkan keuntungan terendah tercatat pada ${lowest.name} sebesar ${formatMoney(lowest.profit)}.`;
+    }
+
+    if (
+        text.includes("region") ||
+        text.includes("daerah")
+    ) {
+        return `Berdasarkan data simulasi, ${highest.name} memiliki keuntungan tertinggi sebesar ${formatMoney(highest.profit)}. Sementara itu, ${lowest.name} memiliki keuntungan terendah sebesar ${formatMoney(lowest.profit)}. General Manager dapat membandingkan jumlah cabang, persentase perubahan, serta bentuk usaha di kedua region tersebut.`;
+    }
+
+    return `Saya dapat membantu menganalisis laporan keuntungan nasional. Berdasarkan data yang tersedia, total keuntungan seluruh region adalah ${formatMoney(total)}. Coba tanyakan tentang tren keuntungan, performa region, kontribusi bentuk usaha, atau rekomendasi strategi penjualan.`;
+}
+
+
+/* =========================================
+   KIRIM PESAN ASSISTANT
+========================================= */
+
+function sendAssistantMessage(message) {
+    const question = message.trim();
+
+    if (!question) return;
+
+    appendAssistantMessage(question, "assistant-user");
+
+    assistantInput.value = "";
+
+    const typing = document.createElement("div");
+
+    typing.className = "assistant-message assistant-bot";
+    typing.id = "assistantTyping";
+
+    const avatar = document.createElement("div");
+    avatar.className = "assistant-avatar";
+    avatar.textContent = "✦";
+
+    const bubble = document.createElement("div");
+    bubble.className = "assistant-bubble";
+    bubble.textContent = "Sedang menganalisis...";
+
+    typing.appendChild(avatar);
+    typing.appendChild(bubble);
+
+    assistantConversation.appendChild(typing);
+
+    assistantConversation.scrollTop =
+        assistantConversation.scrollHeight;
+
+    setTimeout(() => {
+        typing.remove();
+
+        const response = generateAssistantResponse(question);
+
+        appendAssistantMessage(response, "assistant-bot");
+    }, 700);
+}
+
+document.getElementById("assistantForm").addEventListener("submit", event => {
+    event.preventDefault();
+    sendAssistantMessage(assistantInput.value);
+});
+
+document.querySelectorAll(".assistant-suggestion").forEach(button => {
+    button.addEventListener("click", () => {
+        sendAssistantMessage(button.dataset.question);
+    });
+});
+
+
+/* =========================================
+   LOAD SIDEBAR GM
+========================================= */
+
+async function loadSidebar() {
+    const container = document.getElementById("sidebar-container");
+
+    if (!container) return;
+
+    try {
+        const response = await fetch("../component/sidebar-GM.html");
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        container.innerHTML = await response.text();
+
+        initializeSidebar();
+
+    } catch (error) {
+        console.error("Sidebar GM gagal dimuat:", error);
+
+        container.innerHTML = `
+            <div style="padding:20px;color:#D94A45;">
+                Sidebar GM gagal dimuat.
+            </div>
+        `;
+    }
+}
+
+
+/* =========================================
+   INITIALIZE SIDEBAR
+========================================= */
+
+function initializeSidebar() {
+    const sidebar = document.querySelector(
+        "#sidebar-container .sidebar"
+    );
+
+    if (!sidebar) return;
+
+    const currentPath = window.location.pathname
+        .replace(/\/+$/, "")
+        .toLowerCase();
+
+    sidebar.querySelectorAll(".nav-link, .nav-subitem").forEach(link => {
+        const href = link.getAttribute("href");
+
+        if (!href || href === "#") return;
+
+        let targetPath;
+
+        try {
+            targetPath = new URL(
+                href,
+                window.location.origin
+            ).pathname
+                .replace(/\/+$/, "")
+                .toLowerCase();
+        } catch (error) {
+            return;
+        }
+
+        if (currentPath === targetPath) {
+            link.classList.add("active");
+
+            const group = link.closest(".nav-group");
+
+            if (group) {
+                group.open = true;
+
+                const summary = group.querySelector(":scope > summary");
+
+                if (summary) {
+                    summary.classList.add("active");
+                }
+            }
+        }
+    });
+
+    sidebar.querySelectorAll(".nav-group").forEach(group => {
+        group.addEventListener("toggle", () => {
+            if (!group.open) return;
+
+            sidebar.querySelectorAll(".nav-group").forEach(other => {
+                if (other !== group) {
+                    other.open = false;
+                }
+            });
+        });
+    });
+
+    const logoutButton = sidebar.querySelector("#logoutButton");
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", () => {
+            if (confirm("Apakah kamu yakin ingin logout?")) {
+                window.location.href = "/login.html";
+            }
+        });
+    }
+}
+
+
+/* =========================================
+   INISIALISASI HALAMAN
+========================================= */
+
+document.getElementById("rowsPerPage").value =
+    String(state.rows);
+
+updatePickerInputs();
+
+updateAll();
+
+loadSidebar();
+
+window.addEventListener("resize", () => {
+    updateCharts();
+});
+
+</script>
+
+</body>
+</html>

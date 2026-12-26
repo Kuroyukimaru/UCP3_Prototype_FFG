@@ -1,0 +1,1630 @@
+<!-- detail-usulanrm.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Usulan Menu | Eatz & Chillz</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D95420;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --text: #302C28;
+            --muted: #77716B;
+            --surface: #EAE7E2;
+
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+            --info: #2563EB;
+            --info-bg: #DBEAFE;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+
+            --raised:
+                5px 5px 12px rgba(163,155,148,.20),
+                -5px -5px 12px rgba(255,255,255,.95);
+
+            --inset:
+                inset 4px 4px 8px rgba(163,155,148,.16),
+                inset -4px -4px 8px rgba(255,255,255,.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(25,24,23,.30);
+            color: var(--text);
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .popup {
+            display: none;
+            width: min(1145px, 100%);
+            max-height: 92vh;
+            overflow-y: auto;
+            background: var(--background);
+            border-radius: 12px;
+            box-shadow: 0 18px 55px rgba(0,0,0,.18);
+            animation: popupIn .2s ease;
+        }
+
+        .popup.active {
+            display: block;
+        }
+
+        @keyframes popupIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .popup-header {
+            min-height: 105px;
+            padding: 20px 34px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid #D9D6D2;
+        }
+
+        .popup-heading {
+            min-width: 0;
+        }
+
+        .popup-heading h1 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .popup-heading p {
+            margin: 3px 0 0;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            width: 54px;
+            height: 46px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 30px;
+            font-weight: 900;
+            box-shadow: var(--raised);
+            transition: .2s;
+        }
+
+        .close-btn:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        /* DETAIL USULAN */
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 430px minmax(0, 1fr);
+            align-items: center;
+            gap: 38px;
+            padding: 28px 26px;
+        }
+
+        .menu-photo,
+        .edit-photo {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: var(--inset);
+        }
+
+        .menu-photo img,
+        .edit-photo img,
+        .confirmation-photo img {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder,
+        .edit-photo-placeholder {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .menu-information {
+            min-width: 0;
+        }
+
+        .menu-name {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.15;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .menu-price {
+            margin: 4px 0 14px;
+            color: var(--secondary);
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .information-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px 16px;
+        }
+
+        .information-box {
+            min-width: 0;
+            min-height: 70px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: var(--inset);
+        }
+
+        .information-box.full {
+            grid-column: 1 / -1;
+        }
+
+        .information-label {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .information-value {
+            color: var(--text);
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .description-value {
+            font-size: 16px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border: 1px solid transparent;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .status-pill.pending {
+            background: var(--warning-bg);
+            color: #92400E;
+            border-color: var(--warning);
+        }
+
+        .status-pill.approved {
+            background: var(--success-bg);
+            color: #166534;
+            border-color: var(--success);
+        }
+
+        .status-pill.rejected {
+            background: var(--danger-bg);
+            color: #991B1B;
+            border-color: var(--danger);
+        }
+
+        /* FOOTER DAN BUTTON */
+
+        .popup-footer {
+            min-height: 90px;
+            padding: 20px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid #D9D6D2;
+        }
+
+        .action-btn {
+            min-width: 170px;
+            min-height: 43px;
+            padding: 10px 17px;
+            border: none;
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 16px;
+            font-weight: 900;
+            box-shadow: var(--raised);
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .action-btn.danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .action-btn.danger:hover {
+            background: #B91C1C;
+        }
+
+        /* MODE UBAH USULAN */
+
+        .edit-popup {
+            width: min(1145px, 100%);
+        }
+
+        .edit-notice {
+            margin: 18px 26px 0;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: var(--info-bg);
+            color: #1E40AF;
+            border-left: 5px solid var(--info);
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .edit-notice strong {
+            display: block;
+            color: #1E40AF;
+        }
+
+        .edit-content {
+            display: grid;
+            grid-template-columns: 430px minmax(0, 1fr);
+            align-items: center;
+            gap: 28px;
+            padding: 18px 26px 24px;
+        }
+
+        /* FOTO DIKLIK UNTUK MENGUBAH */
+
+        .edit-photo {
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .edit-photo:hover {
+            outline: 3px solid rgba(233,101,43,.35);
+        }
+
+        .photo-edit-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background: rgba(25,24,23,.48);
+            color: white;
+            font-size: 15px;
+            font-weight: 900;
+            opacity: 0;
+            transition: .2s;
+        }
+
+        .edit-photo:hover .photo-edit-overlay {
+            opacity: 1;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        /* FORM UBAH INFORMASI */
+
+        .edit-fields {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .edit-name,
+        .edit-price {
+            width: 100%;
+            padding: 0;
+            border: none;
+            outline: none;
+            border-radius: 0;
+            color: var(--secondary);
+            background: transparent;
+            font-weight: 900;
+            box-shadow: none;
+        }
+
+        .edit-name {
+            min-height: 48px;
+            max-height: 100px;
+            font-size: 39px;
+            line-height: 1.2;
+            resize: none;
+            overflow-y: auto;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .edit-price {
+            height: 42px;
+            margin-bottom: 2px;
+            font-size: 25px;
+        }
+
+        .edit-name:focus,
+        .edit-price:focus {
+            border: none;
+            outline: none;
+            box-shadow: none;
+        }
+
+        .edit-name::placeholder,
+        .edit-price::placeholder {
+            color: #A49D96;
+        }
+
+        .edit-information-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px 16px;
+        }
+
+        .edit-field {
+            min-width: 0;
+            min-height: 70px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: var(--inset);
+        }
+
+        .edit-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .edit-field label {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .edit-field input,
+        .edit-field textarea {
+            width: 100%;
+            padding: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 800;
+            resize: vertical;
+            box-shadow: none;
+        }
+
+        .edit-field input:disabled,
+        .edit-field textarea:disabled {
+            color: var(--muted);
+            opacity: 1;
+        }
+
+        .edit-field textarea {
+            min-height: 48px;
+            line-height: 1.35;
+            font-size: 16px;
+        }
+
+        .edit-field input:focus,
+        .edit-field textarea:focus {
+            border: none;
+            outline: none;
+            box-shadow: none;
+            color: var(--secondary);
+        }
+
+        .edit-hint {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* POPUP KONFIRMASI */
+
+        .confirmation-popup {
+            width: min(730px, 100%);
+        }
+
+        .confirmation-content {
+            padding: 24px 44px 16px;
+        }
+
+        .confirmation-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .confirmation-photo {
+            width: 128px;
+            height: 114px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: var(--inset);
+        }
+
+        .confirmation-menu h2 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 25px;
+            font-weight: 900;
+            overflow-wrap: anywhere;
+        }
+
+        .confirmation-menu p {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .confirmation-note {
+            margin: 18px 0 0;
+            padding: 12px 15px;
+            border-radius: 10px;
+            background: var(--warning-bg);
+            color: #92400E;
+            border-left: 4px solid var(--warning);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .reject-note {
+            background: var(--danger-bg);
+            color: #991B1B;
+            border-left-color: var(--danger);
+        }
+
+        /* POPUP BERHASIL */
+
+        .success-popup {
+            width: min(610px, 100%);
+            padding: 50px 30px 42px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 128px;
+            height: 128px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--success-bg);
+            color: var(--success);
+            font-size: 82px;
+            font-weight: 900;
+            box-shadow: var(--raised);
+        }
+
+        .success-title {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        .success-description {
+            max-width: 470px;
+            margin: 10px auto 22px;
+            color: var(--text);
+            font-size: 18px;
+            line-height: 1.4;
+            font-weight: 800;
+        }
+
+        .success-btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 10px;
+            background: var(--success);
+            color: white;
+            font-size: 15px;
+            font-weight: 900;
+            box-shadow: var(--raised);
+        }
+
+        .success-btn:hover {
+            background: #15803D;
+        }
+
+        .reject-icon {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .reject-btn {
+            background: var(--danger);
+        }
+
+        .reject-btn:hover {
+            background: #B91C1C;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .detail-content,
+            .edit-content {
+                grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+                gap: 20px;
+            }
+
+            .menu-name {
+                font-size: 32px;
+            }
+
+            .edit-name {
+                font-size: 30px;
+            }
+
+            .information-grid,
+            .edit-information-grid {
+                gap: 9px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+            }
+
+            .popup {
+                max-height: 96vh;
+            }
+
+            .popup-header {
+                padding: 17px;
+                min-height: 85px;
+            }
+
+            .popup-heading h1 {
+                font-size: 26px;
+            }
+
+            .popup-heading p {
+                font-size: 12px;
+            }
+
+            .detail-content,
+            .edit-content {
+                grid-template-columns: 1fr;
+                padding: 18px;
+                gap: 18px;
+            }
+
+            .menu-photo,
+            .edit-photo {
+                height: 220px;
+            }
+
+            .menu-name {
+                font-size: 30px;
+            }
+
+            .edit-name {
+                font-size: 29px;
+            }
+
+            .information-value {
+                font-size: 15px;
+            }
+
+            .description-value,
+            .edit-field textarea {
+                font-size: 14px;
+            }
+
+            .edit-field input {
+                font-size: 15px;
+            }
+
+            .popup-footer {
+                padding: 17px;
+                gap: 10px;
+            }
+
+            .action-btn {
+                min-width: 130px;
+                flex: 1;
+                font-size: 13px;
+            }
+
+            .edit-notice {
+                margin: 15px 18px 0;
+                font-size: 13px;
+            }
+
+            .confirmation-content {
+                padding: 20px;
+            }
+
+            .confirmation-menu {
+                gap: 15px;
+            }
+
+            .confirmation-menu h2 {
+                font-size: 20px;
+            }
+
+            .confirmation-menu p {
+                font-size: 14px;
+            }
+
+            .success-title {
+                font-size: 27px;
+            }
+
+            .success-description {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .information-grid,
+            .edit-information-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .information-box.full,
+            .edit-field.full {
+                grid-column: auto;
+            }
+
+            .confirmation-menu {
+                align-items: flex-start;
+            }
+
+            .confirmation-photo {
+                width: 100px;
+                height: 95px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- DETAIL USULAN MENU -->
+
+    <section class="popup active" id="detailPopup">
+
+        <header class="popup-header">
+            <div class="popup-heading">
+                <h1>Detail Usulan Menu</h1>
+                <p>Periksa informasi sebelum menyetujui dan meluncurkan menu</p>
+            </div>
+
+            <button class="close-btn" onclick="closePopup()">×</button>
+        </header>
+
+        <div class="detail-content">
+
+            <div class="menu-photo">
+                <img id="detailPhoto" alt="Foto menu">
+                <span class="photo-placeholder" id="detailPhotoPlaceholder">
+                    Foto Menu
+                </span>
+            </div>
+
+            <div class="menu-information">
+
+                <h2 class="menu-name" id="detailName"></h2>
+                <p class="menu-price" id="detailPrice"></p>
+
+                <div class="information-grid">
+
+                    <div class="information-box">
+                        <span class="information-label">Region Manager</span>
+                        <div class="information-value" id="detailManager"></div>
+                    </div>
+
+                    <div class="information-box">
+                        <span class="information-label">Region</span>
+                        <div class="information-value" id="detailRegion"></div>
+                    </div>
+
+                    <div class="information-box">
+                        <span class="information-label">Tanggal Usulan</span>
+                        <div class="information-value" id="detailDate"></div>
+                    </div>
+
+                    <div class="information-box">
+                        <span class="information-label">Status</span>
+                        <div class="information-value">
+                            <span class="status-pill pending" id="detailStatus"></span>
+                        </div>
+                    </div>
+
+                    <div class="information-box full">
+                        <span class="information-label">Deskripsi Menu</span>
+                        <div class="information-value description-value" id="detailDescription"></div>
+                    </div>
+
+                    <div class="information-box full">
+                        <span class="information-label">Catatan RM</span>
+                        <div class="information-value description-value" id="detailNote"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer class="popup-footer">
+            <button class="action-btn secondary" onclick="openEdit()">
+                Ubah Usulan
+            </button>
+
+            <button class="action-btn danger" onclick="openReject()">
+                Tolak Usulan
+            </button>
+
+            <button class="action-btn primary" onclick="openApprove()">
+                Setuju dan launch
+            </button>
+        </footer>
+
+    </section>
+
+
+    <!-- UBAH USULAN MENU -->
+
+    <section class="popup edit-popup" id="editPopup">
+
+        <header class="popup-header">
+            <div class="popup-heading">
+                <h1>Ubah Usulan Menu</h1>
+                <p>Periksa informasi sebelum menyetujui dan meluncurkan menu</p>
+            </div>
+
+            <button class="close-btn" onclick="backToDetail()">×</button>
+        </header>
+
+        <div class="edit-notice">
+            <strong>Mode ubah usulan :</strong>
+            Perubahan hanya diterapkan pada usulan ini. Periksa kembali nama, harga,
+            deskripsi, dan foto sebelum disetujui dan di-launch.
+        </div>
+
+        <div class="edit-content">
+
+            <div>
+                <div
+                    class="edit-photo"
+                    id="editPhotoClick"
+                    title="Klik foto untuk mengubah foto menu">
+
+                    <img id="editPhotoPreview" alt="Foto menu">
+
+                    <span class="edit-photo-placeholder" id="editPhotoPlaceholder">
+                        Foto Menu
+                    </span>
+
+                    <span class="photo-edit-overlay">
+                        Klik untuk mengubah foto
+                    </span>
+
+                </div>
+
+                <input
+                    type="file"
+                    id="editPhotoInput"
+                    class="upload-input"
+                    accept="image/*">
+            </div>
+
+            <div class="edit-fields">
+
+                <div>
+                    <textarea
+                        id="editName"
+                        class="edit-name"
+                        placeholder="Nama Menu"
+                        rows="2"
+                        maxlength="40"
+                        autocomplete="off"></textarea>
+
+                </div>
+
+                <input
+                    type="text"
+                    id="editPrice"
+                    class="edit-price"
+                    placeholder="Rp 0"
+                    inputmode="numeric"
+                    autocomplete="off">
+
+                <div class="edit-information-grid">
+
+                    <div class="edit-field">
+                        <label>Region Manager</label>
+                        <input type="text" id="editManager" disabled>
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Region</label>
+                        <input type="text" id="editRegion" disabled>
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Tanggal Usulan</label>
+                        <input type="text" id="editDate" disabled>
+                    </div>
+
+                    <div class="edit-field">
+                        <label>Status</label>
+                        <input type="text" id="editStatus" disabled>
+                    </div>
+
+                    <div class="edit-field full">
+                        <label>Deskripsi Menu</label>
+                        <textarea id="editDescription"></textarea>
+                    </div>
+
+                    <div class="edit-field full">
+                        <label>Catatan RM</label>
+                        <textarea id="editNote" disabled></textarea>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer class="popup-footer">
+            <button class="action-btn primary" onclick="saveAndApprove()">
+                Setuju dan launch
+            </button>
+        </footer>
+
+    </section>
+
+
+    <!-- POPUP KONFIRMASI SETUJU -->
+
+    <section class="popup confirmation-popup" id="approvePopup">
+
+        <header class="popup-header">
+            <div class="popup-heading">
+                <h1>Setuju dan Launch Menu</h1>
+                <p>Menu akan langsung tersedia di region pengusul</p>
+            </div>
+
+            <button class="close-btn" onclick="backToEdit()">×</button>
+        </header>
+
+        <div class="confirmation-content">
+
+            <div class="confirmation-menu">
+
+                <div class="confirmation-photo">
+                    <img id="approvePhoto" alt="Foto menu">
+                </div>
+
+                <div>
+                    <h2 id="approveName"></h2>
+                    <p id="approveManagerRegion"></p>
+                </div>
+
+            </div>
+
+            <p class="confirmation-note">
+                Dengan menyetujui, usulan menjadi menu yang dapat dijual pada region tersebut.
+            </p>
+
+        </div>
+
+        <footer class="popup-footer">
+
+            <button class="action-btn primary" onclick="confirmApprove()">
+                Setuju dan launch
+            </button>
+        </footer>
+
+    </section>
+
+
+    <!-- POPUP KONFIRMASI TOLAK -->
+
+    <section class="popup confirmation-popup" id="rejectPopup">
+
+        <header class="popup-header">
+            <div class="popup-heading">
+                <h1>Tolak Usulan Menu</h1>
+                <p>Pastikan kamu ingin menolak usulan menu ini</p>
+            </div>
+
+            <button class="close-btn" onclick="backToDetail()">×</button>
+        </header>
+
+        <div class="confirmation-content">
+
+            <div class="confirmation-menu">
+
+                <div class="confirmation-photo">
+                    <img id="rejectPhoto" alt="Foto menu">
+                </div>
+
+                <div>
+                    <h2 id="rejectName"></h2>
+                    <p id="rejectManagerRegion"></p>
+                </div>
+
+            </div>
+
+            <p class="confirmation-note reject-note">
+                Dengan menolak, usulan menu tidak akan diluncurkan ke region pengusul.
+            </p>
+
+        </div>
+
+        <footer class="popup-footer">
+
+            <button class="action-btn danger" onclick="confirmReject()">
+                Ya, Tolak Usulan
+            </button>
+        </footer>
+
+    </section>
+
+
+    <!-- POPUP BERHASIL DISETUJUI -->
+
+    <section class="popup success-popup" id="successPopup">
+
+        <div class="success-icon">✓</div>
+
+        <h1 class="success-title">Usulan Berhasil Disetujui</h1>
+
+        <p class="success-description">
+            Menu khusus berhasil disetujui dan sudah diluncurkan ke region pengusul.
+        </p>
+
+        <button class="success-btn" onclick="finishAction()">
+            Kembali ke Daftar Usulan Menu
+        </button>
+
+    </section>
+
+
+    <!-- POPUP BERHASIL DITOLAK -->
+
+    <section class="popup success-popup" id="rejectedPopup">
+
+        <div class="success-icon reject-icon">×</div>
+
+        <h1 class="success-title">Usulan Berhasil Ditolak</h1>
+
+        <p class="success-description">
+            Usulan menu telah ditolak dan status usulan berhasil diperbarui.
+        </p>
+
+        <button class="success-btn reject-btn" onclick="finishAction()">
+            Kembali ke Daftar Usulan Menu
+        </button>
+
+    </section>
+
+
+    <script>
+        const STORAGE_KEY = "eatz_usulan_menu";
+
+        let currentProposal = null;
+        let editedPhoto = "";
+
+        const params = new URLSearchParams(window.location.search);
+        const proposalId = params.get("id");
+
+        const popupIds = [
+            "detailPopup",
+            "editPopup",
+            "approvePopup",
+            "rejectPopup",
+            "successPopup",
+            "rejectedPopup"
+        ];
+
+        const editPhotoClick = document.getElementById("editPhotoClick");
+        const editPhotoInput = document.getElementById("editPhotoInput");
+        const editPriceInput = document.getElementById("editPrice");
+        const editNameInput = document.getElementById("editName");
+
+        /* AMBIL DATA USULAN */
+
+        function getProposals() {
+            try {
+                const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                return Array.isArray(data) ? data : [];
+            } catch (error) {
+                console.error("Gagal membaca data usulan:", error);
+                return [];
+            }
+        }
+
+        /* TAMPILKAN POPUP */
+
+        function showPopup(id) {
+            popupIds.forEach(popupId => {
+                document.getElementById(popupId).classList.remove("active");
+            });
+
+            document.getElementById(id).classList.add("active");
+        }
+
+        /* TUTUP POPUP */
+
+        function closePopup() {
+            window.parent.postMessage({
+                type: "CLOSE_DETAIL_USULAN"
+            }, "*");
+        }
+
+        /* KEMBALI KE DETAIL */
+
+        function backToDetail() {
+            renderDetail();
+            showPopup("detailPopup");
+        }
+
+        /* KEMBALI KE FORM UBAH */
+
+        function backToEdit() {
+            showPopup("editPopup");
+        }
+
+        /* FORMAT RUPIAH */
+
+        function formatRupiah(value) {
+            const angka = Number(
+                String(value ?? "").replace(/\D/g, "")
+            );
+
+            return "Rp " + angka.toLocaleString("id-ID");
+        }
+
+        /* AMBIL ANGKA DARI FORMAT RUPIAH */
+
+        function parseRupiah(value) {
+            return Number(
+                String(value ?? "").replace(/\D/g, "")
+            );
+        }
+
+        /* FORMAT STATUS */
+
+        function statusText(status) {
+            if (status === "Disetujui") return "Disetujui";
+            if (status === "Ditolak") return "Ditolak";
+            return "Menunggu Persetujuan";
+        }
+
+        /* WARNA STATUS */
+
+        function setStatusStyle(element, status) {
+            element.classList.remove("pending", "approved", "rejected");
+
+            if (status === "Disetujui") {
+                element.classList.add("approved");
+            } else if (status === "Ditolak") {
+                element.classList.add("rejected");
+            } else {
+                element.classList.add("pending");
+            }
+        }
+
+        /* TAMPILKAN FOTO */
+
+        function setPhoto(imageId, placeholderId, source) {
+            const image = document.getElementById(imageId);
+            const placeholder = placeholderId
+                ? document.getElementById(placeholderId)
+                : null;
+
+            if (source) {
+                image.src = source;
+                image.style.display = "block";
+
+                if (placeholder) {
+                    placeholder.style.display = "none";
+                }
+            } else {
+                image.removeAttribute("src");
+                image.style.display = "none";
+
+                if (placeholder) {
+                    placeholder.style.display = "block";
+                }
+            }
+        }
+
+        /* RENDER DETAIL USULAN */
+
+        function renderDetail() {
+            if (!currentProposal) return;
+
+            const item = currentProposal;
+
+            document.getElementById("detailName").textContent =
+                item.nama || "-";
+
+            document.getElementById("detailPrice").textContent =
+                formatRupiah(item.harga);
+
+            document.getElementById("detailManager").textContent =
+                item.manager || "-";
+
+            document.getElementById("detailRegion").textContent =
+                item.region || "-";
+
+            document.getElementById("detailDate").textContent =
+                item.tanggal || "-";
+
+            const statusElement = document.getElementById("detailStatus");
+
+            statusElement.textContent = statusText(item.status);
+            setStatusStyle(statusElement, item.status);
+
+            document.getElementById("detailDescription").textContent =
+                item.deskripsi || "-";
+
+            document.getElementById("detailNote").textContent =
+                item.catatan || "-";
+
+            setPhoto(
+                "detailPhoto",
+                "detailPhotoPlaceholder",
+                item.foto || ""
+            );
+        }
+
+        /* LOAD DATA BERDASARKAN ID */
+
+        function loadProposal() {
+            const proposals = getProposals();
+
+            if (!proposalId) {
+                document.getElementById("detailName").textContent =
+                    "ID Usulan Tidak Ditemukan";
+                return;
+            }
+
+            currentProposal = proposals.find(item =>
+                String(item.id) === String(proposalId)
+            );
+
+            if (!currentProposal) {
+                document.getElementById("detailName").textContent =
+                    "Data Usulan Tidak Ditemukan";
+                return;
+            }
+
+            renderDetail();
+        }
+
+        /* BUKA MODE UBAH */
+
+        function openEdit() {
+            if (!currentProposal) return;
+
+            editNameInput.value = currentProposal.nama || "";
+
+            editPriceInput.value =
+                formatRupiah(currentProposal.harga || 0);
+
+            document.getElementById("editManager").value =
+                currentProposal.manager || "";
+
+            document.getElementById("editRegion").value =
+                currentProposal.region || "";
+
+            document.getElementById("editDate").value =
+                currentProposal.tanggal || "";
+
+            document.getElementById("editStatus").value =
+                statusText(currentProposal.status);
+
+            document.getElementById("editDescription").value =
+                currentProposal.deskripsi || "";
+
+            document.getElementById("editNote").value =
+                currentProposal.catatan || "";
+
+            editedPhoto = currentProposal.foto || "";
+
+            setPhoto(
+                "editPhotoPreview",
+                "editPhotoPlaceholder",
+                editedPhoto
+            );
+
+            editPhotoInput.value = "";
+
+            updateNameHint();
+            resizeNameInput();
+
+            showPopup("editPopup");
+        }
+
+        /* BATAS NAMA MENU */
+
+        function updateNameHint() {
+            const nama = editNameInput.value.trim();
+            const jumlahKata = nama
+                ? nama.split(/\s+/).filter(Boolean).length
+                : 0;
+
+            
+        }
+
+        function resizeNameInput() {
+            editNameInput.style.height = "auto";
+            editNameInput.style.height =
+                Math.min(editNameInput.scrollHeight, 100) + "px";
+        }
+
+        editNameInput.addEventListener("input", function() {
+            const words = this.value.trim().split(/\s+/).filter(Boolean);
+
+            if (words.length > 5) {
+                this.value = words.slice(0, 5).join(" ");
+            }
+
+            if (this.value.length > 40) {
+                this.value = this.value.slice(0, 40);
+            }
+
+            updateNameHint();
+            resizeNameInput();
+        });
+
+        /* FORMAT HARGA SAAT DIKETIK */
+
+        editPriceInput.addEventListener("input", function() {
+            let angka = parseRupiah(this.value);
+
+            if (angka > 100000) {
+                angka = 100000;
+            }
+
+            this.value = angka > 0
+                ? formatRupiah(angka)
+                : "";
+        });
+
+        /* KLIK FOTO UNTUK MEMILIH FOTO BARU */
+
+        editPhotoClick.addEventListener("click", function() {
+            editPhotoInput.click();
+        });
+
+        /* PROSES UPLOAD FOTO */
+
+        editPhotoInput.addEventListener("change", function() {
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("File harus berupa gambar.");
+                this.value = "";
+                return;
+            }
+
+            if (file.size > 3 * 1024 * 1024) {
+                alert("Ukuran foto maksimal 3 MB.");
+                this.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                editedPhoto = event.target.result;
+
+                setPhoto(
+                    "editPhotoPreview",
+                    "editPhotoPlaceholder",
+                    editedPhoto
+                );
+            };
+
+            reader.onerror = function() {
+                alert("Foto gagal dibaca. Silakan pilih foto lain.");
+                editPhotoInput.value = "";
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        /* VALIDASI DAN AMBIL DATA PERUBAHAN */
+
+        function collectEditData() {
+            const nama = editNameInput.value.trim();
+
+            const harga = parseRupiah(
+                editPriceInput.value
+            );
+
+            const deskripsi =
+                document.getElementById("editDescription").value.trim();
+
+            const jumlahKata = nama
+                .split(/\s+/)
+                .filter(Boolean).length;
+
+            if (!nama) {
+                alert("Nama menu harus diisi.");
+                editNameInput.focus();
+                return false;
+            }
+
+            if (nama.length > 40 || jumlahKata > 5) {
+                alert("Nama menu maksimal 5 kata dan 40 karakter.");
+                editNameInput.focus();
+                return false;
+            }
+
+            if (!Number.isFinite(harga) || harga <= 0) {
+                alert("Harga menu harus lebih dari Rp0.");
+                editPriceInput.focus();
+                return false;
+            }
+
+            if (harga > 100000) {
+                alert("Harga menu maksimal Rp100.000.");
+                editPriceInput.focus();
+                return false;
+            }
+
+            if (!deskripsi) {
+                alert("Deskripsi menu harus diisi.");
+                document.getElementById("editDescription").focus();
+                return false;
+            }
+
+            currentProposal = {
+                ...currentProposal,
+                nama,
+                harga,
+                deskripsi,
+                foto: editedPhoto
+            };
+
+            return true;
+        }
+
+        /* SIMPAN DATA KE LOCAL STORAGE */
+
+        function persistProposal(status) {
+            if (!currentProposal) return false;
+
+            const proposals = getProposals();
+
+            const index = proposals.findIndex(item =>
+                String(item.id) === String(currentProposal.id)
+            );
+
+            if (index === -1) {
+                alert("Data usulan tidak ditemukan di penyimpanan.");
+                return false;
+            }
+
+            const updatedProposal = {
+                ...proposals[index],
+                ...currentProposal,
+                status
+            };
+
+            proposals[index] = updatedProposal;
+
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(proposals)
+                );
+
+                currentProposal = updatedProposal;
+
+                return true;
+
+            } catch (error) {
+                console.error("Gagal menyimpan usulan:", error);
+                alert("Data gagal disimpan. Periksa ukuran foto atau penyimpanan browser.");
+                return false;
+            }
+        }
+
+        /* SETELAH EDIT, TAMPILKAN KONFIRMASI */
+
+        function saveAndApprove() {
+            if (!collectEditData()) return;
+
+            document.getElementById("approveName").textContent =
+                currentProposal.nama || "-";
+
+            document.getElementById("approveManagerRegion").textContent =
+                `${currentProposal.manager || "-"} - ${currentProposal.region || "-"}`;
+
+            setPhoto(
+                "approvePhoto",
+                null,
+                currentProposal.foto || ""
+            );
+
+            showPopup("approvePopup");
+        }
+
+        /* KONFIRMASI SETUJU DARI DETAIL */
+
+        function openApprove() {
+            if (!currentProposal) return;
+
+            document.getElementById("approveName").textContent =
+                currentProposal.nama || "-";
+
+            document.getElementById("approveManagerRegion").textContent =
+                `${currentProposal.manager || "-"} - ${currentProposal.region || "-"}`;
+
+            setPhoto(
+                "approvePhoto",
+                null,
+                currentProposal.foto || ""
+            );
+
+            showPopup("approvePopup");
+        }
+
+        /* KONFIRMASI SETUJU DAN LAUNCH */
+
+        function confirmApprove() {
+            if (!persistProposal("Disetujui")) return;
+
+            renderDetail();
+            showPopup("successPopup");
+        }
+
+        /* BUKA KONFIRMASI TOLAK */
+
+        function openReject() {
+            if (!currentProposal) return;
+
+            document.getElementById("rejectName").textContent =
+                currentProposal.nama || "-";
+
+            document.getElementById("rejectManagerRegion").textContent =
+                `${currentProposal.manager || "-"} - ${currentProposal.region || "-"}`;
+
+            setPhoto(
+                "rejectPhoto",
+                null,
+                currentProposal.foto || ""
+            );
+
+            showPopup("rejectPopup");
+        }
+
+        /* KONFIRMASI TOLAK */
+
+        function confirmReject() {
+            if (!persistProposal("Ditolak")) return;
+
+            renderDetail();
+            showPopup("rejectedPopup");
+        }
+
+        /* SELESAI AKSI */
+
+        function finishAction() {
+            window.parent.postMessage({
+                type: "USULAN_UPDATED",
+                proposal: currentProposal
+            }, "*");
+
+            closePopup();
+        }
+
+        /* TUTUP DENGAN TOMBOL ESC */
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closePopup();
+            }
+        });
+
+        /* JALANKAN HALAMAN */
+
+        loadProposal();
+    </script>
+
+</body>
+</html>

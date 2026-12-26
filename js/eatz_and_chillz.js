@@ -1,0 +1,1393 @@
+/* =========================================================
+   EATZ & CHILLZ
+   MENU MANAGEMENT SYSTEM
+   Shared JavaScript
+========================================================= */
+
+(() => {
+    'use strict';
+
+    const STORAGE_KEY = 'eatz_chillz_menus';
+    const SCRIPT_URL = document.currentScript?.src || '';
+    const SIDEBAR_PATH = SCRIPT_URL
+        ? new URL('../component/sidebar-GM.html', SCRIPT_URL).href
+        : '../component/sidebar-GM.html';
+
+    const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
+    const ALLOWED_IMAGE_TYPES = ['image/png', 'image/jpeg'];
+
+    const DEFAULT_MENUS = [
+        { id: 1, name: 'Kopi Susu Gula Aren', category: 'Kopi', business: 'Coffee Shop', region: 'Yogyakarta', price: 28000, description: 'Kopi susu creamy dengan perpaduan espresso dan gula aren.', image: '' },
+        { id: 2, name: 'Cheese Coin Cake', category: 'Makanan', business: 'Dine-in', region: 'Jawa Barat', price: 22000, description: 'Cheese Coin Cake dengan rasa keju yang lezat.', image: '' },
+        { id: 3, name: 'Es Teh Manis', category: 'Minuman', business: 'Dine-in', region: 'Sumatra Barat', price: 18000, description: 'Es teh manis yang segar.', image: '' },
+        { id: 4, name: 'Milk Tea & Boba', category: 'Minuman', business: 'Express', region: 'Jawa Barat', price: 25000, description: 'Milk tea dengan tambahan boba.', image: '' },
+        { id: 5, name: 'Jas Jus Strawberry', category: 'Minuman Instan', business: 'Drink Stall', region: 'Yogyakarta', price: 20000, description: 'Minuman instan rasa strawberry.', image: '' },
+        { id: 6, name: 'Kentang Goreng', category: 'Snack', business: 'Snack Stall', region: 'Yogyakarta', price: 16000, description: 'Kentang goreng renyah.', image: '' },
+        { id: 7, name: 'Cappuccino', category: 'Kopi', business: 'Coffee Shop', region: 'Jawa Barat', price: 24000, description: 'Kopi cappuccino dengan foam susu.', image: '' },
+        { id: 8, name: 'Ayam Bakar Madu', category: 'Makanan', business: 'Dine-in', region: 'Sumatra Barat', price: 32000, description: 'Ayam bakar dengan saus madu.', image: '' },
+        { id: 9, name: 'Lemon Tea', category: 'Minuman', business: 'Drink Stall', region: 'Yogyakarta', price: 17000, description: 'Teh lemon segar.', image: '' },
+        { id: 10, name: 'Roti Bakar Cokelat', category: 'Snack', business: 'Express', region: 'Jawa Barat', price: 19000, description: 'Roti bakar dengan cokelat.', image: '' }
+    ];
+
+    const state = {
+        menus: loadMenus(),
+        currentPage: 1,
+        uploadedImage: '',
+        sidebarPromise: null
+    };
+
+    /* =====================================================
+       STORAGE
+    ===================================================== */
+
+    function cloneDefaults() {
+        return DEFAULT_MENUS.map(menu => ({ ...menu }));
+    }
+
+    function loadMenus() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+
+            if (!saved) return cloneDefaults();
+
+            const parsed = JSON.parse(saved);
+
+            if (!Array.isArray(parsed)) return cloneDefaults();
+
+            return parsed
+                .filter(menu =>
+                    menu &&
+                    menu.id !== undefined &&
+                    typeof menu.name === 'string'
+                )
+                .map(menu => ({
+                    id: Number(menu.id),
+                    name: String(menu.name || ''),
+                    category: String(menu.category || ''),
+                    business: String(menu.business || ''),
+                    region: String(menu.region || ''),
+                    price: Number(menu.price) || 0,
+                    description: String(menu.description || ''),
+                    image: typeof menu.image === 'string' ? menu.image : ''
+                }));
+        } catch (error) {
+            console.error('Gagal membaca data menu:', error);
+            return cloneDefaults();
+        }
+    }
+
+    function saveMenus() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.menus));
+            return true;
+        } catch (error) {
+            console.error('Gagal menyimpan data menu:', error);
+
+            showPopup(
+                'error',
+                'Penyimpanan Gagal',
+                'Data tidak dapat disimpan. Coba gunakan foto yang lebih kecil atau hapus beberapa foto menu.'
+            );
+
+            return false;
+        }
+    }
+
+    function getMenuById(id) {
+        return state.menus.find(
+            menu => Number(menu.id) === Number(id)
+        );
+    }
+
+    /* =====================================================
+       GENERAL HELPERS
+    ===================================================== */
+
+    function money(value) {
+        return 'Rp ' + Number(value || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[char]);
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        clearTimeout(showToast.timeout);
+
+        showToast.timeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    /* =====================================================
+       POPUP
+    ===================================================== */
+
+    function showPopup(type, title, message, callback = null) {
+        const overlay = document.getElementById('popupOverlay');
+
+        if (!overlay) {
+            alert(`${title}\n\n${message}`);
+            if (callback) callback();
+            return;
+        }
+
+        const card = overlay.querySelector('.popup-card');
+        const icon = document.getElementById('popupIcon');
+        const heading = document.getElementById('popupTitle');
+        const description = document.getElementById('popupMessage');
+        const actions = document.getElementById('popupActions');
+        const rule = document.getElementById('popupRule');
+
+        const popupType = String(type || '').toLowerCase();
+        const isSuccess = popupType === 'success';
+
+        if (card) {
+            card.classList.remove('success', 'error', 'warning', 'info');
+            card.classList.add(popupType);
+        }
+
+        if (icon) {
+            icon.textContent =
+                isSuccess ? '✓' :
+                popupType === 'warning' ? '!' :
+                popupType === 'info' ? 'i' : '×';
+
+            if (isSuccess) {
+                icon.style.setProperty('border-color', '#16A34A', 'important');
+                icon.style.setProperty('background-color', '#DCFCE7', 'important');
+                icon.style.setProperty('color', '#16A34A', 'important');
+            } else {
+                icon.style.removeProperty('border-color');
+                icon.style.removeProperty('background-color');
+                icon.style.removeProperty('color');
+            }
+        }
+
+        if (heading) heading.textContent = title;
+        if (description) description.textContent = message;
+
+        if (rule) {
+            rule.style.display = 'none';
+            rule.innerHTML = '';
+        }
+
+        if (actions) {
+            actions.innerHTML = '';
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn-primary';
+            button.textContent = callback
+                ? 'Kembali ke daftar menu'
+                : 'Tutup';
+
+            if (isSuccess) {
+                button.style.setProperty('background-color', '#16A34A', 'important');
+                button.style.setProperty('border-color', '#16A34A', 'important');
+                button.style.setProperty('color', '#FFFFFF', 'important');
+
+                button.addEventListener('mouseenter', function () {
+                    this.style.setProperty('background-color', '#15803D', 'important');
+                });
+
+                button.addEventListener('mouseleave', function () {
+                    this.style.setProperty('background-color', '#16A34A', 'important');
+                });
+            }
+
+            button.addEventListener('click', () => {
+                closePopup();
+                if (callback) callback();
+            });
+
+            actions.appendChild(button);
+        }
+
+        overlay.classList.add('show');
+        overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePopup() {
+        const overlay = document.getElementById('popupOverlay');
+
+        if (!overlay) return;
+
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    /* =====================================================
+       SIDEBAR
+    ===================================================== */
+
+    async function initSidebar() {
+        const container = document.getElementById('sidebar-container');
+
+        if (!container) {
+            console.warn('Elemen #sidebar-container tidak ditemukan.');
+            return;
+        }
+
+        if (state.sidebarPromise) {
+            await state.sidebarPromise;
+            return;
+        }
+
+        state.sidebarPromise = (async () => {
+            try {
+                const response = await fetch(SIDEBAR_PATH, {
+                    cache: 'no-cache'
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Sidebar gagal dimuat: ${response.status} ${response.statusText}`
+                    );
+                }
+
+                container.innerHTML = await response.text();
+
+                initSidebarNavigation();
+
+            } catch (error) {
+                console.error('Gagal memuat sidebar:', error);
+
+                container.innerHTML = `
+                    <div class="sidebar-error">
+                        Sidebar gagal dimuat.
+                    </div>
+                `;
+            }
+        })();
+
+        await state.sidebarPromise;
+    }
+
+    function initSidebarNavigation() {
+        const currentPath = window.location.pathname;
+
+        const links = document.querySelectorAll(
+            '#sidebar-container a.nav-link, #sidebar-container a.nav-subitem'
+        );
+
+        links.forEach(link => {
+            const href = link.getAttribute('href');
+
+            if (!href || href === '#') return;
+
+            let target;
+
+            try {
+                target = new URL(href, window.location.origin);
+            } catch (error) {
+                return;
+            }
+
+            const active = target.pathname === currentPath;
+
+            link.classList.toggle('active', active);
+
+            if (!active) return;
+
+            const group = link.closest('.nav-group');
+
+            if (!group) return;
+
+            const parent = group.querySelector('.nav-parent');
+            const submenu = group.querySelector('.nav-submenu');
+
+            if (parent && submenu) {
+                parent.classList.add('active');
+                parent.setAttribute('aria-expanded', 'true');
+                submenu.hidden = false;
+                submenu.classList.add('open');
+            }
+        });
+
+        document.querySelectorAll(
+            '#sidebar-container .nav-group'
+        ).forEach(group => {
+            const parent = group.querySelector('.nav-parent');
+            const submenu = group.querySelector('.nav-submenu');
+
+            if (!parent || !submenu) return;
+
+            if (parent.dataset.menuBound === 'true') return;
+
+            parent.dataset.menuBound = 'true';
+
+            parent.addEventListener('click', event => {
+                event.preventDefault();
+
+                const opening = submenu.hidden;
+
+                submenu.hidden = !opening;
+                submenu.classList.toggle('open', opening);
+
+                parent.classList.toggle('active', opening);
+                parent.setAttribute('aria-expanded', String(opening));
+            });
+        });
+    }
+
+        /* =====================================================
+       FILTER AND SEARCH
+    ===================================================== */
+
+    function getFilteredMenus() {
+        const search = (
+            document.getElementById('search')?.value || ''
+        ).toLowerCase().trim();
+
+        const category = document.getElementById('filterCategory')?.value || '';
+        const business = document.getElementById('filterBusiness')?.value || '';
+        const region = document.getElementById('filterRegion')?.value || '';
+
+        return state.menus.filter(menu => {
+            const matchesSearch = menu.name.toLowerCase().includes(search);
+            const matchesCategory = !category || menu.category === category;
+            const matchesBusiness = !business || menu.business === business;
+            const matchesRegion = !region || menu.region === region;
+
+            return (
+                matchesSearch &&
+                matchesCategory &&
+                matchesBusiness &&
+                matchesRegion
+            );
+        });
+    }
+
+    /* =====================================================
+       STATISTICS
+    ===================================================== */
+
+    function renderStatistics() {
+        const categories = {
+            'Makanan': 'countMakanan',
+            'Minuman': 'countMinuman',
+            'Kopi': 'countKopi',
+            'Snack': 'countSnack',
+            'Minuman Instan': 'countInstan'
+        };
+
+        Object.entries(categories).forEach(([category, id]) => {
+            const element = document.getElementById(id);
+
+            if (!element) return;
+
+            element.textContent = state.menus.filter(
+                menu => menu.category === category
+            ).length;
+        });
+    }
+
+    /* =====================================================
+       TABLE
+    ===================================================== */
+
+    function renderTable() {
+        const tbody = document.getElementById('menuRows');
+
+        if (!tbody) return;
+
+        const pageSize = Math.max(
+            1,
+            Number(document.getElementById('pageSize')?.value || 5)
+        );
+
+        const data = getFilteredMenus();
+        const totalPages = Math.max(1, Math.ceil(data.length / pageSize));
+
+        state.currentPage = Math.min(
+            Math.max(1, state.currentPage),
+            totalPages
+        );
+
+        const start = (state.currentPage - 1) * pageSize;
+        const displayed = data.slice(start, start + pageSize);
+
+        if (!displayed.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            Tidak ada menu yang sesuai dengan pencarian.
+                        </div>
+                    </td>
+                </tr>
+            `;
+        } else {
+            tbody.innerHTML = displayed.map((menu, index) => `
+                <tr>
+                    <td class="number">${start + index + 1}</td>
+
+                    <td>
+                        <span class="menu-name">
+                            ${escapeHTML(menu.name)}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="category">
+                            ${escapeHTML(menu.category)}
+                        </span>
+                    </td>
+
+                    <td>${escapeHTML(menu.business)}</td>
+                    <td>${escapeHTML(menu.region)}</td>
+                    <td class="price">${money(menu.price)}</td>
+
+                    <td>
+                        <div class="actions">
+                            <button
+                                type="button"
+                                class="icon-btn detail"
+                                data-action="detail"
+                                data-id="${Number(menu.id)}"
+                                title="Lihat Detail"
+                                aria-label="Lihat detail menu">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/>
+                                    <circle cx="12" cy="12" r="2.7"/>
+                                </svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="icon-btn edit"
+                                data-action="edit"
+                                data-id="${Number(menu.id)}"
+                                title="Ubah Menu"
+                                aria-label="Ubah menu">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m14 5 5 5"/>
+                                    <path d="M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/>
+                                    <path d="M13 6l5 5"/>
+                                </svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="icon-btn delete"
+                                data-action="delete"
+                                data-id="${Number(menu.id)}"
+                                title="Hapus Menu"
+                                aria-label="Hapus menu">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 7h16"/>
+                                    <path d="M9 7V4h6v3"/>
+                                    <path d="m6 7 1 14h10l1-14"/>
+                                    <path d="M10 11v6m4-6v6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        const info = document.getElementById('tableInfo');
+
+        if (info) {
+            info.textContent = data.length
+                ? `Menampilkan ${start + 1}–${Math.min(start + pageSize, data.length)} dari ${data.length} data menu`
+                : 'Menampilkan 0 data menu';
+        }
+
+        const pageInfo = document.getElementById('pageInfo');
+
+        if (pageInfo) {
+            pageInfo.textContent = `${state.currentPage} / ${totalPages}`;
+        }
+
+        const previous = document.getElementById('prev');
+        const next = document.getElementById('next');
+
+        if (previous) {
+            previous.disabled = state.currentPage === 1 || data.length === 0;
+        }
+
+        if (next) {
+            next.disabled = state.currentPage === totalPages || data.length === 0;
+        }
+
+        renderStatistics();
+    }
+
+    function changePage(direction) {
+        const data = getFilteredMenus();
+
+        const pageSize = Math.max(
+            1,
+            Number(document.getElementById('pageSize')?.value || 5)
+        );
+
+        const totalPages = Math.max(1, Math.ceil(data.length / pageSize));
+
+        state.currentPage += Number(direction) || 0;
+        state.currentPage = Math.min(
+            Math.max(state.currentPage, 1),
+            totalPages
+        );
+
+        renderTable();
+    }
+
+    function resetFilters() {
+        [
+            'search',
+            'filterCategory',
+            'filterBusiness',
+            'filterRegion'
+        ].forEach(id => {
+            const element = document.getElementById(id);
+
+            if (element) element.value = '';
+        });
+
+        state.currentPage = 1;
+
+        renderTable();
+        syncDropdowns();
+    }
+
+    function initListPage() {
+        const tbody = document.getElementById('menuRows');
+
+        if (!tbody) return;
+
+        renderTable();
+
+        [
+            'search',
+            'filterCategory',
+            'filterBusiness',
+            'filterRegion',
+            'pageSize'
+        ].forEach(id => {
+            const element = document.getElementById(id);
+
+            if (!element || element.dataset.menuBound === 'true') return;
+
+            element.dataset.menuBound = 'true';
+
+            element.addEventListener(
+                id === 'search' ? 'input' : 'change',
+                () => {
+                    state.currentPage = 1;
+                    renderTable();
+                    syncDropdowns();
+                }
+            );
+        });
+
+        if (tbody.dataset.menuBound !== 'true') {
+            tbody.dataset.menuBound = 'true';
+
+            tbody.addEventListener('click', event => {
+                const button = event.target.closest('[data-action]');
+
+                if (!button) return;
+
+                const id = Number(button.dataset.id);
+                const action = button.dataset.action;
+
+                if (action === 'detail') viewMenu(id);
+                if (action === 'edit') goToEdit(id);
+                if (action === 'delete') confirmDelete(id);
+            });
+        }
+    }
+
+        /* =====================================================
+       FORM VALIDATION
+    ===================================================== */
+
+    function validateMenu(data) {
+        if (!data.name) {
+            return 'Nama menu wajib diisi.';
+        }
+
+        if (!data.business) {
+            return 'Bentuk usaha wajib dipilih.';
+        }
+
+        if (!data.category) {
+            return 'Kategori menu wajib dipilih.';
+        }
+
+        if (!data.region) {
+            return 'Region wajib dipilih.';
+        }
+
+        if (!Number.isFinite(data.price) || data.price <= 0) {
+            return 'Harga menu harus lebih dari nol.';
+        }
+
+        if (
+            data.business === 'Snack Stall' &&
+            data.category !== 'Snack'
+        ) {
+            return 'Snack Stall hanya dapat menggunakan kategori Snack.';
+        }
+
+        if (
+            data.business === 'Drink Stall' &&
+            data.category !== 'Minuman Instan'
+        ) {
+            return 'Drink Stall hanya dapat menggunakan kategori Minuman Instan.';
+        }
+
+        return null;
+    }
+
+    function getFormData() {
+        const priceValue = document.getElementById('menuPrice')?.value || '';
+        const cleanPrice = priceValue.replace(/\D/g, '');
+
+        return {
+            name: document.getElementById('menuName')?.value.trim() || '',
+            business: document.getElementById('menuBusiness')?.value || '',
+            region: document.getElementById('menuRegion')?.value || '',
+            category: document.getElementById('menuCategory')?.value || '',
+            price: Number(cleanPrice),
+            description: document.getElementById('menuDescription')?.value.trim() || '',
+            image: state.uploadedImage
+        };
+    }
+
+    /* =====================================================
+       IMAGE PREVIEW
+    ===================================================== */
+
+    function setImagePreview(image) {
+        const preview = document.getElementById('imagePreview');
+        const upload = document.getElementById('uploadBox');
+        const placeholder = document.getElementById('uploadPlaceholder');
+
+        if (preview && image) {
+            preview.src = image;
+            preview.hidden = false;
+
+            placeholder?.classList.add('hidden');
+            upload?.classList.add('has-image');
+        } else {
+            if (preview) {
+                preview.removeAttribute('src');
+                preview.hidden = true;
+            }
+
+            placeholder?.classList.remove('hidden');
+            upload?.classList.remove('has-image');
+        }
+    }
+
+    function setFormData(menu) {
+        const fields = {
+            menuName: menu.name,
+            menuBusiness: menu.business,
+            menuRegion: menu.region,
+            menuCategory: menu.category,
+            menuPrice: Number(menu.price || 0).toLocaleString('id-ID'),
+            menuDescription: menu.description
+        };
+
+        Object.entries(fields).forEach(([id, value]) => {
+            const element = document.getElementById(id);
+
+            if (element) element.value = value ?? '';
+        });
+
+        state.uploadedImage = menu.image || '';
+
+        updateCategoryOptions();
+        setImagePreview(state.uploadedImage);
+        updateDescriptionCounter();
+    }
+
+    function updateDescriptionCounter() {
+        const description = document.getElementById('menuDescription');
+        const counter = document.getElementById('descriptionCounter');
+
+        if (!description || !counter) return;
+
+        const maxLength = description.maxLength > 0
+            ? description.maxLength
+            : 500;
+
+        counter.textContent = `${description.value.length}/${maxLength}`;
+    }
+
+    /* =====================================================
+       SUBMIT MENU
+    ===================================================== */
+
+    function submitMenu(event) {
+        event.preventDefault();
+
+        const form = document.getElementById('menuForm');
+
+        if (!form || !form.reportValidity()) return;
+
+        const data = getFormData();
+        const editId = Number(form.dataset.editId || 0);
+        const existingMenu = editId ? getMenuById(editId) : null;
+
+        const validation = validateMenu(data);
+
+        if (validation) {
+            showPopup('error', 'Data Menu Belum Valid', validation);
+            return;
+        }
+
+        if (!data.image && !existingMenu?.image) {
+            showPopup(
+                'error',
+                'Foto Menu Belum Diunggah',
+                'Silakan pilih foto menu terlebih dahulu.'
+            );
+            return;
+        }
+
+        if (!data.image && existingMenu?.image) {
+            data.image = existingMenu.image;
+        }
+
+        if (editId) {
+            const index = state.menus.findIndex(
+                menu => Number(menu.id) === editId
+            );
+
+            if (index === -1) {
+                showPopup(
+                    'error',
+                    'Menu Tidak Ditemukan',
+                    'Data menu tidak tersedia.'
+                );
+                return;
+            }
+
+            state.menus[index] = {
+                ...state.menus[index],
+                ...data
+            };
+        } else {
+            const nextId = state.menus.reduce(
+                (max, menu) => Math.max(max, Number(menu.id) || 0),
+                0
+            ) + 1;
+
+            state.menus.unshift({
+                id: nextId,
+                ...data
+            });
+        }
+
+        if (!saveMenus()) return;
+
+        showPopup(
+            'success',
+            editId ? 'Menu Berhasil Diubah' : 'Menu Berhasil Ditambahkan',
+            editId
+                ? 'Perubahan menu berhasil disimpan dan diperbarui di daftar menu.'
+                : 'Menu baru berhasil disimpan dan kini tersedia di daftar menu.',
+            backToList
+        );
+    }
+
+    /* =====================================================
+       FORM INITIALIZATION
+    ===================================================== */
+
+    function initFormPage() {
+        const form = document.getElementById('menuForm');
+
+        if (!form) return;
+
+        if (form.dataset.menuBound !== 'true') {
+            form.dataset.menuBound = 'true';
+            form.addEventListener('submit', submitMenu);
+        }
+
+        const imageInput = document.getElementById('menuImage');
+
+        if (imageInput && imageInput.dataset.menuBound !== 'true') {
+            imageInput.dataset.menuBound = 'true';
+
+            imageInput.addEventListener('change', event => {
+                const file = event.target.files?.[0];
+
+                if (!file) return;
+
+                if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+                    showPopup(
+                        'error',
+                        'Format Foto Tidak Sesuai',
+                        'Gunakan format PNG, JPG, atau JPEG.'
+                    );
+
+                    imageInput.value = '';
+                    return;
+                }
+
+                if (file.size > MAX_IMAGE_SIZE) {
+                    showPopup(
+                        'error',
+                        'Ukuran Foto Terlalu Besar',
+                        'Ukuran foto maksimal 2 MB.'
+                    );
+
+                    imageInput.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = result => {
+                    state.uploadedImage = String(
+                        result.target?.result || ''
+                    );
+
+                    setImagePreview(state.uploadedImage);
+                };
+
+                reader.onerror = () => {
+                    showPopup(
+                        'error',
+                        'Foto Gagal Dibaca',
+                        'Silakan pilih ulang foto menu.'
+                    );
+
+                    imageInput.value = '';
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        const description = document.getElementById('menuDescription');
+
+        if (description && description.dataset.menuBound !== 'true') {
+            description.dataset.menuBound = 'true';
+            description.addEventListener('input', updateDescriptionCounter);
+        }
+
+        const editId = new URLSearchParams(location.search).get('id');
+
+        if (editId) {
+            const menu = getMenuById(editId);
+
+            if (!menu) {
+                showPopup(
+                    'error',
+                    'Menu Tidak Ditemukan',
+                    'Data menu yang ingin diubah tidak ditemukan.',
+                    backToList
+                );
+
+                return;
+            }
+
+            form.dataset.editId = menu.id;
+
+            setFormData(menu);
+
+            const title = document.getElementById('formTitle');
+            const subtitle = document.getElementById('formSubtitle');
+            const button = document.getElementById('saveButton');
+
+            if (title) title.textContent = 'Ubah Menu';
+
+            if (subtitle) {
+                subtitle.textContent = 'Perbarui informasi menu yang sudah terdaftar.';
+            }
+
+            if (button) button.textContent = 'Simpan Perubahan';
+        }
+
+        const business = document.getElementById('menuBusiness');
+
+        if (business && business.dataset.menuBound !== 'true') {
+            business.dataset.menuBound = 'true';
+            business.addEventListener('change', updateCategoryOptions);
+        }
+
+        updateCategoryOptions();
+        updateDescriptionCounter();
+    }
+
+    function updateCategoryOptions() {
+        const business = document.getElementById('menuBusiness');
+        const category = document.getElementById('menuCategory');
+
+        if (!business || !category) return;
+
+        [...category.options].forEach(option => {
+            if (!option.value) return;
+
+            option.disabled =
+                (business.value === 'Snack Stall' && option.value !== 'Snack') ||
+                (business.value === 'Drink Stall' && option.value !== 'Minuman Instan');
+        });
+
+        if (category.selectedOptions[0]?.disabled) {
+            category.value = '';
+        }
+
+        syncDropdowns();
+    }
+
+        /* =====================================================
+       DETAIL MENU
+    ===================================================== */
+
+    function viewMenu(id) {
+        const menu = getMenuById(id);
+
+        if (!menu) return;
+
+        showPopup(
+            'info',
+            menu.name,
+            `Kategori: ${menu.category}
+Bentuk usaha: ${menu.business}
+Region: ${menu.region}
+Harga: ${money(menu.price)}
+Deskripsi: ${menu.description || '-'}`
+        );
+    }
+
+    /* =====================================================
+       EDIT MENU
+    ===================================================== */
+
+    function goToEdit(id) {
+        if (!getMenuById(id)) return;
+
+        location.href = `ubah-menu.html?id=${encodeURIComponent(id)}`;
+    }
+
+    /* =====================================================
+       DELETE MENU
+    ===================================================== */
+
+    function confirmDelete(id) {
+        const menu = getMenuById(id);
+
+        if (!menu) return;
+
+        const overlay = document.getElementById('deleteOverlay');
+        const name = document.getElementById('deleteMenuName');
+        const message = document.getElementById('deletePopupMessage');
+        const confirmButton = document.getElementById('confirmDelete');
+
+        if (!overlay) {
+            showPopup(
+                'error',
+                'Popup Tidak Ditemukan',
+                'Popup konfirmasi hapus tidak tersedia.'
+            );
+            return;
+        }
+
+        if (name) {
+            name.textContent = menu.name;
+        }
+
+        if (message) {
+            message.innerHTML =
+                'Apakah kamu yakin ingin menghapus menu <strong>' +
+                escapeHTML(menu.name) +
+                '</strong>? Data yang dihapus tidak dapat dikembalikan.';
+        }
+
+        overlay.classList.add('show');
+        overlay.setAttribute('aria-hidden', 'false');
+
+        if (confirmButton) {
+            confirmButton.onclick = function () {
+                deleteMenu(id);
+            };
+        }
+    }
+
+    function deleteMenu(id) {
+        const menu = getMenuById(id);
+
+        if (!menu) return;
+
+        const previousMenus = [...state.menus];
+
+        state.menus = state.menus.filter(
+            item => Number(item.id) !== Number(id)
+        );
+
+        if (!saveMenus()) {
+            state.menus = previousMenus;
+            return;
+        }
+
+        closeDeletePopup();
+
+        const pageSize = Math.max(
+            1,
+            Number(document.getElementById('pageSize')?.value || 5)
+        );
+
+        const filteredCount = getFilteredMenus().length;
+        const totalPages = Math.max(1, Math.ceil(filteredCount / pageSize));
+
+        state.currentPage = Math.min(state.currentPage, totalPages);
+
+        renderTable();
+
+        const successOverlay = document.getElementById('successOverlay');
+
+        if (successOverlay) {
+            successOverlay.classList.add('show');
+            successOverlay.setAttribute('aria-hidden', 'false');
+        } else {
+            showToast('Menu berhasil dihapus.');
+        }
+    }
+
+    function closeDeletePopup() {
+        const overlay = document.getElementById('deleteOverlay');
+
+        if (!overlay) return;
+
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    /* =====================================================
+       NAVIGATION
+    ===================================================== */
+
+    function backToList() {
+        const basePath = new URL('.', window.location.href);
+
+        location.href = new URL('kelola-menu.html', basePath).href;
+    }
+
+    /* =====================================================
+       CUSTOM DROPDOWN
+    ===================================================== */
+
+    function selectDropdownOption(select, wrap, index) {
+        const option = select.options[index];
+
+        if (!option || option.disabled) return;
+
+        select.selectedIndex = index;
+
+        select.dispatchEvent(
+            new Event('change', { bubbles: true })
+        );
+
+        syncDropdowns();
+        closeDropdowns();
+
+        wrap.querySelector('.neo-select-trigger')?.focus();
+    }
+
+    function syncDropdowns() {
+        document.querySelectorAll('.neo-select-wrap').forEach(wrap => {
+            const select = wrap.querySelector('select');
+            const value = wrap.querySelector('.neo-select-value');
+            const menu = wrap.querySelector('.neo-select-menu');
+
+            if (!select || !value || !menu) return;
+
+            value.textContent =
+                select.selectedOptions[0]?.textContent.trim() || '';
+
+            const options = [...select.options];
+
+            let renderedOptions = [
+                ...menu.querySelectorAll('.neo-select-option')
+            ];
+
+            if (renderedOptions.length !== options.length) {
+                menu.innerHTML = '';
+
+                options.forEach((option, index) => {
+                    const item = document.createElement('button');
+
+                    item.type = 'button';
+                    item.className = 'neo-select-option';
+                    item.setAttribute('role', 'option');
+
+                    item.addEventListener('click', () => {
+                        selectDropdownOption(select, wrap, index);
+                    });
+
+                    menu.appendChild(item);
+                });
+
+                renderedOptions = [
+                    ...menu.querySelectorAll('.neo-select-option')
+                ];
+            }
+
+            renderedOptions.forEach((item, index) => {
+                const option = options[index];
+
+                item.textContent = option?.textContent.trim() || '';
+                item.disabled = !option || option.disabled;
+
+                item.setAttribute(
+                    'aria-selected',
+                    String(index === select.selectedIndex)
+                );
+            });
+        });
+    }
+
+    function closeDropdowns(except = null) {
+        document.querySelectorAll('.neo-select-wrap.open').forEach(wrap => {
+            if (wrap === except) return;
+
+            wrap.classList.remove('open');
+
+            wrap.querySelector('.neo-select-trigger')
+                ?.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    function openDropdown(wrap, trigger) {
+        closeDropdowns(wrap);
+
+        wrap.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+
+        const menu = wrap.querySelector('.neo-select-menu');
+
+        if (menu) {
+            const selected = menu.querySelector(
+                '[aria-selected="true"]:not(:disabled)'
+            );
+
+            selected?.scrollIntoView({
+                block: 'nearest'
+            });
+        }
+    }
+
+    function toggleDropdown(wrap, trigger) {
+        const isOpen = wrap.classList.contains('open');
+
+        if (isOpen) {
+            closeDropdowns();
+        } else {
+            openDropdown(wrap, trigger);
+        }
+    }
+
+    function initCustomDropdowns() {
+        document.querySelectorAll('select').forEach(select => {
+            if (select.dataset.neoEnhanced === 'true') return;
+
+            select.dataset.neoEnhanced = 'true';
+
+            const wrap = document.createElement('div');
+            wrap.className = 'neo-select-wrap';
+
+            const trigger = document.createElement('button');
+
+            trigger.type = 'button';
+            trigger.className = 'neo-select-trigger';
+            trigger.setAttribute('aria-haspopup', 'listbox');
+            trigger.setAttribute('aria-expanded', 'false');
+
+            const value = document.createElement('span');
+            value.className = 'neo-select-value';
+
+            const chevron = document.createElement('span');
+            chevron.className = 'neo-select-chevron';
+            chevron.setAttribute('aria-hidden', 'true');
+
+            trigger.append(value, chevron);
+
+            const menu = document.createElement('div');
+            menu.className = 'neo-select-menu';
+            menu.setAttribute('role', 'listbox');
+
+            wrap.append(trigger, menu);
+
+            select.parentNode.insertBefore(wrap, select);
+
+            select.classList.add('neo-select-native');
+
+            wrap.appendChild(select);
+
+            trigger.addEventListener('click', () => {
+                toggleDropdown(wrap, trigger);
+            });
+
+            trigger.addEventListener('keydown', event => {
+                if (
+                    event.key === 'ArrowDown' ||
+                    event.key === 'ArrowUp'
+                ) {
+                    event.preventDefault();
+
+                    if (!wrap.classList.contains('open')) {
+                        openDropdown(wrap, trigger);
+                    }
+
+                    const options = [
+                        ...menu.querySelectorAll('.neo-select-option:not(:disabled)')
+                    ];
+
+                    const selectedIndex = options.findIndex(
+                        item => item.getAttribute('aria-selected') === 'true'
+                    );
+
+                    const nextIndex = event.key === 'ArrowDown'
+                        ? Math.min(selectedIndex + 1, options.length - 1)
+                        : Math.max(selectedIndex - 1, 0);
+
+                    options[nextIndex]?.focus();
+                }
+
+                if (event.key === 'Escape') {
+                    closeDropdowns();
+                    trigger.focus();
+                }
+            });
+
+            select.addEventListener('change', syncDropdowns);
+        });
+
+        if (document.body.dataset.neoDropdownBound !== 'true') {
+            document.body.dataset.neoDropdownBound = 'true';
+
+            document.addEventListener('click', event => {
+                if (!event.target.closest('.neo-select-wrap')) {
+                    closeDropdowns();
+                }
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    closeDropdowns();
+                }
+            });
+        }
+
+        syncDropdowns();
+    }
+
+    /* =====================================================
+       GLOBAL EVENT BINDINGS
+    ===================================================== */
+
+    function bindAction(selector, callback) {
+        document.querySelectorAll(selector).forEach(button => {
+            if (button.dataset.menuBound === 'true') return;
+
+            button.dataset.menuBound = 'true';
+
+            button.addEventListener('click', callback);
+        });
+    }
+
+    function initGlobalActions() {
+        bindAction('[data-action="add"]', () => {
+            const target = new URL('tambah-menu.html', window.location.href);
+            location.href = target.href;
+        });
+
+        bindAction(
+            '[data-action="back"], [data-action="cancel"]',
+            backToList
+        );
+
+        bindAction(
+            '[data-action="close-popup"]',
+            closePopup
+        );
+
+        bindAction(
+            '[data-action="close-delete"]',
+            closeDeletePopup
+        );
+
+        bindAction(
+            '[data-action="close-success"]',
+            () => {
+                const overlay = document.getElementById('successOverlay');
+
+                if (overlay) {
+                    overlay.classList.remove('show');
+                    overlay.setAttribute('aria-hidden', 'true');
+                }
+            }
+        );
+    }
+
+    /* =====================================================
+       INITIALIZATION
+    ===================================================== */
+
+    async function init() {
+        await initSidebar();
+
+        initListPage();
+        initFormPage();
+        initCustomDropdowns();
+        initGlobalActions();
+    }
+
+    /* =====================================================
+       PUBLIC API
+    ===================================================== */
+
+    window.MenuApp = {
+        init,
+        renderTable,
+        changePage,
+        resetFilters,
+        closePopup,
+        backToList,
+        getById: getMenuById,
+        getMenus: () => state.menus
+    };
+
+    /* =====================================================
+       GLOBAL FUNCTIONS
+       For inline HTML handlers
+    ===================================================== */
+
+    window.changePage = changePage;
+    window.resetFilters = resetFilters;
+    window.closePopup = closePopup;
+    window.backToList = backToList;
+    window.closeDeletePopup = closeDeletePopup;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();

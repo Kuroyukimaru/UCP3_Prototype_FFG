@@ -1,0 +1,425 @@
+
+<style>
+    :root {
+        --sidebar-primary: #E9652B;
+        --sidebar-bg: #191817;
+        --sidebar-text: #FAF8F5;
+        --sidebar-muted: #B8B1AA;
+        --sidebar-hover: rgba(233,101,43,.13);
+        --sidebar-active: rgba(233,101,43,.18);
+    }
+
+    .sidebar,
+    .sidebar * {
+        box-sizing: border-box;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        width: 250px;
+        height: 100vh;
+        padding: 25px 16px 18px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: var(--sidebar-bg);
+        color: var(--sidebar-text);
+        font-family: "DM Sans", Inter, Arial, sans-serif;
+        box-shadow: 5px 0 18px rgba(25,24,23,.12);
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background: rgba(255,255,255,.18);
+    }
+
+    .sidebar .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 53px;
+        padding: 0 8px;
+        margin-bottom: 32px;
+    }
+
+    .sidebar .brand-mark {
+        display: grid;
+        width: 39px;
+        height: 39px;
+        flex: 0 0 39px;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--sidebar-primary);
+        color: #FFFFFF;
+        font-size: 23px;
+        font-weight: 800;
+        box-shadow: 4px 4px 9px rgba(0,0,0,.25),
+                    -3px -3px 8px rgba(255,255,255,.05);
+    }
+
+    .sidebar .brand-name {
+        color: #FFFFFF;
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -.4px;
+        white-space: nowrap;
+    }
+
+    .sidebar .brand-name span {
+        color: var(--sidebar-primary);
+    }
+
+    .sidebar .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .sidebar .nav-link,
+    .sidebar .nav-parent {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 48px;
+        padding: 0 12px;
+        gap: 11px;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        background: transparent;
+        color: var(--sidebar-muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-parent:hover {
+        background: var(--sidebar-hover);
+        color: #FFFFFF;
+    }
+
+    .sidebar .nav-link.active {
+        border-color: rgba(233,101,43,.18);
+        background: var(--sidebar-active);
+        color: var(--sidebar-primary);
+    }
+
+    .sidebar .nav-icon {
+        display: grid;
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        place-items: center;
+        color: currentColor;
+    }
+
+    .sidebar .nav-svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+        max-width: 20px;
+        max-height: 20px;
+        overflow: visible;
+    }
+
+    .sidebar .nav-svg.filled {
+        fill: currentColor;
+        stroke: none;
+    }
+
+    .sidebar .nav-svg.filled .cutout {
+        fill: var(--sidebar-bg);
+        stroke: none;
+    }
+
+    .sidebar .nav-svg:not(.filled) {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .sidebar .nav-divider {
+        width: 1px;
+        height: 21px;
+        flex: 0 0 1px;
+        background: rgba(255,255,255,.13);
+    }
+
+    .sidebar .nav-label {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sidebar .nav-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .sidebar .nav-parent {
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+    }
+
+    .sidebar .nav-parent::-webkit-details-marker {
+        display: none;
+    }
+
+    .sidebar .nav-parent::marker {
+        content: "";
+    }
+
+    .sidebar .nav-chevron {
+        display: grid;
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        place-items: center;
+        color: var(--sidebar-muted);
+        font-size: 23px;
+        font-weight: 400;
+        transition: transform .2s ease;
+    }
+
+    .sidebar .nav-group[open] > .nav-parent .nav-chevron {
+        transform: rotate(90deg);
+        color: var(--sidebar-primary);
+    }
+
+    .sidebar .nav-submenu {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        margin: 5px 0 5px 34px;
+        padding-left: 13px;
+        border-left: 1px solid rgba(233,101,43,.35);
+    }
+
+    .sidebar .nav-group[open] > .nav-submenu {
+        display: flex;
+    }
+
+    .sidebar .nav-subitem {
+        display: flex;
+        align-items: center;
+        min-height: 37px;
+        padding: 0 11px;
+        border-radius: 8px;
+        color: var(--sidebar-muted);
+        font-size: 11px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .sidebar .nav-subitem:hover {
+        background: var(--sidebar-hover);
+        color: #FFFFFF;
+    }
+
+    .sidebar .nav-subitem.active {
+        background: var(--sidebar-active);
+        color: var(--sidebar-primary);
+        font-weight: 700;
+    }
+
+    .sidebar .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 22px;
+        border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .sidebar .logout {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 13px;
+        width: 100%;
+        min-height: 46px;
+        padding: 0 13px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: #E5A39A;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .sidebar .logout:hover {
+        border-color: rgba(220,38,38,.18);
+        background: rgba(220,38,38,.12);
+        color: #F87171;
+    }
+
+    .sidebar .action-svg {
+        display: block;
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 250px;
+            transform: translateX(-100%);
+            transition: transform .25s ease;
+        }
+
+        .sidebar.mobile-open {
+            transform: translateX(0);
+        }
+    }
+</style>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">E</div>
+        <div class="brand-name">Eatz <span>&amp;</span> Chillz</div>
+    </div>
+
+    <nav class="nav" aria-label="Navigasi utama">
+
+        <a class="nav-link" href="#" data-page="Dashboard">
+            <span class="nav-icon">
+                <svg class="nav-svg filled" viewBox="0 0 24 24">
+                    <path d="M2.5 10.7 10.9 3.5a1.6 1.6 0 0 1 2.2 0l8.4 7.2a1.3 1.3 0 0 1-1.7 2l-.8-.7v7a1.7 1.7 0 0 1-1.7 1.7h-3.7v-5.5h-3.6v5.5H6.3a1.7 1.7 0 0 1-1.7-1.7v-7l-.8.7a1.3 1.3 0 1 1-1.7-2Z"/>
+                </svg>
+            </span>
+            <span class="nav-divider"></span>
+            <span class="nav-label">Dashboard</span>
+        </a>
+
+        <a class="nav-link" href="#" data-page="Cabang">
+            <span class="nav-icon">
+                <svg class="nav-svg filled" viewBox="0 0 24 24">
+                    <path d="M3 9 4.8 4h14.4L21 9v1.1a2.6 2.6 0 0 1-4.4 1.8 2.6 2.6 0 0 1-3.6 0 2.6 2.6 0 0 1-3.6 0A2.6 2.6 0 0 1 3 10.1V9ZM5 13h14v8H5Z"/>
+                    <path class="cutout" d="M7.5 14.5h3v2.7h-3zm6 0h3v2.7h-3zM9 18.5h3V21H9z"/>
+                </svg>
+            </span>
+            <span class="nav-divider"></span>
+            <span class="nav-label">Cabang</span>
+        </a>
+
+        <details class="nav-group" id="regionalNavigation">
+            <summary class="nav-parent">
+                <span class="nav-icon">
+                    <svg class="nav-svg filled" viewBox="0 0 24 24">
+                        <path d="M5 2h9l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/>
+                        <path class="cutout" d="M13 4v4h4zM7 12h2.5v7H7zm4 3h2.5v4H11zm4-2h2v6h-2z"/>
+                    </svg>
+                </span>
+                <span class="nav-divider"></span>
+                <span class="nav-label">RM &amp; Regional</span>
+                <span class="nav-chevron">›</span>
+            </summary>
+
+            <div class="nav-submenu">
+                <a class="nav-subitem" href="#" data-page="Regional Manager">Regional Manager</a>
+                <a class="nav-subitem" href="#" data-page="Regional">Regional</a>
+                <a class="nav-subitem" href="#" data-page="Assign">Assign</a>
+            </div>
+        </details>
+
+        <details class="nav-group" id="menuNavigation">
+            <summary class="nav-parent">
+                <span class="nav-icon">
+                    <svg class="nav-svg" viewBox="0 0 24 24">
+                        <path d="M6 2.5h13a1.5 1.5 0 0 1 1.5 1.5v17.5H5V4a1.5 1.5 0 0 1 1-1.5Z" stroke-width="2.2"/>
+                        <path d="M8 7h10M8 10.5h10M8 14h10M3 6h2m-2 4h2m-2 4h2" stroke-width="2"/>
+                        <path d="M9 19c.5-2.5 1.8-3.8 4-3.8s3.5 1.3 4 3.8z" fill="#E9652B" stroke="none"/>
+                    </svg>
+                </span>
+                <span class="nav-divider"></span>
+                <span class="nav-label">Menu</span>
+                <span class="nav-chevron">›</span>
+            </summary>
+
+            <div class="nav-submenu">
+                <a class="nav-subitem" href="/UX1/kelola-menu.html" data-page="Kelola Menu">
+                    Kelola Menu
+                </a>
+
+                <a class="nav-subitem" href="/UX1/usulan-menu/kelola-usulangm.html" data-page="Usulan Menu">
+                    Usulan Menu
+                </a>
+            </div>
+        </details>
+
+        <a class="nav-link" href="/UX1/Pajak/kelola-tarif.html" data-page="Pengaturan Tarif">
+            <span class="nav-icon">
+                <svg class="nav-svg" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M7 8h10M7 12h4M7 16h2"/>
+                    <path d="M15 12v4m-2-2h4"/>
+                </svg>
+            </span>
+            <span class="nav-divider"></span>
+            <span class="nav-label">Pengaturan Tarif</span>
+        </a>
+
+        <details class="nav-group" id="reportNavigation">
+            <summary class="nav-parent">
+                <span class="nav-icon">
+                    <svg class="nav-svg filled" viewBox="0 0 24 24">
+                        <path d="M5 2h9l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/>
+                        <path class="cutout" d="M13 4v4h4zM7 12h2.5v7H7zm4 3h2.5v4H11zm4-2h2v6h-2z"/>
+                    </svg>
+                </span>
+                <span class="nav-divider"></span>
+                <span class="nav-label">Laporan</span>
+                <span class="nav-chevron">›</span>
+            </summary>
+
+            <div class="nav-submenu">
+                <a class="nav-subitem" href="/UX2/laporan-keuntungangm.html" data-page="Keuntungan">
+                    Keuntungan
+                </a>
+
+                <a class="nav-subitem"
+       href="/UX2/laporan-trenmakanangm.html"
+       data-page="Tren Makanan">
+        Tren Makanan
+    </a>
+            </div>
+        </details>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="logout" type="button" id="logoutButton">
+            <svg class="action-svg" viewBox="0 0 24 24">
+                <path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M18 12H8"/>
+            </svg>
+            <span>Logout</span>
+        </button>
+    </div>
+
+</aside>

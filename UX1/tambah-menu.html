@@ -1,0 +1,1466 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF8F5">
+    <title>Tambah Menu | Eatz & Chillz</title>
+    <link rel="stylesheet" href="/css/eatz_and_chillz.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --text: #302C28;
+            --muted: #85817D;
+            --border: #E8E2DC;
+
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+
+            --info: #2563EB;
+            --info-bg: #EFF6FF;
+            --info-border: #BFDBFE;
+
+            --danger: #DC2626;
+
+            --shadow-light: #FFFFFF;
+            --shadow-dark: rgba(163, 155, 148, .22);
+        }
+
+        body.add-menu-page {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        body.add-menu-page .content {
+            padding: 30px 34px 45px;
+        }
+
+        .add-menu-heading {
+            margin-bottom: 25px;
+        }
+
+        .add-menu-heading h1 {
+            margin: 0 0 8px;
+            color: var(--text);
+            font-size: 29px;
+            font-weight: 750;
+        }
+
+        .add-menu-heading .subtitle {
+            max-width: 650px;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .add-menu-form {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .menu-form-panel {
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,.75);
+            border-radius: 22px;
+            background: var(--background);
+            box-shadow:
+                8px 8px 18px var(--shadow-dark),
+                -8px -8px 18px var(--shadow-light);
+        }
+
+        /* INFO ATURAN BENTUK USAHA */
+
+        .menu-rule-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 16px 19px;
+            margin-bottom: 30px;
+            border: 1px solid var(--info-border);
+            border-radius: 13px;
+            background: var(--info-bg);
+            color: #475569;
+        }
+
+        .menu-rule-alert p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .menu-rule-alert strong {
+            color: var(--info);
+        }
+
+        .rule-icon {
+            display: grid;
+            width: 25px;
+            height: 25px;
+            flex: 0 0 25px;
+            place-items: center;
+            border-radius: 50%;
+            background: #3B82F6;
+            color: #FFFFFF;
+            font-weight: 800;
+        }
+
+        /* SECTION */
+
+        .menu-form-section {
+            padding: 8px 0 27px;
+        }
+
+        .menu-form-section + .menu-form-section {
+            padding-top: 27px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .menu-section-number {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--background);
+            color: var(--primary);
+            font-size: 17px;
+            font-weight: 800;
+            box-shadow:
+                4px 4px 9px var(--shadow-dark),
+                -4px -4px 9px var(--shadow-light);
+        }
+
+        .menu-section-heading h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .menu-section-heading p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* FORM GRID */
+
+        .menu-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 38px;
+            row-gap: 22px;
+            padding: 0 12px;
+        }
+
+        .menu-form-column {
+            display: flex;
+            flex-direction: column;
+            gap: 23px;
+            min-width: 0;
+        }
+
+        .menu-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .menu-form-group label {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        .menu-form-group input:not([type="file"]),
+        .menu-form-group select,
+        .menu-form-group textarea {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            outline: none;
+            background: var(--background);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            box-shadow:
+                inset 4px 4px 8px rgba(163,155,148,.18),
+                inset -4px -4px 8px rgba(255,255,255,.9);
+            transition: .2s ease;
+        }
+
+        .menu-form-group input:not([type="file"]),
+        .menu-form-group select {
+            height: 46px;
+            padding: 0 14px;
+        }
+
+        .menu-form-group textarea {
+            min-height: 125px;
+            padding: 13px 14px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .menu-form-group input:focus,
+        .menu-form-group select:focus,
+        .menu-form-group textarea:focus {
+            border-color: rgba(233,101,43,.55);
+            box-shadow: 0 0 0 3px rgba(233,101,43,.11);
+        }
+
+        .menu-form-group input::placeholder,
+        .menu-form-group textarea::placeholder {
+            color: #A5A09A;
+        }
+
+        .menu-form-group small {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .menu-form-group select {
+            cursor: pointer;
+        }
+
+        .menu-form-group select:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        /* HARGA */
+
+        .menu-price-input {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .menu-price-input > span {
+            position: absolute;
+            left: 14px;
+            z-index: 1;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .menu-price-input input {
+            padding-left: 42px !important;
+        }
+
+        /* COUNTER */
+
+        .description-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        #descriptionCounter {
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* UPLOAD FOTO */
+
+        .upload-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 205px;
+            padding: 16px;
+            overflow: hidden;
+            border: 1.5px dashed #C7BFB7;
+            border-radius: 14px;
+            background: var(--background);
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .upload-box:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .upload-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            color: var(--muted);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .upload-placeholder svg {
+            width: 38px;
+            height: 38px;
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .upload-placeholder strong {
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .upload-placeholder span {
+            font-size: 10px;
+        }
+
+        .upload-placeholder small {
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .image-preview {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            max-height: 230px;
+            object-fit: contain;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .image-preview[hidden] {
+            display: none;
+        }
+
+        .upload-box.has-image {
+            padding: 10px;
+        }
+
+        .upload-box.has-image .upload-placeholder {
+            display: none;
+        }
+
+        .upload-note {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER FORM */
+
+        .menu-form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 13px;
+            padding: 23px 0 0;
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-form-footer .btn {
+            min-width: 130px;
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .menu-form-footer .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: 1px solid var(--primary);
+            box-shadow:
+                4px 4px 9px rgba(163,155,148,.2),
+                -4px -4px 9px #FFFFFF;
+            transition: .2s ease;
+        }
+
+        .menu-form-footer .btn-primary:hover {
+            background: #D95420;
+            transform: translateY(-2px);
+        }
+
+        .menu-form-footer .btn-secondary {
+            background: var(--background);
+            color: var(--text);
+            border: 1px solid var(--border);
+            box-shadow:
+                4px 4px 9px var(--shadow-dark),
+                -4px -4px 9px var(--shadow-light);
+        }
+
+        .menu-form-footer .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* POPUP */
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25,24,23,.38);
+            backdrop-filter: blur(7px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: .25s ease;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .popup-card {
+            width: 100%;
+            max-width: 610px;
+            padding: 38px 30px 30px;
+            border: 1px solid rgba(233,101,43,.12);
+            border-radius: 20px;
+            background: var(--background);
+            text-align: center;
+            box-shadow: 0 18px 50px rgba(25,24,23,.18);
+            transform: translateY(15px) scale(.97);
+            transition: transform .25s ease;
+        }
+
+        .popup-overlay.show .popup-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .popup-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 22px;
+            border: 6px solid var(--primary);
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 70px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .popup-title {
+            margin: 0 0 13px;
+            color: var(--text);
+            font-size: 30px;
+            font-weight: 750;
+        }
+
+        .popup-message {
+            max-width: 510px;
+            margin: 0 auto 27px;
+            color: #68635E;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .popup-actions {
+            display: flex;
+            justify-content: center;
+        }
+
+        .popup-actions button {
+            min-height: 46px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .popup-actions button:hover {
+            background: #D95420;
+            transform: translateY(-2px);
+        }
+
+        /* POPUP SUKSES HIJAU */
+
+        .popup-card.success .popup-icon {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .popup-card.success .popup-actions button {
+            background: var(--success);
+        }
+
+        .popup-card.success .popup-actions button:hover {
+            background: #15803D;
+        }
+
+        /* TOAST */
+
+        .toast {
+            z-index: 9999;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            body.add-menu-page .content {
+                padding: 24px 18px 35px;
+            }
+
+            .menu-form-panel {
+                padding: 20px;
+            }
+
+            .menu-form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0;
+            }
+
+            .menu-form-column {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body.add-menu-page .content {
+                padding: 20px 12px 30px;
+            }
+
+            .menu-form-panel {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .menu-form-footer {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .menu-form-footer .btn {
+                width: 100%;
+            }
+
+            .popup-card {
+                padding: 30px 20px 25px;
+            }
+
+            .popup-icon {
+                width: 85px;
+                height: 85px;
+                font-size: 52px;
+            }
+
+            .popup-title {
+                font-size: 23px;
+            }
+
+            .popup-message {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body class="add-menu-page">
+
+<div class="app">
+    <div id="sidebar-container"></div>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span class="breadcrumb-title">Menu</span>
+                <strong>General Manager</strong>
+            </div>
+
+            <div class="account">
+                <div class="avatar">
+                    <svg class="profile-svg" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9.2"/>
+                        <circle cx="12" cy="9" r="3"/>
+                        <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                    </svg>
+                </div>
+                <span>FFG Team's</span>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="page-heading add-menu-heading">
+                <div>
+                    <h1 id="formTitle">Tambah Menu</h1>
+                    <p class="subtitle" id="formSubtitle">
+                        Tambahkan menu baru dan tentukan cakupan menu
+                        yang akan ditawarkan berdasarkan bentuk usaha
+                        dan region.
+                    </p>
+                </div>
+            </div>
+
+            <form id="menuForm" class="menu-form add-menu-form" novalidate>
+
+                <div class="menu-form-panel">
+
+                    <div class="menu-rule-alert">
+                        <span class="rule-icon">!</span>
+                        <p>
+                            <strong>Aturan bentuk usaha:</strong>
+                            Snack Stall hanya dapat menggunakan kategori
+                            <strong>Snack</strong>. Drink Stall hanya
+                            menggunakan kategori
+                            <strong>Minuman Instan</strong>.
+                        </p>
+                    </div>
+
+                    <!-- SECTION 1 -->
+
+                    <section class="menu-form-section">
+
+                        <div class="menu-section-heading">
+                            <div class="menu-section-number">1</div>
+                            <div>
+                                <h2>Cakupan Menu</h2>
+                                <p>
+                                    Tentukan bentuk usaha dan region tempat
+                                    menu tersedia.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="menu-form-grid">
+
+                            <div class="menu-form-group">
+                                <label for="menuBusiness">
+                                    Jenis Bentuk Usaha
+                                    <span class="required">*</span>
+                                </label>
+
+                                <select id="menuBusiness"
+                                        name="menuBusiness"
+                                        required>
+                                    <option value="">Pilih Bentuk Usaha</option>
+                                    <option value="Dine-in">Dine-in</option>
+                                    <option value="Coffee Shop">Coffee Shop</option>
+                                    <option value="Express">Express</option>
+                                    <option value="Snack Stall">Snack Stall</option>
+                                    <option value="Drink Stall">Drink Stall</option>
+                                </select>
+                            </div>
+
+                            <div class="menu-form-group">
+                                <label for="menuRegion">
+                                    Region
+                                    <span class="required">*</span>
+                                </label>
+
+                                <select id="menuRegion"
+                                        name="menuRegion"
+                                        required>
+                                    <option value="">Pilih Region</option>
+                                    <option value="Yogyakarta">Yogyakarta</option>
+                                    <option value="Jawa Barat">Jawa Barat</option>
+                                    <option value="Sumatra Barat">Sumatra Barat</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2 -->
+
+                    <section class="menu-form-section">
+
+                        <div class="menu-section-heading">
+                            <div class="menu-section-number">2</div>
+                            <div>
+                                <h2>Informasi Menu</h2>
+                                <p>
+                                    Lengkapi informasi yang akan ditampilkan
+                                    kepada pembeli.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="menu-form-grid">
+
+                            <div class="menu-form-column">
+
+                                <div class="menu-form-group">
+                                    <label for="menuName">
+                                        Nama Menu
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="menuName"
+                                        name="menuName"
+                                        placeholder="Contoh: Nasi Goreng Sosis"
+                                        maxlength="100"
+                                        autocomplete="off"
+                                        required
+                                    >
+
+                                    <small>
+                                        Masukkan nama menu yang akan ditampilkan.
+                                    </small>
+                                </div>
+
+                                <div class="menu-form-group">
+                                    <label for="menuPrice">
+                                        Harga
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <div class="menu-price-input">
+                                        <span>Rp</span>
+                                        <input
+                                            type="text"
+                                            id="menuPrice"
+                                            name="menuPrice"
+                                            placeholder="23.000"
+                                            inputmode="numeric"
+                                            autocomplete="off"
+                                            maxlength="6"
+                                            required
+                                        >
+                                    </div>
+
+                                    <small>
+                                        Masukkan harga Rp1–Rp50.000.
+                                    </small>
+                                </div>
+
+                                <div class="menu-form-group">
+                                    <label for="menuDescription">
+                                        Deskripsi Menu
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <textarea
+                                        id="menuDescription"
+                                        name="menuDescription"
+                                        rows="4"
+                                        maxlength="300"
+                                        placeholder="Masukkan deskripsi menu..."
+                                        required
+                                    ></textarea>
+
+                                    <div class="description-footer">
+                                        <small>Maksimal 300 karakter</small>
+                                        <small id="descriptionCounter">0/300</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="menu-form-column">
+
+                                <div class="menu-form-group">
+                                    <label for="menuCategory">
+                                        Kategori
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <select id="menuCategory"
+                                            name="menuCategory"
+                                            required
+                                            disabled>
+                                        <option value="">Pilih Kategori</option>
+                                    </select>
+
+                                    <small>
+                                        Kategori menyesuaikan bentuk usaha
+                                        yang dipilih.
+                                    </small>
+                                </div>
+
+                                <div class="menu-form-group image-form-group">
+
+                                    <label for="menuImage">
+                                        Foto Menu
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <label for="menuImage"
+                                           class="upload-box"
+                                           id="uploadBox">
+
+                                        <input
+                                            type="file"
+                                            id="menuImage"
+                                            name="menuImage"
+                                            accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                                            required
+                                        >
+
+                                        <div class="upload-placeholder"
+                                             id="uploadPlaceholder">
+
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M12 16V4"/>
+                                                <path d="m7 9 5-5 5 5"/>
+                                                <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
+                                            </svg>
+
+                                            <strong>Upload foto menu</strong>
+                                            <span>
+                                                Klik area foto untuk memilih gambar.
+                                            </span>
+                                            <small>
+                                                PNG, JPG atau JPEG · Maksimal 2 MB
+                                            </small>
+                                        </div>
+
+                                        <img
+                                            src=""
+                                            alt="Preview foto menu"
+                                            id="imagePreview"
+                                            class="image-preview"
+                                            hidden
+                                        >
+
+                                    </label>
+
+                                    <small class="upload-note">
+                                        Gunakan foto yang jelas agar menu mudah
+                                        dikenali. Format PNG, JPG, atau JPEG
+                                        maksimal 2 MB.
+                                    </small>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="menu-form-footer">
+                        <a href="kelola-menu.html"
+                           class="btn btn-secondary">
+                            Batal
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="saveButton">
+                            Simpan Menu
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+
+<!-- POPUP -->
+
+<div class="popup-overlay"
+     id="popupOverlay"
+     aria-hidden="true">
+
+    <div class="popup-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="popupTitle">
+
+        <div class="popup-icon" id="popupIcon">✓</div>
+
+        <h2 class="popup-title" id="popupTitle">
+            Menu Berhasil Ditambahkan
+        </h2>
+
+        <p class="popup-message" id="popupMessage">
+            Menu baru berhasil disimpan dan kini tersedia di daftar menu.
+        </p>
+
+        <div class="popup-actions" id="popupActions"></div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/eatz_and_chillz.js" defer></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('menuForm');
+    const business = document.getElementById('menuBusiness');
+    const region = document.getElementById('menuRegion');
+    const name = document.getElementById('menuName');
+    const priceInput = document.getElementById('menuPrice');
+    const description = document.getElementById('menuDescription');
+    const counter = document.getElementById('descriptionCounter');
+    const category = document.getElementById('menuCategory');
+    const imageInput = document.getElementById('menuImage');
+    const uploadBox = document.getElementById('uploadBox');
+    const imagePreview = document.getElementById('imagePreview');
+    const popupOverlay = document.getElementById('popupOverlay');
+
+    const MAX_PRICE = 50000;
+    const MIN_PRICE = 1;
+    const MAX_DESCRIPTION = 300;
+    const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
+
+    const allowedImageTypes = [
+        'image/jpeg',
+        'image/png'
+    ];
+
+    const categoryRules = {
+        'Dine-in': [
+            'Makanan',
+            'Minuman',
+            'Kopi',
+            'Snack',
+            'Minuman Instan'
+        ],
+        'Coffee Shop': [
+            'Makanan',
+            'Minuman',
+            'Kopi',
+            'Snack',
+            'Minuman Instan'
+        ],
+        'Express': [
+            'Makanan',
+            'Minuman',
+            'Kopi',
+            'Snack',
+            'Minuman Instan'
+        ],
+        'Snack Stall': [
+            'Snack'
+        ],
+        'Drink Stall': [
+            'Minuman Instan'
+        ]
+    };
+
+    if (
+        !form ||
+        !business ||
+        !region ||
+        !name ||
+        !priceInput ||
+        !description ||
+        !counter ||
+        !category ||
+        !imageInput ||
+        !uploadBox ||
+        !imagePreview ||
+        !popupOverlay
+    ) {
+        console.error('Elemen form Tambah Menu tidak ditemukan.');
+        return;
+    }
+
+    /* FORMAT HARGA */
+
+    function getDigits(value) {
+        return String(value || '').replace(/\D/g, '');
+    }
+
+    function formatPrice(value) {
+        const digits = getDigits(value);
+
+        if (!digits) {
+            return '';
+        }
+
+        return Number(digits).toLocaleString('id-ID');
+    }
+
+    function validatePrice() {
+        const digits = getDigits(priceInput.value);
+        const price = Number(digits);
+
+        if (!digits || price < MIN_PRICE || price > MAX_PRICE) {
+            priceInput.setCustomValidity(
+                'Harga harus antara Rp1 sampai Rp50.000.'
+            );
+
+            return false;
+        }
+
+        priceInput.setCustomValidity('');
+        return true;
+    }
+
+    priceInput.addEventListener('input', function () {
+        this.value = formatPrice(this.value);
+        this.setCustomValidity('');
+    });
+
+    priceInput.addEventListener('blur', function () {
+        validatePrice();
+    });
+
+    priceInput.addEventListener('focus', function () {
+        this.setCustomValidity('');
+    });
+
+    /* KATEGORI BERDASARKAN BENTUK USAHA */
+
+    function updateCategories() {
+        const selectedBusiness = business.value;
+        const allowedCategories = categoryRules[selectedBusiness] || [];
+
+        category.innerHTML = '';
+
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Pilih Kategori';
+
+        category.appendChild(defaultOption);
+
+        allowedCategories.forEach(function (item) {
+            const option = document.createElement('option');
+
+            option.value = item;
+            option.textContent = item;
+
+            category.appendChild(option);
+        });
+
+        category.disabled = !selectedBusiness;
+        category.value = '';
+    }
+
+    business.addEventListener('change', function () {
+        updateCategories();
+    });
+
+    /* COUNTER DESKRIPSI */
+
+    function updateCounter() {
+        if (description.value.length > MAX_DESCRIPTION) {
+            description.value = description.value.substring(
+                0,
+                MAX_DESCRIPTION
+            );
+        }
+
+        counter.textContent =
+            description.value.length + '/' + MAX_DESCRIPTION;
+
+        description.setCustomValidity('');
+    }
+
+    description.addEventListener('input', updateCounter);
+
+    /* POPUP */
+
+    function showPopup(success, title, message, buttonText, callback) {
+        const popupCard = popupOverlay.querySelector('.popup-card');
+        const popupIcon = document.getElementById('popupIcon');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupMessage = document.getElementById('popupMessage');
+        const popupActions = document.getElementById('popupActions');
+
+        if (
+            !popupCard ||
+            !popupIcon ||
+            !popupTitle ||
+            !popupMessage ||
+            !popupActions
+        ) {
+            console.error('Elemen popup tidak ditemukan.');
+            return;
+        }
+
+        popupCard.classList.toggle('success', success);
+
+        popupIcon.textContent = success ? '✓' : '!';
+        popupTitle.textContent = title;
+        popupMessage.textContent = message;
+
+        popupActions.innerHTML = '';
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.textContent = buttonText;
+
+        button.addEventListener('click', function () {
+            closePopup();
+
+            if (typeof callback === 'function') {
+                callback();
+            }
+        });
+
+        popupActions.appendChild(button);
+
+        popupOverlay.classList.add('show');
+        popupOverlay.setAttribute('aria-hidden', 'false');
+
+        button.focus();
+    }
+
+    function closePopup() {
+        popupOverlay.classList.remove('show');
+        popupOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    popupOverlay.addEventListener('click', function (event) {
+        if (event.target === popupOverlay) {
+            closePopup();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (
+            event.key === 'Escape' &&
+            popupOverlay.classList.contains('show')
+        ) {
+            closePopup();
+        }
+    });
+
+    /* UPLOAD DAN PREVIEW FOTO */
+
+    function resetImage() {
+        imageInput.value = '';
+        imagePreview.src = '';
+        imagePreview.hidden = true;
+        uploadBox.classList.remove('has-image');
+    }
+
+    function validateImage(file) {
+        if (!file) {
+            showPopup(
+                false,
+                'Foto Belum Dipilih',
+                'Silakan pilih foto menu terlebih dahulu.',
+                'Mengerti'
+            );
+
+            return false;
+        }
+
+        if (!allowedImageTypes.includes(file.type)) {
+            showPopup(
+                false,
+                'Format Foto Tidak Sesuai',
+                'Format foto harus JPG, JPEG, atau PNG.',
+                'Mengerti'
+            );
+
+            resetImage();
+            return false;
+        }
+
+        if (file.size > MAX_IMAGE_SIZE) {
+            showPopup(
+                false,
+                'Ukuran Foto Terlalu Besar',
+                'Ukuran foto maksimal 2 MB.',
+                'Mengerti'
+            );
+
+            resetImage();
+            return false;
+        }
+
+        return true;
+    }
+
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+
+        imagePreview.src = '';
+        imagePreview.hidden = true;
+        uploadBox.classList.remove('has-image');
+
+        if (!file) {
+            return;
+        }
+
+        if (!validateImage(file)) {
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            imagePreview.src = event.target.result;
+            imagePreview.hidden = false;
+            uploadBox.classList.add('has-image');
+        };
+
+        reader.onerror = function () {
+            showPopup(
+                false,
+                'Foto Tidak Dapat Dibaca',
+                'Silakan pilih foto lain.',
+                'Mengerti'
+            );
+
+            resetImage();
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    /* VALIDASI FORM */
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const digits = getDigits(priceInput.value);
+        const price = Number(digits);
+        const selectedBusiness = business.value;
+        const allowedCategories = categoryRules[selectedBusiness] || [];
+
+        /* VALIDASI DATA WAJIB */
+
+        if (
+            !selectedBusiness ||
+            !region.value ||
+            !name.value.trim() ||
+            !category.value ||
+            !description.value.trim() ||
+            !imageInput.files.length
+        ) {
+            showPopup(
+                false,
+                'Data Belum Lengkap',
+                'Silakan lengkapi seluruh kolom yang wajib diisi.',
+                'Mengerti'
+            );
+
+            return;
+        }
+
+        /* VALIDASI NAMA MENU */
+
+        if (name.value.trim().length > 100) {
+            showPopup(
+                false,
+                'Nama Menu Terlalu Panjang',
+                'Nama menu maksimal 100 karakter.',
+                'Mengerti'
+            );
+
+            name.focus();
+            return;
+        }
+
+        /* VALIDASI KATEGORI */
+
+        if (!allowedCategories.includes(category.value)) {
+            showPopup(
+                false,
+                'Kategori Tidak Sesuai',
+                'Kategori tidak sesuai dengan bentuk usaha yang dipilih.',
+                'Mengerti'
+            );
+
+            return;
+        }
+
+        /* VALIDASI HARGA */
+
+        if (!digits || price < MIN_PRICE || price > MAX_PRICE) {
+            priceInput.setCustomValidity(
+                'Harga harus antara Rp1 sampai Rp50.000.'
+            );
+
+            priceInput.reportValidity();
+            return;
+        }
+
+        priceInput.setCustomValidity('');
+
+        /* VALIDASI DESKRIPSI */
+
+        if (description.value.length > MAX_DESCRIPTION) {
+            description.setCustomValidity(
+                'Deskripsi maksimal 300 karakter.'
+            );
+
+            description.reportValidity();
+            return;
+        }
+
+        description.setCustomValidity('');
+
+        /* VALIDASI FOTO */
+
+        const image = imageInput.files[0];
+
+        if (!validateImage(image)) {
+            return;
+        }
+
+        /*
+         * Data telah lolos validasi frontend.
+         * Penyimpanan ke database belum dilakukan karena
+         * endpoint backend belum ditentukan.
+         */
+
+        showPopup(
+            true,
+            'Menu Berhasil Ditambahkan',
+            'Data menu berhasil melewati validasi.',
+            'Selesai',
+            function () {
+                // Aksi setelah popup ditutup dapat ditambahkan di sini.
+            }
+        );
+    });
+
+    /* INISIALISASI */
+
+    updateCategories();
+    updateCounter();
+
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    fetch("../component/sidebar-GM.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Sidebar gagal dimuat.");
+            }
+
+            return response.text();
+        })
+        .then(html => {
+            const container = document.getElementById("sidebar-container");
+
+            if (!container) {
+                throw new Error("Container sidebar tidak ditemukan.");
+            }
+
+            container.innerHTML = html;
+
+            const sidebar = container.querySelector(".sidebar");
+
+            if (!sidebar) {
+                console.error("Elemen sidebar tidak ditemukan.");
+                return;
+            }
+
+            const currentPath = window.location.pathname.toLowerCase();
+
+            // MENENTUKAN MENU AKTIF
+            sidebar.querySelectorAll(".nav-link, .nav-subitem").forEach(link => {
+                const href = link.getAttribute("href");
+
+                if (!href || href === "#") return;
+
+                const targetPath = new URL(href, window.location.href)
+                    .pathname
+                    .toLowerCase();
+
+                if (currentPath === targetPath) {
+                    link.classList.add("active");
+
+                    const parentGroup = link.closest(".nav-group");
+
+                    if (parentGroup) {
+                        parentGroup.open = true;
+                    }
+                }
+            });
+
+            // DROPDOWN MENU OTOMATIS TERBUKA
+            const menuGroup = sidebar.querySelector("#menuNavigation");
+
+            const menuPages = [
+                "/ux1/kelola-menu.html",
+                "/ux1/tambah-menu.html",
+                "/ux1/ubah-menu.html",
+                "/ux1/usulan-menu/kelola-usulangm.html"
+            ];
+
+            if (
+                menuGroup &&
+                menuPages.some(path => currentPath.endsWith(path))
+            ) {
+                menuGroup.open = true;
+            }
+
+            // LOGOUT
+            const logoutButton = sidebar.querySelector("#logoutButton");
+
+            if (logoutButton) {
+                logoutButton.addEventListener("click", function () {
+                    const confirmed = confirm("Apakah kamu yakin ingin logout?");
+
+                    if (confirmed) {
+                        window.location.href = "../index.html";
+                    }
+                });
+            }
+        })
+        .catch(error => {
+            console.error("Gagal memuat sidebar:", error);
+        });
+});
+</script>
+
+</body>
+</html>
