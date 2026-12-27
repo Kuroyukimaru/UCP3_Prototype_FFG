@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keuntungan Region - Regional Manager | Eatz &amp; Chillz</title>
+    <script src="../../js/auth.js" data-role="RM"></script>
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+        :root {
+            --primary: #E9652B;
+            --secondary: #191817;
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --text: #302C28;
+            --muted: #77716B;
+            --border: #E7E2DC;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
+        .app-layout { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
+        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filters select { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: 13.5px; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+        .stat-card span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+        .stat-card strong { display: block; margin-top: 6px; font-size: 22px; color: var(--secondary); }
+        .delta { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #16A34A; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+        .panel h2 { margin: 0 0 14px; font-size: 17px; }
+        .bar-list { display: flex; flex-direction: column; gap: 12px; }
+        .bar-item-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        .bar-track { height: 10px; border-radius: 999px; background: #EFEAE4; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
+        th { font-size: 12px; text-transform: uppercase; color: var(--muted); }
+        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } .stats-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Laporan Keuntungan Region <span data-auth-region>Yogyakarta</span></h1>
+                    <p>Pantau keuntungan region, per cabang, dan per bentuk usaha (User Story R04).</p>
+                </div>
+                <div class="filters">
+                    <select id="timelineSelect">
+                        <option value="mingguan">Mingguan (Senin–Minggu)</option>
+                        <option value="bulanan" selected>Bulanan</option>
+                        <option value="tahunan">Tahunan</option>
+                    </select>
+                    <select id="compareSelect">
+                        <option value="prev">Bandingkan: Periode Sebelumnya</option>
+                        <option value="yoy">Bandingkan: Tahun Lalu</option>
+                    </select>
+                </div>
+            </header>
+
+            <section class="stats-row">
+                <div class="stat-card">
+                    <span>Total Keuntungan Region</span>
+                    <strong id="totalProfit">Rp 0</strong>
+                    <span class="delta" id="profitDelta">+0% vs pembanding</span>
+                </div>
+                <div class="stat-card">
+                    <span>Cabang Paling Menguntungkan</span>
+                    <strong id="topBranch">-</strong>
+                    <span class="delta" id="topBranchProfit">Rp 0</span>
+                </div>
+                <div class="stat-card">
+                    <span>Bentuk Usaha Tertinggi</span>
+                    <strong id="topBusiness">-</strong>
+                    <span class="delta" id="topBusinessProfit">Rp 0</span>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Perbandingan Keuntungan per Cabang</h2>
+                <div class="bar-list" id="branchBars"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Keuntungan per Bentuk Usaha</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bentuk Usaha</th>
+                            <th>Periode Aktif</th>
+                            <th>Periode Pembanding</th>
+                            <th>Selisih</th>
+                        </tr>
+                    </thead>
+                    <tbody id="businessRows"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const session = window.EatzAuth.getSession() || { region: 'Yogyakarta' };
+        const MULT = { mingguan: 0.25, bulanan: 1, tahunan: 11.4 };
+        const COMPARE_MULT = { prev: 0.91, yoy: 0.84 };
+
+        function getRegionalBranches() {
+            try {
+                const all = JSON.parse(localStorage.getItem('eatz_branches') || '[]');
+                const regional = all.filter(b => (b.region || '').toLowerCase() === (session.region || '').toLowerCase());
+                if (regional.length) return regional;
+            } catch {}
+            return [
+                { name: `Eatz and Chillz ${session.region} Pusat`, business: 'Dine-in' },
+                { name: `Eatz and Chillz ${session.region} Coffee`, business: 'Coffee Shop' },
+                { name: `Eatz and Chillz ${session.region} Express`, business: 'Express' }
+            ];
+        }
+
+        function money(v) {
+            return 'Rp ' + Math.round(v).toLocaleString('id-ID');
+        }
+
+        function render() {
+            const timeline = document.getElementById('timelineSelect').value;
+            const compare = document.getElementById('compareSelect').value;
+            const factor = MULT[timeline] || 1;
+            const compFactor = COMPARE_MULT[compare] || 0.9;
+
+            const branches = getRegionalBranches().map((b, i) => {
+                const base = (72 - i * 11) * 1000000 * factor;
+                return {
+                    name: b.name,
+                    business: b.business || 'Dine-in',
+                    profit: Math.max(12000000 * factor, base)
+                };
+            });
+
+            const total = branches.reduce((s, b) => s + b.profit, 0);
+            const prevTotal = total * compFactor;
+            const pct = ((total - prevTotal) / prevTotal * 100).toFixed(1);
+
+            const sorted = [...branches].sort((a, b) => b.profit - a.profit);
+            document.getElementById('totalProfit').textContent = money(total);
+            document.getElementById('profitDelta').textContent = `+${pct}% vs periode pembanding`;
+            document.getElementById('topBranch').textContent = sorted[0]?.name || '-';
+            document.getElementById('topBranchProfit').textContent = money(sorted[0]?.profit || 0);
+
+            const maxVal = sorted[0]?.profit || 1;
+            document.getElementById('branchBars').innerHTML = sorted.map(b => `
+                <div>
+                    <div class="bar-item-head">
+                        <span>${b.name} (${b.business})</span>
+                        <span>${money(b.profit)}</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.round(b.profit / maxVal * 100)}%"></div></div>
+                </div>
+            `).join('');
+
+            const byBiz = {};
+            branches.forEach(b => {
+                byBiz[b.business] = (byBiz[b.business] || 0) + b.profit;
+            });
+            const bizEntries = Object.entries(byBiz).sort((a, b) => b[1] - a[1]);
+            document.getElementById('topBusiness').textContent = bizEntries[0]?.[0] || '-';
+            document.getElementById('topBusinessProfit').textContent = money(bizEntries[0]?.[1] || 0);
+
+            document.getElementById('businessRows').innerHTML = bizEntries.map(([biz, val]) => {
+                const prev = val * compFactor;
+                return `
+                    <tr>
+                        <td><strong>${biz}</strong></td>
+                        <td>${money(val)}</td>
+                        <td>${money(prev)}</td>
+                        <td style="color:#16A34A;font-weight:700;">+${money(val - prev)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('timelineSelect').addEventListener('change', render);
+        document.getElementById('compareSelect').addEventListener('change', render);
+
+        fetch('../../component/sidebar-RM.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+                window.EatzAuth.initSidebar();
+            });
+
+        render();
+    </script>
+</body>
+</html>

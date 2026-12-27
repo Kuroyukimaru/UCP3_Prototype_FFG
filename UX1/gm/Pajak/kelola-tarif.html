@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Tarif Tersimpan | Eatz & Chillz</title>
+    <script src="../../../js/auth.js" data-role="GM"></script>
 
     <style>
         :root {
@@ -1294,7 +1295,7 @@
     <script>
         /* SIDEBAR */
 
-        fetch("../../component/sidebar-GM.html")
+        fetch("../../../component/sidebar-GM.html")
             .then(response => {
                 if (!response.ok) {
                     throw new Error("Sidebar tidak dapat dimuat.");

@@ -53,9 +53,35 @@
         gap: 11px;
         min-height: 53px;
         padding: 0 8px;
-        margin-bottom: 32px;
+        margin-bottom: 14px;
         border-bottom: 1px solid rgba(255, 255, 255, .10);
         padding-bottom: 12px;
+    }
+
+    .sidebar .role-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 4px 18px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: rgba(233, 101, 43, .14);
+        border: 1px solid rgba(233, 101, 43, .28);
+        font-size: 11px;
+    }
+
+    .sidebar .role-pill strong {
+        display: block;
+        color: #FAF8F5;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .sidebar .role-pill span {
+        color: #FDBA74;
+        font-size: 10.5px;
+        font-weight: 600;
     }
 
     .sidebar .brand-mark {
@@ -351,10 +377,17 @@
         <div class="brand-name">Eatz <span>&amp;</span> Chillz</div>
     </div>
 
+    <div class="role-pill">
+        <div>
+            <strong data-auth-name>General Manager</strong>
+            <span data-auth-role>General Manager</span>
+        </div>
+    </div>
+
     <nav class="nav" aria-label="Navigasi utama">
 
         <!-- DASHBOARD -->
-        <a class="nav-link" href="/index.html" data-page="Dashboard">
+        <a class="nav-link" href="/UX1/gm/kelola-menu.html" data-page="Dashboard">
             <span class="nav-icon">
                 <svg class="nav-svg filled" viewBox="0 0 24 24">
                     <path d="M2.5 10.7 10.9 3.5a1.6 1.6 0 0 1 2.2 0l8.4 7.2a1.3 1.3 0 0 1-1.7 2l-.8-.7v7a1.7 1.7 0 0 1-1.7 1.7h-3.7v-5.5h-3.6v5.5H6.3a1.7 1.7 0 0 1-1.7-1.7v-7l-.8.7a1.3 1.3 0 1 1-1.7-2Z"/>
@@ -365,7 +398,7 @@
         </a>
 
         <!-- CABANG -->
-        <a class="nav-link" href="/UX3/Cabang/daftar-cabang.html" data-page="Cabang">
+        <a class="nav-link" href="/UX3/gm/Cabang/daftar-cabang.html" data-page="Cabang">
             <span class="nav-icon">
                 <svg class="nav-svg filled" viewBox="0 0 24 24">
                     <path d="M3 9 4.8 4h14.4L21 9v1.1a2.6 2.6 0 0 1-4.4 1.8 2.6 2.6 0 0 1-3.6 0 2.6 2.6 0 0 1-3.6 0A2.6 2.6 0 0 1 3 10.1V9ZM5 13h14v8H5Z"/>
@@ -392,15 +425,15 @@
             </summary>
 
             <div class="nav-submenu">
-                <a class="nav-subitem" href="/UX3/RM/daftar-rm.html" data-page="Regional Manager">
+                <a class="nav-subitem" href="/UX3/gm/RM/daftar-rm.html" data-page="Regional Manager">
                     Regional Manager
                 </a>
 
-                <a class="nav-subitem" href="/UX3/Region/daftar-region.html" data-page="Regional">
+                <a class="nav-subitem" href="/UX3/gm/Region/daftar-region.html" data-page="Regional">
                     Regional
                 </a>
 
-                <a class="nav-subitem" href="/UX3/Assign/assign.html" data-page="Assign">
+                <a class="nav-subitem" href="/UX3/gm/Assign/assign.html" data-page="Assign">
                     Assign
                 </a>
             </div>
@@ -421,18 +454,18 @@
             </summary>
 
             <div class="nav-submenu">
-                <a class="nav-subitem" href="/UX1/kelola-menu.html" data-page="Kelola Menu">
+                <a class="nav-subitem" href="/UX1/gm/kelola-menu.html" data-page="Kelola Menu">
                     Kelola Menu
                 </a>
 
-                <a class="nav-subitem" href="/UX1/usulan-menu/Kelola-usulanGM.html" data-page="Usulan Menu">
+                <a class="nav-subitem" href="/UX1/gm/usulan-menu/Kelola-usulanGM.html" data-page="Usulan Menu">
                     Usulan Menu
                 </a>
             </div>
         </details>
 
         <!-- PENGATURAN TARIF -->
-        <a class="nav-link" href="/UX1/Pajak/kelola-tarif.html" data-page="Pengaturan Tarif">
+        <a class="nav-link" href="/UX1/gm/Pajak/kelola-tarif.html" data-page="Pengaturan Tarif">
             <span class="nav-icon">
                 <svg class="nav-svg" viewBox="0 0 24 24">
                     <rect x="3" y="4" width="18" height="16" rx="2"/>
@@ -459,11 +492,11 @@
             </summary>
 
             <div class="nav-submenu">
-                <a class="nav-subitem" href="/UX2/laporan-keuntungangm.html" data-page="Keuntungan">
+                <a class="nav-subitem" href="/UX2/gm/laporan-keuntungangm.html" data-page="Keuntungan">
                     Keuntungan
                 </a>
 
-                <a class="nav-subitem" href="/UX2/laporan-trenmakanangm.html" data-page="Tren Makanan">
+                <a class="nav-subitem" href="/UX2/gm/laporan-trenmakanangm.html" data-page="Tren Makanan">
                     Tren Makanan
                 </a>
             </div>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabang Region - Regional Manager | Eatz &amp; Chillz</title>
+    <script src="../../../js/auth.js" data-role="RM"></script>
+    <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D4541E;
+            --secondary: #191817;
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --text: #302C28;
+            --muted: #77716B;
+            --border: #E7E2DC;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "DM Sans", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .app-layout { display: flex; min-height: 100vh; }
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 28px 32px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
+        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+        .btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: #EFEAE4; color: var(--text); }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        .stat-card span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+        .stat-card strong { display: block; margin-top: 6px; font-size: 24px; color: var(--secondary); }
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .toolbar input, .toolbar select {
+            height: 40px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            font: inherit;
+            font-size: 13.5px;
+        }
+        .toolbar input { flex: 1; min-width: 220px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
+        th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+        .badge-new {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--success-bg);
+            color: var(--success);
+            margin-left: 6px;
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 24, 23, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal {
+            width: min(520px, 100%);
+            background: var(--surface);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(0,0,0,.22);
+        }
+        .modal h2 { margin: 0 0 6px; font-size: 20px; }
+        .modal p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            font: inherit;
+            font-size: 13.5px;
+        }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+        @media (max-width: 768px) {
+            .main-content { margin-left: 0; padding: 20px; }
+            .stats-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Cabang Region <span data-auth-region>Yogyakarta</span></h1>
+                    <p>Kelola dan buka cabang baru di region Anda (<span data-auth-name>Regional Manager</span> — <span data-auth-role>Regional Manager</span>)</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="openModalBtn">+ Buka Cabang Baru</button>
+            </header>
+
+            <section class="stats-row">
+                <div class="stat-card">
+                    <span>Total Cabang Region</span>
+                    <strong id="statTotal">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Cabang Baru Dibuka</span>
+                    <strong id="statNew">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Sudah Memiliki BM</span>
+                    <strong id="statWithBm">0</strong>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="toolbar">
+                    <input type="text" id="searchInput" placeholder="Cari nama cabang, alamat, atau BM...">
+                    <select id="businessFilter">
+                        <option value="Semua">Semua Bentuk Cabang</option>
+                        <option value="Dine-in">Dine-in</option>
+                        <option value="Coffee Shop">Coffee Shop</option>
+                        <option value="Express">Express</option>
+                        <option value="Snack Stall">Snack Stall</option>
+                        <option value="Drink Stall">Drink Stall</option>
+                    </select>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Cabang</th>
+                                <th>Alamat</th>
+                                <th>Bentuk</th>
+                                <th>Kontak</th>
+                                <th>Branch Manager</th>
+                                <th>Tanggal Buka</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branchRows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="branchModal">
+        <div class="modal">
+            <h2>Buka Cabang Baru</h2>
+            <p>Cabang baru akan tersimpan sementara di browser dan langsung terpantau oleh General Manager.</p>
+            <form id="branchForm">
+                <div class="field">
+                    <label for="branchName">Nama Cabang *</label>
+                    <input type="text" id="branchName" placeholder="Contoh: Eatz and Chillz Malioboro" required>
+                </div>
+                <div class="field">
+                    <label for="branchBusiness">Bentuk Cabang *</label>
+                    <select id="branchBusiness" required>
+                        <option value="Dine-in">Dine-in</option>
+                        <option value="Coffee Shop">Coffee Shop</option>
+                        <option value="Express">Express</option>
+                        <option value="Snack Stall">Snack Stall</option>
+                        <option value="Drink Stall">Drink Stall</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="branchAddress">Alamat Lengkap *</label>
+                    <textarea id="branchAddress" rows="2" placeholder="Masukkan alamat cabang" required></textarea>
+                </div>
+                <div class="field">
+                    <label for="branchContact">Kontak Cabang *</label>
+                    <input type="text" id="branchContact" placeholder="Contoh: 0274-555123" required>
+                </div>
+                <div class="field">
+                    <label for="branchBm">Nama Branch Manager (BM)</label>
+                    <input type="text" id="branchBm" placeholder="Kosongkan jika belum ditentukan">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="closeModalBtn">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Cabang</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const BRANCH_STORAGE_KEY = 'eatz_branches';
+        const DEFAULT_BRANCHES = [
+            { id: 1, name: 'Eatz and Chillz Bantul', address: 'Jl. Bantul No. 10, Bantul, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: '0274-367110', bm: 'Andi Wijaya', date: '15 Oktober 2026', isNew: true },
+            { id: 2, name: 'Eatz and Chillz Taman Siswa', address: 'Jl. Siswa No. 12, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: '0274-381220', bm: 'Sari Dewi', date: '15 Oktober 2026', isNew: true },
+            { id: 4, name: 'Eatz and Chillz Taman Tirto', address: 'Jl. Tirto No. 6, Tirto, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: '0274-410099', bm: 'Rama Putra', date: '10 Februari 2026', isNew: false },
+            { id: 6, name: 'Eatz and Chillz Jakarta Selatan', address: 'Jl. Fatmawati No. 20, Jakarta Selatan', business: 'Coffee Shop', region: 'Jakarta', contact: '021-7501122', bm: 'Bima Pratama', date: '12 Maret 2026', isNew: false },
+            { id: 7, name: 'Eatz and Chillz Dago', address: 'Jl. Dago No. 15, Bandung', business: 'Snack Stall', region: 'Jawa Barat', contact: '022-2501122', bm: 'Larasati Putri', date: '20 April 2026', isNew: false },
+            { id: 11, name: 'Eatz and Chillz Padang', address: 'Jl. Sudirman No. 45, Padang', business: 'Coffee Shop', region: 'Sumatra Barat', contact: '0751-442211', bm: 'Rizky Maulana', date: '11 Mei 2026', isNew: false }
+        ];
+
+        const session = window.EatzAuth.getSession() || { region: 'Yogyakarta', name: 'Regional Manager' };
+
+        function loadBranches() {
+            try {
+                const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(DEFAULT_BRANCHES));
+                    return [...DEFAULT_BRANCHES];
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [...DEFAULT_BRANCHES];
+            } catch {
+                return [...DEFAULT_BRANCHES];
+            }
+        }
+
+        function saveBranches(list) {
+            localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function render() {
+            const all = loadBranches();
+            const regional = all.filter(b => (b.region || '').toLowerCase() === (session.region || '').toLowerCase());
+            const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+            const biz = document.getElementById('businessFilter').value;
+
+            const filtered = regional.filter(b => {
+                const okBiz = biz === 'Semua' || (b.business || '').replace(/\s*-\s*/g, '-') === biz;
+                const okKw = !kw || [b.name, b.address, b.bm].some(v => String(v || '').toLowerCase().includes(kw));
+                return okBiz && okKw;
+            });
+
+            document.getElementById('statTotal').textContent = regional.length;
+            document.getElementById('statNew').textContent = regional.filter(b => b.isNew).length;
+            document.getElementById('statWithBm').textContent = regional.filter(b => b.bm && b.bm !== 'Belum ditentukan').length;
+
+            const tbody = document.getElementById('branchRows');
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#77716B;padding:28px;">Belum ada cabang pada region ini.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((b, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${b.name}</strong>${b.isNew ? '<span class="badge-new">Baru</span>' : ''}</td>
+                    <td>${b.address}</td>
+                    <td>${b.business}</td>
+                    <td>${b.contact || '-'}</td>
+                    <td>${b.bm || '<span style="color:#D97706;font-weight:600;">Belum ada BM</span>'}</td>
+                    <td>${b.date || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        const modal = document.getElementById('branchModal');
+        document.getElementById('openModalBtn').addEventListener('click', () => modal.classList.add('open'));
+        document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+        document.getElementById('searchInput').addEventListener('input', render);
+        document.getElementById('businessFilter').addEventListener('change', render);
+
+        document.getElementById('branchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const list = loadBranches();
+            const nextId = list.reduce((max, b) => Math.max(max, Number(b.id) || 0), 100) + 1;
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            list.unshift({
+                id: nextId,
+                name: document.getElementById('branchName').value.trim(),
+                business: document.getElementById('branchBusiness').value,
+                address: document.getElementById('branchAddress').value.trim(),
+                contact: document.getElementById('branchContact').value.trim(),
+                bm: document.getElementById('branchBm').value.trim() || 'Belum ditentukan',
+                region: session.region,
+                rm: session.name,
+                date: today,
+                isNew: true
+            });
+            saveBranches(list);
+            e.target.reset();
+            modal.classList.remove('open');
+            render();
+        });
+
+        fetch('../../../component/sidebar-RM.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+                window.EatzAuth.initSidebar();
+            });
+
+        render();
+    </script>
+</body>
+</html>

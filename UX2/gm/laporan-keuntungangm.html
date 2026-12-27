@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Keuntungan Nasional - Eatz & Chillz</title>
-    <link rel="stylesheet" href="../css/eatz_and_chillz.css">
+    <script src="../../js/auth.js" data-role="GM"></script>
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
 
     <style>
         :root {
@@ -2815,7 +2816,7 @@ async function loadSidebar() {
     if (!container) return;
 
     try {
-        const response = await fetch("../component/sidebar-GM.html");
+        const response = await fetch("../../component/sidebar-GM.html");
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -2904,7 +2905,7 @@ function initializeSidebar() {
     if (logoutButton) {
         logoutButton.addEventListener("click", () => {
             if (confirm("Apakah kamu yakin ingin logout?")) {
-                window.location.href = "/login.html";
+                window.location.href = "../../index.html";
             }
         });
     }

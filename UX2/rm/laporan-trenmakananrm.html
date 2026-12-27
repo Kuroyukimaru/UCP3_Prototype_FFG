@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tren Makanan Region - Regional Manager | Eatz &amp; Chillz</title>
+    <script src="../../js/auth.js" data-role="RM"></script>
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+        :root {
+            --primary: #E9652B;
+            --secondary: #191817;
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --text: #302C28;
+            --muted: #77716B;
+            --border: #E7E2DC;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
+        .app-layout { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
+        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filters select { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: 13.5px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+        .panel h2 { margin: 0 0 14px; font-size: 17px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #EFEAE4; }
+        th { font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
+        .compare-box { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+        .compare-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+        .compare-card strong { font-size: 22px; display: block; margin: 6px 0; color: var(--primary); }
+        @media (max-width: 900px) { .grid-2, .compare-box { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Tren Makanan Region <span data-auth-region>Yogyakarta</span></h1>
+                    <p>Daftar menu paling laris, kurang laris, dan perbandingan 2 menu berbeda (User Story R05).</p>
+                </div>
+                <div class="filters">
+                    <select id="businessFilter">
+                        <option value="Semua">Semua Bentuk</option>
+                        <option value="Dine-in">Dine-in</option>
+                        <option value="Coffee Shop">Coffee Shop</option>
+                        <option value="Express">Express</option>
+                        <option value="Snack Stall">Snack Stall</option>
+                        <option value="Drink Stall">Drink Stall</option>
+                    </select>
+                    <select id="timelineFilter">
+                        <option value="0.25">Mingguan (Senin–Minggu)</option>
+                        <option value="1" selected>Bulanan</option>
+                        <option value="11">Tahunan</option>
+                    </select>
+                </div>
+            </header>
+
+            <section class="grid-2">
+                <div class="panel">
+                    <h2>Menu Paling Laris</h2>
+                    <table>
+                        <thead><tr><th>Menu</th><th>Bentuk</th><th>Terjual</th></tr></thead>
+                        <tbody id="topMenuRows"></tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h2>Menu Kurang Laris</h2>
+                    <table>
+                        <thead><tr><th>Menu</th><th>Bentuk</th><th>Terjual</th></tr></thead>
+                        <tbody id="lowMenuRows"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Bandingkan 2 Menu Berbeda (Durasi Sama)</h2>
+                <div class="filters">
+                    <select id="compareMenuA"></select>
+                    <select id="compareMenuB"></select>
+                </div>
+                <div class="compare-box">
+                    <div class="compare-card" id="compareCardA"></div>
+                    <div class="compare-card" id="compareCardB"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const MENU_TREND_DATA = [
+            { name: 'Kopi Susu Gula Aren', business: 'Coffee Shop', sold: 1420, revenue: 39760000 },
+            { name: 'Ayam Bakar Madu', business: 'Dine-in', sold: 1180, revenue: 37760000 },
+            { name: 'Milk Tea & Boba', business: 'Express', sold: 940, revenue: 23500000 },
+            { name: 'Cheese Coin Cake', business: 'Dine-in', sold: 610, revenue: 13420000 },
+            { name: 'Kentang Goreng', business: 'Snack Stall', sold: 520, revenue: 8320000 },
+            { name: 'Lemon Tea', business: 'Drink Stall', sold: 310, revenue: 5270000 },
+            { name: 'Jas Jus Strawberry', business: 'Drink Stall', sold: 185, revenue: 3700000 },
+            { name: 'Roti Bakar Cokelat', business: 'Express', sold: 140, revenue: 2660000 }
+        ];
+
+        function populateCompare() {
+            const selA = document.getElementById('compareMenuA');
+            const selB = document.getElementById('compareMenuB');
+            const options = MENU_TREND_DATA.map((m, i) => `<option value="${i}">${m.name}</option>`).join('');
+            selA.innerHTML = options;
+            selB.innerHTML = options;
+            selB.selectedIndex = 1;
+        }
+
+        function render() {
+            const biz = document.getElementById('businessFilter').value;
+            const factor = Number(document.getElementById('timelineFilter').value) || 1;
+            const list = MENU_TREND_DATA
+                .filter(m => biz === 'Semua' || m.business === biz)
+                .map(m => ({ ...m, qty: Math.round(m.sold * factor), rev: Math.round(m.revenue * factor) }))
+                .sort((a, b) => b.qty - a.qty);
+
+            const top = list.slice(0, 4);
+            const low = [...list].reverse().slice(0, 4);
+
+            document.getElementById('topMenuRows').innerHTML = top.map(m =>
+                `<tr><td><strong>${m.name}</strong></td><td>${m.business}</td><td>${m.qty.toLocaleString('id-ID')} porsi</td></tr>`
+            ).join('');
+
+            document.getElementById('lowMenuRows').innerHTML = low.map(m =>
+                `<tr><td><strong>${m.name}</strong></td><td>${m.business}</td><td>${m.qty.toLocaleString('id-ID')} porsi</td></tr>`
+            ).join('');
+
+            const mA = MENU_TREND_DATA[Number(document.getElementById('compareMenuA').value) || 0];
+            const mB = MENU_TREND_DATA[Number(document.getElementById('compareMenuB').value) || 1];
+
+            document.getElementById('compareCardA').innerHTML = `
+                <div>${mA.name} (${mA.business})</div>
+                <strong>${Math.round(mA.sold * factor).toLocaleString('id-ID')} porsi</strong>
+                <div style="font-size:12.5px;color:#77716B;">Omzet: Rp ${Math.round(mA.revenue * factor).toLocaleString('id-ID')}</div>
+            `;
+            document.getElementById('compareCardB').innerHTML = `
+                <div>${mB.name} (${mB.business})</div>
+                <strong>${Math.round(mB.sold * factor).toLocaleString('id-ID')} porsi</strong>
+                <div style="font-size:12.5px;color:#77716B;">Omzet: Rp ${Math.round(mB.revenue * factor).toLocaleString('id-ID')}</div>
+            `;
+        }
+
+        populateCompare();
+        ['businessFilter', 'timelineFilter', 'compareMenuA', 'compareMenuB'].forEach(id => {
+            document.getElementById(id).addEventListener('change', render);
+        });
+
+        fetch('../../component/sidebar-RM.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+                window.EatzAuth.initSidebar();
+            });
+
+        render();
+    </script>
+</body>
+</html>

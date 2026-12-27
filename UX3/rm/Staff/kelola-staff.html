@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BM &amp; Staff Cabang - Regional Manager | Eatz &amp; Chillz</title>
+    <script src="../../../js/auth.js" data-role="RM"></script>
+    <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D4541E;
+            --secondary: #191817;
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --text: #302C28;
+            --muted: #77716B;
+            --border: #E7E2DC;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
+        .app-layout { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
+        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+        .btn { border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: #EFEAE4; color: var(--text); }
+        .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+        .toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .toolbar input, .toolbar select {
+            height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg); font: inherit; font-size: 13.5px;
+        }
+        .toolbar input { flex: 1; min-width: 220px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
+        th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+        .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+        .pill-bm { background: #FFF2E9; color: #E9652B; }
+        .pill-staff { background: #E0F2FE; color: #0369A1; }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(25,24,23,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
+        .modal-backdrop.open { display: flex; }
+        .modal { width: min(540px, 100%); background: var(--surface); border-radius: 18px; padding: 24px; max-height: 92vh; overflow-y: auto; }
+        .modal h2 { margin: 0 0 6px; font-size: 20px; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+        .field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font: inherit; font-size: 13.5px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+        .alert-msg { display: none; padding: 10px 12px; border-radius: 10px; background: #FEE2E2; color: #DC2626; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; }
+        .alert-msg.show { display: block; }
+        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>BM &amp; Staff Cabang (<span data-auth-region>Yogyakarta</span>)</h1>
+                    <p>Daftarkan Branch Manager (BM) &amp; Staff Cabang, lalu assign ke cabang (User Story R02).</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="openAddBtn">+ Daftarkan BM / Staff</button>
+            </header>
+
+            <section class="panel">
+                <div class="toolbar">
+                    <input type="text" id="searchInput" placeholder="Cari nama, NIK, atau cabang...">
+                    <select id="roleFilter">
+                        <option value="Semua">Semua Posisi</option>
+                        <option value="Branch Manager">Branch Manager (BM)</option>
+                        <option value="Kasir">Kasir</option>
+                        <option value="Dapur">Dapur</option>
+                        <option value="Barista">Barista</option>
+                        <option value="Waiter">Waiter</option>
+                        <option value="Cleaning">Cleaning</option>
+                    </select>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Posisi / Role</th>
+                                <th>NIK</th>
+                                <th>No. Telp</th>
+                                <th>Cabang Ditugaskan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffRows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL DAFTAR BM/STAFF -->
+    <div class="modal-backdrop" id="addModal">
+        <div class="modal">
+            <h2>Daftarkan BM / Staff Cabang</h2>
+            <p style="margin:0 0 14px;font-size:13px;color:#77716B;">Data tersimpan sementara di browser untuk simulasi prototype.</p>
+            <div class="alert-msg" id="addError"></div>
+            <form id="staffForm">
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="staffName">Nama Lengkap *</label>
+                        <input type="text" id="staffName" required>
+                    </div>
+                    <div class="field">
+                        <label for="staffNik">NIK *</label>
+                        <input type="text" id="staffNik" required>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="staffGender">Jenis Kelamin *</label>
+                        <select id="staffGender" required>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="staffPhone">No. Telp *</label>
+                        <input type="text" id="staffPhone" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="staffRole">Posisi / Role *</label>
+                    <select id="staffRole" required>
+                        <option value="Branch Manager">Branch Manager (BM)</option>
+                        <option value="Kasir">Staff — Kasir</option>
+                        <option value="Dapur">Staff — Dapur</option>
+                        <option value="Barista">Staff — Barista</option>
+                        <option value="Waiter">Staff — Waiter</option>
+                        <option value="Cleaning">Staff — Cleaning</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="staffAddress">Alamat *</label>
+                    <textarea id="staffAddress" rows="2" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="closeAddBtn">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ASSIGN KE CABANG -->
+    <div class="modal-backdrop" id="assignModal">
+        <div class="modal">
+            <h2>Assign ke Cabang</h2>
+            <p id="assignTargetLabel" style="margin:0 0 14px;font-size:13px;color:#77716B;"></p>
+            <div class="alert-msg" id="assignError"></div>
+            <div class="field">
+                <label for="assignBranchSelect">Pilih Cabang Region <span data-auth-region>Yogyakarta</span></label>
+                <select id="assignBranchSelect"></select>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="closeAssignBtn">Batal</button>
+                <button type="button" class="btn btn-primary" id="confirmAssignBtn">Assign Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STAFF_KEY = 'eatz_staff';
+        const BRANCH_KEY = 'eatz_branches';
+        const session = window.EatzAuth.getSession() || { region: 'Yogyakarta' };
+
+        const DEFAULT_STAFF = [
+            { id: 1, name: 'Andi Wijaya', role: 'Branch Manager', gender: 'Laki-laki', phone: '081234567801', address: 'Jl. Parangtritis KM 4, Yogyakarta', nik: '3402010101900001', region: 'Yogyakarta', branchId: 1, branchName: 'Eatz and Chillz Bantul' },
+            { id: 2, name: 'Dimas Pratama', role: 'Barista', gender: 'Laki-laki', phone: '081234567802', address: 'Jl. Kaliurang KM 6, Sleman', nik: '3404010202950002', region: 'Yogyakarta', branchId: 1, branchName: 'Eatz and Chillz Bantul' },
+            { id: 3, name: 'Rina Marlina', role: 'Kasir', gender: 'Perempuan', phone: '081234567803', address: 'Jl. Taman Siswa, Yogyakarta', nik: '3471010303960003', region: 'Yogyakarta', branchId: 2, branchName: 'Eatz and Chillz Taman Siswa' },
+            { id: 4, name: 'Larasati Putri', role: 'Branch Manager', gender: 'Perempuan', phone: '081234567804', address: 'Jl. Dago Atas, Bandung', nik: '3273010404920004', region: 'Jawa Barat', branchId: 7, branchName: 'Eatz and Chillz Dago' }
+        ];
+
+        let assigningStaffId = null;
+
+        function loadStaff() {
+            try {
+                const raw = localStorage.getItem(STAFF_KEY);
+                if (!raw) {
+                    localStorage.setItem(STAFF_KEY, JSON.stringify(DEFAULT_STAFF));
+                    return [...DEFAULT_STAFF];
+                }
+                return JSON.parse(raw) || [];
+            } catch {
+                return [...DEFAULT_STAFF];
+            }
+        }
+
+        function saveStaff(list) {
+            localStorage.setItem(STAFF_KEY, JSON.stringify(list));
+        }
+
+        function loadRegionalBranches() {
+            try {
+                const list = JSON.parse(localStorage.getItem(BRANCH_KEY) || '[]');
+                return list.filter(b => (b.region || '').toLowerCase() === (session.region || '').toLowerCase());
+            } catch {
+                return [];
+            }
+        }
+
+        function render() {
+            const list = loadStaff().filter(s => (s.region || '').toLowerCase() === (session.region || '').toLowerCase());
+            const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+            const roleF = document.getElementById('roleFilter').value;
+
+            const filtered = list.filter(s => {
+                const okRole = roleF === 'Semua' || s.role === roleF;
+                const okKw = !kw || [s.name, s.nik, s.branchName].some(v => String(v || '').toLowerCase().includes(kw));
+                return okRole && okKw;
+            });
+
+            const tbody = document.getElementById('staffRows');
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#77716B;padding:28px;">Belum ada data BM / Staff untuk region ini.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((s, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${s.name}</strong><div style="font-size:11.5px;color:#77716B;">${s.gender}</div></td>
+                    <td><span class="pill ${s.role === 'Branch Manager' ? 'pill-bm' : 'pill-staff'}">${s.role}</span></td>
+                    <td>${s.nik}</td>
+                    <td>${s.phone}</td>
+                    <td>${s.branchName || '<span style="color:#D97706;">Belum di-assign</span>'}</td>
+                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="openAssign(${s.id})">Assign Cabang</button></td>
+                </tr>
+            `).join('');
+        }
+
+        window.openAssign = function(staffId) {
+            assigningStaffId = staffId;
+            const list = loadStaff();
+            const person = list.find(s => s.id === staffId);
+            if (!person) return;
+
+            document.getElementById('assignError').classList.remove('show');
+            document.getElementById('assignTargetLabel').textContent = `${person.name} (${person.role})`;
+
+            const branches = loadRegionalBranches();
+            const select = document.getElementById('assignBranchSelect');
+            select.innerHTML = branches.length
+                ? branches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')
+                : '<option value="">Belum ada cabang di region ini</option>';
+
+            document.getElementById('assignModal').classList.add('open');
+        };
+
+        document.getElementById('confirmAssignBtn').addEventListener('click', () => {
+            const branchId = Number(document.getElementById('assignBranchSelect').value);
+            const errEl = document.getElementById('assignError');
+            errEl.classList.remove('show');
+
+            if (!branchId) {
+                errEl.textContent = 'Silakan buka cabang terlebih dahulu sebelum melakukan assign.';
+                errEl.classList.add('show');
+                return;
+            }
+
+            const staffList = loadStaff();
+            const branches = JSON.parse(localStorage.getItem(BRANCH_KEY) || '[]');
+            const targetPerson = staffList.find(s => s.id === assigningStaffId);
+            const targetBranch = branches.find(b => Number(b.id) === branchId);
+            if (!targetPerson || !targetBranch) return;
+
+            // Aturan R02: 1 cabang hanya boleh memiliki 1 BM
+            if (targetPerson.role === 'Branch Manager') {
+                const existingBm = staffList.find(
+                    s => s.id !== targetPerson.id && s.role === 'Branch Manager' && Number(s.branchId) === branchId
+                );
+                if (existingBm) {
+                    errEl.textContent = `Cabang "${targetBranch.name}" sudah memiliki BM (${existingBm.name}). 1 cabang hanya boleh 1 BM.`;
+                    errEl.classList.add('show');
+                    return;
+                }
+                targetBranch.bm = targetPerson.name;
+                localStorage.setItem(BRANCH_KEY, JSON.stringify(branches));
+            }
+
+            targetPerson.branchId = branchId;
+            targetPerson.branchName = targetBranch.name;
+            saveStaff(staffList);
+            document.getElementById('assignModal').classList.remove('open');
+            render();
+        });
+
+        const addModal = document.getElementById('addModal');
+        document.getElementById('openAddBtn').addEventListener('click', () => {
+            document.getElementById('addError').classList.remove('show');
+            addModal.classList.add('open');
+        });
+        document.getElementById('closeAddBtn').addEventListener('click', () => addModal.classList.remove('open'));
+        document.getElementById('closeAssignBtn').addEventListener('click', () => document.getElementById('assignModal').classList.remove('open'));
+        document.getElementById('searchInput').addEventListener('input', render);
+        document.getElementById('roleFilter').addEventListener('change', render);
+
+        document.getElementById('staffForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const list = loadStaff();
+            const nik = document.getElementById('staffNik').value.trim();
+            if (list.some(s => s.nik === nik)) {
+                const err = document.getElementById('addError');
+                err.textContent = 'NIK sudah terdaftar.';
+                err.classList.add('show');
+                return;
+            }
+            const nextId = list.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
+            list.unshift({
+                id: nextId,
+                name: document.getElementById('staffName').value.trim(),
+                nik,
+                gender: document.getElementById('staffGender').value,
+                phone: document.getElementById('staffPhone').value.trim(),
+                role: document.getElementById('staffRole').value,
+                address: document.getElementById('staffAddress').value.trim(),
+                region: session.region,
+                branchId: null,
+                branchName: ''
+            });
+            saveStaff(list);
+            e.target.reset();
+            addModal.classList.remove('open');
+            render();
+        });
+
+        fetch('../../../component/sidebar-RM.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+                window.EatzAuth.initSidebar();
+            });
+
+        render();
+    </script>
+</body>
+</html>

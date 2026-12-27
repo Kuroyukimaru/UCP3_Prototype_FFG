@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Region - Eatz & Chillz</title>
+    <script src="../../../js/auth.js" data-role="GM"></script>
 
-    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+    <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1373,7 +1374,7 @@
 
             try {
 
-                const response = await fetch("../../component/sidebar-GM.html");
+                const response = await fetch("../../../component/sidebar-GM.html");
 
                 if (!response.ok) {
                     throw new Error("Sidebar tidak dapat dimuat.");

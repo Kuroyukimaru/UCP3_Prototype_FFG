@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAF8F5">
     <title>Usulan Menu Khusus | Eatz & Chillz</title>
+    <script src="../../../js/auth.js" data-role="GM"></script>
 
-    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+    <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
 
     <style>
         :root {
@@ -1415,7 +1416,7 @@
             }
 
             function loadSidebar() {
-                fetch("../../component/sidebar-GM.html")
+                fetch("../../../component/sidebar-GM.html")
                     .then(response => {
                         if (!response.ok) {
                             throw new Error("Sidebar tidak dapat dimuat.");
@@ -1457,7 +1458,7 @@
 
                         if (
                             menuGroup &&
-                            currentPath.endsWith("/ux1/usulan-menu/kelola-usulangm.html")
+                            currentPath.endsWith("/ux1/gm/usulan-menu/kelola-usulangm.html")
                         ) {
                             menuGroup.open = true;
                         }
@@ -1467,7 +1468,7 @@
                         if (logoutButton) {
                             logoutButton.addEventListener("click", () => {
                                 if (confirm("Apakah kamu yakin ingin logout?")) {
-                                    window.location.href = "../../index.html";
+                                    window.location.href = "../../../index.html";
                                 }
                             });
                         }

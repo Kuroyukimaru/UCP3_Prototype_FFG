@@ -1,0 +1,427 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --sidebar-primary: #E9652B;
+        --sidebar-bg: #191817;
+        --sidebar-text: #FAF8F5;
+        --sidebar-muted: #B8B1AA;
+        --sidebar-accent: #3B241B;
+    }
+
+    .sidebar,
+    .sidebar * {
+        box-sizing: border-box;
+    }
+
+    .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        width: 250px;
+        height: 100vh;
+        padding: 25px 16px 18px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: var(--sidebar-bg);
+        color: var(--sidebar-text);
+        font-family: "DM Sans", Inter, Arial, sans-serif;
+        box-shadow:
+            5px 0 14px rgba(0, 0, 0, .25),
+            inset -1px 0 0 rgba(255, 255, 255, .05);
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background: #51443D;
+    }
+
+    .sidebar .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 53px;
+        padding: 0 8px 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, .10);
+    }
+
+    .sidebar .brand-mark {
+        display: grid;
+        width: 43px;
+        height: 43px;
+        flex: 0 0 43px;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--sidebar-primary);
+        color: white;
+        font-size: 24px;
+        font-weight: 800;
+        box-shadow:
+            4px 4px 8px rgba(0, 0, 0, .35),
+            -2px -2px 6px rgba(255, 255, 255, .035);
+    }
+
+    .sidebar .brand-name {
+        color: var(--sidebar-text);
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -.4px;
+        white-space: nowrap;
+    }
+
+    .sidebar .brand-name span {
+        color: var(--sidebar-primary);
+    }
+
+    .sidebar .role-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 4px 18px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: rgba(233, 101, 43, .14);
+        border: 1px solid rgba(233, 101, 43, .28);
+        font-size: 11px;
+    }
+
+    .sidebar .role-pill strong {
+        display: block;
+        color: #FAF8F5;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .sidebar .role-pill span {
+        color: #FDBA74;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    .sidebar .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .sidebar .nav-link,
+    .sidebar .nav-parent {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 48px;
+        padding: 0 12px;
+        gap: 11px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--sidebar-muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        text-decoration: none;
+        transition: .2s ease;
+        cursor: pointer;
+        box-shadow: none;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-parent:hover {
+        background: rgba(255, 255, 255, .035);
+        color: var(--sidebar-text);
+        box-shadow:
+            inset 3px 3px 6px rgba(0, 0, 0, .25),
+            inset -2px -2px 5px rgba(255, 255, 255, .025);
+    }
+
+    .sidebar .nav-link.active {
+        background: rgba(233, 101, 43, .16);
+        border-color: rgba(233, 101, 43, .22);
+        color: var(--sidebar-primary);
+        box-shadow:
+            inset 3px 3px 6px rgba(0, 0, 0, .22),
+            inset -2px -2px 5px rgba(255, 255, 255, .025);
+    }
+
+    .sidebar .nav-icon {
+        display: grid;
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        place-items: center;
+        color: currentColor;
+    }
+
+    .sidebar .nav-svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+        max-width: 20px;
+        max-height: 20px;
+        overflow: visible;
+    }
+
+    .sidebar .nav-svg.filled {
+        fill: currentColor;
+        stroke: none;
+    }
+
+    .sidebar .nav-svg.filled .cutout {
+        fill: var(--sidebar-bg);
+        stroke: none;
+    }
+
+    .sidebar .nav-svg:not(.filled) {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .sidebar .nav-divider {
+        width: 1px;
+        height: 21px;
+        flex: 0 0 1px;
+        background: rgba(255, 255, 255, .16);
+    }
+
+    .sidebar .nav-label {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sidebar .nav-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .sidebar .nav-parent {
+        list-style: none;
+        user-select: none;
+    }
+
+    .sidebar .nav-parent::-webkit-details-marker {
+        display: none;
+    }
+
+    .sidebar .nav-parent::marker {
+        content: "";
+    }
+
+    .sidebar .nav-chevron {
+        display: grid;
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        place-items: center;
+        color: var(--sidebar-muted);
+        font-size: 23px;
+        font-weight: 400;
+        transition: transform .2s ease;
+    }
+
+    .sidebar .nav-group[open] > .nav-parent .nav-chevron {
+        transform: rotate(90deg);
+        color: var(--sidebar-primary);
+    }
+
+    .sidebar .nav-submenu {
+        display: none;
+        flex-direction: column;
+        gap: 7px;
+        margin: 8px 0 8px 34px;
+        padding-left: 13px;
+        border-left: 1px solid rgba(233, 101, 43, .35);
+    }
+
+    .sidebar .nav-group[open] > .nav-submenu {
+        display: flex;
+    }
+
+    .sidebar .nav-subitem {
+        display: flex;
+        align-items: center;
+        min-height: 39px;
+        padding: 0 11px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        color: var(--sidebar-muted);
+        font-size: 11px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .sidebar .nav-subitem:hover {
+        background: rgba(255, 255, 255, .035);
+        color: var(--sidebar-primary);
+    }
+
+    .sidebar .nav-subitem.active {
+        background: rgba(233, 101, 43, .16);
+        border-color: rgba(233, 101, 43, .15);
+        color: var(--sidebar-primary);
+        font-weight: 700;
+    }
+
+    .sidebar .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, .10);
+    }
+
+    .sidebar .logout {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        width: 100%;
+        min-height: 46px;
+        padding: 0 13px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: #E5A39A;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: .2s ease;
+        box-shadow: none;
+    }
+
+    .sidebar .logout:hover {
+        background: rgba(220, 38, 38, .10);
+        color: #F87171;
+    }
+
+    .sidebar .action-svg {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform .25s ease;
+        }
+
+        .sidebar.mobile-open {
+            transform: translateX(0);
+        }
+    }
+</style>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">E</div>
+        <div class="brand-name">Eatz <span>&amp;</span> Chillz</div>
+    </div>
+
+    <div class="role-pill">
+        <div>
+            <strong data-auth-name>Regional Manager</strong>
+            <span>Region: <span data-auth-region>Yogyakarta</span></span>
+        </div>
+    </div>
+
+    <nav class="nav" aria-label="Navigasi Regional Manager">
+
+        <!-- CABANG REGION (R01) -->
+        <a class="nav-link" href="/UX3/rm/Cabang/daftar-cabang.html" data-page="Cabang RM">
+            <span class="nav-icon">
+                <svg class="nav-svg filled" viewBox="0 0 24 24">
+                    <path d="M3 9 4.8 4h14.4L21 9v1.1a2.6 2.6 0 0 1-4.4 1.8 2.6 2.6 0 0 1-3.6 0 2.6 2.6 0 0 1-3.6 0A2.6 2.6 0 0 1 3 10.1V9ZM5 13h14v8H5Z"/>
+                    <path class="cutout" d="M7.5 14.5h3v2.7h-3zm6 0h3v2.7h-3zM9 18.5h3V21H9z"/>
+                </svg>
+            </span>
+            <span class="nav-divider"></span>
+            <span class="nav-label">Cabang Region</span>
+        </a>
+
+        <!-- BM & STAFF CABANG (R02) -->
+        <a class="nav-link" href="/UX3/rm/Staff/kelola-staff.html" data-page="Staff RM">
+            <span class="nav-icon">
+                <svg class="nav-svg" viewBox="0 0 24 24">
+                    <circle cx="9" cy="8" r="3.5"/>
+                    <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>
+                    <circle cx="17" cy="9" r="2.5"/>
+                    <path d="M16.5 14.8c2.4.4 4.5 2.1 4.5 5.2"/>
+                </svg>
+            </span>
+            <span class="nav-divider"></span>
+            <span class="nav-label">BM &amp; Staff</span>
+        </a>
+
+        <!-- USULAN MENU SPESIAL (R03) -->
+        <a class="nav-link" href="/UX1/rm/usulan-menu/usulan-menu.html" data-page="Usulan Menu RM">
+            <span class="nav-icon">
+                <svg class="nav-svg" viewBox="0 0 24 24">
+                    <path d="M6 2.5h13a1.5 1.5 0 0 1 1.5 1.5v17.5H5V4a1.5 1.5 0 0 1 1-1.5Z"/>
+                    <path d="M8 7h10M8 10.5h10M8 14h6"/>
+                </svg>
+            </span>
+            <span class="nav-divider"></span>
+            <span class="nav-label">Usulan Menu</span>
+        </a>
+
+        <!-- LAPORAN REGIONAL (R04 & R05) -->
+        <details class="nav-group" id="reportNavigationRM">
+            <summary class="nav-parent">
+                <span class="nav-icon">
+                    <svg class="nav-svg filled" viewBox="0 0 24 24">
+                        <path d="M5 2h9l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/>
+                        <path class="cutout" d="M13 4v4h4zM7 12h2.5v7H7zm4 3h2.5v4H11zm4-2h2v6h-2z"/>
+                    </svg>
+                </span>
+                <span class="nav-divider"></span>
+                <span class="nav-label">Laporan Region</span>
+                <span class="nav-chevron">›</span>
+            </summary>
+
+            <div class="nav-submenu">
+                <a class="nav-subitem" href="/UX2/rm/laporan-keuntunganrm.html" data-page="Keuntungan RM">
+                    Keuntungan Region
+                </a>
+
+                <a class="nav-subitem" href="/UX2/rm/laporan-trenmakananrm.html" data-page="Tren Makanan RM">
+                    Tren Makanan
+                </a>
+            </div>
+        </details>
+
+    </nav>
+
+    <!-- LOGOUT -->
+    <div class="sidebar-bottom">
+        <button class="logout" type="button" id="logoutButton">
+            <svg class="action-svg" viewBox="0 0 24 24">
+                <path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M18 12H8"/>
+            </svg>
+            <span>Logout</span>
+        </button>
+    </div>
+
+</aside>

@@ -7,9 +7,10 @@
     <meta name="theme-color" content="#FAF8F5">
     <meta name="description" content="Halaman pengelolaan menu Eatz & Chillz.">
     <title>Eatz & Chillz — Pengelolaan Menu</title>
+    <script src="../../js/auth.js" data-role="GM"></script>
 
 
-    <link rel="stylesheet" href="/css/eatz_and_chillz.css">
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
 
     <style>
         
@@ -2386,14 +2387,12 @@ textarea:focus-visible {
     </div>
 </div>
 
-<script src="/js/eatz_and_chillz.js" defer></script>
-
-<script src="/js/eatz_and_chillz.js" defer></script>
+<script src="../../js/eatz_and_chillz.js" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     // MEMUAT SIDEBAR
-    fetch("../component/sidebar-GM.html")
+    fetch("../../component/sidebar-GM.html")
         .then(response => {
             if (!response.ok) {
                 throw new Error("Sidebar gagal dimuat.");
@@ -2435,10 +2434,10 @@ document.addEventListener("DOMContentLoaded", function () {
             const menuGroup = sidebar.querySelector("#menuNavigation");
 
             const menuPages = [
-                "/ux1/kelola-menu.html",
-                "/ux1/tambah-menu.html",
-                "/ux1/ubah-menu.html",
-                "/ux1/usulan-menu/kelola-usulangm.html"
+                "/ux1/gm/kelola-menu.html",
+                "/ux1/gm/tambah-menu.html",
+                "/ux1/gm/ubah-menu.html",
+                "/ux1/gm/usulan-menu/kelola-usulangm.html"
             ];
 
             if (menuGroup && menuPages.some(path => currentPath.endsWith(path))) {

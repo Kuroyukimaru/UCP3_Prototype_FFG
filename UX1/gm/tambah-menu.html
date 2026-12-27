@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAF8F5">
     <title>Tambah Menu | Eatz & Chillz</title>
-    <link rel="stylesheet" href="/css/eatz_and_chillz.css">
+    <script src="../../js/auth.js" data-role="GM"></script>
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
 
     <style>
         :root {
@@ -938,7 +939,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../js/eatz_and_chillz.js" defer></script>
+<script src="../../js/eatz_and_chillz.js" defer></script>
 
 
 <script>
@@ -1379,7 +1380,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-    fetch("../component/sidebar-GM.html")
+    fetch("../../component/sidebar-GM.html")
         .then(response => {
             if (!response.ok) {
                 throw new Error("Sidebar gagal dimuat.");
@@ -1430,10 +1431,10 @@ document.addEventListener("DOMContentLoaded", function () {
             const menuGroup = sidebar.querySelector("#menuNavigation");
 
             const menuPages = [
-                "/ux1/kelola-menu.html",
-                "/ux1/tambah-menu.html",
-                "/ux1/ubah-menu.html",
-                "/ux1/usulan-menu/kelola-usulangm.html"
+                "/ux1/gm/kelola-menu.html",
+                "/ux1/gm/tambah-menu.html",
+                "/ux1/gm/ubah-menu.html",
+                "/ux1/gm/usulan-menu/kelola-usulangm.html"
             ];
 
             if (
@@ -1451,7 +1452,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     const confirmed = confirm("Apakah kamu yakin ingin logout?");
 
                     if (confirmed) {
-                        window.location.href = "../index.html";
+                        window.location.href = "../../index.html";
                     }
                 });
             }

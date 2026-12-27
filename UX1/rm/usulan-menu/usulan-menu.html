@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usulan Menu Spesial - Regional Manager | Eatz &amp; Chillz</title>
+    <script src="../../../js/auth.js" data-role="RM"></script>
+    <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D4541E;
+            --secondary: #191817;
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --text: #302C28;
+            --muted: #77716B;
+            --border: #E7E2DC;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
+        .app-layout { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
+        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+        .btn { border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: #EFEAE4; color: var(--text); }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
+        th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+        .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+        .status.Menunggu { background: #FEF3C7; color: #D97706; }
+        .status.Disetujui { background: #DCFCE7; color: #16A34A; }
+        .status.Ditolak { background: #FEE2E2; color: #DC2626; }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(25,24,23,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
+        .modal-backdrop.open { display: flex; }
+        .modal { width: min(560px, 100%); background: var(--surface); border-radius: 18px; padding: 24px; max-height: 92vh; overflow-y: auto; }
+        .modal h2 { margin: 0 0 6px; font-size: 20px; }
+        .field { margin-bottom: 13px; }
+        .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+        .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font: inherit; font-size: 13.5px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Usulan Menu Spesial (<span data-auth-region>Yogyakarta</span>)</h1>
+                    <p>Ajukan menu khas region ke General Manager untuk ditinjau &amp; disetujui (User Story R03).</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="openProposalBtn">+ Usulkan Menu Spesial</button>
+            </header>
+
+            <section class="panel">
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Menu</th>
+                                <th>Kategori &amp; Bentuk</th>
+                                <th>Harga</th>
+                                <th>Tanggal Usulan</th>
+                                <th>Catatan RM</th>
+                                <th>Status GM</th>
+                            </tr>
+                        </thead>
+                        <tbody id="proposalRows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="proposalModal">
+        <div class="modal">
+            <h2>Ajukan Usulan Menu Spesial</h2>
+            <p style="margin:0 0 14px;font-size:13px;color:#77716B;">Usulan ini tersimpan di <code>localStorage</code> (<code>eatz_usulan_menu</code>) dan langsung muncul di halaman GM.</p>
+            <form id="proposalForm">
+                <div class="field">
+                    <label for="menuNama">Nama Menu *</label>
+                    <input type="text" id="menuNama" placeholder="Contoh: Kopi Joss Arang Spesial" required>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="menuKategori">Kategori *</label>
+                        <select id="menuKategori" required>
+                            <option value="Makanan">Makanan</option>
+                            <option value="Minuman">Minuman</option>
+                            <option value="Kopi">Kopi</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="menuBentuk">Bentuk Cabang *</label>
+                        <select id="menuBentuk" required>
+                            <option value="Dine-in">Dine-in</option>
+                            <option value="Coffee Shop">Coffee Shop</option>
+                            <option value="Express">Express</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="menuHarga">Harga Usulan (Rp) *</label>
+                    <input type="number" id="menuHarga" min="1000" step="500" placeholder="25000" required>
+                </div>
+                <div class="field">
+                    <label for="menuDeskripsi">Deskripsi &amp; Catatan RM *</label>
+                    <textarea id="menuDeskripsi" rows="3" placeholder="Jelaskan keunikan menu dan alasan pengajuan untuk region Anda" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="closeProposalBtn">Batal</button>
+                    <button type="submit" class="btn btn-primary">Kirim ke GM</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'eatz_usulan_menu';
+        const session = window.EatzAuth.getSession() || { name: 'Regina Rana Nabila', region: 'Yogyakarta' };
+
+        function loadProposals() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function render() {
+            const all = loadProposals();
+            const mine = all.filter(p => (p.region || '').toLowerCase() === (session.region || '').toLowerCase());
+            const tbody = document.getElementById('proposalRows');
+
+            if (!mine.length) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#77716B;padding:28px;">Belum ada usulan menu untuk region ini.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = mine.map((p, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${p.nama}</strong></td>
+                    <td>${p.kategori} · ${p.bentuk}</td>
+                    <td>Rp ${Number(p.harga || 0).toLocaleString('id-ID')}</td>
+                    <td>${p.tanggal || '-'}</td>
+                    <td style="max-width:260px;">${p.deskripsi || '-'}</td>
+                    <td><span class="status ${p.status || 'Menunggu'}">${p.status || 'Menunggu'}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        const modal = document.getElementById('proposalModal');
+        document.getElementById('openProposalBtn').addEventListener('click', () => modal.classList.add('open'));
+        document.getElementById('closeProposalBtn').addEventListener('click', () => modal.classList.remove('open'));
+
+        document.getElementById('proposalForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const all = loadProposals();
+            const nextId = all.reduce((m, item) => Math.max(m, Number(item.id) || 0), 0) + 1;
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            all.unshift({
+                id: nextId,
+                nama: document.getElementById('menuNama').value.trim(),
+                manager: session.name,
+                region: session.region,
+                tanggal: today,
+                kategori: document.getElementById('menuKategori').value,
+                bentuk: document.getElementById('menuBentuk').value,
+                harga: Number(document.getElementById('menuHarga').value) || 0,
+                deskripsi: document.getElementById('menuDeskripsi').value.trim(),
+                status: 'Menunggu'
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+            e.target.reset();
+            modal.classList.remove('open');
+            render();
+        });
+
+        fetch('../../../component/sidebar-RM.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+                window.EatzAuth.initSidebar();
+            });
+
+        render();
+    </script>
+</body>
+</html>
