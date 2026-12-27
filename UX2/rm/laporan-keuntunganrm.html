@@ -6,195 +6,2857 @@
     <title>Laporan Keuntungan Region - Regional Manager | Eatz &amp; Chillz</title>
     <script src="../../js/auth.js" data-role="RM"></script>
     <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
         :root {
             --primary: #E9652B;
+            --primary-hover: #D95620;
             --secondary: #191817;
-            --bg: #FAF8F5;
-            --surface: #FFFFFF;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
             --text: #302C28;
             --muted: #77716B;
-            --border: #E7E2DC;
+            --line: #E5DED7;
+            --success: #2E9B62;
+            --danger: #D94A45;
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DCD8D2;
         }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
-        .app-layout { display: flex; min-height: 100vh; }
-        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
-        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
-        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
-        .filters { display: flex; gap: 10px; flex-wrap: wrap; }
-        .filters select { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: 13.5px; }
-        .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
-        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
-        .stat-card span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-        .stat-card strong { display: block; margin-top: 6px; font-size: 22px; color: var(--secondary); }
-        .delta { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #16A34A; }
-        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-        .panel h2 { margin: 0 0 14px; font-size: 17px; }
-        .bar-list { display: flex; flex-direction: column; gap: 12px; }
-        .bar-item-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-        .bar-track { height: 10px; border-radius: 999px; background: #EFEAE4; overflow: hidden; }
-        .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
-        th { font-size: 12px; text-transform: uppercase; color: var(--muted); }
-        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } .stats-row { grid-template-columns: 1fr; } }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, Arial, sans-serif;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .report-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .report-main {
+            flex: 1;
+            min-width: 0;
+            margin-left: 250px;
+            background: var(--background);
+        }
+
+        .report-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            min-height: 74px;
+            padding: 10px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            background: rgba(250, 248, 245, .96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .report-heading h1 {
+            color: var(--secondary);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.2px;
+        }
+
+        .report-heading p {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .report-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--text);
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-avatar {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--primary);
+            background: var(--surface);
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .profile-avatar svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 20px;
+            background: rgba(119, 113, 107, .35);
+        }
+
+        .report-content {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 22px 30px 90px;
+        }
+
+        /* 2 SUMMARY CARDS */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .summary-card,
+        .period-panel,
+        .chart-card,
+        .ai-section {
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 4px 4px 10px var(--shadow-dark),
+                        -4px -4px 10px var(--shadow-light);
+        }
+
+        .summary-card {
+            min-height: 98px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: default;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .summary-value {
+            color: var(--primary);
+            font-size: 26px;
+            font-weight: 850;
+        }
+
+        /* FILTER PERIODE */
+        .period-panel,
+        .chart-card {
+            position: relative;
+            margin-bottom: 18px;
+            padding: 18px 20px;
+        }
+
+        .period-title {
+            margin-bottom: 12px;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .period-toolbar,
+        .period-options,
+        .period-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .period-toolbar {
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .period-option,
+        .report-button {
+            min-height: 38px;
+            padding: 0 15px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+            transition: background .16s ease, color .16s ease;
+        }
+
+        .period-option:hover,
+        .report-button:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .period-option.active,
+        .report-button.active {
+            color: #FFFFFF;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .report-button.reset {
+            color: var(--muted);
+        }
+
+        .compare-area {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .compare-area.show {
+            display: flex;
+        }
+
+        .compare-label {
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .period-display {
+            min-width: 170px;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: inset 2px 2px 5px rgba(220, 216, 210, .45);
+        }
+
+        .period-display:hover,
+        .period-display.editing {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .period-separator {
+            color: var(--secondary);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .period-status {
+            margin-top: 11px;
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 650;
+        }
+
+        /* POPOVER PICKER SESUAI WIREFRAME */
+        .period-popover {
+            display: none;
+            position: absolute;
+            z-index: 400;
+            top: 96px;
+            left: 20px;
+            width: 300px;
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #FFFFFF;
+            box-shadow: 0 18px 42px rgba(25, 24, 23, .16);
+        }
+
+        .period-popover.compare-dual {
+            top: 132px;
+            width: min(630px, calc(100% - 40px));
+        }
+
+        .dual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .dual-col {
+            border: 1px solid #EFEAE4;
+            border-radius: 10px;
+            padding: 12px;
+            background: #FAF8F5;
+        }
+
+        .dual-col .popover-head {
+            margin-bottom: 10px;
+        }
+
+        .dual-col .popover-footer {
+            margin-top: 6px;
+        }
+
+        @media (max-width: 720px) {
+            .dual-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .period-popover.open {
+            display: block;
+        }
+
+        .popover-head {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .popover-head h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .popover-head p {
+            margin-top: 2px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .popover-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .popover-select {
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .popover-nav-btn {
+            width: 30px;
+            height: 32px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .cal-weekday {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+            padding: 4px 0;
+        }
+
+        .cal-day {
+            height: 32px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .cal-day:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .cal-day.muted-day {
+            color: #B8B1AA;
+        }
+
+        .cal-day.in-range {
+            background: #FFE5D6;
+            color: var(--secondary);
+            border-radius: 4px;
+        }
+
+        .cal-day.range-edge {
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-weight: 800;
+        }
+
+        .popover-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #EFEAE4;
+        }
+
+        .popover-summary {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .popover-done {
+            height: 32px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .popover-done:hover {
+            background: var(--primary-hover);
+        }
+
+        /* CHARTS */
+        .chart-title {
+            margin-bottom: 4px;
+            text-align: center;
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 850;
+            text-transform: uppercase;
+        }
+
+        .chart-subtitle {
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .chart-legend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            font-size: 11px;
+            font-weight: 650;
+            color: var(--text);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 245px;
+        }
+
+        .chart-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-total {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 13px;
+            border: 1px solid rgba(233, 101, 43, .22);
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
+        /* DAFTAR CABANG */
+        .branch-section {
+            margin-top: 24px;
+        }
+
+        .branch-title {
+            margin-bottom: 14px;
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 850;
+        }
+
+        .branch-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .search-box {
+            flex: 0 1 380px;
+            width: 100%;
+            min-width: 220px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 12px;
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .search-box svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 2;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .sort-select {
+            width: 215px;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .table-information {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .table-wrapper {
+            position: relative;
+            z-index: 10;
+            overflow: visible;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 4px 4px 10px var(--shadow-dark),
+                        -4px -4px 10px var(--shadow-light);
+        }
+
+        .branch-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .branch-table th,
+        .branch-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+            font-size: 12px;
+        }
+
+        .branch-table th {
+            background: #F0EDE8;
+            color: var(--secondary);
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .branch-table th:first-child {
+            text-align: left;
+            padding-left: 24px;
+            border-top-left-radius: 11px;
+        }
+
+        .branch-table th:last-child {
+            border-top-right-radius: 11px;
+        }
+
+        .branch-table td {
+            color: var(--text);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .branch-table td:first-child {
+            text-align: left;
+            padding-left: 24px;
+            font-weight: 700;
+        }
+
+        .branch-table tbody tr:hover td {
+            background: var(--accent);
+        }
+
+        .trend-up {
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .trend-down {
+            color: var(--danger);
+            font-weight: 800;
+        }
+
+        .detail-button {
+            padding: 7px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--primary);
+            font-size: 11.5px;
+            font-weight: 750;
+            box-shadow: 2px 2px 5px var(--shadow-dark),
+                        -2px -2px 5px var(--shadow-light);
+        }
+
+        .detail-button:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .table-total td {
+            padding: 14px 16px;
+            background: #F0EDE8;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .table-total td:first-child {
+            text-align: left;
+            padding-left: 24px;
+        }
+
+        .table-footer {
+            position: relative;
+            z-index: 30;
+            min-height: 56px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid var(--line);
+            border-radius: 0 0 12px 12px;
+            background: var(--surface);
+        }
+
+        .rows-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 650;
+        }
+
+        .rows-dropdown {
+            position: relative;
+            z-index: 40;
+            width: 68px;
+            height: 32px;
+        }
+
+        .rows-dropdown-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 2px 2px 5px var(--shadow-dark),
+                        -2px -2px 5px var(--shadow-light);
+        }
+
+        .rows-arrow {
+            width: 7px;
+            height: 7px;
+            border-right: 1.5px solid var(--primary);
+            border-bottom: 1.5px solid var(--primary);
+            transform: rotate(45deg);
+            margin-top: -3px;
+        }
+
+        .rows-dropdown.open .rows-arrow {
+            transform: rotate(225deg);
+            margin-top: 3px;
+        }
+
+        .rows-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            z-index: 300;
+            display: none;
+            width: 100%;
+            padding: 4px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            box-shadow: 0 12px 24px rgba(25, 24, 23, .14);
+        }
+
+        .rows-dropdown.open .rows-dropdown-menu {
+            display: block;
+        }
+
+        .rows-dropdown-option {
+            display: block;
+            width: 100%;
+            min-height: 29px;
+            padding: 5px 8px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .rows-dropdown-option:hover,
+        .rows-dropdown-option.active {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .page-boxes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-box {
+            display: grid;
+            place-items: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 2px 2px 5px var(--shadow-dark),
+                        -2px -2px 5px var(--shadow-light);
+        }
+
+        .page-box:hover:not(:disabled):not(.active) {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .page-box.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .page-box:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        /* AI SECTION */
+        .ai-section {
+            margin-top: 24px;
+            padding: 20px 22px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .ai-heading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 850;
+            color: var(--secondary);
+        }
+
+        .ai-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+
+        .ai-item {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        .ai-item h4 {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .ai-item p {
+            font-size: 11.5px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+
+        .assistant-action {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .assistant-action button {
+            height: 42px;
+            padding: 0 22px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 12.5px;
+            font-weight: 750;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .assistant-action button:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* ASSISTANT PANEL & DETAIL MODAL */
+        .assistant-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            z-index: 1500;
+            width: min(380px, 94vw);
+            height: 100vh;
+            background: #FFFFFF;
+            border-left: 1px solid var(--line);
+            box-shadow: -8px 0 30px rgba(0, 0, 0, .14);
+            display: flex;
+            flex-direction: column;
+            transition: right .25s ease;
+        }
+
+        .assistant-panel.open {
+            right: 0;
+        }
+
+        .assistant-header {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .assistant-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .assistant-brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .assistant-brand h3 { font-size: 14px; }
+        .assistant-brand p { font-size: 11px; color: var(--muted); }
+
+        .assistant-close {
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 8px;
+            background: #F0EDE8;
+            font-size: 18px;
+        }
+
+        .assistant-conversation {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .assistant-message {
+            display: flex;
+            gap: 8px;
+        }
+
+        .assistant-message.user {
+            justify-content: flex-end;
+        }
+
+        .assistant-bubble {
+            max-width: 82%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #F6F3EF;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .assistant-message.user .assistant-bubble {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .assistant-suggestions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .assistant-suggestion {
+            text-align: left;
+            padding: 9px 11px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #FFFFFF;
+            font-size: 11.5px;
+            color: var(--text);
+        }
+
+        .assistant-suggestion:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .assistant-input-area {
+            padding: 12px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            gap: 8px;
+        }
+
+        .assistant-input-area input {
+            flex: 1;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        .assistant-input-area button {
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 24, 23, .45);
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .detail-modal {
+            width: min(460px, 100%);
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .22);
+        }
+
+        .detail-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 14px;
+        }
+
+        .detail-close {
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 8px;
+            background: #F0EDE8;
+            font-size: 18px;
+        }
+
+        .detail-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .detail-stat {
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--background);
+            border: 1px solid var(--line);
+        }
+
+        .detail-stat small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+        .detail-stat strong { font-size: 14px; color: var(--secondary); }
+
+        .warning-modal {
+            position: relative;
+            width: min(390px, 100%);
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 36px 26px 28px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+        }
+
+        .warning-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 50%;
+            background: #191817;
+            color: #FFFFFF;
+            font-size: 16px;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+        }
+
+        .warning-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            border: 3px solid #191817;
+            color: #191817;
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .warning-modal h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+
+        .warning-modal p {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 2500;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 650;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: .2s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .summary-grid,
+            .ai-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .report-main {
+                margin-left: 0;
+            }
+            .report-header,
+            .report-content {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="app-layout">
-        <div id="sidebar-container"></div>
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <h1>Laporan Keuntungan Region <span data-auth-region>Yogyakarta</span></h1>
-                    <p>Pantau keuntungan region, per cabang, dan per bentuk usaha (User Story R04).</p>
-                </div>
-                <div class="filters">
-                    <select id="timelineSelect">
-                        <option value="mingguan">Mingguan (Senin–Minggu)</option>
-                        <option value="bulanan" selected>Bulanan</option>
-                        <option value="tahunan">Tahunan</option>
-                    </select>
-                    <select id="compareSelect">
-                        <option value="prev">Bandingkan: Periode Sebelumnya</option>
-                        <option value="yoy">Bandingkan: Tahun Lalu</option>
-                    </select>
-                </div>
-            </header>
 
-            <section class="stats-row">
-                <div class="stat-card">
-                    <span>Total Keuntungan Region</span>
-                    <strong id="totalProfit">Rp 0</strong>
-                    <span class="delta" id="profitDelta">+0% vs pembanding</span>
+<div class="report-layout">
+    <div id="sidebar-container"></div>
+
+    <main class="report-main">
+        <header class="report-header">
+            <div class="report-heading">
+                <h1 id="pageHeaderTitle">LAPORAN KEUNTUNGAN REGION</h1>
+                <p>Region Manager</p>
+            </div>
+
+            <div class="report-profile">
+                <div class="profile-avatar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.2"/>
+                        <circle cx="12" cy="9" r="3"/>
+                        <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                    </svg>
                 </div>
-                <div class="stat-card">
-                    <span>Cabang Paling Menguntungkan</span>
-                    <strong id="topBranch">-</strong>
-                    <span class="delta" id="topBranchProfit">Rp 0</span>
+                <span class="profile-divider" aria-hidden="true"></span>
+                <span data-auth-name>Regional Manager</span>
+            </div>
+        </header>
+
+        <div class="report-content">
+
+            <!-- 2 SUMMARY CARDS -->
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <span class="summary-label" id="summaryProfitLabel">Keuntungan Total Region</span>
+                    <strong class="summary-value" id="summaryProfitValue">Rp 0 jt</strong>
                 </div>
-                <div class="stat-card">
-                    <span>Bentuk Usaha Tertinggi</span>
-                    <strong id="topBusiness">-</strong>
-                    <span class="delta" id="topBusinessProfit">Rp 0</span>
+
+                <div class="summary-card">
+                    <span class="summary-label">Jumlah Cabang</span>
+                    <strong class="summary-value" id="summaryBranchCount">0</strong>
                 </div>
             </section>
 
-            <section class="panel">
-                <h2>Perbandingan Keuntungan per Cabang</h2>
-                <div class="bar-list" id="branchBars"></div>
-            </section>
+            <!-- PILIH PERIODE (NON-BANDINGKAN) -->
+            <section class="period-panel" id="periodPanel">
+                <div class="period-title">Pilih Periode</div>
 
-            <section class="panel">
-                <h2>Keuntungan per Bentuk Usaha</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Bentuk Usaha</th>
-                            <th>Periode Aktif</th>
-                            <th>Periode Pembanding</th>
-                            <th>Selisih</th>
-                        </tr>
-                    </thead>
-                    <tbody id="businessRows"></tbody>
-                </table>
-            </section>
-        </main>
-    </div>
-
-    <script>
-        const session = window.EatzAuth.getSession() || { region: 'Yogyakarta' };
-        const MULT = { mingguan: 0.25, bulanan: 1, tahunan: 11.4 };
-        const COMPARE_MULT = { prev: 0.91, yoy: 0.84 };
-
-        function getRegionalBranches() {
-            try {
-                const all = JSON.parse(localStorage.getItem('eatz_branches') || '[]');
-                const regional = all.filter(b => (b.region || '').toLowerCase() === (session.region || '').toLowerCase());
-                if (regional.length) return regional;
-            } catch {}
-            return [
-                { name: `Eatz and Chillz ${session.region} Pusat`, business: 'Dine-in' },
-                { name: `Eatz and Chillz ${session.region} Coffee`, business: 'Coffee Shop' },
-                { name: `Eatz and Chillz ${session.region} Express`, business: 'Express' }
-            ];
-        }
-
-        function money(v) {
-            return 'Rp ' + Math.round(v).toLocaleString('id-ID');
-        }
-
-        function render() {
-            const timeline = document.getElementById('timelineSelect').value;
-            const compare = document.getElementById('compareSelect').value;
-            const factor = MULT[timeline] || 1;
-            const compFactor = COMPARE_MULT[compare] || 0.9;
-
-            const branches = getRegionalBranches().map((b, i) => {
-                const base = (72 - i * 11) * 1000000 * factor;
-                return {
-                    name: b.name,
-                    business: b.business || 'Dine-in',
-                    profit: Math.max(12000000 * factor, base)
-                };
-            });
-
-            const total = branches.reduce((s, b) => s + b.profit, 0);
-            const prevTotal = total * compFactor;
-            const pct = ((total - prevTotal) / prevTotal * 100).toFixed(1);
-
-            const sorted = [...branches].sort((a, b) => b.profit - a.profit);
-            document.getElementById('totalProfit').textContent = money(total);
-            document.getElementById('profitDelta').textContent = `+${pct}% vs periode pembanding`;
-            document.getElementById('topBranch').textContent = sorted[0]?.name || '-';
-            document.getElementById('topBranchProfit').textContent = money(sorted[0]?.profit || 0);
-
-            const maxVal = sorted[0]?.profit || 1;
-            document.getElementById('branchBars').innerHTML = sorted.map(b => `
-                <div>
-                    <div class="bar-item-head">
-                        <span>${b.name} (${b.business})</span>
-                        <span>${money(b.profit)}</span>
+                <div class="period-toolbar">
+                    <div class="period-options">
+                        <button type="button" class="period-option active" data-period="weekly">Mingguan</button>
+                        <button type="button" class="period-option" data-period="monthly">Bulanan</button>
+                        <button type="button" class="period-option" data-period="yearly">Tahunan</button>
+                        <button type="button" class="period-option" data-period="custom">Custom</button>
                     </div>
-                    <div class="bar-track"><div class="bar-fill" style="width:${Math.round(b.profit / maxVal * 100)}%"></div></div>
+
+                    <div class="period-actions">
+                        <button type="button" class="report-button reset" id="resetPeriodBtn">Reset</button>
+                        <button type="button" class="report-button" id="compareBtn">⇄ &nbsp;|&nbsp; Bandingkan Periode</button>
+                    </div>
                 </div>
-            `).join('');
 
-            const byBiz = {};
-            branches.forEach(b => {
-                byBiz[b.business] = (byBiz[b.business] || 0) + b.profit;
+                <div class="compare-area" id="compareArea">
+                    <span class="compare-label">Bandingkan</span>
+                    <button type="button" class="period-display" id="periodOneBtn"></button>
+                    <span class="period-separator">—</span>
+                    <button type="button" class="period-display" id="periodTwoBtn"></button>
+                </div>
+
+                <div class="period-status" id="periodStatus">Periode aktif : 21 / Dec / 2026 - 27 / Dec / 2026</div>
+
+                <!-- POPOVER PERIODE -->
+                <div class="period-popover" id="periodPopover">
+                    <div id="singlePopoverContent">
+                        <div class="popover-head">
+                            <h4 id="popoverTitle">Mingguan</h4>
+                            <p id="popoverSubtitle"></p>
+                        </div>
+                        <div id="popoverBody"></div>
+                        <div class="popover-footer">
+                            <span class="popover-summary" id="popoverSummary"></span>
+                            <button type="button" class="popover-done" id="popoverDoneBtn">Selesai</button>
+                        </div>
+                    </div>
+                    <div id="dualPopoverContent" style="display:none;"></div>
+                </div>
+            </section>
+
+            <!-- GRAFIK 1: TREN KEUNTUNGAN REGION -->
+            <section class="chart-card">
+                <h3 class="chart-title" id="regionChartTitle">TREN KEUNTUNGAN REGION</h3>
+                <div class="chart-subtitle" id="regionChartSubtitle"></div>
+                <div class="chart-container">
+                    <canvas id="regionChart"></canvas>
+                </div>
+                <div class="chart-total" id="regionChartTotal">Total Keuntungan : Rp 0 jt</div>
+            </section>
+
+            <!-- GRAFIK 2: TREN KEUNTUNGAN BERDASARKAN BENTUK USAHA -->
+            <section class="chart-card">
+                <h3 class="chart-title" id="businessChartTitle">TREN KEUNTUNGAN BERDASARKAN BENTUK USAHA</h3>
+                <div class="chart-subtitle" id="businessChartSubtitle"></div>
+                <div class="chart-legend" id="businessLegend"></div>
+                <div class="chart-container">
+                    <canvas id="businessChart"></canvas>
+                </div>
+                <div class="chart-total" id="businessChartTotal">Total Keuntungan : Rp 0 jt</div>
+            </section>
+
+            <!-- DAFTAR SELURUH CABANG -->
+            <section class="branch-section">
+                <h2 class="branch-title">Daftar Seluruh Cabang</h2>
+
+                <div class="branch-toolbar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="10.8" cy="10.8" r="6.5"/>
+                            <path d="m16 16 5 5"/>
+                        </svg>
+                        <input type="text" id="branchSearch" placeholder="Cari nama Cabang" autocomplete="off">
+                    </div>
+
+                    <select class="sort-select" id="branchSort">
+                        <option value="name-asc">Nama Cabang (A–Z)</option>
+                        <option value="name-desc">Nama Cabang (Z–A)</option>
+                        <option value="profit-desc">Keuntungan Tertinggi</option>
+                        <option value="profit-asc">Keuntungan Terendah</option>
+                    </select>
+                </div>
+
+                <div class="table-information">
+                    <span id="tableInfo">Menampilkan 0 cabang</span>
+                    <span>Nilai dalam Rupiah · satuan juta (jt)</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="branch-table">
+                        <thead id="branchTableHead">
+                            <tr>
+                                <th>Cabang</th>
+                                <th>Keuntungan Periode</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branchTableBody"></tbody>
+                        <tfoot>
+                            <tr class="table-total">
+                                <td id="tableTotalLabel">Total Seluruh Cabang (0)</td>
+                                <td id="tableGrandTotal">Rp 0 jt</td>
+                                <td id="tableTotalExtra"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="table-footer">
+                        <div class="rows-control">
+                            <span>Baris Perhalaman</span>
+                            <div class="rows-dropdown" id="rowsDropdown">
+                                <button type="button" class="rows-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                    <span id="rowsSelected">5</span>
+                                    <span class="rows-arrow"></span>
+                                </button>
+                                <div class="rows-dropdown-menu" role="listbox">
+                                    <button type="button" class="rows-dropdown-option active" data-value="5">5</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="10">10</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="25">25</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="50">50</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="100">100</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="page-boxes" id="pageBoxes"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI INSIGHT & REKOMENDASI -->
+            <section class="ai-section">
+                <div>
+                    <div class="ai-heading">
+                        <span class="ai-icon">💡</span>
+                        <span>AI INSIGHT</span>
+                    </div>
+                    <div class="ai-item">
+                        <h4>❶ Ringkasan Keuntungan</h4>
+                        <p id="insightSummary"></p>
+                    </div>
+                    <div class="ai-item">
+                        <h4>❷ Performa Cabang Tertinggi</h4>
+                        <p id="insightTopBranch"></p>
+                    </div>
+                    <div class="ai-item">
+                        <h4>❸ Kontribusi Bentuk Usaha</h4>
+                        <p id="insightBusiness"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="ai-heading">
+                        <span class="ai-icon">▣</span>
+                        <span>AI REKOMENDASI</span>
+                    </div>
+                    <div class="ai-item">
+                        <h4>❶ Evaluasi Cabang Performa Terendah</h4>
+                        <p id="recLowBranch"></p>
+                    </div>
+                    <div class="ai-item">
+                        <h4>❷ Optimasi Menu Unggulan Region</h4>
+                        <p>Manfaatkan menu terlaris pada bentuk usaha unggulan untuk paket promo akhir pekan di seluruh cabang region.</p>
+                    </div>
+                    <div class="ai-item">
+                        <h4>❸ Pertahankan Momentum Pertumbuhan</h4>
+                        <p>Terus pantau tren mingguan cabang utama agar margin keuntungan stabil sepanjang periode berjalan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="assistant-action">
+                <button type="button" id="openAssistant">Buka AI Assistant &nbsp; ➜</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- AI ASSISTANT PANEL -->
+<aside class="assistant-panel" id="assistantPanel">
+    <div class="assistant-header">
+        <div class="assistant-brand">
+            <div class="assistant-brand-icon">✦</div>
+            <div>
+                <h3>Eatz AI Assistant</h3>
+                <p>Asisten analisis region</p>
+            </div>
+        </div>
+        <button class="assistant-close" id="closeAssistant" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div class="assistant-conversation" id="assistantConversation">
+        <div class="assistant-message">
+            <div class="assistant-bubble" id="assistantGreeting">
+                Halo Regional Manager! Saya siap membantu menganalisis keuntungan cabang di region Anda.
+            </div>
+        </div>
+        <div class="assistant-suggestions">
+            <button type="button" class="assistant-suggestion" data-q="Cabang mana yang paling menguntungkan di region ini?">Cabang mana yang paling menguntungkan di region ini?</button>
+            <button type="button" class="assistant-suggestion" data-q="Cabang mana yang perlu perhatian khusus?">Cabang mana yang perlu perhatian khusus?</button>
+            <button type="button" class="assistant-suggestion" data-q="Buat ringkasan laporan keuntungan region ini.">Buat ringkasan laporan keuntungan region ini.</button>
+        </div>
+    </div>
+    <form class="assistant-input-area" id="assistantForm">
+        <input type="text" id="assistantInput" placeholder="Tanyakan sesuatu..." autocomplete="off">
+        <button type="submit" aria-label="Kirim">➤</button>
+    </form>
+</aside>
+
+<!-- MODAL DETAIL CABANG -->
+<div class="modal-backdrop" id="detailModal">
+    <div class="detail-modal">
+        <div class="detail-modal-header">
+            <h2>Detail Keuntungan Cabang</h2>
+            <button type="button" class="detail-close" id="closeDetailModal">×</button>
+        </div>
+        <h3 id="detailBranchName" style="margin-bottom:14px;color:var(--primary);"></h3>
+        <div class="detail-stat-grid">
+            <div class="detail-stat">
+                <small>Bentuk Usaha</small>
+                <strong id="detailBranchBusiness">-</strong>
+            </div>
+            <div class="detail-stat">
+                <small>Keuntungan Periode</small>
+                <strong id="detailBranchProfit">-</strong>
+            </div>
+            <div class="detail-stat">
+                <small>Kontribusi Region</small>
+                <strong id="detailBranchShare">-</strong>
+            </div>
+            <div class="detail-stat">
+                <small>Branch Manager</small>
+                <strong id="detailBranchBm">-</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL WARNING -->
+<div class="modal-backdrop" id="warningModal">
+    <div class="warning-modal" role="alertdialog" aria-modal="true" aria-labelledby="warningTitle">
+        <button type="button" class="warning-close" id="closeWarningModal" aria-label="Tutup">×</button>
+        <div class="warning-icon">!</div>
+        <h3 id="warningTitle">Jumlah periode pembanding tidak sama</h3>
+        <p id="warningDesc"></p>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+    const BRANCH_STORAGE_KEY = "eatz_branches";
+    const SEED_MARKER_KEY = "eatz_branches_profit_seed_v2";
+    const MAX_PAGE_BOXES = 5;
+
+    const session = window.EatzAuth.getSession() || {
+        name: "Regina Rana Nabila",
+        region: "Yogyakarta"
+    };
+    const regionName = session.region || "Yogyakarta";
+
+    const EXTRA_YOGYA_BRANCH_SEEDS = [
+        { id: 1, name: "Eatz and Chillz Bantul", business: "Dine-in", region: "Yogyakarta", bm: "Andi Wijaya", baseProfit: 1.4 },
+        { id: 2, name: "Eatz and Chillz Taman Siswa", business: "Dine-in", region: "Yogyakarta", bm: "Sari Dewi", baseProfit: 1.3 },
+        { id: 3, name: "Eatz and Chillz Sleman", business: "Coffee Shop", region: "Yogyakarta", bm: "Budi Santoso", baseProfit: 1.6 },
+        { id: 4, name: "Eatz and Chillz Taman Tirto", business: "Express", region: "Yogyakarta", bm: "Rama Putra", baseProfit: 1.1 },
+        { id: 5, name: "Eatz and Chillz Godean", business: "Express", region: "Yogyakarta", bm: "Dian Kusuma", baseProfit: 0.9 },
+        { id: 101, name: "Eatz and Chillz Malioboro", business: "Dine-in", region: "Yogyakarta", bm: "Nanda Pratama", baseProfit: 1.9 },
+        { id: 102, name: "Eatz and Chillz Gejayan", business: "Coffee Shop", region: "Yogyakarta", bm: "Rizka Putri", baseProfit: 1.5 },
+        { id: 103, name: "Eatz and Chillz Seturan", business: "Coffee Shop", region: "Yogyakarta", bm: "Fajar Nugroho", baseProfit: 1.7 },
+        { id: 104, name: "Eatz and Chillz Jakal KM 7", business: "Dine-in", region: "Yogyakarta", bm: "Lina Marlina", baseProfit: 1.2 },
+        { id: 105, name: "Eatz and Chillz Babarsari", business: "Express", region: "Yogyakarta", bm: "Hendra Wijaya", baseProfit: 1.1 },
+        { id: 106, name: "Eatz and Chillz Kotagede", business: "Snack Stall", region: "Yogyakarta", bm: "Dewi Lestari", baseProfit: 0.8 },
+        { id: 107, name: "Eatz and Chillz Palagan", business: "Coffee Shop", region: "Yogyakarta", bm: "Bagus Saputra", baseProfit: 1.6 },
+        { id: 108, name: "Eatz and Chillz Condongcatur", business: "Drink Stall", region: "Yogyakarta", bm: "Intan Permata", baseProfit: 0.7 },
+        { id: 109, name: "Eatz and Chillz Maguwoharjo", business: "Express", region: "Yogyakarta", bm: "Taufik Hidayat", baseProfit: 1.0 },
+        { id: 110, name: "Eatz and Chillz Kalasan", business: "Dine-in", region: "Yogyakarta", bm: "Mega Sari", baseProfit: 1.2 },
+        { id: 111, name: "Eatz and Chillz Wates", business: "Snack Stall", region: "Yogyakarta", bm: "Agus Salim", baseProfit: 0.7 },
+        { id: 112, name: "Eatz and Chillz Wonosari", business: "Drink Stall", region: "Yogyakarta", bm: "Yuni Astuti", baseProfit: 0.8 },
+        { id: 113, name: "Eatz and Chillz Prawirotaman", business: "Coffee Shop", region: "Yogyakarta", bm: "Kevin Mahendra", baseProfit: 1.5 },
+        { id: 114, name: "Eatz and Chillz Pogung", business: "Express", region: "Yogyakarta", bm: "Rini Hartati", baseProfit: 1.1 },
+        { id: 115, name: "Eatz and Chillz Demangan", business: "Coffee Shop", region: "Yogyakarta", bm: "Adit Kurniawan", baseProfit: 1.4 },
+        { id: 116, name: "Eatz and Chillz Lempuyangan", business: "Drink Stall", region: "Yogyakarta", bm: "Siti Aminah", baseProfit: 0.9 },
+        { id: 117, name: "Eatz and Chillz Tugu", business: "Dine-in", region: "Yogyakarta", bm: "Eko Prasetyo", baseProfit: 1.8 },
+        { id: 118, name: "Eatz and Chillz Ringroad Utara", business: "Express", region: "Yogyakarta", bm: "Vina Rahmawati", baseProfit: 1.0 },
+        { id: 119, name: "Eatz and Chillz Kasihan", business: "Snack Stall", region: "Yogyakarta", bm: "Bayu Setiawan", baseProfit: 0.8 },
+        { id: 120, name: "Eatz and Chillz Pakualaman", business: "Coffee Shop", region: "Yogyakarta", bm: "Citra Kirana", baseProfit: 1.3 },
+        { id: 121, name: "Eatz and Chillz Umbulharjo", business: "Dine-in", region: "Yogyakarta", bm: "Dedi Kurnia", baseProfit: 1.2 },
+        { id: 122, name: "Eatz and Chillz Ngampilan", business: "Drink Stall", region: "Yogyakarta", bm: "Putri Melati", baseProfit: 0.7 },
+        { id: 123, name: "Eatz and Chillz Imogiri", business: "Snack Stall", region: "Yogyakarta", bm: "Rudi Hartono", baseProfit: 0.8 }
+    ];
+
+    const OTHER_REGION_SEEDS = [
+        { id: 201, name: "Eatz and Chillz Dago", business: "Coffee Shop", region: "Jawa Barat", bm: "Larasati Putri", baseProfit: 1.6 },
+        { id: 202, name: "Eatz and Chillz Braga", business: "Dine-in", region: "Jawa Barat", bm: "Raka Pratama", baseProfit: 1.9 },
+        { id: 203, name: "Eatz and Chillz Setiabudi", business: "Express", region: "Jawa Barat", bm: "Nadia Putri", baseProfit: 1.2 },
+        { id: 204, name: "Eatz and Chillz Pasteur", business: "Snack Stall", region: "Jawa Barat", bm: "Ilham Ramadhan", baseProfit: 0.9 },
+        { id: 205, name: "Eatz and Chillz Buahbatu", business: "Drink Stall", region: "Jawa Barat", bm: "Ayu Lestari", baseProfit: 0.8 },
+        { id: 206, name: "Eatz and Chillz Bekasi", business: "Dine-in", region: "Jawa Barat", bm: "Galih Perkasa", baseProfit: 1.7 },
+        { id: 301, name: "Eatz and Chillz Padang Pusat", business: "Dine-in", region: "Sumatra Barat", bm: "Rizky Maulana", baseProfit: 1.5 },
+        { id: 302, name: "Eatz and Chillz Bukittinggi", business: "Coffee Shop", region: "Sumatra Barat", bm: "Tari Wulandari", baseProfit: 1.3 },
+        { id: 303, name: "Eatz and Chillz Payakumbuh", business: "Express", region: "Sumatra Barat", bm: "Fikri Hakim", baseProfit: 1.0 },
+        { id: 401, name: "Eatz and Chillz Jakarta Selatan", business: "Dine-in", region: "Jakarta", bm: "Bima Pratama", baseProfit: 1.0 },
+        { id: 402, name: "Eatz and Chillz Jakarta Pusat", business: "Coffee Shop", region: "Jakarta", bm: "Sinta Dewi", baseProfit: 1.0 },
+        { id: 403, name: "Eatz and Chillz Jakarta Barat", business: "Express", region: "Jakarta", bm: "Reza Fahlevi", baseProfit: 1.1 }
+    ];
+
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_LONG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const BUSINESS_ORDER = ["Coffee Shop", "Dine-in", "Drink Stall", "Express", "Snack Stall"];
+    const BUSINESS_COLORS = ["#191817", "#6B655F", "#9E9790", "#C4BDB5", "#E9652B"];
+
+    const state = {
+        period: "weekly", // weekly | monthly | yearly | custom
+        compare: false,
+        start: new Date(2026, 11, 21),
+        end: new Date(2026, 11, 27),
+        compareStartOne: new Date(2026, 10, 16),
+        compareEndOne: new Date(2026, 10, 22),
+        compareStartTwo: new Date(2026, 11, 7),
+        compareEndTwo: new Date(2026, 11, 13),
+        calYear: 2026,
+        calMonth: 11,
+        calYearOne: 2026,
+        calMonthOne: 10,
+        calYearTwo: 2026,
+        calMonthTwo: 11,
+        customDraftStart: new Date(2026, 11, 21),
+        customDraftEnd: new Date(2026, 11, 27),
+        search: "",
+        sort: "name-asc",
+        rows: 5,
+        page: 1,
+        pageWindowStart: 1
+    };
+
+    function loadRegionBranches() {
+        let list = [];
+        try {
+            const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
+            list = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(list)) list = [];
+        } catch {
+            list = [];
+        }
+
+        if (!localStorage.getItem(SEED_MARKER_KEY)) {
+            [...EXTRA_YOGYA_BRANCH_SEEDS, ...OTHER_REGION_SEEDS].forEach(seed => {
+                if (!list.some(b => Number(b.id) === Number(seed.id))) {
+                    list.push({
+                        id: seed.id,
+                        name: seed.name,
+                        address: `Cabang Region ${seed.region}`,
+                        business: seed.business,
+                        region: seed.region,
+                        contact: "0812-0000-0000",
+                        bm: seed.bm,
+                        date: "2026",
+                        isNew: false,
+                        baseProfit: seed.baseProfit
+                    });
+                }
             });
-            const bizEntries = Object.entries(byBiz).sort((a, b) => b[1] - a[1]);
-            document.getElementById('topBusiness').textContent = bizEntries[0]?.[0] || '-';
-            document.getElementById('topBusinessProfit').textContent = money(bizEntries[0]?.[1] || 0);
+            localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
+            localStorage.setItem(SEED_MARKER_KEY, "1");
+        }
 
-            document.getElementById('businessRows').innerHTML = bizEntries.map(([biz, val]) => {
-                const prev = val * compFactor;
+        const regional = list.filter(b => (b.region || "").toLowerCase() === regionName.toLowerCase());
+        return regional.map((b, idx) => ({
+            ...b,
+            business: String(b.business || "Dine-in").replace(/\s*-\s*/g, "-"),
+            baseProfit: Number(b.baseProfit) || (1.0 + (idx % 5) * 0.25)
+        }));
+    }
+
+    function formatJt(val) {
+        return "Rp " + Number(val || 0).toLocaleString("id-ID", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 1
+        }) + " jt";
+    }
+
+    function formatSlashDate(d) {
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${day} / ${MONTHS_SHORT[d.getMonth()]} / ${d.getFullYear()}`;
+    }
+
+    function daysBetween(start, end) {
+        const s = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+        const e = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+        return Math.round((e - s) / 86400000) + 1;
+    }
+
+    function getPeriodFactor(startOverride, endOverride) {
+        const s = startOverride || (state.compare ? state.compareStartTwo : state.start);
+        const e = endOverride || (state.compare ? state.compareEndTwo : state.end);
+        if (state.period === "weekly") {
+            const d = Math.max(1, daysBetween(s, e));
+            return d / 7;
+        }
+        if (state.period === "monthly") return 4.2;
+        if (state.period === "yearly") return 48;
+        const d = Math.max(1, daysBetween(s, e));
+        return Math.max(0.3, d / 7);
+    }
+
+    function formatCompareLabel(s, e) {
+        if (state.period === "yearly") return String(s.getFullYear());
+        if (state.period === "monthly") return `${MONTHS_LONG[s.getMonth()]} ${s.getFullYear()}`;
+        return `${formatSlashDate(s)} - ${formatSlashDate(e)}`;
+    }
+
+    function showWarningModal(desc) {
+        document.getElementById("warningTitle").textContent = "Jumlah periode pembanding tidak sama";
+        document.getElementById("warningDesc").textContent = desc || "";
+        document.getElementById("warningModal").classList.add("open");
+    }
+
+    function validateCompareDurations() {
+        const d1 = daysBetween(state.compareStartOne, state.compareEndOne);
+        const d2 = daysBetween(state.compareStartTwo, state.compareEndTwo);
+        if (state.period === "monthly") return true;
+        if (state.period === "yearly") return true;
+        if (d1 !== d2) {
+            showWarningModal(`Timeline 1 (${d1} hari) dan Timeline 2 (${d2} hari) memiliki jumlah hari berbeda.`);
+            return false;
+        }
+        return true;
+    }
+
+    function getPeriodSubtitle() {
+        if (state.period === "yearly") {
+            return `periode terpilih Januari - Desember ${state.start.getFullYear()}`;
+        }
+        if (state.period === "monthly") {
+            return `periode terpilih ${MONTHS_LONG[state.start.getMonth()]} ${state.start.getFullYear()}`;
+        }
+        return `periode terpilih ${state.start.getDate()} - ${state.end.getDate()} ${MONTHS_LONG[state.end.getMonth()]} ${state.end.getFullYear()}`;
+    }
+
+    function getMondayOfWeek(d) {
+        const date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const day = (date.getDay() + 6) % 7; // Mon = 0 .. Sun = 6
+        date.setDate(date.getDate() - day);
+        return date;
+    }
+
+    /* =========================================
+       POPOVER PERIODE (SINGLE & COMPARE)
+    ========================================= */
+    const popover = document.getElementById("periodPopover");
+    const singlePopoverContent = document.getElementById("singlePopoverContent");
+    const dualPopoverContent = document.getElementById("dualPopoverContent");
+    const popoverTitle = document.getElementById("popoverTitle");
+    const popoverSubtitle = document.getElementById("popoverSubtitle");
+    const popoverBody = document.getElementById("popoverBody");
+    const popoverSummary = document.getElementById("popoverSummary");
+
+    function buildCalendarDays(year, month) {
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const gridStart = new Date(year, month, 1 - startOffset);
+        const cells = [];
+        for (let i = 0; i < 42; i++) {
+            cells.push(new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i));
+        }
+        return cells;
+    }
+
+    function getClippedWeekInMonth(clickedDate, year, month) {
+        const mon = getMondayOfWeek(clickedDate);
+        const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        const monthStart = new Date(year, month, 1);
+        const monthEnd = new Date(year, month + 1, 0);
+        const start = mon < monthStart ? monthStart : mon;
+        const end = sun > monthEnd ? monthEnd : sun;
+        return { start, end };
+    }
+
+    function buildDualCalendarColumnHtml(prefix, titleText, startDate, endDate, calYear, calMonth) {
+        const cells = buildCalendarDays(calYear, calMonth);
+        const weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+        const days = daysBetween(startDate, endDate);
+        const sT = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate()).getTime();
+        const eT = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate()).getTime();
+
+        return `
+            <div class="dual-col">
+                <div class="popover-head">
+                    <h4>${titleText}</h4>
+                    <p>${formatSlashDate(startDate)} - ${formatSlashDate(endDate)}</p>
+                </div>
+                <div class="popover-controls">
+                    <select class="popover-select" id="${prefix}Month">
+                        ${MONTHS_SHORT.map((m, i) => `<option value="${i}" ${i === calMonth ? "selected" : ""}>${m}</option>`).join("")}
+                    </select>
+                    <select class="popover-select" id="${prefix}Year">
+                        ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === calYear ? "selected" : ""}>${y}</option>`).join("")}
+                    </select>
+                </div>
+                <div class="calendar-grid">
+                    ${weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join("")}
+                    ${cells.map(c => {
+                        const t = new Date(c.getFullYear(), c.getMonth(), c.getDate()).getTime();
+                        const inRange = t >= sT && t <= eT;
+                        const isEdge = t === sT || t === eT;
+                        const muted = c.getMonth() !== calMonth;
+                        return `<button type="button" class="cal-day ${muted ? "muted-day" : ""} ${inRange ? "in-range" : ""} ${isEdge ? "range-edge" : ""}" data-side="${prefix}" data-ts="${t}">${c.getDate()}</button>`;
+                    }).join("")}
+                </div>
+                <div class="popover-footer">
+                    <span class="popover-summary">${days} Hari Terpilih</span>
+                    <button type="button" class="popover-done" data-done-side="${prefix}">Selesai</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderDualPopover() {
+        popover.classList.add("compare-dual");
+        singlePopoverContent.style.display = "none";
+        dualPopoverContent.style.display = "block";
+
+        if (state.period === "monthly") {
+            dualPopoverContent.innerHTML = `
+                <div class="dual-grid">
+                    <div class="dual-col">
+                        <div class="popover-head">
+                            <h4>Bulanan · Timeline 1</h4>
+                            <p>${MONTHS_LONG[state.compareStartOne.getMonth()]} ${state.compareStartOne.getFullYear()}</p>
+                        </div>
+                        <div class="popover-controls">
+                            <select class="popover-select" id="dualM1">
+                                ${MONTHS_SHORT.map((m, i) => `<option value="${i}" ${i === state.compareStartOne.getMonth() ? "selected" : ""}>${m}</option>`).join("")}
+                            </select>
+                            <select class="popover-select" id="dualY1">
+                                ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === state.compareStartOne.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                            </select>
+                        </div>
+                        <div class="popover-footer">
+                            <span class="popover-summary">1 Bulan</span>
+                            <button type="button" class="popover-done" data-done-side="dualClose">Selesai</button>
+                        </div>
+                    </div>
+                    <div class="dual-col">
+                        <div class="popover-head">
+                            <h4>Bulanan · Timeline 2</h4>
+                            <p>${MONTHS_LONG[state.compareStartTwo.getMonth()]} ${state.compareStartTwo.getFullYear()}</p>
+                        </div>
+                        <div class="popover-controls">
+                            <select class="popover-select" id="dualM2">
+                                ${MONTHS_SHORT.map((m, i) => `<option value="${i}" ${i === state.compareStartTwo.getMonth() ? "selected" : ""}>${m}</option>`).join("")}
+                            </select>
+                            <select class="popover-select" id="dualY2">
+                                ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === state.compareStartTwo.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                            </select>
+                        </div>
+                        <div class="popover-footer">
+                            <span class="popover-summary">1 Bulan</span>
+                            <button type="button" class="popover-done" data-done-side="dualClose">Selesai</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const applyDualMonth = () => {
+                const m1 = Number(document.getElementById("dualM1").value);
+                const y1 = Number(document.getElementById("dualY1").value);
+                const m2 = Number(document.getElementById("dualM2").value);
+                const y2 = Number(document.getElementById("dualY2").value);
+                state.compareStartOne = new Date(y1, m1, 1);
+                state.compareEndOne = new Date(y1, m1 + 1, 0);
+                state.compareStartTwo = new Date(y2, m2, 1);
+                state.compareEndTwo = new Date(y2, m2 + 1, 0);
+                renderDualPopover();
+                updateAll();
+            };
+            ["dualM1", "dualY1", "dualM2", "dualY2"].forEach(id => document.getElementById(id).addEventListener("change", applyDualMonth));
+            dualPopoverContent.querySelectorAll("[data-done-side]").forEach(b => b.addEventListener("click", () => popover.classList.remove("open")));
+            return;
+        }
+
+        if (state.period === "yearly") {
+            dualPopoverContent.innerHTML = `
+                <div class="dual-grid">
+                    <div class="dual-col">
+                        <div class="popover-head">
+                            <h4>Tahunan · Timeline 1</h4>
+                            <p>Januari - December ${state.compareStartOne.getFullYear()}</p>
+                        </div>
+                        <div class="popover-controls">
+                            <select class="popover-select" id="dualYear1">
+                                ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === state.compareStartOne.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                            </select>
+                        </div>
+                        <div class="popover-footer">
+                            <span class="popover-summary">1 Tahun</span>
+                            <button type="button" class="popover-done" data-done-side="dualClose">Selesai</button>
+                        </div>
+                    </div>
+                    <div class="dual-col">
+                        <div class="popover-head">
+                            <h4>Tahunan · Timeline 2</h4>
+                            <p>Januari - December ${state.compareStartTwo.getFullYear()}</p>
+                        </div>
+                        <div class="popover-controls">
+                            <select class="popover-select" id="dualYear2">
+                                ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === state.compareStartTwo.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                            </select>
+                        </div>
+                        <div class="popover-footer">
+                            <span class="popover-summary">1 Tahun</span>
+                            <button type="button" class="popover-done" data-done-side="dualClose">Selesai</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById("dualYear1").addEventListener("change", (e) => {
+                const y = Number(e.target.value);
+                state.compareStartOne = new Date(y, 0, 1);
+                state.compareEndOne = new Date(y, 11, 31);
+                renderDualPopover();
+                updateAll();
+            });
+            document.getElementById("dualYear2").addEventListener("change", (e) => {
+                const y = Number(e.target.value);
+                state.compareStartTwo = new Date(y, 0, 1);
+                state.compareEndTwo = new Date(y, 11, 31);
+                renderDualPopover();
+                updateAll();
+            });
+            dualPopoverContent.querySelectorAll("[data-done-side]").forEach(b => b.addEventListener("click", () => popover.classList.remove("open")));
+            return;
+        }
+
+        const labelTitle = state.period === "weekly" ? "Mingguan" : "Custom";
+        dualPopoverContent.innerHTML = `
+            <div class="dual-grid">
+                ${buildDualCalendarColumnHtml("one", labelTitle, state.compareStartOne, state.compareEndOne, state.calYearOne, state.calMonthOne)}
+                ${buildDualCalendarColumnHtml("two", labelTitle, state.compareStartTwo, state.compareEndTwo, state.calYearTwo, state.calMonthTwo)}
+            </div>
+        `;
+
+        document.getElementById("oneMonth").addEventListener("change", (e) => {
+            state.calMonthOne = Number(e.target.value);
+            renderDualPopover();
+        });
+        document.getElementById("oneYear").addEventListener("change", (e) => {
+            state.calYearOne = Number(e.target.value);
+            renderDualPopover();
+        });
+        document.getElementById("twoMonth").addEventListener("change", (e) => {
+            state.calMonthTwo = Number(e.target.value);
+            renderDualPopover();
+        });
+        document.getElementById("twoYear").addEventListener("change", (e) => {
+            state.calYearTwo = Number(e.target.value);
+            renderDualPopover();
+        });
+
+        dualPopoverContent.querySelectorAll(".cal-day").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const side = btn.dataset.side;
+                const clicked = new Date(Number(btn.dataset.ts));
+                const cYear = side === "one" ? state.calYearOne : state.calYearTwo;
+                const cMonth = side === "one" ? state.calMonthOne : state.calMonthTwo;
+
+                if (state.period === "weekly") {
+                    const { start, end } = getClippedWeekInMonth(clicked, cYear, cMonth);
+                    if (side === "one") {
+                        state.compareStartOne = start;
+                        state.compareEndOne = end;
+                    } else {
+                        state.compareStartTwo = start;
+                        state.compareEndTwo = end;
+                    }
+                } else {
+                    if (side === "one") {
+                        if (daysBetween(state.compareStartOne, state.compareEndOne) > 1 || clicked < state.compareStartOne) {
+                            state.compareStartOne = clicked;
+                            state.compareEndOne = clicked;
+                        } else {
+                            state.compareEndOne = clicked;
+                        }
+                    } else {
+                        if (daysBetween(state.compareStartTwo, state.compareEndTwo) > 1 || clicked < state.compareStartTwo) {
+                            state.compareStartTwo = clicked;
+                            state.compareEndTwo = clicked;
+                        } else {
+                            state.compareEndTwo = clicked;
+                        }
+                    }
+                }
+
+                renderDualPopover();
+                if (daysBetween(state.compareStartOne, state.compareEndOne) === daysBetween(state.compareStartTwo, state.compareEndTwo)) {
+                    updateAll();
+                } else {
+                    updateCompareBadges();
+                }
+            });
+        });
+
+        dualPopoverContent.querySelectorAll("[data-done-side]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                if (!validateCompareDurations()) return;
+                popover.classList.remove("open");
+                updateAll();
+            });
+        });
+    }
+
+    function renderPopover() {
+        if (state.compare) {
+            renderDualPopover();
+            return;
+        }
+        popover.classList.remove("compare-dual");
+        singlePopoverContent.style.display = "block";
+        dualPopoverContent.style.display = "none";
+        if (state.period === "yearly") {
+            popoverTitle.textContent = "Tahunan";
+            popoverSubtitle.textContent = `Januari - December ${state.start.getFullYear()}`;
+            popoverSummary.textContent = "";
+            popoverBody.innerHTML = `
+                <div class="popover-controls">
+                    <select class="popover-select" id="popYear">
+                        ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === state.start.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                    </select>
+                </div>
+            `;
+            document.getElementById("popYear").addEventListener("change", (e) => {
+                const y = Number(e.target.value);
+                state.start = new Date(y, 0, 1);
+                state.end = new Date(y, 11, 31);
+                renderPopover();
+                updateAll();
+            });
+            return;
+        }
+
+        if (state.period === "monthly") {
+            popoverTitle.textContent = "Bulanan";
+            popoverSubtitle.textContent = `${MONTHS_LONG[state.start.getMonth()]} ${state.start.getFullYear()}`;
+            popoverSummary.textContent = "";
+            popoverBody.innerHTML = `
+                <div class="popover-controls">
+                    <select class="popover-select" id="popMonth">
+                        ${MONTHS_SHORT.map((m, i) => `<option value="${i}" ${i === state.start.getMonth() ? "selected" : ""}>${m}</option>`).join("")}
+                    </select>
+                    <select class="popover-select" id="popYear">
+                        ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === state.start.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                    </select>
+                </div>
+            `;
+            const applyMonthly = () => {
+                const m = Number(document.getElementById("popMonth").value);
+                const y = Number(document.getElementById("popYear").value);
+                state.start = new Date(y, m, 1);
+                state.end = new Date(y, m + 1, 0);
+                renderPopover();
+                updateAll();
+            };
+            document.getElementById("popMonth").addEventListener("change", applyMonthly);
+            document.getElementById("popYear").addEventListener("change", applyMonthly);
+            return;
+        }
+
+        const isWeekly = state.period === "weekly";
+        popoverTitle.textContent = isWeekly ? "Mingguan" : "Tanggal Awal - Tanggal Akhir";
+
+        const activeStart = isWeekly ? state.start : state.customDraftStart;
+        const activeEnd = isWeekly ? state.end : (state.customDraftEnd || state.customDraftStart);
+
+        popoverSubtitle.textContent = `${formatSlashDate(activeStart)} - ${formatSlashDate(activeEnd)}`;
+        if (isWeekly) {
+            const weekNum = Math.ceil(activeStart.getDate() / 7);
+            popoverSummary.textContent = `Minggu ${weekNum} Terpilih`;
+        } else {
+            popoverSummary.textContent = `${daysBetween(activeStart, activeEnd)} Hari Terpilih`;
+        }
+
+        const cells = buildCalendarDays(state.calYear, state.calMonth);
+        const weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+
+        popoverBody.innerHTML = `
+            <div class="popover-controls">
+                ${!isWeekly ? '<button type="button" class="popover-nav-btn" id="calPrev">‹</button>' : ""}
+                <select class="popover-select" id="calMonth">
+                    ${MONTHS_SHORT.map((m, i) => `<option value="${i}" ${i === state.calMonth ? "selected" : ""}>${m}</option>`).join("")}
+                </select>
+                <select class="popover-select" id="calYear">
+                    ${[2024, 2025, 2026, 2027].map(y => `<option value="${y}" ${y === state.calYear ? "selected" : ""}>${y}</option>`).join("")}
+                </select>
+                ${!isWeekly ? '<button type="button" class="popover-nav-btn" id="calNext">›</button>' : ""}
+            </div>
+            <div class="calendar-grid">
+                ${weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join("")}
+                ${cells.map(c => {
+                    const t = new Date(c.getFullYear(), c.getMonth(), c.getDate()).getTime();
+                    const sT = new Date(activeStart.getFullYear(), activeStart.getMonth(), activeStart.getDate()).getTime();
+                    const eT = new Date(activeEnd.getFullYear(), activeEnd.getMonth(), activeEnd.getDate()).getTime();
+                    const inRange = t >= sT && t <= eT;
+                    const isEdge = t === sT || (!isWeekly && t === eT);
+                    const muted = c.getMonth() !== state.calMonth;
+                    return `<button type="button" class="cal-day ${muted ? "muted-day" : ""} ${inRange ? "in-range" : ""} ${isEdge ? "range-edge" : ""}" data-ts="${t}">${c.getDate()}</button>`;
+                }).join("")}
+            </div>
+        `;
+
+        document.getElementById("calMonth").addEventListener("change", (e) => {
+            state.calMonth = Number(e.target.value);
+            renderPopover();
+        });
+        document.getElementById("calYear").addEventListener("change", (e) => {
+            state.calYear = Number(e.target.value);
+            renderPopover();
+        });
+
+        const prev = document.getElementById("calPrev");
+        const next = document.getElementById("calNext");
+        if (prev) prev.addEventListener("click", () => {
+            const d = new Date(state.calYear, state.calMonth - 1, 1);
+            state.calYear = d.getFullYear();
+            state.calMonth = d.getMonth();
+            renderPopover();
+        });
+        if (next) next.addEventListener("click", () => {
+            const d = new Date(state.calYear, state.calMonth + 1, 1);
+            state.calYear = d.getFullYear();
+            state.calMonth = d.getMonth();
+            renderPopover();
+        });
+
+        popoverBody.querySelectorAll(".cal-day").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const clicked = new Date(Number(btn.dataset.ts));
+                if (isWeekly) {
+                    const mon = getMondayOfWeek(clicked);
+                    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+                    state.start = mon;
+                    state.end = sun;
+                    renderPopover();
+                    updateAll();
+                } else {
+                    if (!state.customDraftStart || state.customDraftEnd) {
+                        state.customDraftStart = clicked;
+                        state.customDraftEnd = null;
+                    } else if (clicked < state.customDraftStart) {
+                        state.customDraftEnd = state.customDraftStart;
+                        state.customDraftStart = clicked;
+                        state.start = state.customDraftStart;
+                        state.end = state.customDraftEnd;
+                        updateAll();
+                    } else {
+                        state.customDraftEnd = clicked;
+                        state.start = state.customDraftStart;
+                        state.end = state.customDraftEnd;
+                        updateAll();
+                    }
+                    renderPopover();
+                }
+            });
+        });
+    }
+
+    function openPopoverFor(period) {
+        state.period = period;
+        document.querySelectorAll(".period-option").forEach(b => b.classList.toggle("active", b.dataset.period === period));
+
+        if (state.compare) {
+            if (period === "weekly") {
+                state.compareStartOne = new Date(2026, 10, 16);
+                state.compareEndOne = new Date(2026, 10, 22);
+                state.compareStartTwo = new Date(2026, 11, 7);
+                state.compareEndTwo = new Date(2026, 11, 13);
+                state.calYearOne = 2026;
+                state.calMonthOne = 10;
+                state.calYearTwo = 2026;
+                state.calMonthTwo = 11;
+            } else if (period === "monthly") {
+                state.compareStartOne = new Date(2026, 10, 1);
+                state.compareEndOne = new Date(2026, 10, 30);
+                state.compareStartTwo = new Date(2026, 11, 1);
+                state.compareEndTwo = new Date(2026, 11, 31);
+            } else if (period === "yearly") {
+                state.compareStartOne = new Date(2025, 0, 1);
+                state.compareEndOne = new Date(2025, 11, 31);
+                state.compareStartTwo = new Date(2026, 0, 1);
+                state.compareEndTwo = new Date(2026, 11, 31);
+            } else if (period === "custom") {
+                state.calYearOne = state.compareStartOne.getFullYear();
+                state.calMonthOne = state.compareStartOne.getMonth();
+                state.calYearTwo = state.compareStartTwo.getFullYear();
+                state.calMonthTwo = state.compareStartTwo.getMonth();
+            }
+            renderPopover();
+            popover.classList.add("open");
+            updateAll();
+            return;
+        }
+
+        if (period === "weekly") {
+            state.start = new Date(2026, 11, 21);
+            state.end = new Date(2026, 11, 27);
+            state.calYear = 2026;
+            state.calMonth = 11;
+        } else if (period === "monthly") {
+            state.start = new Date(2026, 11, 1);
+            state.end = new Date(2026, 11, 31);
+        } else if (period === "yearly") {
+            state.start = new Date(2026, 0, 1);
+            state.end = new Date(2026, 11, 31);
+        } else if (period === "custom") {
+            state.calYear = state.start.getFullYear();
+            state.calMonth = state.start.getMonth();
+            state.customDraftStart = state.start;
+            state.customDraftEnd = state.end;
+        }
+
+        renderPopover();
+        popover.classList.add("open");
+        updateAll();
+    }
+
+    /* =========================================
+       GRAFIK GARIS (CANVAS)
+    ========================================= */
+    function drawLineChart(canvasId, labels, seriesList) {
+        const canvas = document.getElementById(canvasId);
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        const left = 72;
+        const right = w - 26;
+        const top = 20;
+        const bottom = h - 42;
+        const gw = right - left;
+        const gh = bottom - top;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const allVals = seriesList.flatMap(s => s.values);
+        const maxVal = Math.max(...allVals, 1) * 1.18;
+        const grids = 4;
+
+        ctx.font = "10.5px DM Sans, Arial, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i <= grids; i++) {
+            const y = bottom - (gh / grids) * i;
+            const val = (maxVal / grids) * i;
+            ctx.strokeStyle = "#E5DED7";
+            ctx.setLineDash([2, 3]);
+            ctx.beginPath();
+            ctx.moveTo(left, y);
+            ctx.lineTo(right, y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#77716B";
+            ctx.fillText(`Rp ${val.toFixed(1)} jt`, left - 10, y);
+        }
+
+        ctx.strokeStyle = "#191817";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(left, top);
+        ctx.lineTo(left, bottom);
+        ctx.lineTo(right, bottom);
+        ctx.stroke();
+
+        const xGap = labels.length > 1 ? gw / (labels.length - 1) : gw;
+
+        seriesList.forEach(s => {
+            ctx.strokeStyle = s.color;
+            ctx.fillStyle = s.color;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            s.values.forEach((v, i) => {
+                const x = left + xGap * i;
+                const y = bottom - (v / maxVal) * gh;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            s.values.forEach((v, i) => {
+                const x = left + xGap * i;
+                const y = bottom - (v / maxVal) * gh;
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        });
+
+        ctx.fillStyle = "#302C28";
+        ctx.textAlign = "center";
+        ctx.font = "10.5px DM Sans, Arial, sans-serif";
+        labels.forEach((lbl, i) => {
+            ctx.fillText(lbl, left + xGap * i, bottom + 16);
+        });
+
+        ctx.fillStyle = "#77716B";
+        ctx.font = "11px DM Sans, Arial, sans-serif";
+        ctx.fillText("Waktu", left + gw / 2, h - 8);
+    }
+
+    function getChartLabels() {
+        if (state.period === "yearly") return MONTHS_SHORT;
+        if (state.period === "monthly") return ["Minggu 1", "Minggu 2", "Minggu 3", "Minggu 4"];
+        if (state.period === "custom") {
+            const totalDays = Math.min(7, Math.max(2, daysBetween(state.start, state.end)));
+            return Array.from({ length: totalDays }, (_, i) => {
+                const d = new Date(state.start.getFullYear(), state.start.getMonth(), state.start.getDate() + i);
+                return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
+            });
+        }
+        return ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+    }
+
+    /* =========================================
+       GRAFIK BAR BANDINGKAN (CANVAS)
+    ========================================= */
+    function drawBarChart(canvasId, labels, seriesList, options = {}) {
+        const canvas = document.getElementById(canvasId);
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        const left = 72;
+        const right = w - 26;
+        const top = 28;
+        const bottom = h - 46;
+        const gw = right - left;
+        const gh = bottom - top;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const allVals = seriesList.flatMap(s => s.values);
+        const maxVal = Math.max(...allVals, 1) * 1.18;
+        const grids = 4;
+
+        ctx.font = "10.5px DM Sans, Arial, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i <= grids; i++) {
+            const y = bottom - (gh / grids) * i;
+            const val = (maxVal / grids) * i;
+            ctx.strokeStyle = "#E5DED7";
+            ctx.setLineDash([2, 3]);
+            ctx.beginPath();
+            ctx.moveTo(left, y);
+            ctx.lineTo(right, y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#77716B";
+            ctx.fillText(`Rp ${val.toFixed(1)} jt`, left - 10, y);
+        }
+
+        ctx.strokeStyle = "#191817";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(left, top);
+        ctx.lineTo(left, bottom);
+        ctx.lineTo(right, bottom);
+        ctx.stroke();
+
+        const groupW = gw / labels.length;
+        const isSingleSeries = seriesList.length === 1;
+        const barW = isSingleSeries
+            ? Math.min(115, groupW * 0.45)
+            : Math.min(28, (groupW * 0.65) / seriesList.length);
+
+        labels.forEach((lbl, idx) => {
+            seriesList.forEach((s, sIdx) => {
+                const val = s.values[idx] || 0;
+                const bh = (val / maxVal) * gh;
+                const totalGroupBarW = seriesList.length * barW + (seriesList.length - 1) * 5;
+                const startX = left + groupW * idx + (groupW - totalGroupBarW) / 2;
+                const x = startX + sIdx * (barW + 5);
+                const y = bottom - bh;
+
+                ctx.fillStyle = s.colors ? s.colors[idx] : s.color;
+                ctx.fillRect(x, y, barW, bh);
+
+                if (options.topLabels && options.topLabels[idx]) {
+                    ctx.fillStyle = "#302C28";
+                    ctx.textAlign = "center";
+                    ctx.font = "10px DM Sans, Arial, sans-serif";
+                    ctx.fillText(options.topLabels[idx], x + barW / 2, y - 10);
+                }
+            });
+
+            ctx.fillStyle = "#302C28";
+            ctx.textAlign = "center";
+            ctx.font = "11px DM Sans, Arial, sans-serif";
+            ctx.fillText(lbl, left + groupW * idx + groupW / 2, bottom + 17);
+        });
+
+        ctx.fillStyle = "#77716B";
+        ctx.font = "11px DM Sans, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(options.xTitle || "Waktu", left + gw / 2, h - 8);
+    }
+
+    /* =========================================
+       TABEL & PAGINATION
+    ========================================= */
+    function getProcessedBranches() {
+        const factorTwo = getPeriodFactor();
+        const factorOne = state.compare
+            ? getPeriodFactor(state.compareStartOne, state.compareEndOne) * 0.92
+            : factorTwo;
+
+        const branches = loadRegionBranches().map((b, idx) => {
+            const variance = ((idx % 4) - 1.5) * 0.08;
+            const profitTwo = Number((b.baseProfit * factorTwo).toFixed(1));
+            const profitOne = Number((b.baseProfit * factorOne * (1 - variance)).toFixed(1));
+            const pct = profitOne > 0 ? Math.round(((profitTwo - profitOne) / profitOne) * 100) : 0;
+            return {
+                ...b,
+                periodProfit: profitTwo,
+                profitOne,
+                percentage: pct
+            };
+        });
+
+        const kw = state.search.trim().toLowerCase();
+        const filtered = branches.filter(b => !kw || b.name.toLowerCase().includes(kw));
+
+        if (state.sort === "name-asc") filtered.sort((a, b) => a.name.localeCompare(b.name));
+        else if (state.sort === "name-desc") filtered.sort((a, b) => b.name.localeCompare(a.name));
+        else if (state.sort === "profit-desc") filtered.sort((a, b) => b.periodProfit - a.periodProfit);
+        else if (state.sort === "profit-asc") filtered.sort((a, b) => a.periodProfit - b.periodProfit);
+
+        return { allRegional: branches, filtered };
+    }
+
+    function renderPagination(totalPages) {
+        const boxWrap = document.getElementById("pageBoxes");
+        boxWrap.innerHTML = "";
+
+        if (totalPages <= MAX_PAGE_BOXES) {
+            state.pageWindowStart = 1;
+        } else {
+            const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+            if (state.pageWindowStart > maxStart) state.pageWindowStart = maxStart;
+            if (state.pageWindowStart < 1) state.pageWindowStart = 1;
+            if (state.page < state.pageWindowStart) {
+                state.pageWindowStart = state.page;
+            } else if (state.page > state.pageWindowStart + MAX_PAGE_BOXES - 1) {
+                state.pageWindowStart = state.page - MAX_PAGE_BOXES + 1;
+            }
+        }
+
+        const windowEnd = Math.min(totalPages, state.pageWindowStart + MAX_PAGE_BOXES - 1);
+
+        if (state.page > 1) {
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "page-box";
+            prevBtn.textContent = "‹";
+            prevBtn.setAttribute("aria-label", "Halaman sebelumnya");
+            prevBtn.addEventListener("click", () => {
+                state.page--;
+                updateTableOnly();
+            });
+            boxWrap.appendChild(prevBtn);
+        }
+
+        for (let p = state.pageWindowStart; p <= windowEnd; p++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "page-box" + (p === state.page ? " active" : "");
+            btn.textContent = String(p);
+            btn.addEventListener("click", () => {
+                state.page = p;
+                updateTableOnly();
+            });
+            boxWrap.appendChild(btn);
+        }
+
+        if (totalPages > 1) {
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "page-box";
+            nextBtn.textContent = "›";
+            nextBtn.disabled = state.page >= totalPages;
+            nextBtn.setAttribute("aria-label", "Halaman berikutnya");
+            nextBtn.addEventListener("click", () => {
+                if (state.page < totalPages) {
+                    state.page++;
+                    updateTableOnly();
+                }
+            });
+            boxWrap.appendChild(nextBtn);
+        }
+    }
+
+    function updateTableOnly() {
+        const { filtered } = getProcessedBranches();
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.rows));
+        state.page = Math.min(state.page, totalPages);
+
+        const startIdx = (state.page - 1) * state.rows;
+        const visible = filtered.slice(startIdx, startIdx + state.rows);
+        const thead = document.getElementById("branchTableHead");
+        const tbody = document.getElementById("branchTableBody");
+
+        thead.innerHTML = state.compare
+            ? `<tr>
+                <th>Cabang</th>
+                <th>Keuntungan Periode</th>
+                <th>Presentase Keuntungan</th>
+                <th>Aksi</th>
+               </tr>`
+            : `<tr>
+                <th>Cabang</th>
+                <th>Keuntungan Periode</th>
+                <th>Aksi</th>
+               </tr>`;
+
+        const colCount = state.compare ? 4 : 3;
+
+        if (!visible.length) {
+            tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center;color:#77716B;padding:24px;">Cabang tidak ditemukan.</td></tr>`;
+        } else {
+            tbody.innerHTML = visible.map(b => {
+                const pctCell = state.compare
+                    ? `<td class="${b.percentage >= 0 ? "trend-up" : "trend-down"}">${b.percentage >= 0 ? "↑" : "↓"} ${Math.abs(b.percentage)} %</td>`
+                    : "";
                 return `
                     <tr>
-                        <td><strong>${biz}</strong></td>
-                        <td>${money(val)}</td>
-                        <td>${money(prev)}</td>
-                        <td style="color:#16A34A;font-weight:700;">+${money(val - prev)}</td>
+                        <td>${b.name}</td>
+                        <td>${formatJt(b.periodProfit)}</td>
+                        ${pctCell}
+                        <td><button type="button" class="detail-button" data-branch-id="${b.id}">Lihat Detail</button></td>
                     </tr>
                 `;
-            }).join('');
+            }).join("");
         }
 
-        document.getElementById('timelineSelect').addEventListener('change', render);
-        document.getElementById('compareSelect').addEventListener('change', render);
+        const grandTotal = filtered.reduce((s, b) => s + b.periodProfit, 0);
+        document.getElementById("tableTotalLabel").textContent = `Total Seluruh Cabang (${totalItems})`;
+        document.getElementById("tableGrandTotal").textContent = formatJt(grandTotal);
+        document.getElementById("tableTotalExtra").setAttribute("colspan", state.compare ? "2" : "1");
+        document.getElementById("tableInfo").textContent = totalItems
+            ? `Menampilkan ${startIdx + 1}–${startIdx + visible.length} dari ${totalItems} cabang`
+            : "Menampilkan 0 cabang";
 
-        fetch('../../component/sidebar-RM.html')
-            .then(r => r.text())
-            .then(html => {
-                document.getElementById('sidebar-container').innerHTML = html;
-                window.EatzAuth.initSidebar();
-            });
+        renderPagination(totalPages);
+    }
 
-        render();
-    </script>
+    function updateCompareBadges() {
+        const oneStr = formatCompareLabel(state.compareStartOne, state.compareEndOne);
+        const twoStr = formatCompareLabel(state.compareStartTwo, state.compareEndTwo);
+        document.getElementById("periodOneBtn").textContent = oneStr;
+        document.getElementById("periodTwoBtn").textContent = twoStr;
+        document.getElementById("compareArea").classList.toggle("show", state.compare);
+        document.getElementById("compareBtn").classList.toggle("active", state.compare);
+        document.getElementById("periodStatus").style.display = state.compare ? "none" : "block";
+    }
+
+    function updateAll() {
+        const upperRegion = regionName.toUpperCase();
+        document.getElementById("pageHeaderTitle").textContent = `LAPORAN KEUNTUNGAN ${upperRegion}`;
+        document.getElementById("summaryProfitLabel").textContent = `Keuntungan Total ${regionName}`;
+
+        updateCompareBadges();
+
+        document.getElementById("periodStatus").textContent =
+            `Periode aktif : ${formatSlashDate(state.start)} - ${formatSlashDate(state.end)}`;
+
+        const { allRegional } = getProcessedBranches();
+        const totalProfitTwo = allRegional.reduce((s, b) => s + b.periodProfit, 0);
+        const totalProfitOne = allRegional.reduce((s, b) => s + b.profitOne, 0);
+
+        document.getElementById("summaryProfitValue").textContent = formatJt(totalProfitTwo);
+        document.getElementById("summaryBranchCount").textContent = String(allRegional.length);
+
+        const regionChartTotalEl = document.getElementById("regionChartTotal");
+        const businessChartTotalEl = document.getElementById("businessChartTotal");
+
+        if (state.compare) {
+            const oneStr = formatCompareLabel(state.compareStartOne, state.compareEndOne);
+            const twoStr = formatCompareLabel(state.compareStartTwo, state.compareEndTwo);
+
+            document.getElementById("regionChartTitle").textContent = `PERBANDINGAN TREN KEUNTUNGAN ${upperRegion}`;
+            document.getElementById("businessChartTitle").textContent = `PERBANDINGAN TREN KEUNTUNGAN ${upperRegion} BERDASARKAN BENTUK USAHA`;
+            document.getElementById("regionChartSubtitle").textContent = "";
+            document.getElementById("businessChartSubtitle").textContent = "";
+            regionChartTotalEl.style.display = "none";
+            businessChartTotalEl.style.display = "none";
+
+            drawBarChart(
+                "regionChart",
+                ["Timeline 1", "Timeline 2"],
+                [{ colors: ["#191817", "#3A3531"], values: [Number(totalProfitOne.toFixed(1)), Number(totalProfitTwo.toFixed(1))] }],
+                { topLabels: [oneStr, twoStr], xTitle: "Waktu" }
+            );
+
+            document.getElementById("businessLegend").innerHTML = `
+                <span class="legend-item">
+                    <span class="legend-dot" style="background:#191817"></span>
+                    <span>Timeline 1 ( ${oneStr} )</span>
+                </span>
+                <span class="legend-item">
+                    <span class="legend-dot" style="background:#6B655F"></span>
+                    <span>Timeline 2 ( ${twoStr} )</span>
+                </span>
+            `;
+
+            const bizOne = BUSINESS_ORDER.map(biz =>
+                Number(allRegional.filter(b => b.business === biz).reduce((s, b) => s + b.profitOne, 0).toFixed(1))
+            );
+            const bizTwo = BUSINESS_ORDER.map(biz =>
+                Number(allRegional.filter(b => b.business === biz).reduce((s, b) => s + b.periodProfit, 0).toFixed(1))
+            );
+
+            drawBarChart(
+                "businessChart",
+                BUSINESS_ORDER,
+                [
+                    { color: "#191817", values: bizOne },
+                    { color: "#6B655F", values: bizTwo }
+                ],
+                { xTitle: "Bentuk" }
+            );
+        } else {
+            document.getElementById("regionChartTitle").textContent = `TREN KEUNTUNGAN ${upperRegion}`;
+            document.getElementById("businessChartTitle").textContent = `TREN KEUNTUNGAN ${upperRegion} BERDASARKAN BENTUK USAHA`;
+
+            const subtitle = getPeriodSubtitle();
+            document.getElementById("regionChartSubtitle").textContent = subtitle;
+            document.getElementById("businessChartSubtitle").textContent = subtitle;
+            regionChartTotalEl.style.display = "inline-block";
+            businessChartTotalEl.style.display = "inline-block";
+            regionChartTotalEl.textContent = `Total Keuntungan : ${formatJt(totalProfitTwo)}`;
+            businessChartTotalEl.textContent = `Total Keuntungan : ${formatJt(totalProfitTwo)}`;
+
+            const labels = getChartLabels();
+            const weights = labels.map((_, i) => 0.75 + ((i * 3) % 5) * 0.14);
+            const weightSum = weights.reduce((a, b) => a + b, 0);
+            drawLineChart("regionChart", labels, [{
+                color: "#191817",
+                values: weights.map(w => Number(((totalProfitTwo * w) / weightSum).toFixed(2)))
+            }]);
+
+            const bizTotals = BUSINESS_ORDER.map(biz =>
+                allRegional.filter(b => b.business === biz).reduce((s, b) => s + b.periodProfit, 0)
+            );
+
+            document.getElementById("businessLegend").innerHTML = BUSINESS_ORDER.map((biz, i) => `
+                <span class="legend-item">
+                    <span class="legend-dot" style="background:${BUSINESS_COLORS[i]}"></span>
+                    <span>${biz}</span>
+                </span>
+            `).join("");
+
+            const bizSeries = BUSINESS_ORDER.map((biz, idx) => ({
+                color: BUSINESS_COLORS[idx],
+                values: weights.map((w, wi) => {
+                    const factor = 0.8 + ((wi + idx) % 4) * 0.12;
+                    return Number((((bizTotals[idx] * w) / weightSum) * factor).toFixed(2));
+                })
+            }));
+            drawLineChart("businessChart", labels, bizSeries);
+        }
+
+        // AI Insights
+        const bizTotals = BUSINESS_ORDER.map(biz =>
+            allRegional.filter(b => b.business === biz).reduce((s, b) => s + b.periodProfit, 0)
+        );
+        const sorted = [...allRegional].sort((a, b) => b.periodProfit - a.periodProfit);
+        const top = sorted[0];
+        const low = sorted[sorted.length - 1];
+        const maxBizIdx = bizTotals.indexOf(Math.max(...bizTotals));
+
+        document.getElementById("insightSummary").textContent = state.compare
+            ? `Perbandingan ${formatCompareLabel(state.compareStartOne, state.compareEndOne)} (${formatJt(totalProfitOne)}) vs ${formatCompareLabel(state.compareStartTwo, state.compareEndTwo)} (${formatJt(totalProfitTwo)}) di region ${regionName}.`
+            : `Pada periode ${formatSlashDate(state.start)} – ${formatSlashDate(state.end)}, total keuntungan region ${regionName} mencapai ${formatJt(totalProfitTwo)} dari ${allRegional.length} cabang.`;
+        document.getElementById("insightTopBranch").textContent = top
+            ? `${top.name} (${top.business}) mencatat keuntungan tertinggi sebesar ${formatJt(top.periodProfit)}.`
+            : "Belum ada data cabang.";
+        document.getElementById("insightBusiness").textContent =
+            `Bentuk usaha ${BUSINESS_ORDER[maxBizIdx]} menjadi penyumbang utama dengan kontribusi ${formatJt(bizTotals[maxBizIdx] || 0)}.`;
+        document.getElementById("recLowBranch").textContent = low
+            ? `Prioritaskan evaluasi operasional dan promo menu lokal pada ${low.name} (${formatJt(low.periodProfit)}) untuk menaikkan margin periode berikutnya.`
+            : "Tambahkan cabang terlebih dahulu untuk mendapatkan rekomendasi.";
+
+        updateTableOnly();
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    /* EVENT LISTENERS */
+    document.querySelectorAll(".period-option").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openPopoverFor(btn.dataset.period);
+        });
+    });
+
+    document.getElementById("popoverDoneBtn").addEventListener("click", () => {
+        popover.classList.remove("open");
+    });
+
+    document.getElementById("resetPeriodBtn").addEventListener("click", () => {
+        popover.classList.remove("open");
+        state.period = "weekly";
+        state.start = new Date(2026, 11, 21);
+        state.end = new Date(2026, 11, 27);
+        state.compareStartOne = new Date(2026, 10, 16);
+        state.compareEndOne = new Date(2026, 10, 22);
+        state.compareStartTwo = new Date(2026, 11, 7);
+        state.compareEndTwo = new Date(2026, 11, 13);
+        state.calYearOne = 2026;
+        state.calMonthOne = 10;
+        state.calYearTwo = 2026;
+        state.calMonthTwo = 11;
+        document.querySelectorAll(".period-option").forEach(b => b.classList.toggle("active", b.dataset.period === "weekly"));
+        updateAll();
+        showToast(state.compare ? "Perbandingan periode direset ke Mingguan." : "Periode dikembalikan ke default Mingguan.");
+    });
+
+    document.getElementById("compareBtn").addEventListener("click", () => {
+        popover.classList.remove("open");
+        state.compare = !state.compare;
+        if (state.compare) {
+            state.period = "weekly";
+            document.querySelectorAll(".period-option").forEach(b => b.classList.toggle("active", b.dataset.period === "weekly"));
+            state.compareStartOne = new Date(2026, 10, 16);
+            state.compareEndOne = new Date(2026, 10, 22);
+            state.compareStartTwo = new Date(2026, 11, 7);
+            state.compareEndTwo = new Date(2026, 11, 13);
+            state.calYearOne = 2026;
+            state.calMonthOne = 10;
+            state.calYearTwo = 2026;
+            state.calMonthTwo = 11;
+        }
+        updateAll();
+    });
+
+    document.getElementById("periodOneBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderPopover();
+        popover.classList.add("open");
+    });
+
+    document.getElementById("periodTwoBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderPopover();
+        popover.classList.add("open");
+    });
+
+    document.getElementById("closeWarningModal").addEventListener("click", () => {
+        document.getElementById("warningModal").classList.remove("open");
+    });
+
+    document.getElementById("branchSearch").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        updateTableOnly();
+    });
+
+    document.getElementById("branchSort").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        updateTableOnly();
+    });
+
+    const rowsDropdown = document.getElementById("rowsDropdown");
+    rowsDropdown.querySelector(".rows-dropdown-trigger").addEventListener("click", (e) => {
+        e.stopPropagation();
+        rowsDropdown.classList.toggle("open");
+    });
+
+    rowsDropdown.querySelectorAll(".rows-dropdown-option").forEach(opt => {
+        opt.addEventListener("click", () => {
+            state.rows = Number(opt.dataset.value);
+            document.getElementById("rowsSelected").textContent = opt.dataset.value;
+            rowsDropdown.querySelectorAll(".rows-dropdown-option").forEach(o => o.classList.remove("active"));
+            opt.classList.add("active");
+            rowsDropdown.classList.remove("open");
+            state.page = 1;
+            state.pageWindowStart = 1;
+            updateTableOnly();
+        });
+    });
+
+    document.getElementById("branchTableBody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".detail-button");
+        if (!btn) return;
+        const id = Number(btn.dataset.branchId);
+        const { allRegional } = getProcessedBranches();
+        const total = allRegional.reduce((s, b) => s + b.periodProfit, 0) || 1;
+        const branch = allRegional.find(b => Number(b.id) === id);
+        if (!branch) return;
+
+        document.getElementById("detailBranchName").textContent = branch.name;
+        document.getElementById("detailBranchBusiness").textContent = branch.business;
+        document.getElementById("detailBranchProfit").textContent = formatJt(branch.periodProfit);
+        document.getElementById("detailBranchShare").textContent = `${((branch.periodProfit / total) * 100).toFixed(1)}%`;
+        document.getElementById("detailBranchBm").textContent = branch.bm || "-";
+        document.getElementById("detailModal").classList.add("open");
+    });
+
+    document.getElementById("closeDetailModal").addEventListener("click", () => {
+        document.getElementById("detailModal").classList.remove("open");
+    });
+
+    document.getElementById("openAssistant").addEventListener("click", () => {
+        document.getElementById("assistantPanel").classList.add("open");
+    });
+    document.getElementById("closeAssistant").addEventListener("click", () => {
+        document.getElementById("assistantPanel").classList.remove("open");
+    });
+
+    function appendAssistantMsg(text, isUser = false) {
+        const conv = document.getElementById("assistantConversation");
+        const msg = document.createElement("div");
+        msg.className = "assistant-message" + (isUser ? " user" : "");
+        msg.innerHTML = `<div class="assistant-bubble">${text}</div>`;
+        conv.appendChild(msg);
+        conv.scrollTop = conv.scrollHeight;
+    }
+
+    function answerAssistant(q) {
+        const { allRegional } = getProcessedBranches();
+        const sorted = [...allRegional].sort((a, b) => b.periodProfit - a.periodProfit);
+        const total = allRegional.reduce((s, b) => s + b.periodProfit, 0);
+        if (q.toLowerCase().includes("paling menguntungkan") && sorted[0]) {
+            return `Cabang paling menguntungkan di region ${regionName} adalah ${sorted[0].name} (${sorted[0].business}) dengan keuntungan ${formatJt(sorted[0].periodProfit)}.`;
+        }
+        if (q.toLowerCase().includes("perhatian") && sorted.length) {
+            const low = sorted[sorted.length - 1];
+            return `${low.name} memiliki keuntungan terendah (${formatJt(low.periodProfit)}). Disarankan mengecek performa menu lokal dan biaya operasional cabang tersebut.`;
+        }
+        return `Total keuntungan region ${regionName} untuk periode aktif adalah ${formatJt(total)} dari ${allRegional.length} cabang.`;
+    }
+
+    document.querySelectorAll(".assistant-suggestion").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const q = btn.dataset.q;
+            appendAssistantMsg(q, true);
+            appendAssistantMsg(answerAssistant(q), false);
+        });
+    });
+
+    document.getElementById("assistantForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("assistantInput");
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+        appendAssistantMsg(q, true);
+        appendAssistantMsg(answerAssistant(q), false);
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!rowsDropdown.contains(e.target)) rowsDropdown.classList.remove("open");
+        if (
+            !popover.contains(e.target) &&
+            !e.target.closest(".period-option") &&
+            !e.target.closest(".period-display") &&
+            !e.target.closest("#warningModal")
+        ) {
+            popover.classList.remove("open");
+        }
+    });
+
+    window.addEventListener("resize", () => updateAll());
+
+    fetch("../../component/sidebar-RM.html")
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById("sidebar-container").innerHTML = html;
+            window.EatzAuth.initSidebar();
+        })
+        .catch(err => console.error("Gagal memuat sidebar RM:", err));
+
+    updateAll();
+})();
+</script>
+
 </body>
 </html>
