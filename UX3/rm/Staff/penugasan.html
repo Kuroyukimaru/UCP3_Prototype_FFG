@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penugasan Personel - Regional Manager | Eatz &amp; Chillz</title>
+    <script src="../../../js/auth.js" data-role="RM"></script>
+    <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D4541E;
+            --secondary: #191817;
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --text: #302C28;
+            --muted: #77716B;
+            --border: #E7E2DC;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
+        .app-layout { display: flex; min-height: 100vh; }
+        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
+        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+        .grid-layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+        .panel h2 { margin: 0 0 6px; font-size: 18px; color: var(--secondary); }
+        .panel-sub { margin: 0 0 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+        .field select {
+            width: 100%; height: 42px; padding: 0 12px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--bg); font: inherit; font-size: 13.5px;
+        }
+        .btn { border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: .2s ease; }
+        .btn-primary { width: 100%; background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; background: #EFEAE4; color: var(--text); }
+        .btn-sm:hover { background: #E4DDD4; }
+        .alert { display: none; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; }
+        .alert.error { display: block; background: var(--danger-bg); color: var(--danger); }
+        .alert.success { display: block; background: var(--success-bg); color: var(--success); }
+        .rule-box {
+            margin-top: 16px; padding: 12px 14px; border-radius: 10px;
+            background: #FFF7F2; border: 1px solid rgba(233,101,43,.25);
+            font-size: 12px; color: var(--text); line-height: 1.55;
+        }
+        .rule-box strong { color: var(--primary); display: block; margin-bottom: 4px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
+        th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+        .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+        .pill-bm { background: #FFF2E9; color: #E9652B; }
+        .pill-staff { background: #E0F2FE; color: #0369A1; }
+        @media (max-width: 980px) { .grid-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Penugasan Personel (<span data-auth-region>Yogyakarta</span>)</h1>
+                    <p>Tugaskan Branch Manager (BM) dan Staff Cabang ke cabang di region Anda (User Story R02).</p>
+                </div>
+            </header>
+
+            <section class="grid-layout">
+                <div class="panel">
+                    <h2>Form Penugasan</h2>
+                    <p class="panel-sub">Pilih personel terdaftar lalu tugaskan ke cabang tujuan.</p>
+                    <div id="assignAlert" class="alert"></div>
+
+                    <form id="assignForm">
+                        <div class="field">
+                            <label for="personSelect">Pilih Personel (BM / Staff)</label>
+                            <select id="personSelect" required></select>
+                        </div>
+
+                        <div class="field">
+                            <label for="branchSelect">Pilih Cabang Tujuan</label>
+                            <select id="branchSelect" required></select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Simpan Penugasan</button>
+                    </form>
+
+                    <div class="rule-box">
+                        <strong>Aturan Penugasan (R02):</strong>
+                        • 1 cabang hanya boleh memiliki 1 Branch Manager (BM) dan sebaliknya.<br>
+                        • 1 staff hanya bisa berada di 1 cabang, namun 1 cabang boleh memiliki lebih dari 1 staff.
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Daftar Penugasan Aktif per Cabang</h2>
+                    <p class="panel-sub">Menampilkan seluruh cabang pada region <strong data-auth-region>Yogyakarta</strong> beserta BM dan staff yang ditugaskan.</p>
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cabang</th>
+                                    <th>Bentuk</th>
+                                    <th>Branch Manager (BM)</th>
+                                    <th>Staff Ditugaskan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branchSummaryRows"></tbody>
+                        </table>
+                    </div>
+
+                    <h2 style="margin-top:26px;">Personel &amp; Status Penugasan</h2>
+                    <div style="overflow-x:auto;margin-top:10px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Role</th>
+                                    <th>Cabang Penugasan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="personelRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const STAFF_KEY = 'eatz_staff';
+        const BRANCH_KEY = 'eatz_branches';
+        const session = window.EatzAuth.getSession() || { region: 'Yogyakarta' };
+
+        const DEFAULT_BRANCHES = [
+            { id: 1, name: 'Eatz and Chillz Bantul', address: 'Jl. Bantul No. 10, Bantul, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: '0274-367110', bm: 'Andi Wijaya', date: '15 Oktober 2026', isNew: true },
+            { id: 2, name: 'Eatz and Chillz Taman Siswa', address: 'Jl. Siswa No. 12, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: '0274-381220', bm: 'Sari Dewi', date: '15 Oktober 2026', isNew: true },
+            { id: 4, name: 'Eatz and Chillz Taman Tirto', address: 'Jl. Tirto No. 6, Tirto, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: '0274-410099', bm: 'Rama Putra', date: '10 Februari 2026', isNew: false },
+            { id: 6, name: 'Eatz and Chillz Jakarta Selatan', address: 'Jl. Fatmawati No. 20, Jakarta Selatan', business: 'Coffee Shop', region: 'Jakarta', contact: '021-7501122', bm: 'Bima Pratama', date: '12 Maret 2026', isNew: false },
+            { id: 7, name: 'Eatz and Chillz Dago', address: 'Jl. Dago No. 15, Bandung', business: 'Snack Stall', region: 'Jawa Barat', contact: '022-2501122', bm: 'Larasati Putri', date: '20 April 2026', isNew: false },
+            { id: 11, name: 'Eatz and Chillz Padang', address: 'Jl. Sudirman No. 45, Padang', business: 'Coffee Shop', region: 'Sumatra Barat', contact: '0751-442211', bm: 'Rizky Maulana', date: '11 Mei 2026', isNew: false }
+        ];
+
+        const DEFAULT_STAFF = [
+            { id: 1, name: 'Andi Wijaya', role: 'Branch Manager', gender: 'Laki-laki', phone: '081234567801', address: 'Jl. Parangtritis KM 4, Yogyakarta', nik: '3402010101900001', region: 'Yogyakarta', branchId: 1, branchName: 'Eatz and Chillz Bantul' },
+            { id: 2, name: 'Dimas Pratama', role: 'Barista', gender: 'Laki-laki', phone: '081234567802', address: 'Jl. Kaliurang KM 6, Sleman', nik: '3404010202950002', region: 'Yogyakarta', branchId: 1, branchName: 'Eatz and Chillz Bantul' },
+            { id: 3, name: 'Rina Marlina', role: 'Kasir', gender: 'Perempuan', phone: '081234567803', address: 'Jl. Taman Siswa, Yogyakarta', nik: '3471010303960003', region: 'Yogyakarta', branchId: 2, branchName: 'Eatz and Chillz Taman Siswa' },
+            { id: 4, name: 'Larasati Putri', role: 'Branch Manager', gender: 'Perempuan', phone: '081234567804', address: 'Jl. Dago Atas, Bandung', nik: '3273010404920004', region: 'Jawa Barat', branchId: 7, branchName: 'Eatz and Chillz Dago' }
+        ];
+
+        function loadBranches() {
+            try {
+                const raw = localStorage.getItem(BRANCH_KEY);
+                if (!raw) {
+                    localStorage.setItem(BRANCH_KEY, JSON.stringify(DEFAULT_BRANCHES));
+                    return [...DEFAULT_BRANCHES];
+                }
+                return JSON.parse(raw) || [];
+            } catch {
+                return [...DEFAULT_BRANCHES];
+            }
+        }
+
+        function loadStaff() {
+            try {
+                const raw = localStorage.getItem(STAFF_KEY);
+                if (!raw) {
+                    localStorage.setItem(STAFF_KEY, JSON.stringify(DEFAULT_STAFF));
+                    return [...DEFAULT_STAFF];
+                }
+                return JSON.parse(raw) || [];
+            } catch {
+                return [...DEFAULT_STAFF];
+            }
+        }
+
+        function showAlert(type, message) {
+            const box = document.getElementById('assignAlert');
+            box.className = `alert ${type}`;
+            box.textContent = message;
+        }
+
+        function render() {
+            const regionLower = (session.region || '').toLowerCase();
+            const branches = loadBranches().filter(b => (b.region || '').toLowerCase() === regionLower);
+            const staff = loadStaff().filter(s => (s.region || '').toLowerCase() === regionLower);
+
+            const personSelect = document.getElementById('personSelect');
+            personSelect.innerHTML = staff.length
+                ? staff.map(s => `<option value="${s.id}">${s.name} — ${s.role}${s.branchName ? ` (${s.branchName})` : ' (Belum ditugaskan)'}</option>`).join('')
+                : '<option value="">Belum ada personel di region ini</option>';
+
+            const branchSelect = document.getElementById('branchSelect');
+            branchSelect.innerHTML = branches.length
+                ? branches.map(b => `<option value="${b.id}">${b.name} (${b.business})</option>`).join('')
+                : '<option value="">Belum ada cabang di region ini</option>';
+
+            const summaryBody = document.getElementById('branchSummaryRows');
+            summaryBody.innerHTML = branches.length
+                ? branches.map(b => {
+                    const branchStaff = staff.filter(s => Number(s.branchId) === Number(b.id) && s.role !== 'Branch Manager');
+                    const assignedBm = staff.find(s => Number(s.branchId) === Number(b.id) && s.role === 'Branch Manager');
+                    const bmName = assignedBm ? assignedBm.name : (b.bm && b.bm !== 'Belum ditentukan' ? b.bm : 'Belum ada BM');
+                    return `
+                        <tr>
+                            <td><strong>${b.name}</strong></td>
+                            <td>${b.business}</td>
+                            <td>${bmName}</td>
+                            <td>${branchStaff.length ? branchStaff.map(st => `${st.name} (${st.role})`).join(', ') : '<span style="color:#77716B;">Belum ada staff</span>'}</td>
+                        </tr>
+                    `;
+                }).join('')
+                : '<tr><td colspan="4" style="text-align:center;color:#77716B;padding:24px;">Belum ada cabang di region ini.</td></tr>';
+
+            const personelBody = document.getElementById('personelRows');
+            personelBody.innerHTML = staff.length
+                ? staff.map(s => `
+                    <tr>
+                        <td><strong>${s.name}</strong></td>
+                        <td><span class="pill ${s.role === 'Branch Manager' ? 'pill-bm' : 'pill-staff'}">${s.role}</span></td>
+                        <td>${s.branchName || '<span style="color:#D97706;">Belum ditugaskan</span>'}</td>
+                        <td>
+                            ${s.branchId ? `<button type="button" class="btn btn-sm" onclick="unassignPerson(${s.id})">Lepas Tugas</button>` : '-'}
+                        </td>
+                    </tr>
+                `).join('')
+                : '<tr><td colspan="4" style="text-align:center;color:#77716B;padding:24px;">Belum ada personel terdaftar.</td></tr>';
+        }
+
+        window.unassignPerson = function(id) {
+            const staff = loadStaff();
+            const branches = loadBranches();
+            const person = staff.find(s => s.id === id);
+            if (!person) return;
+
+            if (person.role === 'Branch Manager' && person.branchId) {
+                const br = branches.find(b => Number(b.id) === Number(person.branchId));
+                if (br && br.bm === person.name) {
+                    br.bm = 'Belum ditentukan';
+                    localStorage.setItem(BRANCH_KEY, JSON.stringify(branches));
+                }
+            }
+            person.branchId = null;
+            person.branchName = '';
+            localStorage.setItem(STAFF_KEY, JSON.stringify(staff));
+            showAlert('success', `Penugasan ${person.name} berhasil dilepas.`);
+            render();
+        };
+
+        document.getElementById('assignForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const personId = Number(document.getElementById('personSelect').value);
+            const branchId = Number(document.getElementById('branchSelect').value);
+            if (!personId || !branchId) {
+                showAlert('error', 'Pastikan personel dan cabang tujuan sudah tersedia.');
+                return;
+            }
+
+            const staff = loadStaff();
+            const branches = loadBranches();
+            const person = staff.find(s => s.id === personId);
+            const branch = branches.find(b => Number(b.id) === branchId);
+            if (!person || !branch) return;
+
+            if (person.role === 'Branch Manager') {
+                const conflict = staff.find(
+                    s => s.id !== person.id && s.role === 'Branch Manager' && Number(s.branchId) === branchId
+                );
+                if (conflict) {
+                    showAlert('error', `Cabang "${branch.name}" sudah memiliki BM (${conflict.name}). Lepas tugas BM sebelumnya terlebih dahulu.`);
+                    return;
+                }
+                if (person.branchId && Number(person.branchId) !== branchId) {
+                    const oldBranch = branches.find(b => Number(b.id) === Number(person.branchId));
+                    if (oldBranch && oldBranch.bm === person.name) {
+                        oldBranch.bm = 'Belum ditentukan';
+                    }
+                }
+                branch.bm = person.name;
+                localStorage.setItem(BRANCH_KEY, JSON.stringify(branches));
+            }
+
+            person.branchId = branchId;
+            person.branchName = branch.name;
+            localStorage.setItem(STAFF_KEY, JSON.stringify(staff));
+            showAlert('success', `${person.name} (${person.role}) berhasil ditugaskan ke ${branch.name}.`);
+            render();
+        });
+
+        fetch('../../../component/sidebar-RM.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+                window.EatzAuth.initSidebar();
+            });
+
+        render();
+    </script>
+</body>
+</html>

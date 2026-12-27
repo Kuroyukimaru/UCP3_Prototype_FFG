@@ -179,7 +179,8 @@
 
         applySessionUI(getSession());
 
-        const currentPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+        const normalizePath = (p) => String(p || '').replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
+        const currentPath = normalizePath(window.location.pathname);
         const links = sidebar.querySelectorAll('.nav-link, .nav-subitem');
 
         links.forEach(link => {
@@ -192,20 +193,24 @@
                 : new URL(rawHref, window.location.href).href;
             link.setAttribute('href', resolvedHref);
 
-            const targetPath = new URL(resolvedHref).pathname.replace(/\/+$/, '').toLowerCase();
+            const targetPath = normalizePath(new URL(resolvedHref).pathname);
             const isDashboardDuplicate =
                 link.dataset.page === 'Dashboard' &&
                 Array.from(links).some(other =>
                     other !== link &&
                     other.getAttribute('href') &&
-                    new URL(other.getAttribute('href'), resolvedHref).pathname.replace(/\/+$/, '').toLowerCase() === currentPath
+                    normalizePath(new URL(other.getAttribute('href'), resolvedHref).pathname) === currentPath
                 );
 
             const isActive = !isDashboardDuplicate && currentPath === targetPath;
+            link.classList.toggle('active', isActive);
             if (isActive) {
-                link.classList.add('active');
                 const parentGroup = link.closest('.nav-group');
-                if (parentGroup) parentGroup.open = true;
+                if (parentGroup) {
+                    parentGroup.open = true;
+                    const summary = parentGroup.querySelector(':scope > summary');
+                    if (summary) summary.classList.add('active');
+                }
             }
         });
 

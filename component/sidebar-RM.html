@@ -145,7 +145,8 @@
             inset -2px -2px 5px rgba(255, 255, 255, .025);
     }
 
-    .sidebar .nav-link.active {
+    .sidebar .nav-link.active,
+    .sidebar .nav-parent.active {
         background: rgba(233, 101, 43, .16);
         border-color: rgba(233, 101, 43, .22);
         color: var(--sidebar-primary);
@@ -271,6 +272,9 @@
     .sidebar .nav-subitem:hover {
         background: rgba(255, 255, 255, .035);
         color: var(--sidebar-primary);
+        box-shadow:
+            inset 2px 2px 5px rgba(0, 0, 0, .2),
+            inset -1px -1px 3px rgba(255, 255, 255, .025);
     }
 
     .sidebar .nav-subitem.active {
@@ -278,6 +282,9 @@
         border-color: rgba(233, 101, 43, .15);
         color: var(--sidebar-primary);
         font-weight: 700;
+        box-shadow:
+            inset 2px 2px 5px rgba(0, 0, 0, .2),
+            inset -1px -1px 3px rgba(255, 255, 255, .025);
     }
 
     .sidebar .sidebar-bottom {
@@ -308,6 +315,9 @@
     .sidebar .logout:hover {
         background: rgba(220, 38, 38, .10);
         color: #F87171;
+        box-shadow:
+            inset 2px 2px 5px rgba(0, 0, 0, .2),
+            inset -1px -1px 3px rgba(255, 255, 255, .02);
     }
 
     .sidebar .action-svg {
@@ -349,8 +359,8 @@
 
     <nav class="nav" aria-label="Navigasi Regional Manager">
 
-        <!-- CABANG REGION (R01) -->
-        <a class="nav-link" href="/UX3/rm/Cabang/daftar-cabang.html" data-page="Cabang RM">
+        <!-- 1. CABANG -->
+        <a class="nav-link" href="/UX3/rm/Cabang/daftar-cabang.html" data-page="Cabang">
             <span class="nav-icon">
                 <svg class="nav-svg filled" viewBox="0 0 24 24">
                     <path d="M3 9 4.8 4h14.4L21 9v1.1a2.6 2.6 0 0 1-4.4 1.8 2.6 2.6 0 0 1-3.6 0 2.6 2.6 0 0 1-3.6 0A2.6 2.6 0 0 1 3 10.1V9ZM5 13h14v8H5Z"/>
@@ -358,25 +368,38 @@
                 </svg>
             </span>
             <span class="nav-divider"></span>
-            <span class="nav-label">Cabang Region</span>
+            <span class="nav-label">Cabang</span>
         </a>
 
-        <!-- BM & STAFF CABANG (R02) -->
-        <a class="nav-link" href="/UX3/rm/Staff/kelola-staff.html" data-page="Staff RM">
-            <span class="nav-icon">
-                <svg class="nav-svg" viewBox="0 0 24 24">
-                    <circle cx="9" cy="8" r="3.5"/>
-                    <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>
-                    <circle cx="17" cy="9" r="2.5"/>
-                    <path d="M16.5 14.8c2.4.4 4.5 2.1 4.5 5.2"/>
-                </svg>
-            </span>
-            <span class="nav-divider"></span>
-            <span class="nav-label">BM &amp; Staff</span>
-        </a>
+        <!-- 2. KELOLA PERSONEL (PERSONEL & PENUGASAN) -->
+        <details class="nav-group" id="personelNavigationRM">
+            <summary class="nav-parent">
+                <span class="nav-icon">
+                    <svg class="nav-svg" viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3.5"/>
+                        <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>
+                        <circle cx="17" cy="9" r="2.5"/>
+                        <path d="M16.5 14.8c2.4.4 4.5 2.1 4.5 5.2"/>
+                    </svg>
+                </span>
+                <span class="nav-divider"></span>
+                <span class="nav-label">Kelola Personel</span>
+                <span class="nav-chevron">›</span>
+            </summary>
 
-        <!-- USULAN MENU SPESIAL (R03) -->
-        <a class="nav-link" href="/UX1/rm/usulan-menu/usulan-menu.html" data-page="Usulan Menu RM">
+            <div class="nav-submenu">
+                <a class="nav-subitem" href="/UX3/rm/Staff/kelola-staff.html" data-page="Personel">
+                    Personel
+                </a>
+
+                <a class="nav-subitem" href="/UX3/rm/Staff/penugasan.html" data-page="Penugasan">
+                    Penugasan
+                </a>
+            </div>
+        </details>
+
+        <!-- 3. USULAN MENU -->
+        <a class="nav-link" href="/UX1/rm/usulan-menu/usulan-menu.html" data-page="Usulan Menu">
             <span class="nav-icon">
                 <svg class="nav-svg" viewBox="0 0 24 24">
                     <path d="M6 2.5h13a1.5 1.5 0 0 1 1.5 1.5v17.5H5V4a1.5 1.5 0 0 1 1-1.5Z"/>
@@ -387,7 +410,7 @@
             <span class="nav-label">Usulan Menu</span>
         </a>
 
-        <!-- LAPORAN REGIONAL (R04 & R05) -->
+        <!-- 4. LAPORAN (KEUNTUNGAN & TREN MAKANAN) -->
         <details class="nav-group" id="reportNavigationRM">
             <summary class="nav-parent">
                 <span class="nav-icon">
@@ -397,16 +420,16 @@
                     </svg>
                 </span>
                 <span class="nav-divider"></span>
-                <span class="nav-label">Laporan Region</span>
+                <span class="nav-label">Laporan</span>
                 <span class="nav-chevron">›</span>
             </summary>
 
             <div class="nav-submenu">
-                <a class="nav-subitem" href="/UX2/rm/laporan-keuntunganrm.html" data-page="Keuntungan RM">
-                    Keuntungan Region
+                <a class="nav-subitem" href="/UX2/rm/laporan-keuntunganrm.html" data-page="Keuntungan">
+                    Keuntungan
                 </a>
 
-                <a class="nav-subitem" href="/UX2/rm/laporan-trenmakananrm.html" data-page="Tren Makanan RM">
+                <a class="nav-subitem" href="/UX2/rm/laporan-trenmakananrm.html" data-page="Tren Makanan">
                     Tren Makanan
                 </a>
             </div>
