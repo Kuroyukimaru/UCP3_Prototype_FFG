@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Regional Manager - Eatz & Chillz</title>
+
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --primary-dark: #D95620;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
+            --text: #302C28;
+            --muted: #77716B;
+            --line: #E2DDD7;
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DCD8D2;
+            --success: #299B61;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* LAYOUT */
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            width: 250px;
+            height: 100vh;
+        }
+
+        #sidebar-container .sidebar {
+            width: 250px;
+            height: 100vh;
+        }
+
+        .main-content {
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            margin-left: 250px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 76px;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: var(--background);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 4px 12px rgba(25, 24, 23, .04);
+        }
+
+        .page-heading {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .page-heading h1 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 850;
+            line-height: 1.2;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .profile-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--surface);
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+        }
+
+        .profile-icon i {
+            font-size: 20px;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 25px;
+            background: var(--line);
+        }
+
+        /* CONTENT */
+
+        .page-content {
+            width: 100%;
+            max-width: 1600px;
+            margin: auto;
+            padding: 25px 28px 45px;
+        }
+
+        .content-title {
+            margin-bottom: 34px;
+            color: var(--secondary);
+            font-size: 23px;
+            font-weight: 850;
+        }
+
+        /* TOOLBAR */
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: minmax(180px, 1fr) 125px 58px 125px;
+            gap: 17px;
+            align-items: center;
+            margin-bottom: 21px;
+        }
+
+        .search-box {
+            height: 43px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .search-box i {
+            color: var(--secondary);
+            font-size: 17px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted);
+        }
+
+        /* ASSIGNMENT FILTER */
+
+        .filter-wrapper {
+            position: relative;
+            min-width: 0;
+        }
+
+        .filter-button {
+            width: 100%;
+            height: 43px;
+            padding: 0 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .filter-button:hover,
+        .filter-button.open {
+            color: var(--primary);
+        }
+
+        .filter-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .filter-left i {
+            font-size: 13px;
+        }
+
+        .filter-arrow {
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            border-right: 1.8px solid currentColor;
+            border-bottom: 1.8px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            transition: .2s;
+        }
+
+        .filter-button.open .filter-arrow {
+            transform: rotate(225deg) translate(-2px, -1px);
+        }
+
+        .filter-dropdown {
+            position: absolute;
+            top: calc(100% + 9px);
+            left: 0;
+            z-index: 200;
+            width: 100%;
+            padding: 7px;
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: 6px 6px 12px var(--shadow-dark),
+                        -6px -6px 12px var(--shadow-light);
+        }
+
+        .filter-dropdown.show {
+            display: flex;
+        }
+
+        .filter-option {
+            width: 100%;
+            min-height: 34px;
+            padding: 8px 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--secondary);
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .filter-option:hover,
+        .filter-option.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* REFRESH BUTTON */
+
+        .refresh-button {
+            width: 58px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 17px;
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .refresh-button:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .refresh-button:active {
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        /* ADD RM BUTTON */
+
+        .add-button {
+            height: 43px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .add-button:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .add-button i {
+            font-size: 13px;
+        }
+
+        /* TABLE */
+
+        .table-card {
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 5px 5px 12px var(--shadow-dark),
+                        -5px -5px 12px var(--shadow-light);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .rm-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .rm-table thead {
+            background: #F0ECE7;
+        }
+
+        .rm-table th {
+            height: 42px;
+            padding: 9px 12px;
+            color: var(--secondary);
+            text-align: left;
+            font-size: 12px;
+            font-weight: 850;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .rm-table td {
+            height: 42px;
+            padding: 7px 12px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+        }
+
+        .rm-table tbody tr:hover {
+            background: var(--accent);
+        }
+
+        .rm-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .col-number {
+            width: 55px;
+            text-align: center !important;
+        }
+
+        .col-photo {
+            width: 85px;
+            text-align: center !important;
+        }
+
+        .col-name {
+            width: 185px;
+        }
+
+        .col-assignment {
+            width: 175px;
+            text-align: center !important;
+        }
+
+        .col-region {
+            width: 140px;
+            text-align: center !important;
+        }
+
+        .col-action {
+            width: 75px;
+            text-align: center !important;
+        }
+
+        /* SORT */
+
+        .sort-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 0;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 850;
+        }
+
+        .sort-button i {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* PROFILE PHOTO */
+
+        .photo-circle {
+            width: 29px;
+            height: 29px;
+            display: inline-grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1.5px solid var(--secondary);
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: var(--secondary);
+        }
+
+        .photo-circle i {
+            font-size: 27px;
+        }
+
+        /* VIEW BUTTON */
+
+        .view-button {
+            width: 30px;
+            height: 30px;
+            display: inline-grid;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--secondary);
+            box-shadow: 3px 3px 6px var(--shadow-dark),
+                        -3px -3px 6px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .view-button:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .view-button i {
+            font-size: 15px;
+        }
+
+        .empty-row {
+            padding: 35px !important;
+            text-align: center;
+            color: var(--muted) !important;
+        }
+
+        /* TABLE FOOTER */
+
+        .table-footer {
+            min-height: 40px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .table-info {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .footer-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ROWS SELECT */
+
+        .rows-select {
+            position: relative;
+            width: 47px;
+        }
+
+        .rows-trigger {
+            width: 100%;
+            height: 27px;
+            padding: 0 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 7px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 3px 3px 6px var(--shadow-dark),
+                        -3px -3px 6px var(--shadow-light);
+        }
+
+        .rows-arrow {
+            width: 7px;
+            height: 7px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+        }
+
+        .rows-menu {
+            position: absolute;
+            bottom: calc(100% + 7px);
+            left: 0;
+            z-index: 300;
+            width: 100%;
+            padding: 5px;
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: 5px 5px 10px var(--shadow-dark),
+                        -5px -5px 10px var(--shadow-light);
+        }
+
+        .rows-select.open .rows-menu {
+            display: flex;
+        }
+
+        .rows-option {
+            padding: 5px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .rows-option:hover,
+        .rows-option.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-button {
+            min-width: 25px;
+            height: 25px;
+            padding: 0 6px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 7px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 3px 3px 6px var(--shadow-dark),
+                        -3px -3px 6px var(--shadow-light);
+        }
+
+        .page-button:hover:not(:disabled) {
+            color: var(--primary);
+        }
+
+        .page-button.active {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: inset 2px 2px 4px var(--shadow-dark),
+                        inset -2px -2px 4px var(--shadow-light);
+        }
+
+        .page-button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* DETAIL MODAL */
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 24, 23, .45);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal-card {
+            width: min(460px, 100%);
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 23px;
+            border-radius: 14px;
+            background: var(--background);
+            box-shadow: 9px 9px 20px rgba(0, 0, 0, .16),
+                        -5px -5px 15px rgba(255, 255, 255, .65);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .modal-header h2 {
+            color: var(--secondary);
+            font-size: 18px;
+            font-weight: 850;
+        }
+
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 20px;
+            box-shadow: 3px 3px 6px var(--shadow-dark),
+                        -3px -3px 6px var(--shadow-light);
+        }
+
+        .detail-profile {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .detail-profile .photo-circle {
+            width: 48px;
+            height: 48px;
+        }
+
+        .detail-profile .photo-circle i {
+            font-size: 44px;
+        }
+
+        .detail-profile h3 {
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 850;
+        }
+
+        .detail-profile p {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-item {
+            padding: 11px 13px;
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                        inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .detail-item span {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .detail-item strong {
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .toolbar {
+                grid-template-columns: minmax(150px, 1fr) 125px 50px 120px;
+                gap: 9px;
+            }
+
+            .page-content {
+                padding: 22px 18px 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #sidebar-container {
+                width: 250px;
+                pointer-events: none;
+            }
+
+            #sidebar-container .sidebar.mobile-open {
+                pointer-events: auto;
+            }
+
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .page-header {
+                height: 70px;
+                padding: 0 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 18px;
+            }
+
+            .toolbar {
+                grid-template-columns: minmax(0, 1fr) 1fr;
+                gap: 10px;
+            }
+
+            .search-box {
+                grid-column: 1 / -1;
+            }
+
+            .refresh-button {
+                width: 100%;
+            }
+
+            .table-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-controls {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-content {
+                padding: 20px 12px 30px;
+            }
+
+            .content-title {
+                font-size: 20px;
+                margin-bottom: 24px;
+            }
+
+            .profile {
+                gap: 7px;
+                font-size: 11px;
+            }
+
+            .profile-icon {
+                width: 33px;
+                height: 33px;
+            }
+
+            .toolbar {
+                gap: 9px;
+            }
+
+            .filter-button,
+            .add-button {
+                font-size: 10px;
+            }
+
+            .table-info {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR GM -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <div class="page-heading">
+                <h1>REGIONAL MANAGER</h1>
+                <p>General Manager</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fa-regular fa-circle-user"></i>
+                </div>
+
+                <span class="profile-divider"></span>
+
+                <span>FFG Team's</span>
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <h2 class="content-title">Daftar Regional Manager</h2>
+
+            <!-- TOOLBAR -->
+            <section class="toolbar">
+
+                <!-- SEARCH -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchRM"
+                        placeholder="Cari nama, region"
+                        autocomplete="off">
+                </div>
+
+                <!-- FILTER ASSIGNMENT -->
+                <div class="filter-wrapper">
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        id="assignmentFilterButton">
+
+                        <span class="filter-left">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <span id="assignmentFilterLabel">Assignment</span>
+                        </span>
+
+                        <span class="filter-arrow"></span>
+                    </button>
+
+                    <div class="filter-dropdown" id="assignmentDropdown">
+
+                        <button
+                            type="button"
+                            class="filter-option active"
+                            data-assignment="Semua Assignment">
+                            Semua Assignment
+                            <span class="check-mark">✓</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="filter-option"
+                            data-assignment="Aktif">
+                            Aktif
+                        </button>
+
+                        <button
+                            type="button"
+                            class="filter-option"
+                            data-assignment="Belum ditugaskan">
+                            Belum ditugaskan
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- REFRESH -->
+                <button
+                    type="button"
+                    class="refresh-button"
+                    id="refreshButton"
+                    title="Refresh data">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
+
+                <!-- REGIONAL MANAGER -->
+                <button
+                    type="button"
+                    class="add-button"
+                    id="addRMButton">
+                    <i class="fa-solid fa-square-plus"></i>
+                    <span>Regional Manager</span>
+                </button>
+
+            </section>
+
+            <!-- TABLE -->
+            <section class="table-card">
+
+                <div class="table-scroll">
+
+                    <table class="rm-table">
+
+                        <thead>
+                            <tr>
+                                <th class="col-number">
+                                    <button type="button" class="sort-button" id="sortNumber">
+                                        No
+                                        <i class="fa-solid fa-sort"></i>
+                                    </button>
+                                </th>
+
+                                <th class="col-photo">Foto</th>
+
+                                <th class="col-name">Nama</th>
+
+                                <th class="col-assignment">Assignment</th>
+
+                                <th class="col-region">Region</th>
+
+                                <th class="col-action">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rmTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- TABLE FOOTER -->
+                <div class="table-footer">
+
+                    <span class="table-info" id="tableInfo"></span>
+
+                    <div class="footer-controls">
+
+                        <!-- ROWS SELECT -->
+                        <div class="rows-select" id="rowsSelect">
+
+                            <button
+                                type="button"
+                                class="rows-trigger"
+                                id="rowsTrigger"
+                                aria-expanded="false">
+
+                                <span id="rowsSelected">5</span>
+                                <span class="rows-arrow"></span>
+
+                            </button>
+
+                            <div class="rows-menu" id="rowsMenu">
+
+                                <button class="rows-option active" data-value="5">5</button>
+                                <button class="rows-option" data-value="10">10</button>
+                                <button class="rows-option" data-value="25">25</button>
+                                <button class="rows-option" data-value="50">50</button>
+                                <button class="rows-option" data-value="100">100</button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PAGINATION -->
+                        <div class="pagination" id="pagination"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- DETAIL RM MODAL -->
+    <div class="modal-backdrop" id="detailModal">
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <h2>Detail Regional Manager</h2>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeDetail">
+                    ×
+                </button>
+            </div>
+
+            <div class="detail-profile">
+
+                <div class="photo-circle">
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+
+                <div>
+                    <h3 id="detailName">Nama RM</h3>
+                    <p id="detailAssignment">Assignment</p>
+                </div>
+
+            </div>
+
+            <div class="detail-list">
+
+                <div class="detail-item">
+                    <span>Nama Regional Manager</span>
+                    <strong id="detailFullName">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Assignment</span>
+                    <strong id="detailStatus">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Region</span>
+                    <strong id="detailRegion">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        /* =========================================
+           DATA REGIONAL MANAGER
+        ========================================= */
+
+        const rmData = [
+            {
+                id: 1,
+                name: "Nachma Olivia",
+                assignment: "Belum ditugaskan",
+                region: "-"
+            },
+            {
+                id: 2,
+                name: "Aini Rana Salsabil",
+                assignment: "Belum ditugaskan",
+                region: "-"
+            },
+            {
+                id: 3,
+                name: "Regina Rana Nabila",
+                assignment: "Aktif",
+                region: "Yogyakarta"
+            },
+            {
+                id: 4,
+                name: "Putri Aulia Syafira Arif",
+                assignment: "Aktif",
+                region: "Jawa Barat"
+            },
+            {
+                id: 5,
+                name: "Faradila Fasya",
+                assignment: "Aktif",
+                region: "Sumatra Barat"
+            },
+            {
+                id: 6,
+                name: "Nadia Putri",
+                assignment: "Aktif",
+                region: "Jakarta"
+            },
+            {
+                id: 7,
+                name: "Alya Rahma",
+                assignment: "Belum ditugaskan",
+                region: "-"
+            },
+            {
+                id: 8,
+                name: "Dinda Maharani",
+                assignment: "Aktif",
+                region: "Bandung"
+            },
+            {
+                id: 9,
+                name: "Salsabila Putri",
+                assignment: "Aktif",
+                region: "Surabaya"
+            },
+            {
+                id: 10,
+                name: "Nabila Azzahra",
+                assignment: "Belum ditugaskan",
+                region: "-"
+            },
+            {
+                id: 11,
+                name: "Rizka Amelia",
+                assignment: "Aktif",
+                region: "Semarang"
+            },
+            {
+                id: 12,
+                name: "Intan Permata",
+                assignment: "Aktif",
+                region: "Malang"
+            },
+            {
+                id: 13,
+                name: "Siti Nurhaliza",
+                assignment: "Belum ditugaskan",
+                region: "-"
+            },
+            {
+                id: 14,
+                name: "Aulia Rahmawati",
+                assignment: "Aktif",
+                region: "Medan"
+            },
+            {
+                id: 15,
+                name: "Citra Lestari",
+                assignment: "Aktif",
+                region: "Makassar"
+            },
+            {
+                id: 16,
+                name: "Dewi Anggraini",
+                assignment: "Belum ditugaskan",
+                region: "-"
+            },
+            {
+                id: 17,
+                name: "Maya Safitri",
+                assignment: "Aktif",
+                region: "Palembang"
+            },
+            {
+                id: 18,
+                name: "Anisa Putri",
+                assignment: "Aktif",
+                region: "Solo"
+            },
+            {
+                id: 19,
+                name: "Rani Oktavia",
+                assignment: "Belum ditugaskan",
+                region: "-"
+            },
+            {
+                id: 20,
+                name: "Nisa Amalia",
+                assignment: "Aktif",
+                region: "Yogyakarta"
+            }
+        ];
+
+
+        /* =========================================
+           ELEMENT DAN STATE
+        ========================================= */
+
+        const tableBody = document.getElementById("rmTableBody");
+        const pagination = document.getElementById("pagination");
+
+        let filteredAssignment = "Semua Assignment";
+        let searchKeyword = "";
+        let currentPage = 1;
+        let rowsPerPage = 5;
+        let sortAscending = true;
+
+
+        /* =========================================
+           LOAD SIDEBAR GM
+        ========================================= */
+
+        async function loadSidebar() {
+            const container = document.getElementById("sidebar-container");
+
+            try {
+                const response = await fetch("../../component/sidebar-GM.html");
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                container.innerHTML = await response.text();
+
+                const menu = container.querySelector(
+                    '.nav-link[data-page="RM & Regional"]'
+                );
+
+                if (menu) {
+                    menu.classList.add("active");
+                }
+
+                const submenu = container.querySelectorAll("a");
+
+                submenu.forEach(link => {
+                    const label = link.textContent.trim();
+
+                    if (label === "Regional Manager") {
+                        link.classList.add("active");
+                    }
+                });
+
+            } catch (error) {
+                console.error("Gagal memuat sidebar:", error);
+
+                container.innerHTML = `
+                    <div style="padding:20px;color:#D94A45;font-size:12px;">
+                        Sidebar gagal dimuat.
+                    </div>
+                `;
+            }
+        }
+
+
+        /* =========================================
+           FILTER DATA
+        ========================================= */
+
+        function getFilteredRM() {
+            const keyword = searchKeyword.toLowerCase();
+
+            return rmData.filter(rm => {
+
+                const matchesSearch =
+                    rm.name.toLowerCase().includes(keyword) ||
+                    rm.region.toLowerCase().includes(keyword);
+
+                const matchesAssignment =
+                    filteredAssignment === "Semua Assignment" ||
+                    rm.assignment === filteredAssignment;
+
+                return matchesSearch && matchesAssignment;
+            });
+        }
+
+
+        /* =========================================
+           RENDER TABLE
+        ========================================= */
+
+        function renderTable() {
+            let filteredData = getFilteredRM();
+
+            filteredData.sort((a, b) => {
+                return sortAscending
+                    ? a.id - b.id
+                    : b.id - a.id;
+            });
+
+            const totalItems = filteredData.length;
+
+            const totalPages = Math.max(
+                1,
+                Math.ceil(totalItems / rowsPerPage)
+            );
+
+            if (currentPage > totalPages) {
+                currentPage = totalPages;
+            }
+
+            const startIndex = (currentPage - 1) * rowsPerPage;
+
+            const visibleData = filteredData.slice(
+                startIndex,
+                startIndex + rowsPerPage
+            );
+
+            tableBody.innerHTML = "";
+
+            if (visibleData.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-row">
+                            Data Regional Manager tidak ditemukan.
+                        </td>
+                    </tr>
+                `;
+
+                document.getElementById("tableInfo").textContent =
+                    "Tidak ada data yang ditampilkan.";
+
+                renderPagination(0);
+                return;
+            }
+
+            visibleData.forEach((rm, index) => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td class="col-number">
+                        ${startIndex + index + 1}
+                    </td>
+
+                    <td class="col-photo">
+                        <span class="photo-circle">
+                            <i class="fa-solid fa-circle-user"></i>
+                        </span>
+                    </td>
+
+                    <td class="col-name">
+                        ${rm.name}
+                    </td>
+
+                    <td class="col-assignment">
+                        ${rm.assignment}
+                    </td>
+
+                    <td class="col-region">
+                        ${rm.region}
+                    </td>
+
+                    <td class="col-action">
+                        <button
+                            type="button"
+                            class="view-button"
+                            data-id="${rm.id}"
+                            title="Lihat detail">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+
+            document.getElementById("tableInfo").textContent =
+                `Menampilkan ${startIndex + 1} sampai ${Math.min(
+                    startIndex + rowsPerPage,
+                    totalItems
+                )} dari ${totalItems} data`;
+
+            renderPagination(totalPages);
+        }
+
+
+        /* =========================================
+           PAGINATION
+        ========================================= */
+
+        function renderPagination(totalPages) {
+            pagination.innerHTML = "";
+
+            const previousButton = document.createElement("button");
+
+            previousButton.type = "button";
+            previousButton.className = "page-button";
+            previousButton.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            previousButton.disabled = currentPage <= 1;
+
+            previousButton.addEventListener("click", () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderTable();
+                }
+            });
+
+            pagination.appendChild(previousButton);
+
+            if (totalPages > 0) {
+                const pageButton = document.createElement("button");
+
+                pageButton.type = "button";
+                pageButton.className = "page-button active";
+                pageButton.textContent = currentPage;
+
+                pagination.appendChild(pageButton);
+            }
+
+            const nextButton = document.createElement("button");
+
+            nextButton.type = "button";
+            nextButton.className = "page-button";
+            nextButton.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            nextButton.disabled = currentPage >= totalPages;
+
+            nextButton.addEventListener("click", () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderTable();
+                }
+            });
+
+            pagination.appendChild(nextButton);
+        }
+
+
+        /* =========================================
+           SEARCH
+        ========================================= */
+
+        document.getElementById("searchRM").addEventListener("input", event => {
+            searchKeyword = event.target.value.trim();
+            currentPage = 1;
+            renderTable();
+        });
+
+
+        /* =========================================
+           FILTER ASSIGNMENT
+        ========================================= */
+
+        const assignmentButton = document.getElementById("assignmentFilterButton");
+        const assignmentDropdown = document.getElementById("assignmentDropdown");
+
+        assignmentButton.addEventListener("click", () => {
+            const isOpen = assignmentDropdown.classList.contains("show");
+
+            assignmentDropdown.classList.toggle("show", !isOpen);
+            assignmentButton.classList.toggle("open", !isOpen);
+        });
+
+        document.querySelectorAll("[data-assignment]").forEach(option => {
+            option.addEventListener("click", () => {
+                filteredAssignment = option.dataset.assignment;
+
+                document.querySelectorAll("[data-assignment]").forEach(item => {
+                    const isActive =
+                        item.dataset.assignment === filteredAssignment;
+
+                    item.classList.toggle("active", isActive);
+
+                    const oldCheck = item.querySelector(".check-mark");
+
+                    if (oldCheck) {
+                        oldCheck.remove();
+                    }
+
+                    if (isActive) {
+                        const mark = document.createElement("span");
+                        mark.className = "check-mark";
+                        mark.textContent = "✓";
+                        item.appendChild(mark);
+                    }
+                });
+
+                document.getElementById("assignmentFilterLabel").textContent =
+                    filteredAssignment === "Semua Assignment"
+                        ? "Assignment"
+                        : filteredAssignment;
+
+                assignmentDropdown.classList.remove("show");
+                assignmentButton.classList.remove("open");
+
+                currentPage = 1;
+                renderTable();
+            });
+        });
+
+
+        /* =========================================
+           REFRESH
+        ========================================= */
+
+        document.getElementById("refreshButton").addEventListener("click", () => {
+            searchKeyword = "";
+            filteredAssignment = "Semua Assignment";
+            currentPage = 1;
+            rowsPerPage = 5;
+            sortAscending = true;
+
+            document.getElementById("searchRM").value = "";
+
+            document.getElementById("assignmentFilterLabel").textContent =
+                "Assignment";
+
+            document.querySelectorAll("[data-assignment]").forEach(option => {
+                const isActive =
+                    option.dataset.assignment === "Semua Assignment";
+
+                option.classList.toggle("active", isActive);
+
+                const oldCheck = option.querySelector(".check-mark");
+
+                if (oldCheck) {
+                    oldCheck.remove();
+                }
+
+                if (isActive) {
+                    const mark = document.createElement("span");
+                    mark.className = "check-mark";
+                    mark.textContent = "✓";
+                    option.appendChild(mark);
+                }
+            });
+
+            rowsSelected.textContent = "5";
+
+            document.querySelectorAll(".rows-option").forEach(option => {
+                option.classList.toggle(
+                    "active",
+                    option.dataset.value === "5"
+                );
+            });
+
+            renderTable();
+        });
+
+
+        /* =========================================
+           SORT NOMOR
+        ========================================= */
+
+        document.getElementById("sortNumber").addEventListener("click", () => {
+            sortAscending = !sortAscending;
+
+            document.querySelector("#sortNumber i").className =
+                sortAscending
+                    ? "fa-solid fa-sort-up"
+                    : "fa-solid fa-sort-down";
+
+            currentPage = 1;
+            renderTable();
+        });
+
+
+        /* =========================================
+           ROWS DROPDOWN
+        ========================================= */
+
+        const rowsSelect = document.getElementById("rowsSelect");
+        const rowsTrigger = document.getElementById("rowsTrigger");
+        const rowsSelected = document.getElementById("rowsSelected");
+
+        rowsTrigger.addEventListener("click", () => {
+            const isOpen = rowsSelect.classList.contains("open");
+
+            rowsSelect.classList.toggle("open", !isOpen);
+            rowsTrigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        document.querySelectorAll(".rows-option").forEach(option => {
+            option.addEventListener("click", () => {
+                rowsPerPage = Number(option.dataset.value);
+
+                rowsSelected.textContent = rowsPerPage;
+
+                document.querySelectorAll(".rows-option").forEach(item => {
+                    item.classList.toggle("active", item === option);
+                });
+
+                currentPage = 1;
+
+                rowsSelect.classList.remove("open");
+                rowsTrigger.setAttribute("aria-expanded", "false");
+
+                renderTable();
+            });
+        });
+
+
+        /* =========================================
+           DETAIL REGIONAL MANAGER
+        ========================================= */
+
+        function showRMDetail(id) {
+            const rm = rmData.find(item => item.id === Number(id));
+
+            if (!rm) {
+                return;
+            }
+
+            document.getElementById("detailName").textContent = rm.name;
+            document.getElementById("detailAssignment").textContent = rm.assignment;
+
+            document.getElementById("detailFullName").textContent = rm.name;
+            document.getElementById("detailStatus").textContent = rm.assignment;
+            document.getElementById("detailRegion").textContent = rm.region;
+
+            document.getElementById("detailModal").classList.add("show");
+        }
+
+        tableBody.addEventListener("click", event => {
+            const button = event.target.closest(".view-button");
+
+            if (!button) {
+                return;
+            }
+
+            showRMDetail(button.dataset.id);
+        });
+
+
+        /* =========================================
+           CLOSE DETAIL MODAL
+        ========================================= */
+
+        function closeDetailModal() {
+            document.getElementById("detailModal").classList.remove("show");
+        }
+
+        document.getElementById("closeDetail").addEventListener(
+            "click",
+            closeDetailModal
+        );
+
+        document.getElementById("detailModal").addEventListener("click", event => {
+            if (event.target.id === "detailModal") {
+                closeDetailModal();
+            }
+        });
+
+
+        /* =========================================
+           TOMBOL REGIONAL MANAGER
+        ========================================= */
+
+        document.getElementById("addRMButton").addEventListener("click", () => {
+    window.location.href = "tambah-rm.html";
+});
+
+
+        /* =========================================
+           CLICK OUTSIDE
+        ========================================= */
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".filter-wrapper")) {
+                assignmentDropdown.classList.remove("show");
+                assignmentButton.classList.remove("open");
+            }
+
+            if (!event.target.closest(".rows-select")) {
+                rowsSelect.classList.remove("open");
+                rowsTrigger.setAttribute("aria-expanded", "false");
+            }
+        });
+
+
+        /* =========================================
+           ESCAPE KEY
+        ========================================= */
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                assignmentDropdown.classList.remove("show");
+                assignmentButton.classList.remove("open");
+
+                rowsSelect.classList.remove("open");
+                rowsTrigger.setAttribute("aria-expanded", "false");
+
+                closeDetailModal();
+            }
+        });
+
+
+        /* =========================================
+           INITIALIZE
+        ========================================= */
+
+        async function initializePage() {
+            await loadSidebar();
+            renderTable();
+        }
+
+        initializePage();
+    </script>
+
+</body>
+</html>

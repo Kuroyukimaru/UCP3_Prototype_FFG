@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Cabang - Eatz & Chillz</title>
+
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
+            --text: #302C28;
+            --muted: #817A73;
+            --line: #E7E1DA;
+
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DDD8D1;
+
+            --success: #299B61;
+
+            --shadow-sm:
+                3px 3px 6px var(--shadow-dark),
+                -3px -3px 6px var(--shadow-light);
+
+            --shadow-md:
+                6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+
+            --shadow-lg:
+                9px 9px 18px var(--shadow-dark),
+                -9px -9px 18px var(--shadow-light);
+
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Itim', cursive;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* SIDEBAR */
+
+        #sidebar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        #sidebar-container .sidebar {
+            width: 250px;
+            height: 100vh;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            margin-left: 250px;
+        }
+
+        /* NAVBAR */
+
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            height: 68px;
+            padding: 0 28px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+
+            background: var(--background);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 3px 8px rgba(25, 24, 23, 0.04);
+        }
+
+        .page-heading {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding-top: 12px;
+    transform: translateY(3px);
+}
+
+.page-heading h1 {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary);
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+
+            border-radius: var(--radius-full);
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .profile-icon i {
+            font-size: 20px;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 25px;
+            background: var(--line);
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* IDENTITAS CABANG */
+
+        .branch-heading {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .branch-icon {
+            width: 76px;
+            height: 76px;
+            flex-shrink: 0;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--secondary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .branch-icon i {
+            font-size: 38px;
+        }
+
+        .branch-identity {
+            min-width: 0;
+        }
+
+        .branch-title {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .branch-title h2 {
+            color: var(--secondary);
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .branch-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 5px 16px;
+            border-radius: var(--radius-full);
+
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .branch-subtitle {
+            margin-top: 4px;
+            color: var(--text);
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        /* INFORMATION GRID */
+
+        .information-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .information-card {
+            min-width: 0;
+            min-height: 220px;
+            padding: 24px;
+
+            border: 1px solid rgba(221, 216, 209, 0.8);
+            border-radius: var(--radius-md);
+
+            background: var(--surface);
+            box-shadow: var(--shadow-md);
+        }
+
+        .information-card h3 {
+            margin-bottom: 24px;
+            color: var(--secondary);
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .information-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .information-item {
+            display: grid;
+            grid-template-columns: 24px minmax(115px, 130px) 12px minmax(0, 1fr);
+            align-items: start;
+            gap: 8px;
+
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .information-item i {
+            padding-top: 3px;
+            color: var(--primary);
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .information-label {
+            font-weight: 700;
+        }
+
+        .information-colon {
+            text-align: center;
+        }
+
+        .information-value {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            font-weight: 400;
+        }
+
+        /* ACTION BUTTON */
+
+        .action-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 28px;
+        }
+
+        .back-button {
+            min-width: 150px;
+            min-height: 48px;
+            padding: 10px 28px;
+
+            border: none;
+            border-radius: var(--radius-sm);
+
+            background: var(--surface);
+            color: var(--secondary);
+
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+
+            box-shadow: var(--shadow-md);
+            transition: all 0.2s ease;
+        }
+
+        .back-button:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-button:active {
+            transform: translateY(0);
+            box-shadow:
+                inset 3px 3px 6px var(--shadow-dark),
+                inset -3px -3px 6px var(--shadow-light);
+        }
+
+        /* RESPONSIVE TABLET */
+
+        @media (max-width: 1100px) {
+            .page-content {
+                padding: 24px;
+            }
+
+            .information-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .information-card {
+                min-height: auto;
+            }
+        }
+
+        /* RESPONSIVE MOBILE */
+
+        @media (max-width: 768px) {
+            #sidebar-container {
+                width: 250px;
+                pointer-events: none;
+            }
+
+            #sidebar-container .sidebar.mobile-open {
+                pointer-events: auto;
+            }
+
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .page-header {
+                height: 68px;
+                padding: 0 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 20px;
+            }
+
+            .page-heading p {
+                font-size: 12px;
+            }
+
+            .profile {
+                gap: 8px;
+                font-size: 13px;
+            }
+
+            .page-content {
+                padding: 24px 18px;
+            }
+
+            .branch-title h2 {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 0 12px;
+            }
+
+            .profile {
+                gap: 6px;
+                font-size: 12px;
+            }
+
+            .profile-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .page-content {
+                padding: 20px 14px;
+            }
+
+            .branch-heading {
+                align-items: flex-start;
+                gap: 14px;
+                margin-bottom: 24px;
+            }
+
+            .branch-icon {
+                width: 58px;
+                height: 58px;
+            }
+
+            .branch-icon i {
+                font-size: 28px;
+            }
+
+            .branch-title {
+                gap: 8px;
+            }
+
+            .branch-title h2 {
+                font-size: 19px;
+            }
+
+            .branch-status {
+                padding: 4px 12px;
+                font-size: 12px;
+            }
+
+            .branch-subtitle {
+                font-size: 14px;
+            }
+
+            .information-card {
+                padding: 18px 16px;
+            }
+
+            .information-card h3 {
+                margin-bottom: 18px;
+                font-size: 21px;
+            }
+
+            .information-list {
+                gap: 14px;
+            }
+
+            .information-item {
+                grid-template-columns: 22px minmax(0, 1fr);
+                gap: 3px 9px;
+                font-size: 14px;
+            }
+
+            .information-colon {
+                display: none;
+            }
+
+            .information-value {
+                grid-column: 2;
+            }
+
+            .action-area {
+                margin-top: 22px;
+            }
+
+            .back-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- NAVBAR -->
+        <header class="page-header">
+
+            <div class="page-heading">
+                <h1>CABANG</h1>
+                <p>General Manager</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fa-regular fa-circle-user"></i>
+                </div>
+
+                <span class="profile-divider"></span>
+                <span>FFG Team's</span>
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <section class="page-content">
+
+            <!-- IDENTITAS CABANG -->
+            <div class="branch-heading">
+
+                <div class="branch-icon">
+                    <i class="fa-solid fa-shop"></i>
+                </div>
+
+                <div class="branch-identity">
+
+                    <div class="branch-title">
+                        <h2 id="branchName">Nama Cabang</h2>
+                        <span class="branch-status" id="branchStatus">Status</span>
+                    </div>
+
+                    <p class="branch-subtitle">
+                        <span id="branchType">Bentuk Cabang</span>
+                        &nbsp; | &nbsp;
+                        <span id="branchLocation">Lokasi</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMASI CABANG DAN REGION -->
+            <div class="information-container">
+
+                <!-- INFORMASI CABANG -->
+                <div class="information-card">
+
+                    <h3>Informasi Cabang</h3>
+
+                    <div class="information-list">
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            <span class="information-label">Bentuk Cabang</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoBusiness">-</span>
+                        </div>
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span class="information-label">Alamat Cabang</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoAddress">-</span>
+                        </div>
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span class="information-label">Kontak Cabang</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoContact">-</span>
+                        </div>
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="information-label">Nama BM</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoBM">-</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- INFORMASI REGION -->
+                <div class="information-card">
+
+                    <h3>Informasi Region</h3>
+
+                    <div class="information-list">
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-shop"></i>
+                            <span class="information-label">Region Saat ini</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoRegion">-</span>
+                        </div>
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span class="information-label">Tanggal Daftar</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoDate">-</span>
+                        </div>
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                            <span class="information-label">Status Cabang</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoStatus">-</span>
+                        </div>
+
+                        <div class="information-item">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="information-label">Nama RM</span>
+                            <span class="information-colon">:</span>
+                            <span class="information-value" id="infoRM">-</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TOMBOL KEMBALI -->
+            <div class="action-area">
+                <button type="button" class="back-button" id="backButton">
+                    Kembali
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        /* DATA CABANG */
+
+        const branchData = [
+            {
+                id: 1,
+                name: "Eatz and Chillz Bantul",
+                address: "Jl. Bantul No. 10, Bantul, Yogyakarta",
+                business: "Dine - In",
+                region: "Yogyakarta",
+                location: "Bantul",
+                date: "15 Oktober 2026",
+                status: "Baru",
+                contact: "email@domain.com",
+                bm: "Friska Verunza Bayu",
+                rm: "Regina Rana Nabila",
+                isNew: true
+            },
+            {
+                id: 2,
+                name: "Eatz and Chillz Taman Siswa",
+                address: "Jl. Siswa No. 12, Yogyakarta",
+                business: "Dine - In",
+                region: "Yogyakarta",
+                location: "Yogyakarta",
+                date: "15 Oktober 2026",
+                status: "Baru",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: true
+            },
+            {
+                id: 3,
+                name: "Eatz and Chillz Sleman",
+                address: "Jl. Jombor No. 5, Sleman, Yogyakarta",
+                business: "Dine - In",
+                region: "Yogyakarta",
+                location: "Sleman",
+                date: "15 Oktober 2026",
+                status: "Baru",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: true
+            },
+            {
+                id: 4,
+                name: "Eatz and Chillz Taman Tirto",
+                address: "Jl. Tirto No. 6, Tirto, Yogyakarta",
+                business: "Express",
+                region: "Yogyakarta",
+                location: "Tirto",
+                date: "10 Februari 2026",
+                status: "Terdaftar",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: false
+            },
+            {
+                id: 5,
+                name: "Eatz and Chillz Godean",
+                address: "Jl. Godean No. 6, Godean, Yogyakarta",
+                business: "Express",
+                region: "Yogyakarta",
+                location: "Godean",
+                date: "9 Januari 2026",
+                status: "Terdaftar",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: false
+            },
+            {
+                id: 6,
+                name: "Eatz and Chillz Jakarta Selatan",
+                address: "Jl. Fatmawati No. 20, Jakarta Selatan",
+                business: "Coffee Shop",
+                region: "Jakarta",
+                location: "Jakarta Selatan",
+                date: "12 Maret 2026",
+                status: "Terdaftar",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: false
+            },
+            {
+                id: 7,
+                name: "Eatz and Chillz Bandung",
+                address: "Jl. Dago No. 15, Bandung",
+                business: "Snack Stall",
+                region: "Bandung",
+                location: "Bandung",
+                date: "20 April 2026",
+                status: "Terdaftar",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: false
+            },
+            {
+                id: 8,
+                name: "Eatz and Chillz Surabaya",
+                address: "Jl. Darmo No. 8, Surabaya",
+                business: "Drink Stall",
+                region: "Surabaya",
+                location: "Surabaya",
+                date: "5 Mei 2026",
+                status: "Terdaftar",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: false
+            },
+            {
+                id: 9,
+                name: "Eatz and Chillz Kotagede",
+                address: "Jl. Mondorakan No. 9, Yogyakarta",
+                business: "Coffee Shop",
+                region: "Yogyakarta",
+                location: "Kotagede",
+                date: "18 Juni 2026",
+                status: "Terdaftar",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: false
+            },
+            {
+                id: 10,
+                name: "Eatz and Chillz Depok",
+                address: "Jl. Margonda Raya No. 25, Jakarta",
+                business: "Express",
+                region: "Jakarta",
+                location: "Depok",
+                date: "21 Juli 2026",
+                status: "Terdaftar",
+                contact: "Belum tersedia",
+                bm: "Belum tersedia",
+                rm: "Belum tersedia",
+                isNew: false
+            }
+        ];
+
+        /* LOAD SIDEBAR */
+
+        async function loadSidebar() {
+            const container = document.getElementById("sidebar-container");
+
+            try {
+                const response = await fetch("../../component/sidebar-GM.html");
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                container.innerHTML = await response.text();
+
+                const activeLink = container.querySelector(
+                    '.nav-link[data-page="Cabang"]'
+                );
+
+                if (activeLink) {
+                    activeLink.classList.add("active");
+                }
+
+                const badge = container.querySelector("#branchNewCount");
+
+                if (badge) {
+                    badge.textContent = branchData.filter(
+                        branch => branch.isNew
+                    ).length;
+
+                    badge.style.display = "grid";
+                }
+
+            } catch (error) {
+                console.error("Gagal memuat sidebar:", error);
+
+                container.innerHTML = `
+                    <div style="padding:20px;color:#E9652B;">
+                        Sidebar gagal dimuat.
+                    </div>
+                `;
+            }
+        }
+
+        /* MENAMPILKAN DETAIL CABANG */
+
+        function displayBranchDetail(branch) {
+            document.getElementById("branchName").textContent = branch.name;
+            document.getElementById("branchStatus").textContent = branch.status;
+
+            document.getElementById("branchType").textContent = branch.business;
+            document.getElementById("branchLocation").textContent = branch.location;
+
+            document.getElementById("infoBusiness").textContent = branch.business;
+            document.getElementById("infoAddress").textContent = branch.address;
+            document.getElementById("infoContact").textContent = branch.contact;
+            document.getElementById("infoBM").textContent = branch.bm;
+
+            document.getElementById("infoRegion").textContent = branch.region;
+            document.getElementById("infoDate").textContent = branch.date;
+            document.getElementById("infoStatus").textContent = branch.status;
+            document.getElementById("infoRM").textContent = branch.rm;
+        }
+
+        /* AMBIL ID CABANG DARI URL */
+
+        function loadBranchDetail() {
+            const params = new URLSearchParams(window.location.search);
+            const branchId = Number(params.get("id"));
+
+            if (!branchId) {
+                alert("ID cabang tidak ditemukan.");
+                window.location.href = "daftar-cabang.html";
+                return;
+            }
+
+            const selectedBranch = branchData.find(
+                branch => branch.id === branchId
+            );
+
+            if (!selectedBranch) {
+                alert("Data cabang tidak ditemukan.");
+                window.location.href = "daftar-cabang.html";
+                return;
+            }
+
+            displayBranchDetail(selectedBranch);
+        }
+
+        /* TOMBOL KEMBALI */
+
+        document.getElementById("backButton").addEventListener("click", () => {
+            window.location.href = "daftar-cabang.html";
+        });
+
+        /* INITIALIZE */
+
+        async function initializePage() {
+            await loadSidebar();
+            loadBranchDetail();
+        }
+
+        initializePage();
+    </script>
+
+</body>
+</html>

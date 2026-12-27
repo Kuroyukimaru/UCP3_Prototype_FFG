@@ -1,0 +1,1073 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Regional Manager - Eatz & Chillz</title>
+
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
+            --text: #302C28;
+            --muted: #817A73;
+            --line: #E8E1DA;
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DCD6CF;
+            --success: #239B62;
+            --success-bg: #E8F7EF;
+            --error: #D83D3D;
+            --error-bg: #FCEAEA;
+            --font-family: 'Itim', cursive;
+            --shadow-sm: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            --shadow-md: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+            --shadow-inset: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--background);
+            color: var(--text);
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        button, input, textarea {
+            font-family: var(--font-family);
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            width: 250px;
+            height: 100vh;
+        }
+
+        .main-content {
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            margin-left: 250px;
+        }
+
+        
+/* HEADER */
+.page-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+    padding: 6px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--background);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(48, 44, 40, .04);
+}
+
+.page-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    text-align: left;
+}
+
+.page-heading h1 {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--secondary) !important;
+    font-family: var(--font-family);
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: .2px;
+    visibility: visible !important;
+}
+
+.page-heading p {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.15;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--secondary);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+
+        /* CONTENT */
+        .page-content {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px 26px 30px;
+        }
+
+        .content-title {
+            margin-bottom: 16px;
+            color: var(--secondary);
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* FORM */
+        #rmForm {
+            padding: 22px;
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: 215px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* PHOTO */
+        .photo-section {
+            width: 100%;
+        }
+
+        .photo-upload {
+            position: relative;
+            width: 100%;
+            height: 235px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #D8CFC6;
+            border-radius: 14px;
+            background: var(--background);
+            cursor: pointer;
+            box-shadow: var(--shadow-inset);
+            transition: .2s ease;
+        }
+
+        .photo-upload:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .photo-upload.has-image {
+            border-style: solid;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-size: 42px;
+        }
+
+        .photo-placeholder span {
+            color: var(--secondary);
+            font-size: 15px;
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 100%;
+            display: none;
+            object-fit: cover;
+        }
+
+        .photo-upload.has-image .photo-preview {
+            display: block;
+        }
+
+        .photo-upload.has-image .photo-placeholder {
+            display: none;
+        }
+
+        .photo-hint {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        /* FORM FIELDS */
+        .form-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 20px;
+            align-items: start;
+        }
+
+        .form-group {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .required {
+            margin-left: 3px;
+            color: var(--primary);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            min-height: 42px;
+            padding: 0 14px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            outline: none;
+            background: var(--background);
+            color: var(--text);
+            font-size: 14px;
+            box-shadow: var(--shadow-inset);
+            transition: .2s ease;
+        }
+
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: #A39B93;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            background: #FFFCF9;
+            box-shadow: inset 2px 2px 5px rgba(220, 214, 207, .65), 0 0 0 3px rgba(233, 101, 43, .13);
+        }
+
+        .form-input.invalid, .form-textarea.invalid {
+            border-color: var(--error);
+            background: #FFF8F8;
+        }
+
+        .field-error, .gender-error {
+            display: none;
+            color: var(--error);
+            font-size: 12px;
+        }
+
+        .field-error.show, .gender-error.show {
+            display: block;
+        }
+
+        /* GENDER */
+        .gender-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .gender-option {
+            min-height: 42px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--text);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: .2s ease;
+        }
+
+        .gender-option:hover {
+            color: var(--primary);
+        }
+
+        .gender-option.selected {
+            border-color: rgba(233, 101, 43, .5);
+            background: var(--accent);
+            box-shadow: var(--shadow-inset);
+        }
+
+        .gender-option input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .gender-option span {
+            font-size: 14px;
+        }
+
+        /* ADDRESS */
+        .form-textarea {
+            min-height: 72px;
+            padding: 10px 14px;
+            resize: vertical;
+        }
+
+        /* ACTIONS */
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 2px;
+        }
+
+        .action-button {
+            min-width: 120px;
+            min-height: 42px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 15px;
+            box-shadow: var(--shadow-md);
+            transition: .2s ease;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-button:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-inset);
+        }
+
+        .action-button.save {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 4px 4px 10px rgba(176, 75, 31, .25), -3px -3px 8px rgba(255, 255, 255, .85);
+        }
+
+        .action-button.save:hover {
+            background: #D95620;
+        }
+
+        /* MODAL */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 24, 23, .38);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .result-modal {
+            position: relative;
+            width: min(480px, 100%);
+            min-height: 290px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: var(--background);
+            box-shadow: 18px 18px 40px rgba(0, 0, 0, .18), -10px -10px 28px rgba(255, 255, 255, .7);
+            text-align: center;
+            animation: modalAppear .22s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: none;
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .modal-icon {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 30px;
+            box-shadow: var(--shadow-inset);
+        }
+
+        .result-modal.success .modal-icon {
+            color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .result-modal.error .modal-icon {
+            color: var(--error);
+            background: var(--error-bg);
+        }
+
+        .modal-title {
+            margin-top: 18px;
+            color: var(--secondary);
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .modal-message {
+            max-width: 380px;
+            margin-top: 8px;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .modal-confirm {
+            min-width: 110px;
+            min-height: 40px;
+            margin-top: 20px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 15px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .result-modal.success .modal-confirm {
+            background: var(--success);
+        }
+
+        .result-modal.error .modal-confirm {
+            background: var(--error);
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(233, 101, 43, .45);
+            outline-offset: 3px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .page-content {
+                padding: 18px 20px 26px;
+            }
+
+            .form-layout {
+                grid-template-columns: 190px minmax(0, 1fr);
+                gap: 20px;
+            }
+
+            .photo-upload {
+                height: 210px;
+            }
+
+            #rmForm {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .page-header {
+                height: 56px;
+                padding: 5px 16px;
+            }
+
+            .page-content {
+                padding: 18px 16px 26px;
+            }
+
+            .form-layout {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .photo-section {
+                width: 180px;
+                max-width: 100%;
+                margin: auto;
+            }
+
+            .photo-upload {
+                height: 180px;
+            }
+
+            .content-title {
+                font-size: 22px;
+                margin-bottom: 14px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .page-heading h1 {
+                font-size: 17px;
+            }
+
+            .page-heading p {
+                font-size: 11px;
+            }
+
+            .profile {
+                gap: 7px;
+                font-size: 12px;
+            }
+
+            .profile-icon {
+                width: 30px;
+                height: 30px;
+            }
+
+            #rmForm {
+                padding: 16px;
+            }
+
+            .form-fields {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .form-group.full-width, .form-actions {
+                grid-column: 1;
+            }
+
+            .gender-options {
+                gap: 8px;
+            }
+
+            .gender-option {
+                justify-content: center;
+                padding: 0 7px;
+            }
+
+            .form-actions {
+                gap: 10px;
+            }
+
+            .action-button {
+                min-width: 0;
+                width: 50%;
+                padding: 0 10px;
+            }
+
+            .result-modal {
+                min-height: 270px;
+                padding: 26px 18px;
+            }
+
+            .modal-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+
+        
+<header class="page-header">
+    <div class="page-heading">
+        <h1>REGIONAL MANAGER</h1>
+        <p>General Manager</p>
+    </div>
+
+    <div class="profile">
+        <div class="profile-icon">
+            <i class="fa-regular fa-circle-user"></i>
+        </div>
+        <span class="profile-divider"></span>
+        <span>FFG Team's</span>
+    </div>
+</header>
+
+
+        <section class="page-content">
+
+            <h2 class="content-title">Tambah Regional Manager</h2>
+
+            <form id="rmForm" novalidate>
+
+                <div class="form-layout">
+
+                    <div class="photo-section">
+
+                        <label class="photo-upload" id="photoUpload" for="photoInput">
+
+                            <div class="photo-placeholder">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Upload Foto</span>
+                            </div>
+
+                            <img src="" alt="Preview foto Regional Manager" class="photo-preview" id="photoPreview">
+
+                        </label>
+
+                        <input type="file" id="photoInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
+                        <p class="photo-hint">Klik foto untuk mengunggah atau mengganti foto. Format JPG/PNG maksimal 2 MB.</p>
+
+                        <span class="field-error" id="photoError">Foto wajib diunggah.</span>
+
+                    </div>
+
+                    <div class="form-fields">
+
+                        <div class="form-group">
+                            <label class="form-label" for="rmName">Nama Regional Manager<span class="required">*</span></label>
+                            <input type="text" id="rmName" class="form-input" placeholder="Jhon Doe" maxlength="100" autocomplete="name">
+                            <span class="field-error" id="nameError">Nama wajib diisi.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="rmNIK">NIK<span class="required">*</span></label>
+                            <input type="text" id="rmNIK" class="form-input" placeholder="xxxxxxxxxxxxxxxx" inputmode="numeric" maxlength="16" autocomplete="off">
+                            <span class="field-error" id="nikError">NIK harus terdiri dari 16 digit angka.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="rmPhone">Nomor Telepon<span class="required">*</span></label>
+                            <input type="tel" id="rmPhone" class="form-input" placeholder="08xxxxxxxxxx" inputmode="numeric" maxlength="15" autocomplete="tel">
+                            <span class="field-error" id="phoneError">Nomor telepon wajib diisi.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Jenis Kelamin<span class="required">*</span></label>
+
+                            <div class="gender-options">
+
+                                <label class="gender-option" id="femaleOption">
+                                    <input type="radio" name="gender" value="Perempuan">
+                                    <span>Perempuan</span>
+                                </label>
+
+                                <label class="gender-option" id="maleOption">
+                                    <input type="radio" name="gender" value="Laki-Laki">
+                                    <span>Laki - Laki</span>
+                                </label>
+
+                            </div>
+
+                            <span class="gender-error" id="genderError">Pilih jenis kelamin terlebih dahulu.</span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="rmAddress">Alamat<span class="required">*</span></label>
+                            <textarea id="rmAddress" class="form-textarea" placeholder="JL. Nama Jalan, Kota, Provinsi" rows="2" maxlength="300"></textarea>
+                            <span class="field-error" id="addressError">Alamat wajib diisi.</span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="action-button" id="cancelButton">Batal</button>
+                            <button type="submit" class="action-button save" id="saveButton">Simpan</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="resultModal">
+
+        <div class="result-modal" id="resultModalCard">
+
+            <button type="button" class="modal-close" id="closeModal" aria-label="Tutup">×</button>
+
+            <div class="modal-icon" id="modalIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 class="modal-title" id="modalTitle">Regional Manager Berhasil Dibuat</h2>
+
+            <p class="modal-message" id="modalMessage"></p>
+
+            <button type="button" class="modal-confirm" id="modalConfirm">OK</button>
+
+        </div>
+
+    </div>
+
+    <script>
+        /* LOAD SIDEBAR */
+        async function loadSidebar() {
+            const container = document.getElementById("sidebar-container");
+
+            try {
+                const response = await fetch("../../component/sidebar-GM.html");
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                container.innerHTML = await response.text();
+
+                const regionalNavigation = container.querySelector("#regionalNavigation");
+
+                if (regionalNavigation) {
+                    regionalNavigation.open = true;
+                }
+
+                const regionalManagerLink = container.querySelector('.nav-subitem[data-page="Regional Manager"]');
+
+                if (regionalManagerLink) {
+                    regionalManagerLink.classList.add("active");
+                    regionalManagerLink.href = "daftar-rm.html";
+                }
+
+            } catch (error) {
+                console.error("Gagal memuat sidebar:", error);
+
+                container.innerHTML = `
+                    <div style="padding:20px;color:#D83D3D;font-size:12px;">
+                        Sidebar gagal dimuat.
+                    </div>
+                `;
+            }
+        }
+
+        /* ELEMENT */
+        const form = document.getElementById("rmForm");
+        const photoInput = document.getElementById("photoInput");
+        const photoPreview = document.getElementById("photoPreview");
+        const photoUpload = document.getElementById("photoUpload");
+
+        let selectedPhoto = null;
+        let photoDataURL = "";
+
+        /* UPLOAD DAN GANTI FOTO DENGAN KLIK FOTO */
+        photoInput.addEventListener("change", event => {
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = ["image/jpeg", "image/png"];
+            const maxSize = 2 * 1024 * 1024;
+
+            if (!allowedTypes.includes(file.type)) {
+                showResult("error", "Format Foto Tidak Sesuai", "Gunakan file foto dengan format JPG atau PNG.");
+                photoInput.value = "";
+                return;
+            }
+
+            if (file.size > maxSize) {
+                showResult("error", "Ukuran Foto Terlalu Besar", "Ukuran foto maksimal adalah 2 MB. Silakan pilih foto lain.");
+                photoInput.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = result => {
+                selectedPhoto = file;
+                photoDataURL = result.target.result;
+                photoPreview.src = photoDataURL;
+                photoUpload.classList.add("has-image");
+                clearFieldError("photoError", photoUpload);
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        /* INPUT NIK */
+        document.getElementById("rmNIK").addEventListener("input", event => {
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 16);
+        });
+
+        /* INPUT NOMOR TELEPON */
+        document.getElementById("rmPhone").addEventListener("input", event => {
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 15);
+        });
+
+        /* GENDER */
+        document.querySelectorAll('input[name="gender"]').forEach(radio => {
+            radio.addEventListener("change", () => {
+                document.getElementById("femaleOption").classList.toggle("selected", radio.value === "Perempuan" && radio.checked);
+                document.getElementById("maleOption").classList.toggle("selected", radio.value === "Laki-Laki" && radio.checked);
+                document.getElementById("genderError").classList.remove("show");
+            });
+        });
+
+        /* VALIDATION HELPERS */
+        function showFieldError(errorId, field) {
+            document.getElementById(errorId).classList.add("show");
+
+            if (field) {
+                field.classList.add("invalid");
+            }
+        }
+
+        function clearFieldError(errorId, field) {
+            document.getElementById(errorId).classList.remove("show");
+
+            if (field) {
+                field.classList.remove("invalid");
+            }
+        }
+
+        function clearAllErrors() {
+            document.querySelectorAll(".field-error").forEach(error => {
+                error.classList.remove("show");
+            });
+
+            document.querySelectorAll(".form-input, .form-textarea").forEach(field => {
+                field.classList.remove("invalid");
+            });
+
+            document.getElementById("genderError").classList.remove("show");
+        }
+
+        /* VALIDATE FORM */
+        function validateForm() {
+            clearAllErrors();
+
+            let isValid = true;
+
+            const name = document.getElementById("rmName");
+            const nik = document.getElementById("rmNIK");
+            const phone = document.getElementById("rmPhone");
+            const address = document.getElementById("rmAddress");
+
+            if (!selectedPhoto) {
+                showFieldError("photoError", photoUpload);
+                isValid = false;
+            }
+
+            if (!name.value.trim()) {
+                showFieldError("nameError", name);
+                isValid = false;
+            }
+
+            if (!/^\d{16}$/.test(nik.value.trim())) {
+                document.getElementById("nikError").textContent = "NIK harus terdiri dari 16 digit angka.";
+                showFieldError("nikError", nik);
+                isValid = false;
+            }
+
+            if (!/^08\d{8,13}$/.test(phone.value.trim())) {
+                document.getElementById("phoneError").textContent = "Nomor telepon harus diawali 08 dan berisi 10–15 digit.";
+                showFieldError("phoneError", phone);
+                isValid = false;
+            }
+
+            const gender = document.querySelector('input[name="gender"]:checked');
+
+            if (!gender) {
+                document.getElementById("genderError").classList.add("show");
+                isValid = false;
+            }
+
+            if (!address.value.trim()) {
+                showFieldError("addressError", address);
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        /* MODAL */
+        let modalAction = "close";
+
+        function showResult(type, title, message) {
+            const modal = document.getElementById("resultModal");
+            const modalCard = document.getElementById("resultModalCard");
+            const modalIcon = document.getElementById("modalIcon");
+
+            modalCard.className = `result-modal ${type}`;
+
+            if (type === "success") {
+                modalIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                modalAction = "back";
+            } else {
+                modalIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                modalAction = "close";
+            }
+
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalMessage").textContent = message;
+
+            modal.classList.add("show");
+        }
+
+        /* CLOSE MODAL */
+        function closeResultModal() {
+            document.getElementById("resultModal").classList.remove("show");
+
+            if (modalAction === "back") {
+                window.location.href = "daftar-rm.html";
+            }
+        }
+
+        document.getElementById("closeModal").addEventListener("click", closeResultModal);
+        document.getElementById("modalConfirm").addEventListener("click", closeResultModal);
+
+        document.getElementById("resultModal").addEventListener("click", event => {
+            if (event.target.id === "resultModal") {
+                closeResultModal();
+            }
+        });
+
+        /* SIMPAN REGIONAL MANAGER */
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+
+            if (!validateForm()) {
+                showResult("error", "Regional Manager Tidak Berhasil Dibuat", "Isi dan periksa kembali seluruh data wajib sebelum menyimpan.");
+                return;
+            }
+
+            const name = document.getElementById("rmName").value.trim();
+            const nik = document.getElementById("rmNIK").value.trim();
+            const phone = document.getElementById("rmPhone").value.trim();
+            const address = document.getElementById("rmAddress").value.trim();
+
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            let savedData = [];
+
+            try {
+                savedData = JSON.parse(localStorage.getItem("eatz_rm_data") || "[]");
+
+                if (!Array.isArray(savedData)) {
+                    savedData = [];
+                }
+
+            } catch (error) {
+                savedData = [];
+            }
+
+            const duplicateNIK = savedData.some(item => item.nik === nik);
+
+            if (duplicateNIK) {
+                document.getElementById("nikError").textContent = "NIK sudah terdaftar. Gunakan NIK yang berbeda.";
+                showFieldError("nikError", document.getElementById("rmNIK"));
+
+                showResult("error", "Regional Manager Tidak Berhasil Dibuat", "NIK tersebut sudah terdaftar. Periksa kembali data NIK.");
+                return;
+            }
+
+            const newRM = {
+                id: Date.now(),
+                name: name,
+                nik: nik,
+                phone: phone,
+                gender: gender,
+                address: address,
+                photo: photoDataURL,
+                assignment: "Belum ditugaskan",
+                region: "-",
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                savedData.push(newRM);
+
+                localStorage.setItem("eatz_rm_data", JSON.stringify(savedData));
+
+                showResult("success", "Regional Manager Berhasil Dibuat", `Regional Manager "${name}" telah berhasil dibuat.`);
+
+            } catch (error) {
+                showResult("error", "Regional Manager Tidak Berhasil Dibuat", "Data gagal disimpan pada penyimpanan browser. Coba kembali.");
+            }
+        });
+
+        /* BATAL */
+        document.getElementById("cancelButton").addEventListener("click", () => {
+            window.location.href = "daftar-rm.html";
+        });
+
+        /* ESCAPE KEY */
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                const modal = document.getElementById("resultModal");
+
+                if (modal.classList.contains("show")) {
+                    closeResultModal();
+                }
+            }
+        });
+
+        /* INITIALIZE */
+        loadSidebar();
+    </script>
+
+</body>
+</html>

@@ -1,12 +1,15 @@
 
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
     :root {
         --sidebar-primary: #E9652B;
         --sidebar-bg: #191817;
         --sidebar-text: #FAF8F5;
         --sidebar-muted: #B8B1AA;
-        --sidebar-hover: rgba(233,101,43,.13);
-        --sidebar-active: rgba(233,101,43,.18);
+        --sidebar-accent: #3B241B;
+        --neu-light: rgba(255, 255, 255, .035);
+        --neu-dark: rgba(0, 0, 0, .35);
     }
 
     .sidebar,
@@ -16,8 +19,7 @@
 
     .sidebar {
         position: fixed;
-        top: 0;
-        left: 0;
+        inset: 0 auto 0 0;
         z-index: 1000;
         display: flex;
         flex-direction: column;
@@ -29,7 +31,9 @@
         background: var(--sidebar-bg);
         color: var(--sidebar-text);
         font-family: "DM Sans", Inter, Arial, sans-serif;
-        box-shadow: 5px 0 18px rgba(25,24,23,.12);
+        box-shadow:
+            5px 0 14px rgba(0, 0, 0, .25),
+            inset -1px 0 0 rgba(255, 255, 255, .05);
     }
 
     .sidebar::-webkit-scrollbar {
@@ -38,8 +42,10 @@
 
     .sidebar::-webkit-scrollbar-thumb {
         border-radius: 10px;
-        background: rgba(255,255,255,.18);
+        background: #51443D;
     }
+
+    /* BRAND */
 
     .sidebar .brand {
         display: flex;
@@ -48,25 +54,28 @@
         min-height: 53px;
         padding: 0 8px;
         margin-bottom: 32px;
+        border-bottom: 1px solid rgba(255, 255, 255, .10);
+        padding-bottom: 12px;
     }
 
     .sidebar .brand-mark {
         display: grid;
-        width: 39px;
-        height: 39px;
-        flex: 0 0 39px;
+        width: 43px;
+        height: 43px;
+        flex: 0 0 43px;
         place-items: center;
         border-radius: 12px;
         background: var(--sidebar-primary);
-        color: #FFFFFF;
-        font-size: 23px;
+        color: white;
+        font-size: 24px;
         font-weight: 800;
-        box-shadow: 4px 4px 9px rgba(0,0,0,.25),
-                    -3px -3px 8px rgba(255,255,255,.05);
+        box-shadow:
+            4px 4px 8px rgba(0, 0, 0, .35),
+            -2px -2px 6px rgba(255, 255, 255, .035);
     }
 
     .sidebar .brand-name {
-        color: #FFFFFF;
+        color: var(--sidebar-text);
         font-size: 17px;
         font-weight: 750;
         letter-spacing: -.4px;
@@ -77,10 +86,12 @@
         color: var(--sidebar-primary);
     }
 
+    /* NAVIGATION */
+
     .sidebar .nav {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
         width: 100%;
     }
 
@@ -94,7 +105,7 @@
         padding: 0 12px;
         gap: 11px;
         border: 1px solid transparent;
-        border-radius: 11px;
+        border-radius: 12px;
         background: transparent;
         color: var(--sidebar-muted);
         font-family: inherit;
@@ -103,18 +114,26 @@
         text-align: left;
         text-decoration: none;
         transition: .2s ease;
+        cursor: pointer;
+        box-shadow: none;
     }
 
     .sidebar .nav-link:hover,
     .sidebar .nav-parent:hover {
-        background: var(--sidebar-hover);
-        color: #FFFFFF;
+        background: rgba(255, 255, 255, .035);
+        color: var(--sidebar-text);
+        box-shadow:
+            inset 3px 3px 6px rgba(0, 0, 0, .25),
+            inset -2px -2px 5px rgba(255, 255, 255, .025);
     }
 
     .sidebar .nav-link.active {
-        border-color: rgba(233,101,43,.18);
-        background: var(--sidebar-active);
+        background: rgba(233, 101, 43, .16);
+        border-color: rgba(233, 101, 43, .22);
         color: var(--sidebar-primary);
+        box-shadow:
+            inset 3px 3px 6px rgba(0, 0, 0, .22),
+            inset -2px -2px 5px rgba(255, 255, 255, .025);
     }
 
     .sidebar .nav-icon {
@@ -157,7 +176,7 @@
         width: 1px;
         height: 21px;
         flex: 0 0 1px;
-        background: rgba(255,255,255,.13);
+        background: rgba(255, 255, 255, .16);
     }
 
     .sidebar .nav-label {
@@ -168,6 +187,24 @@
         white-space: nowrap;
     }
 
+    /* BADGE CABANG */
+
+    .sidebar .branch-count {
+        width: 21px;
+        height: 21px;
+        flex: 0 0 21px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .55);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .04);
+        color: var(--sidebar-text);
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    /* SUBMENU */
+
     .sidebar .nav-group {
         display: flex;
         flex-direction: column;
@@ -175,7 +212,6 @@
     }
 
     .sidebar .nav-parent {
-        cursor: pointer;
         list-style: none;
         user-select: none;
     }
@@ -208,10 +244,10 @@
     .sidebar .nav-submenu {
         display: none;
         flex-direction: column;
-        gap: 5px;
-        margin: 5px 0 5px 34px;
+        gap: 7px;
+        margin: 8px 0 8px 34px;
         padding-left: 13px;
-        border-left: 1px solid rgba(233,101,43,.35);
+        border-left: 1px solid rgba(233, 101, 43, .35);
     }
 
     .sidebar .nav-group[open] > .nav-submenu {
@@ -221,9 +257,10 @@
     .sidebar .nav-subitem {
         display: flex;
         align-items: center;
-        min-height: 37px;
+        min-height: 39px;
         padding: 0 11px;
-        border-radius: 8px;
+        border: 1px solid transparent;
+        border-radius: 9px;
         color: var(--sidebar-muted);
         font-size: 11px;
         font-weight: 500;
@@ -232,26 +269,34 @@
     }
 
     .sidebar .nav-subitem:hover {
-        background: var(--sidebar-hover);
-        color: #FFFFFF;
+        background: rgba(255, 255, 255, .035);
+        color: var(--sidebar-primary);
+        box-shadow:
+            inset 2px 2px 5px rgba(0, 0, 0, .2),
+            inset -1px -1px 3px rgba(255, 255, 255, .025);
     }
 
     .sidebar .nav-subitem.active {
-        background: var(--sidebar-active);
+        background: rgba(233, 101, 43, .16);
+        border-color: rgba(233, 101, 43, .15);
         color: var(--sidebar-primary);
         font-weight: 700;
+        box-shadow:
+            inset 2px 2px 5px rgba(0, 0, 0, .2),
+            inset -1px -1px 3px rgba(255, 255, 255, .025);
     }
+
+    /* LOGOUT */
 
     .sidebar .sidebar-bottom {
         margin-top: auto;
         padding-top: 22px;
-        border-top: 1px solid rgba(255,255,255,.1);
+        border-top: 1px solid rgba(255, 255, 255, .10);
     }
 
     .sidebar .logout {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
         gap: 13px;
         width: 100%;
         min-height: 46px;
@@ -265,16 +310,18 @@
         font-weight: 650;
         cursor: pointer;
         transition: .2s ease;
+        box-shadow: none;
     }
 
     .sidebar .logout:hover {
-        border-color: rgba(220,38,38,.18);
-        background: rgba(220,38,38,.12);
+        background: rgba(220, 38, 38, .10);
         color: #F87171;
+        box-shadow:
+            inset 2px 2px 5px rgba(0, 0, 0, .2),
+            inset -1px -1px 3px rgba(255, 255, 255, .02);
     }
 
     .sidebar .action-svg {
-        display: block;
         width: 19px;
         height: 19px;
         flex: 0 0 19px;
@@ -287,7 +334,6 @@
 
     @media (max-width: 768px) {
         .sidebar {
-            width: 250px;
             transform: translateX(-100%);
             transition: transform .25s ease;
         }
@@ -307,7 +353,8 @@
 
     <nav class="nav" aria-label="Navigasi utama">
 
-        <a class="nav-link" href="#" data-page="Dashboard">
+        <!-- DASHBOARD -->
+        <a class="nav-link" href="/index.html" data-page="Dashboard">
             <span class="nav-icon">
                 <svg class="nav-svg filled" viewBox="0 0 24 24">
                     <path d="M2.5 10.7 10.9 3.5a1.6 1.6 0 0 1 2.2 0l8.4 7.2a1.3 1.3 0 0 1-1.7 2l-.8-.7v7a1.7 1.7 0 0 1-1.7 1.7h-3.7v-5.5h-3.6v5.5H6.3a1.7 1.7 0 0 1-1.7-1.7v-7l-.8.7a1.3 1.3 0 1 1-1.7-2Z"/>
@@ -317,7 +364,8 @@
             <span class="nav-label">Dashboard</span>
         </a>
 
-        <a class="nav-link" href="#" data-page="Cabang">
+        <!-- CABANG -->
+        <a class="nav-link" href="/UX3/Cabang/daftar-cabang.html" data-page="Cabang">
             <span class="nav-icon">
                 <svg class="nav-svg filled" viewBox="0 0 24 24">
                     <path d="M3 9 4.8 4h14.4L21 9v1.1a2.6 2.6 0 0 1-4.4 1.8 2.6 2.6 0 0 1-3.6 0 2.6 2.6 0 0 1-3.6 0A2.6 2.6 0 0 1 3 10.1V9ZM5 13h14v8H5Z"/>
@@ -326,8 +374,10 @@
             </span>
             <span class="nav-divider"></span>
             <span class="nav-label">Cabang</span>
+            <span class="branch-count" id="branchNewCount">3</span>
         </a>
 
+        <!-- RM & REGIONAL -->
         <details class="nav-group" id="regionalNavigation">
             <summary class="nav-parent">
                 <span class="nav-icon">
@@ -342,19 +392,27 @@
             </summary>
 
             <div class="nav-submenu">
-                <a class="nav-subitem" href="#" data-page="Regional Manager">Regional Manager</a>
-                <a class="nav-subitem" href="#" data-page="Regional">Regional</a>
-                <a class="nav-subitem" href="#" data-page="Assign">Assign</a>
+                <a class="nav-subitem" href="/UX3/RM/daftar-rm.html" data-page="Regional Manager">
+                    Regional Manager
+                </a>
+
+                <a class="nav-subitem" href="/UX3/Region/daftar-region.html" data-page="Regional">
+                    Regional
+                </a>
+
+                <a class="nav-subitem" href="/UX3/Assign/assign.html" data-page="Assign">
+                    Assign
+                </a>
             </div>
         </details>
 
+        <!-- MENU -->
         <details class="nav-group" id="menuNavigation">
             <summary class="nav-parent">
                 <span class="nav-icon">
                     <svg class="nav-svg" viewBox="0 0 24 24">
-                        <path d="M6 2.5h13a1.5 1.5 0 0 1 1.5 1.5v17.5H5V4a1.5 1.5 0 0 1 1-1.5Z" stroke-width="2.2"/>
-                        <path d="M8 7h10M8 10.5h10M8 14h10M3 6h2m-2 4h2m-2 4h2" stroke-width="2"/>
-                        <path d="M9 19c.5-2.5 1.8-3.8 4-3.8s3.5 1.3 4 3.8z" fill="#E9652B" stroke="none"/>
+                        <path d="M6 2.5h13a1.5 1.5 0 0 1 1.5 1.5v17.5H5V4a1.5 1.5 0 0 1 1-1.5Z"/>
+                        <path d="M8 7h10M8 10.5h10M8 14h10M3 6h2m-2 4h2m-2 4h2"/>
                     </svg>
                 </span>
                 <span class="nav-divider"></span>
@@ -367,12 +425,13 @@
                     Kelola Menu
                 </a>
 
-                <a class="nav-subitem" href="/UX1/usulan-menu/kelola-usulangm.html" data-page="Usulan Menu">
+                <a class="nav-subitem" href="/UX1/usulan-menu/Kelola-usulanGM.html" data-page="Usulan Menu">
                     Usulan Menu
                 </a>
             </div>
         </details>
 
+        <!-- PENGATURAN TARIF -->
         <a class="nav-link" href="/UX1/Pajak/kelola-tarif.html" data-page="Pengaturan Tarif">
             <span class="nav-icon">
                 <svg class="nav-svg" viewBox="0 0 24 24">
@@ -385,6 +444,7 @@
             <span class="nav-label">Pengaturan Tarif</span>
         </a>
 
+        <!-- LAPORAN -->
         <details class="nav-group" id="reportNavigation">
             <summary class="nav-parent">
                 <span class="nav-icon">
@@ -403,16 +463,15 @@
                     Keuntungan
                 </a>
 
-                <a class="nav-subitem"
-       href="/UX2/laporan-trenmakanangm.html"
-       data-page="Tren Makanan">
-        Tren Makanan
-    </a>
+                <a class="nav-subitem" href="/UX2/laporan-trenmakanangm.html" data-page="Tren Makanan">
+                    Tren Makanan
+                </a>
             </div>
         </details>
 
     </nav>
 
+    <!-- LOGOUT -->
     <div class="sidebar-bottom">
         <button class="logout" type="button" id="logoutButton">
             <svg class="action-svg" viewBox="0 0 24 24">
@@ -423,3 +482,76 @@
     </div>
 
 </aside>
+
+<script>
+(function () {
+    const sidebar = document.querySelector(".sidebar");
+
+    if (!sidebar) return;
+
+    const currentPath = window.location.pathname
+        .replace(/\\/g, "/")
+        .toLowerCase();
+
+    const navLinks = sidebar.querySelectorAll(
+        ".nav-link, .nav-subitem"
+    );
+
+    const navGroups = sidebar.querySelectorAll(".nav-group");
+
+    navLinks.forEach(link => {
+        const linkPath = new URL(
+            link.getAttribute("href"),
+            window.location.origin
+        ).pathname.toLowerCase();
+
+        const isActive = currentPath === linkPath;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            const parentGroup = link.closest(".nav-group");
+
+            if (parentGroup) {
+                parentGroup.open = true;
+            }
+        }
+    });
+
+    navGroups.forEach(group => {
+        const hasActiveItem = group.querySelector(
+            ".nav-subitem.active"
+        );
+
+        if (hasActiveItem) {
+            group.open = true;
+        }
+    });
+
+    navGroups.forEach(group => {
+        group.addEventListener("toggle", function () {
+            if (!group.open) return;
+
+            navGroups.forEach(otherGroup => {
+                if (otherGroup !== group) {
+                    otherGroup.open = false;
+                }
+            });
+        });
+    });
+
+    const logoutButton = sidebar.querySelector("#logoutButton");
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", function () {
+            const confirmLogout = confirm(
+                "Apakah Anda yakin ingin logout?"
+            );
+
+            if (confirmLogout) {
+                window.location.href = "/index.html";
+            }
+        });
+    }
+})();
+</script>

@@ -1,0 +1,2079 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Region - Eatz & Chillz</title>
+
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --primary-dark: #D95620;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
+            --panel: #EEEAE5;
+            --text: #302C28;
+            --muted: #77716B;
+            --line: #DED9D2;
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DCD8D2;
+            --success: #238B57;
+            --success-bg: #E8F6ED;
+            --danger: #D94343;
+            --danger-bg: #FCECEC;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* SIDEBAR */
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            width: 250px;
+            height: 100vh;
+        }
+
+        /* MAIN */
+
+        .main-content {
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            margin-left: 250px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 76px;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--background);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .page-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .page-heading h1 {
+            color: var(--secondary);
+            font-size: 23px;
+            font-weight: 850;
+            line-height: 1.15;
+        }
+
+        .page-heading p {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .profile-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+        }
+
+        .profile-icon i {
+            font-size: 21px;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 26px;
+            background: var(--line);
+        }
+
+        /* CONTENT */
+
+        .page-content {
+            max-width: 1600px;
+            margin: auto;
+            padding: 25px 28px 50px;
+        }
+
+        .page-title {
+            margin-bottom: 55px;
+        }
+
+        .page-title h2 {
+            color: var(--secondary);
+            font-size: 29px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .page-title p {
+            margin-top: 3px;
+            padding-left: 6px;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        /* FORM LAYOUT */
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: minmax(245px, .75fr) minmax(0, 1.05fr);
+            align-items: start;
+            gap: 26px;
+        }
+
+        .panel {
+            min-width: 0;
+            border: 1.5px solid var(--secondary);
+            border-radius: 11px;
+            background: var(--panel);
+            box-shadow: 4px 4px 9px var(--shadow-dark),
+                        -4px -4px 9px var(--shadow-light);
+        }
+
+        .panel-title {
+            color: var(--secondary);
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        /* INFORMASI REGION */
+
+        .region-panel {
+            min-height: 135px;
+            padding: 24px 22px;
+        }
+
+        .form-group {
+            margin-top: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 850;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        .form-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1.5px solid var(--secondary);
+            border-radius: 9px;
+            outline: none;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 750;
+            transition: .2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(233,101,43,.12);
+        }
+
+        .form-input.invalid {
+            border-color: var(--danger);
+        }
+
+        .field-error {
+            display: none;
+            margin-top: 7px;
+            color: var(--danger);
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        /* PEMINDAHAN CABANG */
+
+        .branch-panel {
+            padding: 25px 15px 13px;
+        }
+
+        .branch-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .optional-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #DCD8D2;
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 850;
+            white-space: nowrap;
+        }
+
+        /* TAMPILAN AWAL PEMINDAHAN */
+
+        .branch-initial-content {
+            min-height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .branch-initial-content p {
+            max-width: 280px;
+            color: var(--muted);
+            font-size: 16px;
+            font-weight: 750;
+            line-height: 1.5;
+        }
+
+        .choose-button {
+            min-width: 145px;
+            height: 48px;
+            padding: 0 15px;
+            border: 1.5px solid var(--secondary);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 850;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .choose-button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* TAMPILAN TABEL */
+
+        #branchSelection {
+            display: none;
+        }
+
+        .branch-toolbar {
+            display: grid;
+            grid-template-columns: minmax(100px, 1fr) 105px 90px 32px;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            min-width: 0;
+            height: 35px;
+            padding: 0 9px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--secondary);
+            border-radius: 6px;
+            background: var(--surface);
+        }
+
+        .search-box i {
+            color: var(--secondary);
+            font-size: 11px;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .search-box input:focus-visible {
+            outline: none;
+        }
+
+        .filter-select {
+            width: 100%;
+            height: 35px;
+            padding: 0 5px;
+            border: 1px solid var(--secondary);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .reset-filter {
+            height: 35px;
+            border: 1px solid var(--secondary);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .reset-filter:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* TABEL */
+
+        .branch-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--secondary);
+            border-radius: 7px;
+        }
+
+        .branch-table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .branch-table thead {
+            background: #DCD8D2;
+        }
+
+        .branch-table th {
+            height: 32px;
+            padding: 6px;
+            border-bottom: 1px solid var(--secondary);
+            color: var(--secondary);
+            text-align: left;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .branch-table td {
+            height: 39px;
+            padding: 6px;
+            border-bottom: 1px solid #BDB7AF;
+            color: var(--text);
+            font-size: 9px;
+            font-weight: 750;
+            overflow-wrap: break-word;
+        }
+
+        .branch-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .branch-table tbody tr:hover {
+            background: var(--accent);
+        }
+
+        .branch-table input[type="checkbox"] {
+            width: 13px;
+            height: 13px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .check-column {
+            width: 8%;
+            text-align: center !important;
+        }
+
+        .name-column {
+            width: 26%;
+        }
+
+        .address-column {
+            width: 24%;
+        }
+
+        .type-column {
+            width: 14%;
+        }
+
+        .region-column {
+            width: 18%;
+        }
+
+        .action-column {
+            width: 10%;
+            text-align: center !important;
+        }
+
+        .branch-view {
+            width: 25px;
+            height: 25px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: var(--secondary);
+            transition: .2s;
+        }
+
+        .branch-view:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .branch-view i {
+            font-size: 12px;
+        }
+
+        .empty-row {
+            height: 60px !important;
+            text-align: center;
+            color: var(--muted) !important;
+        }
+
+        /* FOOTER TABEL */
+
+        .branch-footer {
+            min-height: 32px;
+            padding: 6px 2px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .table-info {
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 750;
+        }
+
+        .pagination-area {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .page-button {
+            min-width: 21px;
+            height: 21px;
+            padding: 0 5px;
+            border: 1px solid #B9B2AA;
+            border-radius: 4px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .page-button.active {
+            border-color: var(--secondary);
+            background: var(--accent);
+        }
+
+        .page-button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .rows-select {
+            height: 21px;
+            padding: 0 4px;
+            border: 1px solid #B9B2AA;
+            border-radius: 4px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        /* ACTION BUTTONS */
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 22px;
+            margin-top: 35px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+        }
+
+        .action-button {
+            width: 135px;
+            height: 48px;
+            border: 1.5px solid var(--secondary);
+            border-radius: 9px;
+            background: var(--panel);
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 850;
+            box-shadow: 3px 3px 7px var(--shadow-dark),
+                        -3px -3px 7px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-button.primary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* MODAL */
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25,24,23,.34);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        /* DETAIL CABANG */
+
+        .detail-modal {
+            width: min(430px, 100%);
+            padding: 22px;
+            border: 1px solid var(--secondary);
+            border-radius: 12px;
+            background: var(--background);
+            box-shadow: 8px 8px 20px rgba(0,0,0,.18);
+        }
+
+        .detail-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .detail-modal-header h3 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 24px;
+        }
+
+        .modal-close:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-item {
+            padding: 11px 13px;
+            border-radius: 8px;
+            background: var(--panel);
+        }
+
+        .detail-item span {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .detail-item strong {
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 850;
+        }
+
+        /* POPUP HASIL */
+
+        .result-modal {
+            position: relative;
+            width: min(520px, 100%);
+            min-height: 330px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            border: 1.5px solid var(--secondary);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 8px 8px 20px rgba(0,0,0,.16);
+            text-align: center;
+        }
+
+        .result-close {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 27px;
+        }
+
+        .result-icon {
+            width: 72px;
+            height: 72px;
+            margin: 5px 0 18px;
+            display: grid;
+            place-items: center;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            font-size: 35px;
+        }
+
+        .result-modal.success .result-icon {
+            color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .result-modal.error .result-icon {
+            color: var(--danger);
+            background: var(--danger-bg);
+        }
+
+        .result-modal h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .result-modal p {
+            max-width: 410px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 750;
+            line-height: 1.55;
+        }
+
+        .result-action {
+            min-height: 42px;
+            margin-top: auto;
+            align-self: flex-end;
+            padding: 0 16px;
+            border: 1px solid var(--secondary);
+            border-radius: 9px;
+            background: var(--panel);
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 850;
+        }
+
+        .result-action:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .result-modal.error .result-action {
+            margin-top: 25px;
+            align-self: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .page-content {
+                padding: 25px 20px 40px;
+            }
+
+            .form-layout {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .region-panel {
+                min-height: auto;
+            }
+
+            .page-title {
+                margin-bottom: 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #sidebar-container {
+                width: 250px;
+            }
+
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .page-header {
+                height: 70px;
+                padding: 0 16px;
+            }
+
+            .page-content {
+                padding: 22px 15px 35px;
+            }
+
+            .page-title h2 {
+                font-size: 25px;
+            }
+
+            .page-title p {
+                font-size: 13px;
+            }
+
+            .branch-toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .search-box {
+                grid-column: 1 / -1;
+            }
+
+            .reset-filter {
+                width: 100%;
+            }
+
+            .branch-initial-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .choose-button {
+                width: 100%;
+            }
+
+            .form-actions {
+                gap: 15px;
+            }
+
+            .action-button {
+                width: 50%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .region-panel,
+            .branch-panel {
+                padding: 17px 12px;
+            }
+
+            .panel-title {
+                font-size: 19px;
+            }
+
+            .branch-table {
+                min-width: 520px;
+            }
+
+            .branch-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .pagination-area {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .result-modal {
+                min-height: 310px;
+                padding: 28px 18px 20px;
+            }
+
+            .result-modal h3 {
+                font-size: 21px;
+            }
+
+            .result-modal p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <div class="page-heading">
+                <h1>Regional</h1>
+                <p>General Manager</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fa-regular fa-circle-user"></i>
+                </div>
+
+                <span class="profile-divider"></span>
+                <span>FFG Team’s</span>
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <section class="page-content">
+
+            <div class="page-title">
+                <h2>Tambah Region</h2>
+                <p>Buat Region, Pemindahan cabang bersifat Optional</p>
+            </div>
+
+            <form id="regionForm" novalidate>
+
+                <div class="form-layout">
+
+                    <!-- INFORMASI REGION -->
+                    <section class="panel region-panel">
+
+                        <h3 class="panel-title">Informasi Region</h3>
+
+                        <div class="form-group">
+
+                            <label for="regionName">
+                                Nama Region<span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="regionName"
+                                class="form-input"
+                                maxlength="60"
+                                autocomplete="off">
+
+                            <small class="field-error" id="regionError">
+                                Nama region wajib diisi.
+                            </small>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PEMINDAHAN CABANG -->
+                    <section class="panel branch-panel">
+
+                        <!-- TAMPILAN AWAL -->
+                        <div id="branchInitial">
+
+                            <div class="branch-panel-header">
+                                <h3 class="panel-title">Pemindahan Cabang</h3>
+                                <span class="optional-badge">Optional</span>
+                            </div>
+
+                            <div class="branch-initial-content">
+
+                                <p>
+                                    Pilih Cabang Lama yang akan dipindahkan
+                                </p>
+
+                                <button
+                                    type="button"
+                                    class="choose-button"
+                                    id="openBranchSelection">
+
+                                    Pilih Cabang
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TAMPILAN TABEL PEMILIHAN CABANG -->
+                        <div id="branchSelection">
+
+                            <div class="branch-panel-header">
+
+                                <h3 class="panel-title">Pemindahan Cabang</h3>
+
+                                <span class="optional-badge" id="selectedBranchCount">
+                                    0 cabang dipilih
+                                </span>
+
+                            </div>
+
+                            <!-- SEARCH DAN FILTER -->
+                            <div class="branch-toolbar">
+
+                                <div class="search-box">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                                    <input
+                                        type="text"
+                                        id="branchSearch"
+                                        placeholder="Cari cabang (nama dan alamat)"
+                                        autocomplete="off">
+                                </div>
+
+                                <select id="businessFilter" class="filter-select">
+                                    <option value="">Bentuk Cabang</option>
+                                    <option value="Dine - in">Dine - in</option>
+                                    <option value="Coffee Shop">Coffee Shop</option>
+                                    <option value="Express">Express</option>
+                                    <option value="Snack Stall">Snack Stall</option>
+                                    <option value="Drink Stall">Drink Stall</option>
+                                </select>
+
+                                <select id="regionFilter" class="filter-select">
+                                    <option value="">Region</option>
+                                    <option value="Yogyakarta">Yogyakarta</option>
+                                    <option value="Jawa Barat">Jawa Barat</option>
+                                    <option value="Sumatra Barat">Sumatra Barat</option>
+                                    <option value="Jakarta">Jakarta</option>
+                                </select>
+
+                                <button
+                                    type="button"
+                                    class="reset-filter"
+                                    id="resetBranchFilter"
+                                    title="Reset filter">
+
+                                    <i class="fa-solid fa-arrows-rotate"></i>
+
+                                </button>
+
+                            </div>
+
+                            <!-- TABEL CABANG -->
+                            <div class="branch-table-wrapper">
+
+                                <table class="branch-table">
+
+                                    <thead>
+                                        <tr>
+
+                                            <th class="check-column">
+                                                <input
+                                                    type="checkbox"
+                                                    id="selectAllBranches"
+                                                    aria-label="Pilih semua cabang">
+                                            </th>
+
+                                            <th class="name-column">Nama Cabang</th>
+                                            <th class="address-column">Alamat</th>
+                                            <th class="type-column">Bentuk</th>
+                                            <th class="region-column">Region Saat ini</th>
+                                            <th class="action-column">Aksi</th>
+
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="branchTableBody"></tbody>
+
+                                </table>
+
+                            </div>
+
+                            <!-- FOOTER TABEL -->
+                            <div class="branch-footer">
+
+                                <span class="table-info" id="branchTableInfo">
+                                    Menampilkan data cabang
+                                </span>
+
+                                <div class="pagination-area">
+
+                                    <select id="branchRows" class="rows-select">
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+
+                                    <div id="branchPagination" class="pagination"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="action-button"
+                        id="cancelButton">
+
+                        Batal
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="action-button primary">
+
+                        Simpan
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- DETAIL CABANG -->
+    <div class="modal-backdrop" id="branchDetailModal">
+
+        <section class="detail-modal">
+
+            <div class="detail-modal-header">
+
+                <h3>Informasi Cabang</h3>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    data-close="branchDetailModal"
+                    aria-label="Tutup">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="detail-list">
+
+                <div class="detail-item">
+                    <span>Nama Cabang</span>
+                    <strong id="detailBranchName">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Alamat Cabang</span>
+                    <strong id="detailBranchAddress">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Bentuk Cabang</span>
+                    <strong id="detailBranchType">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Region Saat Ini</span>
+                    <strong id="detailBranchRegion">-</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- POPUP HASIL -->
+    <div class="modal-backdrop" id="resultModal">
+
+        <section class="result-modal" id="resultCard">
+
+            <button
+                type="button"
+                class="result-close"
+                id="closeResult"
+                aria-label="Tutup">
+
+                &times;
+
+            </button>
+
+            <div class="result-icon" id="resultIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3 id="resultTitle">Region Berhasil Dibuat</h3>
+
+            <p id="resultMessage"></p>
+
+            <button
+                type="button"
+                class="result-action"
+                id="resultAction">
+
+                Assign Regional Manager
+
+            </button>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        /* DATA CABANG */
+
+        const branchData = [
+            {
+                id: 1,
+                name: "Eatz and Chillz Ranah Batahan",
+                address: "Jl. Batahan No. 10, Pasaman",
+                type: "Dine - in",
+                region: "Sumatra Barat"
+            },
+            {
+                id: 2,
+                name: "Eatz and Chillz Taman Siswa",
+                address: "Jl. Siswa No. 12, Yogyakarta",
+                type: "Dine - in",
+                region: "Yogyakarta"
+            },
+            {
+                id: 3,
+                name: "Eatz and Chillz Sleman",
+                address: "Jl. Jombor No. 5, Sleman, Yogyakarta",
+                type: "Dine - in",
+                region: "Yogyakarta"
+            },
+            {
+                id: 4,
+                name: "Eatz and Chillz Taman Tirto",
+                address: "Jl. Tirto No. 6, Tirto, Yogyakarta",
+                type: "Express",
+                region: "Yogyakarta"
+            },
+            {
+                id: 5,
+                name: "Eatz and Chillz Taman Godean",
+                address: "Jl. Godean No. 6, Godean, Yogyakarta",
+                type: "Express",
+                region: "Yogyakarta"
+            },
+            {
+                id: 6,
+                name: "Eatz and Chillz Bantul",
+                address: "Jl. Bantul No. 10, Yogyakarta",
+                type: "Coffee Shop",
+                region: "Yogyakarta"
+            },
+            {
+                id: 7,
+                name: "Eatz and Chillz Bandung",
+                address: "Jl. Asia Afrika No. 20, Bandung",
+                type: "Dine - in",
+                region: "Jawa Barat"
+            },
+            {
+                id: 8,
+                name: "Eatz and Chillz Jakarta Selatan",
+                address: "Jl. Sudirman No. 12, Jakarta",
+                type: "Coffee Shop",
+                region: "Jakarta"
+            },
+            {
+                id: 9,
+                name: "Eatz and Chillz Padang",
+                address: "Jl. Khatib Sulaiman No. 8, Padang",
+                type: "Express",
+                region: "Sumatra Barat"
+            },
+            {
+                id: 10,
+                name: "Eatz and Chillz Yogyakarta Utara",
+                address: "Jl. Kaliurang No. 15, Sleman",
+                type: "Snack Stall",
+                region: "Yogyakarta"
+            },
+            {
+                id: 11,
+                name: "Eatz and Chillz Malioboro",
+                address: "Jl. Malioboro No. 22, Yogyakarta",
+                type: "Drink Stall",
+                region: "Yogyakarta"
+            },
+            {
+                id: 12,
+                name: "Eatz and Chillz Depok",
+                address: "Jl. Margonda Raya No. 18, Depok",
+                type: "Express",
+                region: "Jakarta"
+            },
+            {
+                id: 13,
+                name: "Eatz and Chillz Cimahi",
+                address: "Jl. Gandawijaya No. 9, Cimahi",
+                type: "Snack Stall",
+                region: "Jawa Barat"
+            },
+            {
+                id: 14,
+                name: "Eatz and Chillz Bukittinggi",
+                address: "Jl. Ahmad Yani No. 4, Bukittinggi",
+                type: "Coffee Shop",
+                region: "Sumatra Barat"
+            },
+            {
+                id: 15,
+                name: "Eatz and Chillz Sleman Barat",
+                address: "Jl. Magelang No. 25, Sleman",
+                type: "Dine - in",
+                region: "Yogyakarta"
+            },
+            {
+                id: 16,
+                name: "Eatz and Chillz Jakarta Pusat",
+                address: "Jl. Thamrin No. 15, Jakarta",
+                type: "Drink Stall",
+                region: "Jakarta"
+            },
+            {
+                id: 17,
+                name: "Eatz and Chillz Garut",
+                address: "Jl. Cimanuk No. 7, Garut",
+                type: "Express",
+                region: "Jawa Barat"
+            },
+            {
+                id: 18,
+                name: "Eatz and Chillz Padang Panjang",
+                address: "Jl. Sudirman No. 3, Padang Panjang",
+                type: "Snack Stall",
+                region: "Sumatra Barat"
+            },
+            {
+                id: 19,
+                name: "Eatz and Chillz Kulon Progo",
+                address: "Jl. Wates No. 30, Kulon Progo",
+                type: "Coffee Shop",
+                region: "Yogyakarta"
+            },
+            {
+                id: 20,
+                name: "Eatz and Chillz Bogor",
+                address: "Jl. Pajajaran No. 11, Bogor",
+                type: "Dine - in",
+                region: "Jawa Barat"
+            }
+        ];
+
+        /* STATE */
+
+        let selectedBranchIds = [];
+        let branchPage = 1;
+        let branchRowsPerPage = 5;
+
+        let searchBranch = "";
+        let filterBusiness = "";
+        let filterRegion = "";
+
+        let createdRegionName = "";
+
+        /* ELEMENT */
+
+        const branchInitial = document.getElementById("branchInitial");
+        const branchSelection = document.getElementById("branchSelection");
+
+        /* LOAD SIDEBAR */
+
+        async function loadSidebar() {
+
+            const container = document.getElementById("sidebar-container");
+
+            try {
+
+                const response = await fetch("../../component/sidebar-GM.html");
+
+                if (!response.ok) {
+                    throw new Error("Sidebar tidak dapat dimuat.");
+                }
+
+                container.innerHTML = await response.text();
+
+                const regionalGroup = container.querySelector("#regionalNavigation");
+
+                if (regionalGroup) {
+                    regionalGroup.open = true;
+                }
+
+                container.querySelectorAll(".nav-subitem").forEach(link => {
+
+                    if (link.dataset.page === "Regional") {
+                        link.classList.add("active");
+                        link.href = "daftar-region.html";
+                    }
+
+                });
+
+            } catch (error) {
+
+                console.error("Gagal memuat sidebar:", error);
+                container.innerHTML = "";
+
+            }
+
+        }
+
+        /* BUKA TABEL PEMILIHAN CABANG */
+
+        document.getElementById("openBranchSelection").addEventListener(
+            "click",
+            () => {
+
+                branchInitial.style.display = "none";
+                branchSelection.style.display = "block";
+
+                branchPage = 1;
+
+                renderBranchTable();
+
+            }
+        );
+
+        /* ESCAPE HTML */
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, character => {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[character];
+
+            });
+
+        }
+
+        /* FILTER CABANG */
+
+        function getFilteredBranches() {
+
+            const keyword = searchBranch.toLowerCase();
+
+            return branchData.filter(branch => {
+
+                const matchSearch =
+                    branch.name.toLowerCase().includes(keyword) ||
+                    branch.address.toLowerCase().includes(keyword);
+
+                const matchBusiness =
+                    !filterBusiness ||
+                    branch.type === filterBusiness;
+
+                const matchRegion =
+                    !filterRegion ||
+                    branch.region === filterRegion;
+
+                return matchSearch && matchBusiness && matchRegion;
+
+            });
+
+        }
+
+        /* JUMLAH CABANG DIPILIH */
+
+        function updateSelectedBranchCount() {
+
+            document.getElementById("selectedBranchCount").textContent =
+                `${selectedBranchIds.length} cabang dipilih`;
+
+        }
+
+        /* CHECKBOX PILIH SEMUA */
+
+        function updateSelectAllCheckbox() {
+
+            const checkbox = document.getElementById("selectAllBranches");
+
+            const visible = getFilteredBranches().slice(
+                (branchPage - 1) * branchRowsPerPage,
+                branchPage * branchRowsPerPage
+            );
+
+            checkbox.checked =
+                visible.length > 0 &&
+                visible.every(branch =>
+                    selectedBranchIds.includes(branch.id)
+                );
+
+            checkbox.indeterminate =
+                visible.some(branch =>
+                    selectedBranchIds.includes(branch.id)
+                ) &&
+                !checkbox.checked;
+
+        }
+
+        /* RENDER TABEL CABANG */
+
+        function renderBranchTable() {
+
+            const tbody = document.getElementById("branchTableBody");
+            const filtered = getFilteredBranches();
+
+            const total = filtered.length;
+
+            const totalPages = Math.max(
+                1,
+                Math.ceil(total / branchRowsPerPage)
+            );
+
+            if (branchPage > totalPages) {
+                branchPage = totalPages;
+            }
+
+            const start = (branchPage - 1) * branchRowsPerPage;
+
+            const visible = filtered.slice(
+                start,
+                start + branchRowsPerPage
+            );
+
+            tbody.innerHTML = "";
+
+            if (visible.length === 0) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-row">
+                            Data cabang tidak ditemukan.
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+            visible.forEach(branch => {
+
+                const checked = selectedBranchIds.includes(branch.id);
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td class="check-column">
+                        <input
+                            type="checkbox"
+                            class="branch-checkbox"
+                            data-id="${branch.id}"
+                            aria-label="Pilih ${escapeHTML(branch.name)}"
+                            ${checked ? "checked" : ""}>
+                    </td>
+
+                    <td>${escapeHTML(branch.name)}</td>
+
+                    <td>${escapeHTML(branch.address)}</td>
+
+                    <td>${escapeHTML(branch.type)}</td>
+
+                    <td>${escapeHTML(branch.region)}</td>
+
+                    <td class="action-column">
+                        <button
+                            type="button"
+                            class="branch-view"
+                            data-id="${branch.id}"
+                            title="Lihat detail cabang"
+                            aria-label="Lihat detail cabang">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+
+            });
+
+            document.getElementById("branchTableInfo").textContent =
+                total === 0
+                    ? "Tidak ada data yang ditampilkan."
+                    : `Menampilkan ${start + 1} sampai ${Math.min(
+                        start + branchRowsPerPage,
+                        total
+                    )} dari ${total} data`;
+
+            updateSelectedBranchCount();
+            renderBranchPagination(totalPages);
+            updateSelectAllCheckbox();
+
+        }
+
+        /* CHECKBOX CABANG */
+
+        document.getElementById("branchTableBody").addEventListener(
+            "change",
+            event => {
+
+                if (!event.target.classList.contains("branch-checkbox")) {
+                    return;
+                }
+
+                const id = Number(event.target.dataset.id);
+
+                if (event.target.checked) {
+
+                    if (!selectedBranchIds.includes(id)) {
+                        selectedBranchIds.push(id);
+                    }
+
+                } else {
+
+                    selectedBranchIds = selectedBranchIds.filter(
+                        item => item !== id
+                    );
+
+                }
+
+                updateSelectedBranchCount();
+                updateSelectAllCheckbox();
+
+            }
+        );
+
+        /* PILIH SEMUA CABANG DI HALAMAN AKTIF */
+
+        document.getElementById("selectAllBranches").addEventListener(
+            "change",
+            event => {
+
+                const filtered = getFilteredBranches();
+
+                const visible = filtered.slice(
+                    (branchPage - 1) * branchRowsPerPage,
+                    branchPage * branchRowsPerPage
+                );
+
+                visible.forEach(branch => {
+
+                    if (event.target.checked) {
+
+                        if (!selectedBranchIds.includes(branch.id)) {
+                            selectedBranchIds.push(branch.id);
+                        }
+
+                    } else {
+
+                        selectedBranchIds = selectedBranchIds.filter(
+                            id => id !== branch.id
+                        );
+
+                    }
+
+                });
+
+                renderBranchTable();
+
+            }
+        );
+
+        /* PAGINATION */
+
+        function renderBranchPagination(totalPages) {
+
+            const container = document.getElementById("branchPagination");
+
+            container.innerHTML = "";
+
+            const previous = document.createElement("button");
+
+            previous.type = "button";
+            previous.className = "page-button";
+            previous.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            previous.disabled = branchPage <= 1;
+            previous.setAttribute("aria-label", "Halaman sebelumnya");
+
+            previous.addEventListener("click", () => {
+
+                if (branchPage > 1) {
+                    branchPage--;
+                    renderBranchTable();
+                }
+
+            });
+
+            container.appendChild(previous);
+
+            const current = document.createElement("button");
+
+            current.type = "button";
+            current.className = "page-button active";
+            current.textContent = branchPage;
+            current.setAttribute("aria-current", "page");
+
+            container.appendChild(current);
+
+            const next = document.createElement("button");
+
+            next.type = "button";
+            next.className = "page-button";
+            next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            next.disabled = branchPage >= totalPages;
+            next.setAttribute("aria-label", "Halaman berikutnya");
+
+            next.addEventListener("click", () => {
+
+                if (branchPage < totalPages) {
+                    branchPage++;
+                    renderBranchTable();
+                }
+
+            });
+
+            container.appendChild(next);
+
+        }
+
+        /* SEARCH CABANG */
+
+        document.getElementById("branchSearch").addEventListener(
+            "input",
+            event => {
+
+                searchBranch = event.target.value.trim();
+                branchPage = 1;
+
+                renderBranchTable();
+
+            }
+        );
+
+        /* FILTER BENTUK CABANG */
+
+        document.getElementById("businessFilter").addEventListener(
+            "change",
+            event => {
+
+                filterBusiness = event.target.value;
+                branchPage = 1;
+
+                renderBranchTable();
+
+            }
+        );
+
+        /* FILTER REGION */
+
+        document.getElementById("regionFilter").addEventListener(
+            "change",
+            event => {
+
+                filterRegion = event.target.value;
+                branchPage = 1;
+
+                renderBranchTable();
+
+            }
+        );
+
+        /* RESET FILTER */
+
+        document.getElementById("resetBranchFilter").addEventListener(
+            "click",
+            () => {
+
+                searchBranch = "";
+                filterBusiness = "";
+                filterRegion = "";
+
+                document.getElementById("branchSearch").value = "";
+                document.getElementById("businessFilter").value = "";
+                document.getElementById("regionFilter").value = "";
+
+                branchPage = 1;
+
+                renderBranchTable();
+
+            }
+        );
+
+        /* ROWS PER PAGE */
+
+        document.getElementById("branchRows").addEventListener(
+            "change",
+            event => {
+
+                branchRowsPerPage = Number(event.target.value);
+                branchPage = 1;
+
+                renderBranchTable();
+
+            }
+        );
+
+        /* DETAIL CABANG */
+
+        document.getElementById("branchTableBody").addEventListener(
+            "click",
+            event => {
+
+                const button = event.target.closest(".branch-view");
+
+                if (!button) {
+                    return;
+                }
+
+                const branch = branchData.find(
+                    item => item.id === Number(button.dataset.id)
+                );
+
+                if (!branch) {
+                    return;
+                }
+
+                document.getElementById("detailBranchName").textContent =
+                    branch.name;
+
+                document.getElementById("detailBranchAddress").textContent =
+                    branch.address;
+
+                document.getElementById("detailBranchType").textContent =
+                    branch.type;
+
+                document.getElementById("detailBranchRegion").textContent =
+                    branch.region;
+
+                openModal("branchDetailModal");
+
+            }
+        );
+
+        /* OPEN / CLOSE MODAL */
+
+        function openModal(id) {
+            document.getElementById(id).classList.add("show");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove("show");
+        }
+
+        document.querySelectorAll("[data-close]").forEach(button => {
+
+            button.addEventListener("click", () => {
+                closeModal(button.dataset.close);
+            });
+
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+
+            backdrop.addEventListener("click", event => {
+
+                if (event.target === backdrop) {
+                    backdrop.classList.remove("show");
+                }
+
+            });
+
+        });
+
+        /* POPUP HASIL */
+
+        function showResult(type, title, message) {
+
+            const card = document.getElementById("resultCard");
+
+            card.classList.remove("success", "error");
+            card.classList.add(type);
+
+            document.getElementById("resultTitle").textContent = title;
+            document.getElementById("resultMessage").textContent = message;
+
+            const icon = document.getElementById("resultIcon");
+            const action = document.getElementById("resultAction");
+
+            if (type === "success") {
+
+                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                action.style.display = "block";
+                action.textContent = "Assign Regional Manager";
+
+            } else {
+
+                icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+                action.style.display = "block";
+                action.textContent = "Coba Lagi";
+
+            }
+
+            openModal("resultModal");
+
+        }
+
+        /* VALIDASI NAMA REGION */
+
+        function validateRegionName(name) {
+
+            const existingRegions = [
+                "yogyakarta",
+                "jawa barat",
+                "sumatra barat",
+                "jakarta"
+            ];
+
+            const savedRegions = JSON.parse(
+                localStorage.getItem("eatzRegions") || "[]"
+            );
+
+            const duplicateExisting = existingRegions.includes(
+                name.toLowerCase()
+            );
+
+            const duplicateSaved = savedRegions.some(region =>
+                region.name.toLowerCase() === name.toLowerCase()
+            );
+
+            return !duplicateExisting && !duplicateSaved;
+
+        }
+
+        /* SIMPAN REGION */
+
+        document.getElementById("regionForm").addEventListener(
+            "submit",
+            event => {
+
+                event.preventDefault();
+
+                const input = document.getElementById("regionName");
+                const error = document.getElementById("regionError");
+
+                const name = input.value.trim();
+
+                if (!name) {
+
+                    input.classList.add("invalid");
+
+                    error.textContent = "Nama region wajib diisi.";
+                    error.classList.add("show");
+
+                    showResult(
+                        "error",
+                        "Region Tidak Berhasil Dibuat",
+                        "Nama region belum diisi. Silakan lengkapi data terlebih dahulu!"
+                    );
+
+                    return;
+
+                }
+
+                if (!validateRegionName(name)) {
+
+                    input.classList.add("invalid");
+
+                    error.textContent = "Nama region sudah tersedia.";
+                    error.classList.add("show");
+
+                    showResult(
+                        "error",
+                        "Region Tidak Berhasil Dibuat",
+                        "Nama region sudah terdaftar. Silakan gunakan nama region lainnya!"
+                    );
+
+                    return;
+
+                }
+
+                input.classList.remove("invalid");
+                error.classList.remove("show");
+
+                createdRegionName = name;
+
+                const selectedNames = selectedBranchIds
+                    .map(id => branchData.find(branch => branch.id === id))
+                    .filter(Boolean)
+                    .map(branch => branch.name);
+
+                const newRegion = {
+                    name: createdRegionName,
+                    branches: selectedNames,
+                    createdAt: new Date().toISOString()
+                };
+
+                const savedRegions = JSON.parse(
+                    localStorage.getItem("eatzRegions") || "[]"
+                );
+
+                savedRegions.push(newRegion);
+
+                localStorage.setItem(
+                    "eatzRegions",
+                    JSON.stringify(savedRegions)
+                );
+
+                showResult(
+                    "success",
+                    "Region Berhasil Dibuat",
+                    selectedBranchIds.length > 0
+                        ? `Region “${createdRegionName}” telah berhasil dibuat dengan ${selectedBranchIds.length} cabang yang dipilih.`
+                        : `Region “${createdRegionName}” telah berhasil dibuat, segera melakukan assign Regional Manager.`
+                );
+
+            }
+        );
+
+        /* TOMBOL HASIL POPUP */
+
+        document.getElementById("resultAction").addEventListener(
+            "click",
+            () => {
+
+                if (
+                    document.getElementById("resultCard")
+                        .classList.contains("error")
+                ) {
+
+                    closeModal("resultModal");
+                    return;
+
+                }
+
+                window.location.href = "../RM/daftar-rm.html";
+
+            }
+        );
+
+        document.getElementById("closeResult").addEventListener(
+            "click",
+            () => {
+                closeModal("resultModal");
+            }
+        );
+
+        /* BATAL */
+
+        document.getElementById("cancelButton").addEventListener(
+            "click",
+            () => {
+                window.location.href = "daftar-region.html";
+            }
+        );
+
+        /* ESCAPE KEY */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key !== "Escape") {
+                return;
+            }
+
+            document.querySelectorAll(".modal-backdrop.show").forEach(modal => {
+                modal.classList.remove("show");
+            });
+
+        });
+
+        /* INITIALIZE */
+
+        async function initializePage() {
+
+            await loadSidebar();
+
+        }
+
+        initializePage();
+
+    </script>
+
+</body>
+</html>

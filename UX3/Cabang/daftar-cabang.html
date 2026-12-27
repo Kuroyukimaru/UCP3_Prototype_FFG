@@ -1,0 +1,1670 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Cabang - Eatz & Chillz</title>
+
+    <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================================
+           DESIGN TOKENS
+        ================================= */
+
+        :root {
+            --primary: #E9652B;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --text: #302C28;
+
+            --muted: #827B74;
+            --line: #E5DED7;
+            --surface: #FAF8F5;
+            --surface-dark: #F0ECE7;
+
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DEDAD4;
+
+            --success: #299B61;
+            --danger: #D94A45;
+
+            --font-family: 'Itim', cursive;
+
+            --fs-12: 12px;
+            --fs-14: 14px;
+            --fs-16: 16px;
+            --fs-20: 20px;
+            --fs-24: 24px;
+            --fs-32: 32px;
+            --fs-40: 40px;
+
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 16px;
+            --space-4: 24px;
+            --space-5: 32px;
+            --space-6: 40px;
+            --space-7: 48px;
+
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-full: 999px;
+
+            --shadow-sm:
+                3px 3px 6px var(--shadow-dark),
+                -3px -3px 6px var(--shadow-light);
+
+            --shadow-md:
+                5px 5px 10px var(--shadow-dark),
+                -5px -5px 10px var(--shadow-light);
+
+            --shadow-lg:
+                8px 8px 16px var(--shadow-dark),
+                -8px -8px 16px var(--shadow-light);
+
+            --sidebar-width: 275px;
+            --header-height: 65px;
+        }
+
+        /* ================================
+           RESET & BASE
+        ================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--background);
+            color: var(--text);
+            font-family: var(--font-family) !important;
+            font-size: var(--fs-16);
+            line-height: 1.5;
+        }
+
+        body * {
+            font-family: var(--font-family) !important;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* ================================
+           SIDEBAR
+        ================================= */
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            width: var(--sidebar-width);
+            height: 100vh;
+        }
+
+        #sidebar-container .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+        }
+
+        .main-content {
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            margin-left: var(--sidebar-width);
+            background: var(--background);
+        }
+
+        /* ================================
+           HEADER / NAVBAR
+        ================================= */
+
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            height: var(--header-height);
+            min-height: var(--header-height);
+            padding: 0 var(--space-5);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: var(--background);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 2px 6px rgba(25, 24, 23, 0.04);
+        }
+
+        .page-heading {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding-top: 12px;
+    transform: translateY(3px);
+}
+
+.page-heading h1 {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            color: var(--secondary);
+            font-size: var(--fs-14);
+            white-space: nowrap;
+        }
+
+        .profile-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: var(--radius-full);
+            color: var(--primary);
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .profile-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ================================
+           MAIN CONTENT
+        ================================= */
+
+        .page-content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: var(--space-5);
+        }
+
+        .content-title {
+            margin-bottom: var(--space-4);
+            color: var(--secondary);
+            font-size: var(--fs-32);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* ================================
+           TOOLBAR
+        ================================= */
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) 190px 165px 48px;
+            gap: var(--space-3);
+            align-items: center;
+            margin-bottom: var(--space-5);
+        }
+
+        .search-box {
+            min-width: 0;
+            height: 48px;
+            padding: 0 var(--space-3);
+
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+
+            box-shadow:
+                inset 3px 3px 7px var(--shadow-dark),
+                inset -3px -3px 7px var(--shadow-light);
+        }
+
+        .search-box svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: var(--fs-14);
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted);
+        }
+
+        /* ================================
+           FILTER
+        ================================= */
+
+        .filter-wrapper {
+            position: relative;
+            min-width: 0;
+        }
+
+        .filter-button {
+            width: 100%;
+            height: 48px;
+            padding: 0 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2);
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--secondary);
+
+            font-size: var(--fs-14);
+            box-shadow: var(--shadow-md);
+            transition: 0.2s ease;
+        }
+
+        .filter-button:hover,
+        .filter-button.open {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .filter-left {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .filter-left span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .filter-left svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .filter-arrow {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            transition: 0.2s;
+        }
+
+        .filter-button.open .filter-arrow {
+            transform: rotate(225deg);
+        }
+
+        .filter-dropdown {
+            position: absolute;
+            top: calc(100% + var(--space-2));
+            left: 0;
+            z-index: 200;
+            width: 100%;
+            padding: var(--space-2);
+
+            display: none;
+            flex-direction: column;
+            gap: var(--space-1);
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .filter-dropdown.show {
+            display: flex;
+        }
+
+        .filter-option {
+            width: 100%;
+            min-height: 36px;
+            padding: var(--space-2) 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border: 0;
+            border-radius: var(--radius-md);
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+            font-size: var(--fs-14);
+            transition: 0.2s;
+        }
+
+        .filter-option:hover,
+        .filter-option.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .filter-option.active {
+            box-shadow:
+                inset 2px 2px 4px #E5DCD4,
+                inset -2px -2px 4px #FFFFFF;
+        }
+
+        .check-mark {
+            font-weight: 700;
+        }
+
+        /* ================================
+           RESET FILTER
+        ================================= */
+
+        .reset-button {
+            width: 48px;
+            height: 48px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--shadow-md);
+            transition: 0.2s;
+        }
+
+        .reset-button:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .reset-button:active {
+            box-shadow:
+                inset 3px 3px 6px var(--shadow-dark),
+                inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .reset-button svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ================================
+           TABLE CARD
+        ================================= */
+
+        .table-card {
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            padding: var(--space-3) var(--space-3) 0;
+        }
+
+        .branch-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+        }
+
+        .branch-table thead {
+            background: var(--surface-dark);
+        }
+
+        .branch-table th {
+            height: 48px;
+            padding: 12px;
+
+            color: var(--secondary);
+            text-align: left;
+            font-size: var(--fs-16);
+            font-weight: 700;
+            white-space: nowrap;
+
+            border-bottom: 1px solid var(--line);
+        }
+
+        .branch-table th:first-child {
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+        }
+
+        .branch-table th:last-child {
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .branch-table td {
+            padding: 13px 12px;
+            color: var(--text);
+            font-size: var(--fs-14);
+            line-height: 1.5;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+            overflow-wrap: break-word;
+        }
+
+        .branch-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .branch-table tbody tr:hover {
+            background: var(--accent);
+        }
+
+        .branch-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .col-no {
+            width: 55px;
+            text-align: center !important;
+        }
+
+        .col-name {
+            width: 190px;
+        }
+
+        .col-address {
+            width: 230px;
+        }
+
+        .col-business {
+            width: 115px;
+        }
+
+        .col-region {
+            width: 110px;
+        }
+
+        .col-date {
+            width: 135px;
+        }
+
+        .col-action {
+            width: 70px;
+            text-align: center !important;
+        }
+
+        .branch-name {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            color: var(--secondary);
+            font-size: var(--fs-14);
+            font-weight: 700;
+        }
+
+        .new-badge {
+            padding: 3px 9px;
+            border-radius: var(--radius-full);
+            background: var(--accent);
+            color: var(--primary);
+            border: 1px solid rgba(233, 101, 43, 0.2);
+            font-size: var(--fs-12);
+            white-space: nowrap;
+        }
+
+        .view-button {
+            width: 34px;
+            height: 34px;
+
+            display: inline-grid;
+            place-items: center;
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            transition: 0.2s;
+        }
+
+        .view-button:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .view-button:active {
+            box-shadow:
+                inset 2px 2px 4px var(--shadow-dark),
+                inset -2px -2px 4px var(--shadow-light);
+        }
+
+        .view-button svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .empty-row {
+            padding: var(--space-7) !important;
+            text-align: center;
+            color: var(--muted) !important;
+        }
+
+        /* ================================
+           TABLE FOOTER
+        ================================= */
+
+        .table-footer {
+            min-height: 64px;
+            padding: 12px var(--space-3);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+
+            border-top: 1px solid var(--line);
+        }
+
+        .table-info {
+            color: var(--muted);
+            font-size: var(--fs-12);
+        }
+
+        .footer-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        /* ================================
+           ROWS SELECT
+        ================================= */
+
+        .rows-select {
+            position: relative;
+            width: 70px;
+        }
+
+        .rows-trigger {
+            width: 100%;
+            height: 34px;
+            padding: 0 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: var(--fs-14);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .rows-arrow {
+            width: 8px;
+            height: 8px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+        }
+
+        .rows-menu {
+            position: absolute;
+            bottom: calc(100% + var(--space-2));
+            left: 0;
+            z-index: 300;
+            width: 100%;
+            padding: var(--space-1);
+
+            display: none;
+            flex-direction: column;
+            gap: var(--space-1);
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            box-shadow: var(--shadow-md);
+        }
+
+        .rows-select.open .rows-menu {
+            display: flex;
+        }
+
+        .rows-option {
+            padding: 7px;
+            border: 0;
+            border-radius: var(--radius-md);
+            background: transparent;
+            color: var(--text);
+            text-align: center;
+            font-size: var(--fs-14);
+        }
+
+        .rows-option:hover,
+        .rows-option.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* ================================
+           PAGINATION
+        ================================= */
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .page-button {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: var(--fs-14);
+            box-shadow: var(--shadow-sm);
+            transition: 0.2s;
+        }
+
+        .page-button:hover:not(:disabled) {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .page-button.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow:
+                inset 2px 2px 4px rgba(0, 0, 0, 0.12),
+                2px 2px 5px rgba(217, 86, 32, 0.18);
+        }
+
+        .page-button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* ================================
+           RESPONSIVE GRID
+        ================================= */
+
+        @media (max-width: 1100px) {
+            .page-content {
+                padding: var(--space-4);
+            }
+
+            .toolbar {
+                grid-template-columns: minmax(180px, 1fr) 160px 140px 44px;
+                gap: var(--space-2);
+            }
+        }
+
+        @media (max-width: 850px) {
+            #sidebar-container {
+                width: 250px;
+                pointer-events: none;
+            }
+
+            #sidebar-container .sidebar.mobile-open {
+                pointer-events: auto;
+            }
+
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .page-header {
+                padding: 0 var(--space-4);
+            }
+
+            .toolbar {
+                grid-template-columns: repeat(8, minmax(0, 1fr));
+            }
+
+            .search-box {
+                grid-column: span 8;
+            }
+
+            .filter-wrapper {
+                grid-column: span 3;
+            }
+
+            .reset-button {
+                grid-column: span 2;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .page-header {
+                height: 60px;
+                min-height: 60px;
+                padding: 0 var(--space-3);
+            }
+
+            .page-heading h1 {
+                font-size: var(--fs-20);
+            }
+
+            .page-heading p {
+                font-size: var(--fs-12);
+            }
+
+            .profile {
+                gap: var(--space-2);
+                font-size: var(--fs-12);
+            }
+
+            .profile-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .page-content {
+                padding: var(--space-4) var(--space-3);
+            }
+
+            .content-title {
+                margin-bottom: var(--space-3);
+                font-size: var(--fs-24);
+            }
+
+            .toolbar {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: var(--space-2);
+                margin-bottom: var(--space-4);
+            }
+
+            .search-box {
+                grid-column: span 4;
+            }
+
+            .filter-wrapper {
+                grid-column: span 2;
+            }
+
+            .filter-button {
+                padding: 0 9px;
+                font-size: var(--fs-12);
+            }
+
+            .reset-button {
+                grid-column: span 4;
+                width: 100%;
+            }
+
+            .table-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .pagination {
+                gap: var(--space-1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-layout">
+
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="page-header">
+
+                <div class="page-heading">
+                    <h1>CABANG</h1>
+                    <p>General Manager</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <circle cx="12" cy="9" r="3"></circle>
+                            <path d="M5.5 19c1.4-3 3.6-4.5 6.5-4.5s5.1 1.5 6.5 4.5"></path>
+                        </svg>
+                    </div>
+                    <span>FFG Team’s</span>
+                </div>
+
+            </header>
+
+            <!-- CONTENT -->
+            <div class="page-content">
+
+                <h2 class="content-title">Daftar Cabang</h2>
+
+                <!-- SEARCH & FILTER -->
+                <section class="toolbar">
+
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                            <path d="m16 16 5 5"></path>
+                        </svg>
+
+                        <input
+                            type="text"
+                            id="branchSearch"
+                            placeholder="Cari cabang (nama dan alamat)"
+                            autocomplete="off">
+                    </div>
+
+                    <!-- FILTER BENTUK -->
+                    <div class="filter-wrapper">
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            id="businessFilterButton"
+                            aria-expanded="false">
+
+                            <span class="filter-left">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 10h18l-2-6H5l-2 6Z"></path>
+                                    <path d="M4 10v10h16V10"></path>
+                                    <path d="M9 20v-6h6v6"></path>
+                                </svg>
+
+                                <span id="businessFilterLabel">Bentuk Cabang</span>
+                            </span>
+
+                            <span class="filter-arrow"></span>
+                        </button>
+
+                        <div class="filter-dropdown" id="businessDropdown">
+                            <button class="filter-option active" data-business="Semua Bentuk">
+                                Semua Bentuk
+                                <span class="check-mark">✓</span>
+                            </button>
+
+                            <button class="filter-option" data-business="Dine - In">Dine - In</button>
+                            <button class="filter-option" data-business="Coffee Shop">Coffee Shop</button>
+                            <button class="filter-option" data-business="Express">Express</button>
+                            <button class="filter-option" data-business="Snack Stall">Snack Stall</button>
+                            <button class="filter-option" data-business="Drink Stall">Drink Stall</button>
+                        </div>
+
+                    </div>
+
+                    <!-- FILTER REGION -->
+                    <div class="filter-wrapper">
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            id="regionFilterButton"
+                            aria-expanded="false">
+
+                            <span class="filter-left">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.5"></circle>
+                                </svg>
+
+                                <span id="regionFilterLabel">Region</span>
+                            </span>
+
+                            <span class="filter-arrow"></span>
+                        </button>
+
+                        <div class="filter-dropdown" id="regionDropdown">
+                            <button class="filter-option active" data-region="Semua Region">
+                                Semua Region
+                                <span class="check-mark">✓</span>
+                            </button>
+
+                            <button class="filter-option" data-region="Yogyakarta">Yogyakarta</button>
+                            <button class="filter-option" data-region="Jakarta">Jakarta</button>
+                            <button class="filter-option" data-region="Bandung">Bandung</button>
+                            <button class="filter-option" data-region="Surabaya">Surabaya</button>
+                        </div>
+
+                    </div>
+
+                    <!-- RESET -->
+                    <button
+                        type="button"
+                        class="reset-button"
+                        id="resetFilters"
+                        title="Reset filter"
+                        aria-label="Reset filter">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 7v5h-5"></path>
+                            <path d="M4 17v-5h5"></path>
+                            <path d="M5.5 9a7 7 0 0 1 12-2L20 12"></path>
+                            <path d="M18.5 15a7 7 0 0 1-12 2L4 12"></path>
+                        </svg>
+
+                    </button>
+
+                </section>
+
+                <!-- TABLE -->
+                <section class="table-card">
+
+                    <div class="table-scroll">
+
+                        <table class="branch-table">
+
+                            <thead>
+                                <tr>
+                                    <th class="col-no">No</th>
+                                    <th class="col-name">Nama Cabang</th>
+                                    <th class="col-address">Alamat</th>
+                                    <th class="col-business">Bentuk</th>
+                                    <th class="col-region">Region</th>
+                                    <th class="col-date">Tanggal</th>
+                                    <th class="col-action">Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="branchTableBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- TABLE FOOTER -->
+                    <div class="table-footer">
+
+                        <span class="table-info" id="tableInfo"></span>
+
+                        <div class="footer-controls">
+
+                            <!-- ROWS SELECT -->
+                            <div class="rows-select" id="rowsSelect">
+
+                                <button
+                                    type="button"
+                                    class="rows-trigger"
+                                    id="rowsTrigger"
+                                    aria-expanded="false">
+
+                                    <span id="rowsSelected">5</span>
+                                    <span class="rows-arrow"></span>
+
+                                </button>
+
+                                <div class="rows-menu" id="rowsMenu">
+                                    <button class="rows-option active" data-value="5">5</button>
+                                    <button class="rows-option" data-value="10">10</button>
+                                    <button class="rows-option" data-value="25">25</button>
+                                    <button class="rows-option" data-value="50">50</button>
+                                    <button class="rows-option" data-value="100">100</button>
+                                </div>
+
+                            </div>
+
+                            <div class="pagination" id="pagination"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        /* ================================
+           DATA CABANG
+        ================================= */
+
+        const branchData = [
+            {
+                id: 1,
+                name: "Eatz and Chillz Bantul",
+                address: "Jl. Bantul No. 10, Bantul, Yogyakarta",
+                business: "Dine - In",
+                region: "Yogyakarta",
+                date: "15 Oktober 2026",
+                isNew: true
+            },
+            {
+                id: 2,
+                name: "Eatz and Chillz Taman Siswa",
+                address: "Jl. Siswa No. 12, Yogyakarta",
+                business: "Dine - In",
+                region: "Yogyakarta",
+                date: "15 Oktober 2026",
+                isNew: true
+            },
+            {
+                id: 3,
+                name: "Eatz and Chillz Sleman",
+                address: "Jl. Jombor No. 5, Sleman, Yogyakarta",
+                business: "Dine - In",
+                region: "Yogyakarta",
+                date: "15 Oktober 2026",
+                isNew: true
+            },
+            {
+                id: 4,
+                name: "Eatz and Chillz Taman Tirto",
+                address: "Jl. Tirto No. 6, Tirto, Yogyakarta",
+                business: "Express",
+                region: "Yogyakarta",
+                date: "10 Februari 2026",
+                isNew: false
+            },
+            {
+                id: 5,
+                name: "Eatz and Chillz Godean",
+                address: "Jl. Godean No. 6, Godean, Yogyakarta",
+                business: "Express",
+                region: "Yogyakarta",
+                date: "9 Januari 2026",
+                isNew: false
+            },
+            {
+                id: 6,
+                name: "Eatz and Chillz Jakarta Selatan",
+                address: "Jl. Fatmawati No. 20, Jakarta Selatan",
+                business: "Coffee Shop",
+                region: "Jakarta",
+                date: "12 Maret 2026",
+                isNew: false
+            },
+            {
+                id: 7,
+                name: "Eatz and Chillz Bandung",
+                address: "Jl. Dago No. 15, Bandung",
+                business: "Snack Stall",
+                region: "Bandung",
+                date: "20 April 2026",
+                isNew: false
+            },
+            {
+                id: 8,
+                name: "Eatz and Chillz Surabaya",
+                address: "Jl. Darmo No. 8, Surabaya",
+                business: "Drink Stall",
+                region: "Surabaya",
+                date: "5 Mei 2026",
+                isNew: false
+            },
+            {
+                id: 9,
+                name: "Eatz and Chillz Kotagede",
+                address: "Jl. Mondorakan No. 9, Yogyakarta",
+                business: "Coffee Shop",
+                region: "Yogyakarta",
+                date: "18 Juni 2026",
+                isNew: false
+            },
+            {
+                id: 10,
+                name: "Eatz and Chillz Depok",
+                address: "Jl. Margonda Raya No. 25, Jakarta",
+                business: "Express",
+                region: "Jakarta",
+                date: "21 Juli 2026",
+                isNew: false
+            }
+        ];
+
+        /* ================================
+           ELEMENT & STATE
+        ================================= */
+
+        const tableBody = document.getElementById("branchTableBody");
+        const pagination = document.getElementById("pagination");
+        const tableInfo = document.getElementById("tableInfo");
+
+        const rowsSelect = document.getElementById("rowsSelect");
+        const rowsTrigger = document.getElementById("rowsTrigger");
+        const rowsSelected = document.getElementById("rowsSelected");
+
+        let selectedBusiness = "Semua Bentuk";
+        let selectedRegion = "Semua Region";
+        let searchKeyword = "";
+        let currentPage = 1;
+        let rowsPerPage = 5;
+
+        /* ================================
+           LOAD SIDEBAR
+        ================================= */
+
+        async function loadSidebar() {
+            const container = document.getElementById("sidebar-container");
+
+            try {
+                const response = await fetch("../../component/sidebar-GM.html");
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                container.innerHTML = await response.text();
+
+                const activeLink = container.querySelector(
+                    '.nav-link[data-page="Cabang"]'
+                );
+
+                if (activeLink) {
+                    activeLink.classList.add("active");
+                }
+
+                const newBranchCount = branchData.filter(
+                    branch => branch.isNew
+                ).length;
+
+                const badge = container.querySelector("#branchNewCount");
+
+                if (badge) {
+                    badge.textContent = newBranchCount;
+                    badge.style.display = newBranchCount > 0 ? "grid" : "none";
+                }
+
+            } catch (error) {
+                console.error("Gagal memuat sidebar:", error);
+
+                container.innerHTML = `
+                    <div style="padding:20px;color:#D94A45;">
+                        Sidebar gagal dimuat.
+                    </div>
+                `;
+            }
+        }
+
+        /* ================================
+           FILTER DATA
+        ================================= */
+
+        function getFilteredBranches() {
+            const keyword = searchKeyword.toLowerCase();
+
+            return branchData.filter(branch => {
+                const matchesBusiness =
+                    selectedBusiness === "Semua Bentuk" ||
+                    branch.business === selectedBusiness;
+
+                const matchesRegion =
+                    selectedRegion === "Semua Region" ||
+                    branch.region === selectedRegion;
+
+                const matchesSearch =
+                    branch.name.toLowerCase().includes(keyword) ||
+                    branch.address.toLowerCase().includes(keyword);
+
+                return matchesBusiness && matchesRegion && matchesSearch;
+            });
+        }
+
+        /* ================================
+           RENDER TABLE
+        ================================= */
+
+        function renderTable() {
+            const filteredData = getFilteredBranches();
+            const totalItems = filteredData.length;
+
+            const totalPages = Math.max(
+                1,
+                Math.ceil(totalItems / rowsPerPage)
+            );
+
+            if (currentPage > totalPages) {
+                currentPage = totalPages;
+            }
+
+            const startIndex = (currentPage - 1) * rowsPerPage;
+
+            const visibleData = filteredData.slice(
+                startIndex,
+                startIndex + rowsPerPage
+            );
+
+            tableBody.innerHTML = "";
+
+            if (visibleData.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-row">
+                            Data cabang tidak ditemukan.
+                        </td>
+                    </tr>
+                `;
+
+                tableInfo.textContent = "Tidak ada data cabang yang ditampilkan.";
+                renderPagination(0);
+                return;
+            }
+
+            visibleData.forEach((branch, index) => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td class="col-no">${startIndex + index + 1}</td>
+
+                    <td class="col-name">
+                        <div class="branch-name">
+                            <span>${branch.name}</span>
+                            ${branch.isNew ? '<span class="new-badge">Baru</span>' : ""}
+                        </div>
+                    </td>
+
+                    <td class="col-address">${branch.address}</td>
+                    <td class="col-business">${branch.business}</td>
+                    <td class="col-region">${branch.region}</td>
+                    <td class="col-date">${branch.date}</td>
+
+                    <td class="col-action">
+                        <button
+                            type="button"
+                            class="view-button"
+                            data-id="${branch.id}"
+                            title="Lihat detail cabang"
+                            aria-label="Lihat detail ${branch.name}">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+
+                        </button>
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+
+            tableInfo.textContent =
+                `Menampilkan ${startIndex + 1} sampai ${Math.min(
+                    startIndex + rowsPerPage,
+                    totalItems
+                )} dari ${totalItems} data`;
+
+            renderPagination(totalPages);
+        }
+
+        /* ================================
+           PAGINATION
+        ================================= */
+
+        function renderPagination(totalPages) {
+            pagination.innerHTML = "";
+
+            const previousButton = document.createElement("button");
+            previousButton.type = "button";
+            previousButton.className = "page-button";
+            previousButton.textContent = "‹";
+            previousButton.title = "Halaman sebelumnya";
+            previousButton.disabled = currentPage <= 1;
+
+            previousButton.addEventListener("click", () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderTable();
+                }
+            });
+
+            pagination.appendChild(previousButton);
+
+            for (let page = 1; page <= totalPages; page++) {
+                const pageButton = document.createElement("button");
+
+                pageButton.type = "button";
+                pageButton.className =
+                    `page-button ${page === currentPage ? "active" : ""}`;
+
+                pageButton.textContent = page;
+                pageButton.setAttribute("aria-label", `Halaman ${page}`);
+
+                pageButton.addEventListener("click", () => {
+                    currentPage = page;
+                    renderTable();
+                });
+
+                pagination.appendChild(pageButton);
+            }
+
+            const nextButton = document.createElement("button");
+            nextButton.type = "button";
+            nextButton.className = "page-button";
+            nextButton.textContent = "›";
+            nextButton.title = "Halaman berikutnya";
+            nextButton.disabled = currentPage >= totalPages;
+
+            nextButton.addEventListener("click", () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderTable();
+                }
+            });
+
+            pagination.appendChild(nextButton);
+        }
+
+        /* ================================
+           SEARCH
+        ================================= */
+
+        document.getElementById("branchSearch").addEventListener("input", event => {
+            searchKeyword = event.target.value.trim();
+            currentPage = 1;
+            renderTable();
+        });
+
+        /* ================================
+           FILTER DROPDOWN
+        ================================= */
+
+        function closeAllDropdowns() {
+            document.querySelectorAll(".filter-dropdown").forEach(dropdown => {
+                dropdown.classList.remove("show");
+            });
+
+            document.querySelectorAll(".filter-button").forEach(button => {
+                button.classList.remove("open");
+                button.setAttribute("aria-expanded", "false");
+            });
+        }
+
+        function toggleDropdown(buttonId, dropdownId) {
+            const button = document.getElementById(buttonId);
+            const dropdown = document.getElementById(dropdownId);
+            const isOpen = dropdown.classList.contains("show");
+
+            closeAllDropdowns();
+
+            if (!isOpen) {
+                dropdown.classList.add("show");
+                button.classList.add("open");
+                button.setAttribute("aria-expanded", "true");
+            }
+        }
+
+        document.getElementById("businessFilterButton").addEventListener("click", () => {
+            toggleDropdown("businessFilterButton", "businessDropdown");
+        });
+
+        document.getElementById("regionFilterButton").addEventListener("click", () => {
+            toggleDropdown("regionFilterButton", "regionDropdown");
+        });
+
+        /* ================================
+           UPDATE FILTER
+        ================================= */
+
+        function updateFilter(selector, value, labelId, dataKey) {
+            document.querySelectorAll(selector).forEach(option => {
+                const isActive = option.dataset[dataKey] === value;
+
+                option.classList.toggle("active", isActive);
+
+                const oldCheck = option.querySelector(".check-mark");
+
+                if (oldCheck) {
+                    oldCheck.remove();
+                }
+
+                if (isActive) {
+                    const mark = document.createElement("span");
+                    mark.className = "check-mark";
+                    mark.textContent = "✓";
+                    option.appendChild(mark);
+                }
+            });
+
+            const defaultLabels = {
+                businessFilterLabel: "Bentuk Cabang",
+                regionFilterLabel: "Region"
+            };
+
+            document.getElementById(labelId).textContent =
+                value === "Semua Bentuk" || value === "Semua Region"
+                    ? defaultLabels[labelId]
+                    : value;
+        }
+
+        /* ================================
+           FILTER BENTUK CABANG
+        ================================= */
+
+        document.querySelectorAll("[data-business]").forEach(option => {
+            option.addEventListener("click", () => {
+                selectedBusiness = option.dataset.business;
+
+                updateFilter(
+                    "[data-business]",
+                    selectedBusiness,
+                    "businessFilterLabel",
+                    "business"
+                );
+
+                currentPage = 1;
+                closeAllDropdowns();
+                renderTable();
+            });
+        });
+
+        /* ================================
+           FILTER REGION
+        ================================= */
+
+        document.querySelectorAll("[data-region]").forEach(option => {
+            option.addEventListener("click", () => {
+                selectedRegion = option.dataset.region;
+
+                updateFilter(
+                    "[data-region]",
+                    selectedRegion,
+                    "regionFilterLabel",
+                    "region"
+                );
+
+                currentPage = 1;
+                closeAllDropdowns();
+                renderTable();
+            });
+        });
+
+        /* ================================
+           RESET FILTER
+        ================================= */
+
+        document.getElementById("resetFilters").addEventListener("click", () => {
+            selectedBusiness = "Semua Bentuk";
+            selectedRegion = "Semua Region";
+            searchKeyword = "";
+            currentPage = 1;
+
+            document.getElementById("branchSearch").value = "";
+
+            updateFilter(
+                "[data-business]",
+                selectedBusiness,
+                "businessFilterLabel",
+                "business"
+            );
+
+            updateFilter(
+                "[data-region]",
+                selectedRegion,
+                "regionFilterLabel",
+                "region"
+            );
+
+            closeAllDropdowns();
+            renderTable();
+        });
+
+        /* ================================
+           ROWS SELECT
+        ================================= */
+
+        rowsTrigger.addEventListener("click", () => {
+            const isOpen = rowsSelect.classList.contains("open");
+
+            rowsSelect.classList.toggle("open", !isOpen);
+            rowsTrigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        document.querySelectorAll(".rows-option").forEach(option => {
+            option.addEventListener("click", () => {
+                rowsPerPage = Number(option.dataset.value);
+                rowsSelected.textContent = rowsPerPage;
+
+                document.querySelectorAll(".rows-option").forEach(item => {
+                    item.classList.toggle("active", item === option);
+                });
+
+                currentPage = 1;
+                rowsSelect.classList.remove("open");
+                rowsTrigger.setAttribute("aria-expanded", "false");
+
+                renderTable();
+            });
+        });
+
+        /* ================================
+           DETAIL CABANG
+        ================================= */
+
+        tableBody.addEventListener("click", event => {
+            const button = event.target.closest(".view-button");
+
+            if (!button) return;
+
+            const branchId = button.dataset.id;
+            window.location.href = `detail-cabang.html?id=${branchId}`;
+        });
+
+        /* ================================
+           CLOSE DROPDOWN
+        ================================= */
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".filter-wrapper")) {
+                closeAllDropdowns();
+            }
+
+            if (!event.target.closest(".rows-select")) {
+                rowsSelect.classList.remove("open");
+                rowsTrigger.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeAllDropdowns();
+                rowsSelect.classList.remove("open");
+                rowsTrigger.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        /* ================================
+           INITIALIZATION
+        ================================= */
+
+        async function initializePage() {
+            await loadSidebar();
+            renderTable();
+        }
+
+        initializePage();
+    </script>
+</body>
+</html>
