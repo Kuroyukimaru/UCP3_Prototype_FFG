@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF8F5">
+    <title>Tambah Usulan Menu - Regional Manager | Eatz &amp; Chillz</title>
+    <script src="../../../js/auth.js" data-role="RM"></script>
+
+    <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
+
+    <style>
+        :root {
+            --primary: #E9652B;
+            --primary-hover: #D95420;
+            --secondary: #191817;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --text: #302C28;
+            --muted: #85817D;
+            --border: #E8E2DC;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+
+            --shadow-raised:
+                5px 5px 12px rgba(163, 155, 148, .20),
+                -5px -5px 12px rgba(255, 255, 255, .95);
+
+            --shadow-raised-sm:
+                4px 4px 9px rgba(163, 155, 148, .18),
+                -4px -4px 9px rgba(255, 255, 255, .95);
+
+            --shadow-inset:
+                inset 4px 4px 8px rgba(163, 155, 148, .16),
+                inset -4px -4px 8px rgba(255, 255, 255, .95);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .app {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            min-height: 100vh;
+            margin-left: 250px;
+            background: var(--background);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 76px;
+            padding: 10px 34px;
+            border-bottom: 1px solid rgba(160, 150, 140, .13);
+            background: rgba(250, 248, 245, .96);
+            backdrop-filter: blur(12px);
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .breadcrumb-title {
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .breadcrumb strong {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .account-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(120, 113, 106, .35);
+        }
+
+        .avatar {
+            display: grid;
+            flex-shrink: 0;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 50%;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: var(--shadow-raised-sm);
+        }
+
+        .profile-svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .account > span {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 34px 44px;
+        }
+
+        .page-heading {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            justify-content: flex-start !important;
+            gap: 6px !important;
+            margin-bottom: 20px !important;
+        }
+
+        .page-heading h1 {
+            margin: 0 !important;
+            color: var(--text);
+            font-size: 28px !important;
+            font-weight: 700;
+            letter-spacing: -.4px;
+        }
+
+        .page-heading .subtitle {
+            margin: 0 !important;
+            color: #77716B;
+            font-size: 13.5px;
+        }
+
+        .form-panel {
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 14px;
+            background: var(--background);
+            padding: 22px 24px;
+            box-shadow: var(--shadow-raised);
+        }
+
+        .rule-alert {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .rule-icon {
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+            color: var(--secondary);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .rule-alert p {
+            margin: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .form-column {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .required {
+            color: var(--danger);
+            margin-left: 2px;
+        }
+
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, .75);
+            border-radius: 10px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
+            box-shadow: var(--shadow-inset);
+            transition: border-color .2s ease;
+        }
+
+        .form-group input[type="text"] {
+            height: 42px;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus {
+            border-color: rgba(233, 101, 43, .55);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 104px;
+            line-height: 1.5;
+        }
+
+        .price-input {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 255, 255, .75);
+            border-radius: 10px;
+            background: var(--background);
+            box-shadow: var(--shadow-inset);
+            gap: 8px;
+        }
+
+        .form-group.invalid input[type="text"],
+        .form-group.invalid textarea,
+        .form-group.invalid .price-input,
+        .form-group.invalid .upload-box {
+            border-color: var(--danger) !important;
+        }
+
+        .field-error {
+            display: none;
+            color: var(--danger);
+            font-size: 11.5px;
+            font-weight: 650;
+        }
+
+        .form-group.invalid .field-error {
+            display: block;
+        }
+
+        .price-input:focus-within {
+            border-color: rgba(233, 101, 43, .55);
+        }
+
+        .price-input span {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .price-input input {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            border: 0 !important;
+            outline: none;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .field-hint,
+        .counter-row small {
+            color: var(--muted);
+            font-size: 11.5px;
+        }
+
+        .counter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .upload-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 266px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #FFFFFF;
+            cursor: pointer;
+            overflow: hidden;
+            text-align: center;
+            transition: border-color .2s ease, background .2s ease;
+        }
+
+        .upload-box:hover {
+            border-color: var(--primary);
+            background: #FFF9F5;
+        }
+
+        .upload-box input[type="file"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .upload-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+        }
+
+        .upload-placeholder[hidden],
+        .upload-box.has-image .upload-placeholder {
+            display: none !important;
+        }
+
+        .upload-placeholder svg {
+            width: 44px;
+            height: 44px;
+            fill: none;
+            stroke: var(--secondary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .upload-placeholder-text {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .upload-placeholder-text strong {
+            color: var(--secondary);
+            font-size: 12.5px;
+        }
+
+        .image-preview {
+            display: none;
+            width: 100%;
+            height: 236px;
+            max-height: 236px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .upload-box.has-image .image-preview {
+            display: block !important;
+        }
+
+        .image-preview[hidden] {
+            display: none !important;
+        }
+
+        .error-banner {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .error-banner.show {
+            display: block;
+        }
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 42px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .btn-secondary {
+            background: #EAE4DD;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #DFD7CE;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 14px rgba(233, 101, 43, .22);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        /* POPUP HASIL & VALIDASI */
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 24, 23, .45);
+            backdrop-filter: blur(5px);
+        }
+
+        .popup-overlay.open {
+            display: flex;
+        }
+
+        .popup-card {
+            width: min(440px, 100%) !important;
+            min-height: auto !important;
+            background: #FFFFFF !important;
+            border-radius: 16px !important;
+            padding: 34px 28px !important;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .24) !important;
+            animation: popIn .2s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-icon {
+            width: 64px !important;
+            height: 64px !important;
+            margin: 0 auto 16px !important;
+            border-radius: 50%;
+            border: 3px solid var(--success);
+            background: var(--success-bg);
+            color: var(--success);
+            display: grid;
+            place-items: center;
+            font-size: 32px !important;
+            font-weight: 800;
+        }
+
+        .popup-card.error .popup-icon {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .popup-card h2 {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .popup-card p {
+            margin: 0 0 22px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #6B655F;
+        }
+
+        .popup-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+            height: 42px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+
+        .popup-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .popup-card.error .popup-btn {
+            background: var(--danger);
+        }
+
+        .popup-card.error .popup-btn:hover {
+            background: #B91C1C;
+        }
+
+        @media (max-width: 900px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .main { margin-left: 0; }
+            .topbar, .content { padding-left: 20px; padding-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+
+        <div id="sidebar-container"></div>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span class="breadcrumb-title">Usulan Menu Khusus</span>
+                    <strong>Region Manager</strong>
+                </div>
+
+                <div class="account">
+                    <div class="avatar">
+                        <svg class="profile-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.2"/>
+                            <circle cx="12" cy="9" r="3"/>
+                            <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                        </svg>
+                    </div>
+                    <span class="account-divider" aria-hidden="true"></span>
+                    <span data-auth-name>Regional Manager</span>
+                </div>
+            </header>
+
+            <section class="content">
+
+                <div class="page-heading">
+                    <h1>Tambah Usulan Menu</h1>
+                    <p class="subtitle">
+                        Lengkapi informasi menu khusus yang akan diajukan kepada General Manager
+                    </p>
+                </div>
+
+                <form id="proposalForm" class="form-panel" novalidate>
+
+                    <div class="rule-alert">
+                        <span class="rule-icon">!</span>
+                        <p>
+                            <strong>Pastikan data sudah benar.</strong><br>
+                            Sistem akan memeriksa kelengkapan data sebelum disimpan dan diteruskan untuk ditinjau oleh GM.
+                        </p>
+                    </div>
+
+                    <div class="error-banner" id="errorBanner" role="alert"></div>
+
+                    <div class="form-grid">
+
+                        <div class="form-column">
+
+                            <div class="form-group" id="groupName">
+                                <label for="menuName">Nama Menu <span class="required">*</span></label>
+                                <input
+                                    type="text"
+                                    id="menuName"
+                                    placeholder="Contoh: Nasi Goreng Sosis"
+                                    maxlength="100"
+                                    autocomplete="off"
+                                    required>
+                                <span class="field-error" id="errorName"></span>
+                            </div>
+
+                            <div class="form-group" id="groupDesc">
+                                <label for="menuDesc">Deskripsi Menu <span class="required">*</span></label>
+                                <textarea
+                                    id="menuDesc"
+                                    maxlength="300"
+                                    placeholder="Contoh : Nasi goreng gurih dengan aroma khas bawang dan kecap, dipadukan dengan potongan sosis yang lezat."
+                                    required></textarea>
+                                <div class="counter-row">
+                                    <small>Jelaskan bahan, rasa, atau keunikan menu secara singkat.</small>
+                                    <small id="descCounter">0/300 karakter</small>
+                                </div>
+                                <span class="field-error" id="errorDesc"></span>
+                            </div>
+
+                            <div class="form-group" id="groupNote">
+                                <label for="menuNote">Catatan RM <span class="required">*</span></label>
+                                <textarea
+                                    id="menuNote"
+                                    maxlength="300"
+                                    placeholder="Contoh : Diusulkan karena nasi goreng banyak diminati dan sosis memberikan variasi rasa yang lebih menarik."
+                                    required></textarea>
+                                <div class="counter-row">
+                                    <small>Jelaskan alasan pengajuan dan potensi menu untuk dijual.</small>
+                                    <small id="noteCounter">0/300 karakter</small>
+                                </div>
+                                <span class="field-error" id="errorNote"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="form-column">
+
+                            <div class="form-group" id="groupPrice">
+                                <label for="menuPrice">Harga <span class="required">*</span></label>
+                                <div class="price-input">
+                                    <span>Rp</span>
+                                    <input
+                                        type="text"
+                                        id="menuPrice"
+                                        inputmode="numeric"
+                                        placeholder="15.000"
+                                        autocomplete="off"
+                                        required>
+                                </div>
+                                <small class="field-hint">Masukkan angka saja. Pemisah ribuan ditambahkan otomatis.</small>
+                                <span class="field-error" id="errorPrice"></span>
+                            </div>
+
+                            <div class="form-group" id="groupPhoto">
+                                <label for="menuPhoto">Foto Menu <span class="required">*</span></label>
+
+                                <label for="menuPhoto" class="upload-box" id="uploadBox">
+                                    <input
+                                        type="file"
+                                        id="menuPhoto"
+                                        accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
+                                    <div class="upload-placeholder" id="uploadPlaceholder">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M17.5 18a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.2 8.7 4 4 0 0 0 6.5 18"/>
+                                            <path d="M12 12v7"/>
+                                            <path d="m9 15 3-3 3 3"/>
+                                        </svg>
+                                        <div class="upload-placeholder-text">
+                                            <strong>Upload foto menu</strong> <span>PNG, JPG atau JPEG</span>
+                                        </div>
+                                    </div>
+
+                                    <img src="" alt="Preview foto menu" id="photoPreview" class="image-preview" hidden>
+                                </label>
+
+                                <small class="field-hint">
+                                    Klik area foto untuk memilih gambar. Saat mengubah foto, pilih foto baru untuk mengganti foto lama.
+                                </small>
+                                <span class="field-error" id="errorPhoto"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-footer">
+                        <a href="usulan-menu.html" class="btn btn-secondary">Batal</a>
+                        <button type="submit" class="btn btn-primary">Kirim Usulan</button>
+                    </div>
+
+                </form>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- POPUP HASIL / VALIDASI -->
+    <div class="popup-overlay" id="resultOverlay" aria-hidden="true">
+        <div class="popup-card" id="resultCard" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+            <div class="popup-icon" id="resultIcon">✓</div>
+            <h2 id="resultTitle">Usulan berhasil dikirim</h2>
+            <p id="resultMessage">Menu khusus berhasil disimpan dan akan ditinjau oleh General Manager</p>
+            <button type="button" class="popup-btn" id="resultActionBtn">Kembali ke Daftar Usulan Menu</button>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const STORAGE_KEY = "eatz_usulan_menu";
+            const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
+            const MIN_PRICE = 1000;
+            const MAX_PRICE = 1000000;
+            const ALLOWED_TYPES = ["image/png", "image/jpeg"];
+            const session = window.EatzAuth.getSession() || {
+                name: "Regina Rana Nabila",
+                region: "Yogyakarta"
+            };
+
+            const form = document.getElementById("proposalForm");
+            const nameInput = document.getElementById("menuName");
+            const priceInput = document.getElementById("menuPrice");
+            const descInput = document.getElementById("menuDesc");
+            const noteInput = document.getElementById("menuNote");
+            const descCounter = document.getElementById("descCounter");
+            const noteCounter = document.getElementById("noteCounter");
+            const photoInput = document.getElementById("menuPhoto");
+            const uploadBox = document.getElementById("uploadBox");
+            const photoPreview = document.getElementById("photoPreview");
+            const uploadPlaceholder = document.getElementById("uploadPlaceholder");
+            const errorBanner = document.getElementById("errorBanner");
+
+            const resultOverlay = document.getElementById("resultOverlay");
+            const resultCard = document.getElementById("resultCard");
+            const resultIcon = document.getElementById("resultIcon");
+            const resultTitle = document.getElementById("resultTitle");
+            const resultMessage = document.getElementById("resultMessage");
+            const resultActionBtn = document.getElementById("resultActionBtn");
+
+            let uploadedPhotoDataUrl = "";
+            let pendingPopupCallback = null;
+
+            function setFieldError(groupId, errorId, message) {
+                const group = document.getElementById(groupId);
+                const errEl = document.getElementById(errorId);
+                if (!group || !errEl) return;
+                if (message) {
+                    group.classList.add("invalid");
+                    errEl.textContent = message;
+                } else {
+                    group.classList.remove("invalid");
+                    errEl.textContent = "";
+                }
+            }
+
+            function clearAllFieldErrors() {
+                errorBanner.classList.remove("show");
+                setFieldError("groupName", "errorName", "");
+                setFieldError("groupPrice", "errorPrice", "");
+                setFieldError("groupDesc", "errorDesc", "");
+                setFieldError("groupNote", "errorNote", "");
+                setFieldError("groupPhoto", "errorPhoto", "");
+            }
+
+            function showPopup(isSuccess, title, message, btnText, onClose) {
+                resultCard.classList.toggle("error", !isSuccess);
+                resultIcon.textContent = isSuccess ? "✓" : "!";
+                resultTitle.textContent = title;
+                resultMessage.textContent = message;
+                resultActionBtn.textContent = btnText;
+                pendingPopupCallback = typeof onClose === "function" ? onClose : null;
+                resultOverlay.classList.add("open");
+                resultOverlay.setAttribute("aria-hidden", "false");
+            }
+
+            function closePopup() {
+                resultOverlay.classList.remove("open");
+                resultOverlay.setAttribute("aria-hidden", "true");
+                if (pendingPopupCallback) {
+                    const cb = pendingPopupCallback;
+                    pendingPopupCallback = null;
+                    cb();
+                }
+            }
+
+            resultActionBtn.addEventListener("click", closePopup);
+            resultOverlay.addEventListener("click", (e) => {
+                if (e.target === resultOverlay && resultCard.classList.contains("error")) {
+                    closePopup();
+                }
+            });
+
+            function bindCounter(textarea, counterEl) {
+                const update = () => {
+                    counterEl.textContent = `${textarea.value.length}/300 karakter`;
+                };
+                textarea.addEventListener("input", update);
+                update();
+            }
+
+            bindCounter(descInput, descCounter);
+            bindCounter(noteInput, noteCounter);
+
+            nameInput.addEventListener("input", () => setFieldError("groupName", "errorName", ""));
+            descInput.addEventListener("input", () => setFieldError("groupDesc", "errorDesc", ""));
+            noteInput.addEventListener("input", () => setFieldError("groupNote", "errorNote", ""));
+
+            priceInput.addEventListener("input", () => {
+                setFieldError("groupPrice", "errorPrice", "");
+                const digits = priceInput.value.replace(/\D/g, "");
+                priceInput.value = digits ? Number(digits).toLocaleString("id-ID") : "";
+            });
+
+            function resetPhoto() {
+                uploadedPhotoDataUrl = "";
+                photoInput.value = "";
+                photoPreview.removeAttribute("src");
+                photoPreview.hidden = true;
+                uploadPlaceholder.hidden = false;
+                uploadBox.classList.remove("has-image");
+            }
+
+            photoInput.addEventListener("change", () => {
+                setFieldError("groupPhoto", "errorPhoto", "");
+                const file = photoInput.files && photoInput.files[0];
+                if (!file) {
+                    resetPhoto();
+                    return;
+                }
+
+                if (!ALLOWED_TYPES.includes(file.type)) {
+                    resetPhoto();
+                    const msg = "Format foto harus PNG, JPG, atau JPEG.";
+                    setFieldError("groupPhoto", "errorPhoto", msg);
+                    showPopup(false, "Format Foto Tidak Sesuai", msg, "Mengerti");
+                    return;
+                }
+
+                if (file.size > MAX_IMAGE_SIZE) {
+                    resetPhoto();
+                    const msg = "Ukuran foto maksimal 2 MB.";
+                    setFieldError("groupPhoto", "errorPhoto", msg);
+                    showPopup(false, "Ukuran Foto Terlalu Besar", msg, "Mengerti");
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    uploadedPhotoDataUrl = String(ev.target?.result || "");
+                    if (uploadedPhotoDataUrl) {
+                        photoPreview.src = uploadedPhotoDataUrl;
+                        photoPreview.hidden = false;
+                        uploadPlaceholder.hidden = true;
+                        uploadBox.classList.add("has-image");
+                    }
+                };
+                reader.onerror = () => {
+                    resetPhoto();
+                    const msg = "File foto tidak dapat dibaca. Silakan pilih foto lain.";
+                    setFieldError("groupPhoto", "errorPhoto", msg);
+                    showPopup(false, "Foto Tidak Valid", msg, "Mengerti");
+                };
+                reader.readAsDataURL(file);
+            });
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                clearAllFieldErrors();
+
+                const nama = nameInput.value.trim();
+                const hargaDigits = priceInput.value.replace(/\D/g, "");
+                const harga = Number(hargaDigits);
+                const deskripsi = descInput.value.trim();
+                const catatan = noteInput.value.trim();
+
+                const errors = [];
+                let firstFocusTarget = null;
+
+                if (!nama) {
+                    setFieldError("groupName", "errorName", "Nama menu wajib diisi.");
+                    errors.push("Nama menu wajib diisi.");
+                    firstFocusTarget = firstFocusTarget || nameInput;
+                } else if (nama.length < 3) {
+                    setFieldError("groupName", "errorName", "Nama menu minimal 3 karakter.");
+                    errors.push("Nama menu minimal 3 karakter.");
+                    firstFocusTarget = firstFocusTarget || nameInput;
+                } else if (nama.length > 100) {
+                    setFieldError("groupName", "errorName", "Nama menu maksimal 100 karakter.");
+                    errors.push("Nama menu maksimal 100 karakter.");
+                    firstFocusTarget = firstFocusTarget || nameInput;
+                }
+
+                if (!hargaDigits || harga < MIN_PRICE || harga > MAX_PRICE) {
+                    const priceMsg = "Harga harus antara Rp 1.000 sampai Rp 1.000.000.";
+                    setFieldError("groupPrice", "errorPrice", priceMsg);
+                    errors.push(priceMsg);
+                    firstFocusTarget = firstFocusTarget || priceInput;
+                }
+
+                if (!deskripsi) {
+                    setFieldError("groupDesc", "errorDesc", "Deskripsi menu wajib diisi.");
+                    errors.push("Deskripsi menu wajib diisi.");
+                    firstFocusTarget = firstFocusTarget || descInput;
+                } else if (deskripsi.length < 10) {
+                    setFieldError("groupDesc", "errorDesc", "Deskripsi menu minimal 10 karakter.");
+                    errors.push("Deskripsi menu minimal 10 karakter.");
+                    firstFocusTarget = firstFocusTarget || descInput;
+                }
+
+                if (!catatan) {
+                    setFieldError("groupNote", "errorNote", "Catatan RM wajib diisi.");
+                    errors.push("Catatan RM wajib diisi.");
+                    firstFocusTarget = firstFocusTarget || noteInput;
+                } else if (catatan.length < 5) {
+                    setFieldError("groupNote", "errorNote", "Catatan RM minimal 5 karakter.");
+                    errors.push("Catatan RM minimal 5 karakter.");
+                    firstFocusTarget = firstFocusTarget || noteInput;
+                }
+
+                if (!uploadedPhotoDataUrl) {
+                    setFieldError("groupPhoto", "errorPhoto", "Foto menu wajib diunggah (PNG, JPG, atau JPEG).");
+                    errors.push("Foto menu wajib diunggah.");
+                }
+
+                if (errors.length > 0) {
+                    showPopup(
+                        false,
+                        "Input Tidak Sesuai",
+                        errors[0],
+                        "Periksa Kembali",
+                        () => {
+                            if (firstFocusTarget) firstFocusTarget.focus();
+                        }
+                    );
+                    return;
+                }
+
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    const list = raw ? JSON.parse(raw) : [];
+                    const safeList = Array.isArray(list) ? list : [];
+                    const nextId = safeList.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+                    const today = new Date().toLocaleDateString("id-ID", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    });
+
+                    safeList.unshift({
+                        id: nextId,
+                        nama,
+                        manager: session.name,
+                        region: session.region,
+                        tanggal: today,
+                        kategori: "Menu Khusus",
+                        bentuk: "Dine-in",
+                        harga,
+                        deskripsi,
+                        catatan,
+                        foto: uploadedPhotoDataUrl,
+                        status: "Menunggu"
+                    });
+
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(safeList));
+                    showPopup(
+                        true,
+                        "Usulan berhasil dikirim",
+                        "Menu khusus berhasil disimpan dan akan ditinjau oleh General Manager",
+                        "Kembali ke Daftar Usulan Menu",
+                        () => {
+                            window.location.href = "usulan-menu.html";
+                        }
+                    );
+                } catch (err) {
+                    console.error("Gagal menyimpan usulan menu:", err);
+                    showPopup(
+                        false,
+                        "Penyimpanan Gagal",
+                        "Ukuran foto terlalu besar untuk penyimpanan browser. Gunakan foto dengan ukuran file lebih kecil.",
+                        "Mengerti"
+                    );
+                }
+            });
+
+            fetch("../../../component/sidebar-RM.html")
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById("sidebar-container").innerHTML = html;
+                    window.EatzAuth.initSidebar();
+                })
+                .catch(err => console.error("Gagal memuat sidebar RM:", err));
+        })();
+    </script>
+</body>
+</html>

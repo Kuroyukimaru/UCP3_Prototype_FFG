@@ -202,7 +202,11 @@
                     normalizePath(new URL(other.getAttribute('href'), resolvedHref).pathname) === currentPath
                 );
 
-            const isActive = !isDashboardDuplicate && currentPath === targetPath;
+            const isNestedUsulanRm =
+                link.dataset.page === 'Usulan Menu' &&
+                currentPath.includes('/ux1/rm/usulan-menu/');
+
+            const isActive = !isDashboardDuplicate && (currentPath === targetPath || isNestedUsulanRm);
             link.classList.toggle('active', isActive);
             if (isActive) {
                 const parentGroup = link.closest('.nav-group');

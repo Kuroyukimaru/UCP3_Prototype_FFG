@@ -3,201 +3,1625 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usulan Menu Spesial - Regional Manager | Eatz &amp; Chillz</title>
+    <meta name="theme-color" content="#FAF8F5">
+    <title>Usulan Menu Khusus - Regional Manager | Eatz &amp; Chillz</title>
     <script src="../../../js/auth.js" data-role="RM"></script>
+
     <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
         :root {
             --primary: #E9652B;
-            --primary-hover: #D4541E;
+            --primary-hover: #D95420;
             --secondary: #191817;
-            --bg: #FAF8F5;
-            --surface: #FFFFFF;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
             --text: #302C28;
-            --muted: #77716B;
-            --border: #E7E2DC;
+            --muted: #85817D;
+            --border: #E8E2DC;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+
+            --shadow-raised:
+                5px 5px 12px rgba(163, 155, 148, .20),
+                -5px -5px 12px rgba(255, 255, 255, .95);
+
+            --shadow-raised-sm:
+                4px 4px 9px rgba(163, 155, 148, .18),
+                -4px -4px 9px rgba(255, 255, 255, .95);
+
+            --shadow-inset:
+                inset 4px 4px 8px rgba(163, 155, 148, .16),
+                inset -4px -4px 8px rgba(255, 255, 255, .95);
         }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
-        .app-layout { display: flex; min-height: 100vh; }
-        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
-        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
-        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
-        .btn { border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-secondary { background: #EFEAE4; color: var(--text); }
-        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
-        th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-        .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
-        .status.Menunggu { background: #FEF3C7; color: #D97706; }
-        .status.Disetujui { background: #DCFCE7; color: #16A34A; }
-        .status.Ditolak { background: #FEE2E2; color: #DC2626; }
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(25,24,23,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
-        .modal-backdrop.open { display: flex; }
-        .modal { width: min(560px, 100%); background: var(--surface); border-radius: 18px; padding: 24px; max-height: 92vh; overflow-y: auto; }
-        .modal h2 { margin: 0 0 6px; font-size: 20px; }
-        .field { margin-bottom: 13px; }
-        .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
-        .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font: inherit; font-size: 13.5px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } .grid-2 { grid-template-columns: 1fr; } }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            min-height: 100vh;
+            margin-left: 250px;
+            background: var(--background);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 76px;
+            padding: 10px 34px;
+            border-bottom: 1px solid rgba(160, 150, 140, .13);
+            background: rgba(250, 248, 245, .96);
+            backdrop-filter: blur(12px);
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .breadcrumb-title {
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .breadcrumb strong {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .account-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(120, 113, 106, .35);
+        }
+
+        .avatar {
+            display: grid;
+            flex-shrink: 0;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 50%;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: var(--shadow-raised-sm);
+        }
+
+        .profile-svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .account > span {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 26px 34px 140px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .page-heading-text {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: var(--text);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .page-heading .subtitle {
+            margin: 0;
+            color: #77716B;
+            font-size: 13.5px;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 44px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 14px rgba(233, 101, 43, .22);
+            transition: background .2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-add:hover {
+            background: var(--primary-hover);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            min-width: 0;
+            min-height: 98px;
+            padding: 16px 18px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 12px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: default;
+            user-select: text;
+            transition: none !important;
+        }
+
+        .stat-card:hover {
+            transform: none !important;
+            box-shadow: var(--shadow-raised) !important;
+        }
+
+        .stat-top {
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 650;
+        }
+
+        .stat-value {
+            margin-top: 8px;
+            color: var(--text);
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .search-wrap,
+        .filter-control {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            height: 42px;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 255, 255, .75);
+            border-radius: 10px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised-sm);
+            transition: border-color .2s ease;
+        }
+
+        .search-wrap {
+            flex: 0 1 450px;
+            width: 100%;
+            box-shadow: var(--shadow-inset);
+        }
+
+        .filter-control {
+            width: 175px;
+        }
+
+        .search-wrap:focus-within,
+        .filter-control.open {
+            border-color: rgba(233, 101, 43, .5);
+        }
+
+        .search-icon,
+        .filter-icon {
+            display: flex;
+            flex: 0 0 20px;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+            pointer-events: none;
+        }
+
+        .search-icon svg,
+        .filter-icon svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .control {
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .control::placeholder {
+            color: #A5A09A;
+            font-weight: 500;
+        }
+
+        .filter-control {
+            z-index: 5;
+            overflow: visible;
+        }
+
+        .filter-control.open {
+            z-index: 100;
+        }
+
+        .native-select {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip-path: inset(50%) !important;
+            white-space: nowrap !important;
+        }
+
+        .custom-dropdown-trigger {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .custom-dropdown-selected {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .custom-dropdown-arrow {
+            flex-shrink: 0;
+            width: 9px;
+            height: 9px;
+            margin: -5px 3px 0 5px;
+            border-right: 1.5px solid var(--primary);
+            border-bottom: 1.5px solid var(--primary);
+            transform: rotate(45deg);
+            transition: transform .2s ease, margin .2s ease;
+        }
+
+        .filter-control.open .custom-dropdown-arrow,
+        .rows-dropdown.open .custom-dropdown-arrow {
+            margin-top: 5px;
+            transform: rotate(225deg);
+        }
+
+        .custom-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            z-index: 300;
+            display: none;
+            width: 100%;
+            max-height: 270px;
+            overflow-y: auto;
+            padding: 6px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--background);
+            box-shadow:
+                7px 7px 18px rgba(163, 155, 148, .20),
+                -7px -7px 18px rgba(255, 255, 255, .95);
+        }
+
+        .filter-control.open .custom-dropdown-menu {
+            display: block;
+            animation: dropdownOpen .2s ease;
+        }
+
+        .custom-dropdown-option {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 41px;
+            padding: 10px 13px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 500;
+            text-align: left;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .custom-dropdown-option:hover,
+        .custom-dropdown-option.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .custom-dropdown-option.active {
+            font-weight: 700;
+        }
+
+        @keyframes dropdownOpen {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .refresh {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 42px;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: var(--shadow-raised-sm);
+            transition: .2s ease;
+        }
+
+        .refresh:hover {
+            background: var(--accent);
+        }
+
+        .refresh:active {
+            box-shadow: var(--shadow-inset);
+        }
+
+        .refresh svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .table-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            overflow: visible;
+            border: 1px solid rgba(255, 255, 255, .7);
+            border-radius: 12px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px 12px 0 0;
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+            background: var(--background);
+        }
+
+        thead,
+        th {
+            background: var(--accent);
+        }
+
+        th {
+            height: 50px;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(233, 101, 43, .13);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 750;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            height: 52px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 550;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            background: var(--background);
+            transition: background .2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 242, 233, .55);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        th:first-child,
+        td:first-child {
+            width: 58px;
+        }
+
+        th:last-child,
+        td:last-child {
+            width: 85px;
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 98px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .status.waiting {
+            background: var(--warning-bg);
+            color: #A16207;
+        }
+
+        .status.approved {
+            background: var(--success-bg);
+            color: #15803D;
+        }
+
+        .status.rejected {
+            background: var(--danger-bg);
+            color: #B91C1C;
+        }
+
+        .action-btn {
+            display: inline-grid;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 12px;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: var(--shadow-raised-sm);
+            transition: .2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .empty-state {
+            padding: 35px 15px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .table-footer {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            min-height: 56px;
+            padding: 10px 20px;
+            border-top: 1px solid var(--border);
+            border-radius: 0 0 12px 12px;
+            background: var(--background);
+        }
+
+        .table-info {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .rows-dropdown {
+            position: relative;
+            z-index: 20;
+            width: 68px;
+            height: 32px;
+        }
+
+        .rows-dropdown-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            padding: 0 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            box-shadow: var(--shadow-raised-sm);
+        }
+
+        .rows-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            z-index: 300;
+            display: none;
+            width: 100%;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+            box-shadow: var(--shadow-raised);
+        }
+
+        .rows-dropdown.open .rows-dropdown-menu {
+            display: block;
+            animation: dropdownOpen .18s ease;
+        }
+
+        .rows-dropdown-option {
+            display: block;
+            width: 100%;
+            min-height: 30px;
+            padding: 5px 8px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .rows-dropdown-option:hover,
+        .rows-dropdown-option.active {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .page-boxes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-box {
+            display: grid;
+            place-items: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            box-shadow: var(--shadow-raised-sm);
+            transition: .15s ease;
+        }
+
+        .page-box:hover:not(:disabled):not(.active) {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .page-box.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .page-box:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        /* MODAL DETAIL USULAN */
+
+        .detail-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 24, 23, .45);
+            backdrop-filter: blur(4px);
+        }
+
+        .detail-overlay.open {
+            display: flex;
+        }
+
+        .detail-modal {
+            width: min(680px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--background);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+        }
+
+        .detail-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .detail-head h2 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--secondary);
+        }
+
+        .detail-close {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 10px;
+            background: #EFEAE4;
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .detail-body {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+        }
+
+        .detail-photo-box {
+            width: 200px;
+            height: 200px;
+            border-radius: 14px;
+            border: 1px dashed #D6CEC6;
+            background: #F4EFEA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .detail-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .meta-row span {
+            display: block;
+            font-size: 11.5px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .meta-row strong,
+        .meta-row p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .toast {
+            position: fixed;
+            right: 26px;
+            bottom: 26px;
+            z-index: 2500;
+            padding: 13px 18px;
+            border-radius: 12px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: .25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search-wrap { flex: 1 1 auto; }
+            .toolbar-right { margin-left: 0; justify-content: flex-end; }
+            .detail-body { grid-template-columns: 1fr; }
+            .detail-photo-box { width: 100%; height: 220px; }
+        }
+
+        @media (max-width: 768px) {
+            .main { margin-left: 0; }
+            .topbar, .content { padding-left: 20px; padding-right: 20px; }
+        }
     </style>
 </head>
 <body>
-    <div class="app-layout">
+    <div class="app">
+
         <div id="sidebar-container"></div>
-        <main class="main-content">
+
+        <main class="main">
+
             <header class="topbar">
-                <div>
-                    <h1>Usulan Menu Spesial (<span data-auth-region>Yogyakarta</span>)</h1>
-                    <p>Ajukan menu khas region ke General Manager untuk ditinjau &amp; disetujui (User Story R03).</p>
+                <div class="breadcrumb">
+                    <span class="breadcrumb-title">Usulan Menu</span>
+                    <strong>Region Manager</strong>
                 </div>
-                <button type="button" class="btn btn-primary" id="openProposalBtn">+ Usulkan Menu Spesial</button>
+
+                <div class="account">
+                    <div class="avatar">
+                        <svg class="profile-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.2"/>
+                            <circle cx="12" cy="9" r="3"/>
+                            <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                        </svg>
+                    </div>
+                    <span class="account-divider" aria-hidden="true"></span>
+                    <span data-auth-name>Regional Manager</span>
+                </div>
             </header>
 
-            <section class="panel">
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama Menu</th>
-                                <th>Kategori &amp; Bentuk</th>
-                                <th>Harga</th>
-                                <th>Tanggal Usulan</th>
-                                <th>Catatan RM</th>
-                                <th>Status GM</th>
-                            </tr>
-                        </thead>
-                        <tbody id="proposalRows"></tbody>
-                    </table>
+            <section class="content">
+
+                <div class="page-heading">
+                    <div class="page-heading-text">
+                        <h1>Usulan Menu Khusus</h1>
+                        <p class="subtitle">
+                            Ajukan menu khusus kepada General Manager untuk dipertimbangkan sebelum dijual
+                        </p>
+                    </div>
+
+                    <a href="tambah-usulan.html" class="btn-add">
+                        Tambah Usulan Menu
+                    </a>
                 </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">Total Usulan</div>
+                        <div class="stat-value" id="totalUsulan">0</div>
+                    </div>
+
+                    <div class="stat-card waiting">
+                        <div class="stat-top">Menunggu Ditinjau</div>
+                        <div class="stat-value" id="totalMenunggu">0</div>
+                    </div>
+
+                    <div class="stat-card approved">
+                        <div class="stat-top">Disetujui</div>
+                        <div class="stat-value" id="totalDisetujui">0</div>
+                    </div>
+
+                    <div class="stat-card rejected">
+                        <div class="stat-top">Ditolak</div>
+                        <div class="stat-value" id="totalDitolak">0</div>
+                    </div>
+
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-wrap">
+                        <span class="search-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="10.8" cy="10.8" r="6.5"/>
+                                <path d="m16 16 5 5"/>
+                            </svg>
+                        </span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            class="control"
+                            placeholder="Cari Nama Menu"
+                            autocomplete="off"
+                            aria-label="Cari Nama Menu">
+                    </div>
+
+                    <div class="toolbar-right">
+                        <div class="filter-control custom-filter" data-select="statusFilter">
+                            <span class="filter-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="4" y="5" width="16" height="16" rx="2"/>
+                                    <path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/>
+                                </svg>
+                            </span>
+
+                            <select id="statusFilter" class="native-select" aria-label="Filter status">
+                                <option value="">Semua Status</option>
+                                <option value="Menunggu">Menunggu</option>
+                                <option value="Disetujui">Disetujui</option>
+                                <option value="Ditolak">Ditolak</option>
+                            </select>
+
+                            <button
+                                type="button"
+                                class="custom-dropdown-trigger"
+                                aria-haspopup="listbox"
+                                aria-expanded="false">
+                                <span class="custom-dropdown-selected">Semua Status</span>
+                                <span class="custom-dropdown-arrow"></span>
+                            </button>
+
+                            <div class="custom-dropdown-menu" role="listbox"></div>
+                        </div>
+
+                        <button type="button" class="refresh" id="refreshBtn" title="Reset filter &amp; muat ulang data" aria-label="Reset filter">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                                <path d="M21 3v6h-6"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="table-card">
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Menu</th>
+                                    <th>Harga</th>
+                                    <th>Diajukan</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="proposalRows"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div class="table-info" id="tableInfo">Menampilkan 0 data</div>
+
+                        <div class="pagination">
+                            <div class="rows-dropdown" id="rowsDropdown">
+                                <select id="pageSize" class="native-select" aria-label="Jumlah baris per halaman">
+                                    <option value="5" selected>5</option>
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+
+                                <button type="button" class="rows-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                    <span id="rowsSelected">5</span>
+                                    <span class="custom-dropdown-arrow"></span>
+                                </button>
+
+                                <div class="rows-dropdown-menu" role="listbox">
+                                    <button type="button" class="rows-dropdown-option active" data-value="5">5</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="10">10</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="25">25</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="50">50</button>
+                                    <button type="button" class="rows-dropdown-option" data-value="100">100</button>
+                                </div>
+                            </div>
+
+                            <div class="page-boxes" id="pageBoxes" aria-label="Navigasi halaman"></div>
+                        </div>
+                    </div>
+                </div>
+
             </section>
         </main>
     </div>
 
-    <div class="modal-backdrop" id="proposalModal">
-        <div class="modal">
-            <h2>Ajukan Usulan Menu Spesial</h2>
-            <p style="margin:0 0 14px;font-size:13px;color:#77716B;">Usulan ini tersimpan di <code>localStorage</code> (<code>eatz_usulan_menu</code>) dan langsung muncul di halaman GM.</p>
-            <form id="proposalForm">
-                <div class="field">
-                    <label for="menuNama">Nama Menu *</label>
-                    <input type="text" id="menuNama" placeholder="Contoh: Kopi Joss Arang Spesial" required>
-                </div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="menuKategori">Kategori *</label>
-                        <select id="menuKategori" required>
-                            <option value="Makanan">Makanan</option>
-                            <option value="Minuman">Minuman</option>
-                            <option value="Kopi">Kopi</option>
-                            <option value="Snack">Snack</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="menuBentuk">Bentuk Cabang *</label>
-                        <select id="menuBentuk" required>
-                            <option value="Dine-in">Dine-in</option>
-                            <option value="Coffee Shop">Coffee Shop</option>
-                            <option value="Express">Express</option>
-                        </select>
+    <!-- MODAL DETAIL USULAN -->
+    <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+        <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <div class="detail-head">
+                <div>
+                    <h2 id="detailTitle">Detail Usulan Menu</h2>
+                    <div style="margin-top:6px;">
+                        <span class="status waiting" id="detailStatusBadge">Menunggu</span>
                     </div>
                 </div>
-                <div class="field">
-                    <label for="menuHarga">Harga Usulan (Rp) *</label>
-                    <input type="number" id="menuHarga" min="1000" step="500" placeholder="25000" required>
+                <button type="button" class="detail-close" id="closeDetailBtn" aria-label="Tutup">×</button>
+            </div>
+
+            <div class="detail-body">
+                <div class="detail-photo-box" id="detailPhotoBox">
+                    <span>Tidak ada foto menu</span>
                 </div>
-                <div class="field">
-                    <label for="menuDeskripsi">Deskripsi &amp; Catatan RM *</label>
-                    <textarea id="menuDeskripsi" rows="3" placeholder="Jelaskan keunikan menu dan alasan pengajuan untuk region Anda" required></textarea>
+
+                <div class="detail-meta">
+                    <div class="meta-row">
+                        <span>Harga Usulan</span>
+                        <strong id="detailPrice">Rp 0</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Tanggal Diajukan</span>
+                        <strong id="detailDate">-</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Region &amp; Pengusul</span>
+                        <strong id="detailRegion">-</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Deskripsi Menu</span>
+                        <p id="detailDesc">-</p>
+                    </div>
+                    <div class="meta-row">
+                        <span>Catatan RM</span>
+                        <p id="detailNote">-</p>
+                    </div>
                 </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-secondary" id="closeProposalBtn">Batal</button>
-                    <button type="submit" class="btn btn-primary">Kirim ke GM</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
-        const STORAGE_KEY = 'eatz_usulan_menu';
-        const session = window.EatzAuth.getSession() || { name: 'Regina Rana Nabila', region: 'Yogyakarta' };
+        (() => {
+            const STORAGE_KEY = "eatz_usulan_menu";
+            const session = window.EatzAuth.getSession() || {
+                name: "Regina Rana Nabila",
+                region: "Yogyakarta"
+            };
 
-        function loadProposals() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch {
-                return [];
+            const SEED_PROPOSALS = [
+                {
+                    id: 1,
+                    nama: "Ikan Lempah Kuning",
+                    manager: "Regina Rana Nabila",
+                    region: "Yogyakarta",
+                    tanggal: "10 November 2026",
+                    kategori: "Makanan",
+                    bentuk: "Dine-in",
+                    harga: 28000,
+                    deskripsi: "Menu ikan khas dengan kuah kuning berbumbu rempah dan cita rasa segar.",
+                    catatan: "Banyak diminati pelanggan saat makan siang bersama keluarga.",
+                    foto: "",
+                    status: "Menunggu"
+                },
+                {
+                    id: 2,
+                    nama: "Cheese Coin Cake",
+                    manager: "Putri Aulia Syafira Arif",
+                    region: "Jawa Barat",
+                    tanggal: "9 November 2026",
+                    kategori: "Snack",
+                    bentuk: "Coffee Shop",
+                    harga: 22000,
+                    deskripsi: "Kue keju berbentuk koin dengan tekstur lembut dan rasa gurih.",
+                    catatan: "Cocok dipadukan dengan menu kopi di region Jawa Barat.",
+                    foto: "",
+                    status: "Menunggu"
+                },
+                {
+                    id: 3,
+                    nama: "Es Teh Manis Spesial",
+                    manager: "Regina Rana Nabila",
+                    region: "Yogyakarta",
+                    tanggal: "3 November 2026",
+                    kategori: "Minuman",
+                    bentuk: "Express",
+                    harga: 8000,
+                    deskripsi: "Minuman teh manis dingin dengan daun teh melati khas Yogyakarta.",
+                    catatan: "Permintaan minuman pendamping yang cepat disajikan.",
+                    foto: "",
+                    status: "Ditolak"
+                },
+                {
+                    id: 4,
+                    nama: "Milk Tea & Boba",
+                    manager: "Faradila Fasya",
+                    region: "Sumatra Barat",
+                    tanggal: "29 Oktober 2026",
+                    kategori: "Minuman",
+                    bentuk: "Express",
+                    harga: 18000,
+                    deskripsi: "Milk tea dengan tambahan boba kenyal.",
+                    catatan: "Populer di kalangan mahasiswa sekitar cabang.",
+                    foto: "",
+                    status: "Disetujui"
+                },
+                {
+                    id: 5,
+                    nama: "Jas Jus Strawberry",
+                    manager: "Regina Rana Nabila",
+                    region: "Yogyakarta",
+                    tanggal: "19 Oktober 2026",
+                    kategori: "Minuman",
+                    bentuk: "Express",
+                    harga: 15000,
+                    deskripsi: "Minuman strawberry dengan rasa manis dan segar.",
+                    catatan: "Menu musiman dengan margin tinggi.",
+                    foto: "",
+                    status: "Disetujui"
+                },
+                {
+                    id: 6,
+                    nama: "Kopi Arang Malioboro",
+                    manager: "Regina Rana Nabila",
+                    region: "Yogyakarta",
+                    tanggal: "15 Oktober 2026",
+                    kategori: "Kopi",
+                    bentuk: "Coffee Shop",
+                    harga: 24000,
+                    deskripsi: "Kopi tubruk khas Yogyakarta dengan sentuhan arang panas.",
+                    catatan: "Menjadi menu signature khas wisata kuliner Yogyakarta.",
+                    foto: "",
+                    status: "Menunggu"
+                },
+                {
+                    id: 7,
+                    nama: "Kopi Susu Aren",
+                    manager: "Putri Aulia Syafira Arif",
+                    region: "Jawa Barat",
+                    tanggal: "12 Oktober 2026",
+                    kategori: "Kopi",
+                    bentuk: "Coffee Shop",
+                    harga: 20000,
+                    deskripsi: "Kopi susu dengan tambahan gula aren.",
+                    catatan: "Varian favorit pengunjung coffee shop.",
+                    foto: "",
+                    status: "Disetujui"
+                },
+                {
+                    id: 8,
+                    nama: "Rendang Rice Bowl",
+                    manager: "Faradila Fasya",
+                    region: "Sumatra Barat",
+                    tanggal: "8 Oktober 2026",
+                    kategori: "Makanan",
+                    bentuk: "Dine-in",
+                    harga: 35000,
+                    deskripsi: "Nasi hangat dengan daging rendang empuk bumbu Minang autentik.",
+                    catatan: "Cocok dengan selera lokal region Sumatra Barat.",
+                    foto: "",
+                    status: "Menunggu"
+                }
+            ];
+
+            const EXTRA_YOGYA_SEEDS = [
+                { id: 101, nama: "Kopi Susu Gula Aren", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "13 November 2026", kategori: "Kopi", bentuk: "Coffee Shop", harga: 18000, deskripsi: "Kopi susu creamy dengan perpaduan espresso dan gula aren.", catatan: "Menu kopi favorit untuk pelanggan harian.", foto: "", status: "Menunggu" },
+                { id: 102, nama: "Cheese Coin Cake", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "9 November 2026", kategori: "Snack", bentuk: "Coffee Shop", harga: 20000, deskripsi: "Kue keju berbentuk koin dengan tekstur lembut.", catatan: "Cocok sebagai pendamping minuman kopi.", foto: "", status: "Menunggu" },
+                { id: 103, nama: "Es Teh Manis", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "25 Oktober 2026", kategori: "Minuman", bentuk: "Express", harga: 5000, deskripsi: "Minuman teh manis dingin yang segar.", catatan: "Pilihan ekonomis untuk paket makan.", foto: "", status: "Menunggu" },
+                { id: 104, nama: "Milk Tea & Boba", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "29 September 2026", kategori: "Minuman", bentuk: "Express", harga: 25000, deskripsi: "Milk tea dengan tambahan boba kenyal.", catatan: "Banyak diminta kalangan mahasiswa.", foto: "", status: "Ditolak" },
+                { id: 105, nama: "Gudeg Rice Bowl", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "18 Oktober 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 29000, deskripsi: "Nasi hangat dengan gudeg manis gurih khas Yogyakarta.", catatan: "Menu khas daerah untuk wisatawan.", foto: "", status: "Disetujui" },
+                { id: 106, nama: "Wedang Uwuh Hangat", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "14 Oktober 2026", kategori: "Minuman", bentuk: "Dine-in", harga: 14000, deskripsi: "Minuman rempah tradisional khas Yogyakarta.", catatan: "Cocok dijual saat malam hari.", foto: "", status: "Disetujui" },
+                { id: 107, nama: "Bakmi Jawa Goreng", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "12 Oktober 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 27000, deskripsi: "Bakmi goreng bumbu tradisional dengan suwiran ayam.", catatan: "Menu makan malam yang paling dicari.", foto: "", status: "Menunggu" },
+                { id: 108, nama: "Sate Taichan Spesial", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "10 Oktober 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 26000, deskripsi: "Sate ayam panggang dengan sambal pedas segar.", catatan: "Potensi repeat order tinggi.", foto: "", status: "Disetujui" },
+                { id: 109, nama: "Pisang Bakar Keju", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "8 Oktober 2026", kategori: "Snack", bentuk: "Coffee Shop", harga: 16000, deskripsi: "Pisang panggang dengan taburan keju parut.", catatan: "Camilan sore hari.", foto: "", status: "Disetujui" },
+                { id: 110, nama: "Matcha Latte Oat", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "5 Oktober 2026", kategori: "Minuman", bentuk: "Coffee Shop", harga: 26000, deskripsi: "Matcha Jepang dengan susu oat creamy.", catatan: "Alternatif non-kopi.", foto: "", status: "Menunggu" },
+                { id: 111, nama: "Chicken Katsu Curry", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "2 Oktober 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 34000, deskripsi: "Ayam katsu renyah dengan saus kari gurih.", catatan: "Favorit pelanggan keluarga.", foto: "", status: "Disetujui" },
+                { id: 112, nama: "Tahu Crispy Lada Garam", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "28 September 2026", kategori: "Snack", bentuk: "Express", harga: 15000, deskripsi: "Tahu goreng renyah bumbu lada garam.", catatan: "Camilan berbagi.", foto: "", status: "Ditolak" },
+                { id: 113, nama: "Lychee Tea", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "25 September 2026", kategori: "Minuman", bentuk: "Express", harga: 17000, deskripsi: "Teh dingin dengan buah leci manis.", catatan: "Minuman segar siang hari.", foto: "", status: "Disetujui" },
+                { id: 114, nama: "Ayam Geprek Sambal Bawang", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "21 September 2026", kategori: "Makanan", bentuk: "Express", harga: 22000, deskripsi: "Ayam goreng krispi dengan sambal bawang pedas.", catatan: "Menu populer mahasiswa.", foto: "", status: "Disetujui" },
+                { id: 115, nama: "Cireng Bumbu Rujak", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "18 September 2026", kategori: "Snack", bentuk: "Coffee Shop", harga: 14000, deskripsi: "Cireng renyah dengan cocolan sambal rujak.", catatan: "Camilan ringan dengan margin tinggi.", foto: "", status: "Menunggu" },
+                { id: 116, nama: "Caramel Macchiato", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "15 September 2026", kategori: "Kopi", bentuk: "Coffee Shop", harga: 27000, deskripsi: "Espresso dengan susu steamed dan saus karamel.", catatan: "Menu kopi manis untuk pelanggan muda.", foto: "", status: "Disetujui" },
+                { id: 117, nama: "Nasi Goreng Kampung", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "12 September 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 25000, deskripsi: "Nasi goreng bumbu terasi dengan telur mata sapi.", catatan: "Menu klasik harian.", foto: "", status: "Disetujui" },
+                { id: 118, nama: "Croffle Cokelat Kacang", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "9 September 2026", kategori: "Snack", bentuk: "Coffee Shop", harga: 21000, deskripsi: "Croffle hangat dengan glaze cokelat dan kacang.", catatan: "Teman minum kopi pagi.", foto: "", status: "Ditolak" },
+                { id: 119, nama: "Lemon Squash", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "6 September 2026", kategori: "Minuman", bentuk: "Express", harga: 16000, deskripsi: "Minuman soda lemon dingin menyegarkan.", catatan: "Variasi minuman dingin.", foto: "", status: "Disetujui" },
+                { id: 120, nama: "Beef Teriyaki Bowl", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "3 September 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 36000, deskripsi: "Irisan daging sapi saus teriyaki di atas nasi hangat.", catatan: "Menu premium region.", foto: "", status: "Menunggu" },
+                { id: 121, nama: "Singkong Keju Merekah", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "1 September 2026", kategori: "Snack", bentuk: "Coffee Shop", harga: 15000, deskripsi: "Singkong goreng empuk tabur keju dan susu kental.", catatan: "Camilan khas lokal.", foto: "", status: "Disetujui" },
+                { id: 122, nama: "Es Kopi Klepon", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "28 Agustus 2026", kategori: "Kopi", bentuk: "Coffee Shop", harga: 23000, deskripsi: "Perpaduan kopi susu, pandan, dan gula kelapa.", catatan: "Inovasi rasa tradisional.", foto: "", status: "Menunggu" },
+                { id: 123, nama: "Nasi Ayam Kremes", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "24 Agustus 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 28000, deskripsi: "Ayam goreng gurih dengan kremesan renyah dan sambal.", catatan: "Menu unggulan makan siang.", foto: "", status: "Disetujui" },
+                { id: 124, nama: "Red Velvet Latte", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "20 Agustus 2026", kategori: "Minuman", bentuk: "Coffee Shop", harga: 24000, deskripsi: "Minuman manis lembut rasa red velvet.", catatan: "Pilihan favorit non-kopi.", foto: "", status: "Disetujui" },
+                { id: 125, nama: "Mendoan Hangat", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "17 Agustus 2026", kategori: "Snack", bentuk: "Dine-in", harga: 13000, deskripsi: "Tempe mendoan hangat dengan sambal kecap cabai.", catatan: "Menu pembuka paling laris.", foto: "", status: "Disetujui" },
+                { id: 126, nama: "Es Cokelat Klasik", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "14 Agustus 2026", kategori: "Minuman", bentuk: "Express", harga: 18000, deskripsi: "Minuman cokelat pekat dingin dengan krim.", catatan: "Disukai segala usia.", foto: "", status: "Menunggu" },
+                { id: 127, nama: "Soto Ayam Lamongan", manager: "Regina Rana Nabila", region: "Yogyakarta", tanggal: "10 Agustus 2026", kategori: "Makanan", bentuk: "Dine-in", harga: 24000, deskripsi: "Soto ayam kuah kuning lengkap dengan koya gurih.", catatan: "Menu sarapan & makan siang.", foto: "", status: "Disetujui" }
+            ];
+
+            const el = {
+                search: document.getElementById("searchInput"),
+                status: document.getElementById("statusFilter"),
+                pageSize: document.getElementById("pageSize"),
+                rows: document.getElementById("proposalRows"),
+                tableInfo: document.getElementById("tableInfo"),
+                total: document.getElementById("totalUsulan"),
+                waiting: document.getElementById("totalMenunggu"),
+                approved: document.getElementById("totalDisetujui"),
+                rejected: document.getElementById("totalDitolak"),
+                pageBoxes: document.getElementById("pageBoxes"),
+                rowsDropdown: document.getElementById("rowsDropdown"),
+                rowsSelected: document.getElementById("rowsSelected"),
+                refreshBtn: document.getElementById("refreshBtn"),
+                detailOverlay: document.getElementById("detailOverlay"),
+                toast: document.getElementById("toast")
+            };
+
+            const MAX_PAGE_BOXES = 5;
+            let currentPage = 1;
+            let pageWindowStart = 1;
+            let toastTimer = null;
+
+            function loadAllProposals() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    let list;
+                    if (stored === null) {
+                        list = [...SEED_PROPOSALS, ...EXTRA_YOGYA_SEEDS];
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                        localStorage.setItem("eatz_usulan_seed_v2", "1");
+                        return list;
+                    }
+                    const parsed = JSON.parse(stored);
+                    list = Array.isArray(parsed) ? parsed : [...SEED_PROPOSALS];
+
+                    if (!localStorage.getItem("eatz_usulan_seed_v2")) {
+                        EXTRA_YOGYA_SEEDS.forEach(seed => {
+                            if (!list.some(item => Number(item.id) === Number(seed.id))) {
+                                list.push(seed);
+                            }
+                        });
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                        localStorage.setItem("eatz_usulan_seed_v2", "1");
+                    }
+                    return list;
+                } catch (err) {
+                    console.error("Gagal membaca data usulan:", err);
+                    return [...SEED_PROPOSALS, ...EXTRA_YOGYA_SEEDS];
+                }
             }
-        }
 
-        function render() {
-            const all = loadProposals();
-            const mine = all.filter(p => (p.region || '').toLowerCase() === (session.region || '').toLowerCase());
-            const tbody = document.getElementById('proposalRows');
-
-            if (!mine.length) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#77716B;padding:28px;">Belum ada usulan menu untuk region ini.</td></tr>';
-                return;
+            function getRegionalProposals() {
+                const regionLower = (session.region || "").trim().toLowerCase();
+                return loadAllProposals().filter(item =>
+                    String(item.region || "").trim().toLowerCase() === regionLower
+                );
             }
 
-            tbody.innerHTML = mine.map((p, idx) => `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td><strong>${p.nama}</strong></td>
-                    <td>${p.kategori} · ${p.bentuk}</td>
-                    <td>Rp ${Number(p.harga || 0).toLocaleString('id-ID')}</td>
-                    <td>${p.tanggal || '-'}</td>
-                    <td style="max-width:260px;">${p.deskripsi || '-'}</td>
-                    <td><span class="status ${p.status || 'Menunggu'}">${p.status || 'Menunggu'}</span></td>
-                </tr>
-            `).join('');
-        }
+            function formatRupiah(value) {
+                return "Rp " + Number(value || 0).toLocaleString("id-ID");
+            }
 
-        const modal = document.getElementById('proposalModal');
-        document.getElementById('openProposalBtn').addEventListener('click', () => modal.classList.add('open'));
-        document.getElementById('closeProposalBtn').addEventListener('click', () => modal.classList.remove('open'));
+            function escapeHTML(value) {
+                return String(value ?? "").replace(/[&<>"']/g, char => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                })[char]);
+            }
 
-        document.getElementById('proposalForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const all = loadProposals();
-            const nextId = all.reduce((m, item) => Math.max(m, Number(item.id) || 0), 0) + 1;
-            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-            all.unshift({
-                id: nextId,
-                nama: document.getElementById('menuNama').value.trim(),
-                manager: session.name,
-                region: session.region,
-                tanggal: today,
-                kategori: document.getElementById('menuKategori').value,
-                bentuk: document.getElementById('menuBentuk').value,
-                harga: Number(document.getElementById('menuHarga').value) || 0,
-                deskripsi: document.getElementById('menuDeskripsi').value.trim(),
-                status: 'Menunggu'
+            function getStatusClass(status) {
+                if (status === "Disetujui") return "approved";
+                if (status === "Ditolak") return "rejected";
+                return "waiting";
+            }
+
+            function showToast(msg) {
+                el.toast.textContent = msg;
+                el.toast.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+            }
+
+            function renderStats(regionalList) {
+                el.total.textContent = regionalList.length;
+                el.waiting.textContent = regionalList.filter(i => (i.status || "Menunggu") === "Menunggu").length;
+                el.approved.textContent = regionalList.filter(i => i.status === "Disetujui").length;
+                el.rejected.textContent = regionalList.filter(i => i.status === "Ditolak").length;
+            }
+
+            function renderTable() {
+                const regionalList = getRegionalProposals();
+                renderStats(regionalList);
+
+                const keyword = el.search.value.trim().toLowerCase();
+                const statusVal = el.status.value;
+
+                const filtered = regionalList.filter(item => {
+                    const matchName = !keyword || String(item.nama || "").toLowerCase().includes(keyword);
+                    const matchStatus = !statusVal || (item.status || "Menunggu") === statusVal;
+                    return matchName && matchStatus;
+                });
+
+                const size = Number(el.pageSize.value) || 5;
+                const totalItems = filtered.length;
+                const totalPages = Math.max(1, Math.ceil(totalItems / size));
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                const start = (currentPage - 1) * size;
+                const visible = filtered.slice(start, start + size);
+
+                if (visible.length === 0) {
+                    el.rows.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Tidak ada usulan menu yang sesuai dengan pencarian atau filter status.
+                            </td>
+                        </tr>
+                    `;
+                    el.tableInfo.textContent = "Menampilkan 0 data";
+                } else {
+                    el.rows.innerHTML = visible.map((item, idx) => {
+                        const statusLabel = item.status || "Menunggu";
+                        return `
+                            <tr>
+                                <td>${start + idx + 1}</td>
+                                <td><strong>${escapeHTML(item.nama)}</strong></td>
+                                <td>${formatRupiah(item.harga)}</td>
+                                <td>${escapeHTML(item.tanggal || "-")}</td>
+                                <td><span class="status ${getStatusClass(statusLabel)}">${escapeHTML(statusLabel)}</span></td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="action-btn"
+                                        onclick="window.openDetailModal(${Number(item.id)})"
+                                        title="Lihat detail usulan"
+                                        aria-label="Lihat detail ${escapeHTML(item.nama)}">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join("");
+
+                    el.tableInfo.textContent = `Menampilkan ${start + 1} sampai ${start + visible.length} dari ${totalItems} data`;
+                }
+
+                renderPagination(totalPages);
+            }
+
+            function renderPagination(totalPages) {
+                el.pageBoxes.innerHTML = "";
+
+                if (totalPages <= MAX_PAGE_BOXES) {
+                    pageWindowStart = 1;
+                } else {
+                    const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+                    if (pageWindowStart > maxStart) pageWindowStart = maxStart;
+                    if (pageWindowStart < 1) pageWindowStart = 1;
+                    if (currentPage < pageWindowStart) {
+                        pageWindowStart = currentPage;
+                    } else if (currentPage > pageWindowStart + MAX_PAGE_BOXES - 1) {
+                        pageWindowStart = currentPage - MAX_PAGE_BOXES + 1;
+                    }
+                }
+
+                const windowEnd = Math.min(totalPages, pageWindowStart + MAX_PAGE_BOXES - 1);
+
+                if (currentPage > 1) {
+                    const prevBtn = document.createElement("button");
+                    prevBtn.type = "button";
+                    prevBtn.className = "page-box";
+                    prevBtn.textContent = "‹";
+                    prevBtn.setAttribute("aria-label", "Halaman sebelumnya");
+                    prevBtn.addEventListener("click", () => {
+                        currentPage--;
+                        renderTable();
+                    });
+                    el.pageBoxes.appendChild(prevBtn);
+                }
+
+                for (let p = pageWindowStart; p <= windowEnd; p++) {
+                    const pageBtn = document.createElement("button");
+                    pageBtn.type = "button";
+                    pageBtn.className = "page-box" + (p === currentPage ? " active" : "");
+                    pageBtn.textContent = String(p);
+                    pageBtn.setAttribute("aria-label", `Halaman ${p}`);
+                    pageBtn.addEventListener("click", () => {
+                        currentPage = p;
+                        renderTable();
+                    });
+                    el.pageBoxes.appendChild(pageBtn);
+                }
+
+                if (totalPages > 1) {
+                    const nextBtn = document.createElement("button");
+                    nextBtn.type = "button";
+                    nextBtn.className = "page-box";
+                    nextBtn.textContent = "›";
+                    nextBtn.disabled = currentPage >= totalPages;
+                    nextBtn.setAttribute("aria-label", "Halaman berikutnya");
+                    nextBtn.addEventListener("click", () => {
+                        if (currentPage < totalPages) {
+                            currentPage++;
+                            renderTable();
+                        }
+                    });
+                    el.pageBoxes.appendChild(nextBtn);
+                }
+            }
+
+            window.openDetailModal = function(id) {
+                const item = getRegionalProposals().find(p => Number(p.id) === Number(id));
+                if (!item) return;
+
+                const statusLabel = item.status || "Menunggu";
+                document.getElementById("detailTitle").textContent = item.nama || "Detail Usulan Menu";
+
+                const badge = document.getElementById("detailStatusBadge");
+                badge.textContent = statusLabel;
+                badge.className = `status ${getStatusClass(statusLabel)}`;
+
+                document.getElementById("detailPrice").textContent = formatRupiah(item.harga);
+                document.getElementById("detailDate").textContent = item.tanggal || "-";
+                document.getElementById("detailRegion").textContent = `${item.region || session.region} · ${item.manager || session.name}`;
+                document.getElementById("detailDesc").textContent = item.deskripsi || "-";
+                document.getElementById("detailNote").textContent = item.catatan || "-";
+
+                const photoBox = document.getElementById("detailPhotoBox");
+                if (item.foto) {
+                    photoBox.innerHTML = `<img src="${escapeHTML(item.foto)}" alt="Foto ${escapeHTML(item.nama)}">`;
+                } else {
+                    photoBox.innerHTML = `<span>Tidak ada foto menu</span>`;
+                }
+
+                el.detailOverlay.classList.add("open");
+                el.detailOverlay.setAttribute("aria-hidden", "false");
+            };
+
+            function closeDetailModal() {
+                el.detailOverlay.classList.remove("open");
+                el.detailOverlay.setAttribute("aria-hidden", "true");
+            }
+
+            document.getElementById("closeDetailBtn").addEventListener("click", closeDetailModal);
+            el.detailOverlay.addEventListener("click", (e) => {
+                if (e.target === el.detailOverlay) closeDetailModal();
             });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-            e.target.reset();
-            modal.classList.remove('open');
-            render();
-        });
 
-        fetch('../../../component/sidebar-RM.html')
-            .then(r => r.text())
-            .then(html => {
-                document.getElementById('sidebar-container').innerHTML = html;
-                window.EatzAuth.initSidebar();
+            /* CUSTOM DROPDOWN STATUS */
+            function setupStatusDropdown() {
+                const wrapper = document.querySelector('.custom-filter[data-select="statusFilter"]');
+                const select = el.status;
+                const trigger = wrapper.querySelector(".custom-dropdown-trigger");
+                const selectedSpan = wrapper.querySelector(".custom-dropdown-selected");
+                const menu = wrapper.querySelector(".custom-dropdown-menu");
+
+                function rebuildOptions() {
+                    menu.innerHTML = "";
+                    Array.from(select.options).forEach(opt => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "custom-dropdown-option" + (opt.value === select.value ? " active" : "");
+                        btn.textContent = opt.textContent;
+                        btn.addEventListener("click", () => {
+                            select.value = opt.value;
+                            selectedSpan.textContent = opt.textContent;
+                            rebuildOptions();
+                            wrapper.classList.remove("open");
+                            trigger.setAttribute("aria-expanded", "false");
+                            currentPage = 1;
+                            pageWindowStart = 1;
+                            renderTable();
+                        });
+                        menu.appendChild(btn);
+                    });
+                }
+
+                trigger.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const isOpen = wrapper.classList.toggle("open");
+                    trigger.setAttribute("aria-expanded", String(isOpen));
+                    el.rowsDropdown.classList.remove("open");
+                });
+
+                rebuildOptions();
+                return {
+                    sync() {
+                        const opt = select.options[select.selectedIndex];
+                        selectedSpan.textContent = opt ? opt.textContent : "Semua Status";
+                        rebuildOptions();
+                    }
+                };
+            }
+
+            const statusDropdownApi = setupStatusDropdown();
+
+            /* ROWS PER PAGE DROPDOWN */
+            const rowsTrigger = el.rowsDropdown.querySelector(".rows-dropdown-trigger");
+            rowsTrigger.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = el.rowsDropdown.classList.toggle("open");
+                rowsTrigger.setAttribute("aria-expanded", String(isOpen));
+                document.querySelectorAll(".custom-filter.open").forEach(d => d.classList.remove("open"));
             });
 
-        render();
+            el.rowsDropdown.querySelectorAll(".rows-dropdown-option").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    el.pageSize.value = btn.dataset.value;
+                    el.rowsSelected.textContent = btn.dataset.value;
+                    el.rowsDropdown.querySelectorAll(".rows-dropdown-option").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    el.rowsDropdown.classList.remove("open");
+                    currentPage = 1;
+                    pageWindowStart = 1;
+                    renderTable();
+                });
+            });
+
+            document.addEventListener("click", () => {
+                document.querySelectorAll(".custom-filter.open, .rows-dropdown.open").forEach(d => d.classList.remove("open"));
+            });
+
+            /* SEARCH, FILTER, REFRESH */
+            el.search.addEventListener("input", () => {
+                currentPage = 1;
+                pageWindowStart = 1;
+                renderTable();
+            });
+
+            el.refreshBtn.addEventListener("click", () => {
+                el.search.value = "";
+                el.status.value = "";
+                statusDropdownApi.sync();
+                currentPage = 1;
+                pageWindowStart = 1;
+                renderTable();
+                showToast("Daftar usulan menu berhasil diperbarui.");
+            });
+
+            fetch("../../../component/sidebar-RM.html")
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById("sidebar-container").innerHTML = html;
+                    window.EatzAuth.initSidebar();
+                })
+                .catch(err => console.error("Gagal memuat sidebar RM:", err));
+
+            renderTable();
+        })();
     </script>
 </body>
 </html>
