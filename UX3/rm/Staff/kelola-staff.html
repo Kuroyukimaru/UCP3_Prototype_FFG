@@ -3,348 +3,1830 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personel - Regional Manager | Eatz &amp; Chillz</title>
+    <meta name="theme-color" content="#FAF8F5">
+    <title>Personel — Regional Manager | Eatz &amp; Chillz</title>
     <script src="../../../js/auth.js" data-role="RM"></script>
     <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
         :root {
             --primary: #E9652B;
             --primary-hover: #D4541E;
             --secondary: #191817;
-            --bg: #FAF8F5;
-            --surface: #FFFFFF;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
+            --card-white: #FFFFFF;
             --text: #302C28;
             --muted: #77716B;
-            --border: #E7E2DC;
+            --line: #E5DED7;
+            --shadow-dark: rgba(163, 155, 148, .22);
+            --shadow-light: rgba(255, 255, 255, .95);
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+            --info: #2563EB;
+            --info-bg: #EFF6FF;
         }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
-        .app-layout { display: flex; min-height: 100vh; }
-        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
-        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
-        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
-        .btn { border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-secondary { background: #EFEAE4; color: var(--text); }
-        .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
-        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-        .toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-        .toolbar input, .toolbar select {
-            height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
-            background: var(--bg); font: inherit; font-size: 13.5px;
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .toolbar input { flex: 1; min-width: 220px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
-        th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-        .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 250px;
+            z-index: 1000;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            margin-left: 250px;
+            min-height: 100vh;
+            background: var(--background);
+        }
+
+        /* TOPBAR (CONSISTENT WITH UX1/UX2/UX3) */
+        .topbar {
+            min-height: 90px;
+            padding: 12px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: var(--background);
+            border-bottom: 1px solid rgba(160, 150, 140, .13);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            place-items: center;
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .mobile-menu-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        .topbar-heading h1 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .topbar-heading p {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .topbar-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 9999px;
+            color: var(--primary);
+            background: var(--background);
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .profile-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(160, 150, 140, .3);
+            flex-shrink: 0;
+        }
+
+        /* PAGE CONTAINER */
+        .page-container {
+            width: 100%;
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 24px 32px 40px;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* HEADING + TOP CTA BAR */
+        .section-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .section-top-row h2 {
+            color: var(--secondary);
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .cta-pair {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .toolbar-left {
+            flex: 1;
+            min-width: 240px;
+            max-width: 360px;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+        }
+
+        .search-box svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--primary);
+            stroke-width: 1.8;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .neu-select-wrap {
+            display: inline-flex;
+            align-items: center;
+            height: 44px;
+            padding: 0 12px;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .neu-select-wrap svg {
+            width: 17px;
+            height: 17px;
+            stroke: var(--primary);
+            stroke-width: 1.7;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .neu-select-wrap select {
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            padding-right: 4px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .18s ease;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 4px 4px 10px rgba(233, 101, 43, .28), -3px -3px 8px rgba(255, 255, 255, .8);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--secondary);
+            border-color: rgba(255, 255, 255, .85);
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .btn-secondary:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .btn-icon {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .btn-icon:hover {
+            background: var(--accent);
+        }
+
+        .btn-icon svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        /* TABLE CARD */
+        .neu-card {
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+        }
+
+        .table-card {
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            min-width: 780px;
+            border-collapse: collapse;
+        }
+
+        .data-table thead th {
+            padding: 14px 16px;
+            background: #EFEBE6;
+            color: var(--secondary);
+            font-size: 12.5px;
+            font-weight: 800;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .data-table thead th.center,
+        .data-table tbody td.center {
+            text-align: center;
+        }
+
+        .data-table tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #EFEAE4;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover td {
+            background: var(--accent);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 9999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
         .pill-bm { background: #FFF2E9; color: #E9652B; }
-        .pill-staff { background: #E0F2FE; color: #0369A1; }
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(25,24,23,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
-        .modal-backdrop.open { display: flex; }
-        .modal { width: min(540px, 100%); background: var(--surface); border-radius: 18px; padding: 24px; max-height: 92vh; overflow-y: auto; }
-        .modal h2 { margin: 0 0 6px; font-size: 20px; }
-        .field { margin-bottom: 12px; }
-        .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
-        .field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font: inherit; font-size: 13.5px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-        .alert-msg { display: none; padding: 10px 12px; border-radius: 10px; background: #FEE2E2; color: #DC2626; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; }
-        .alert-msg.show { display: block; }
-        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } .grid-2 { grid-template-columns: 1fr; } }
+        .pill-staff { background: #EFF6FF; color: #2563EB; }
+        .pill-assigned { background: var(--success-bg); color: var(--success); }
+        .pill-unassigned { background: var(--warning-bg); color: var(--warning); }
+
+        .eye-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            display: inline-grid;
+            place-items: center;
+            box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+            transition: .18s ease;
+        }
+
+        .eye-btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .eye-btn svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            fill: none;
+        }
+
+        /* PAGINATION FOOTER */
+        .table-footer {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: var(--surface);
+        }
+
+        .table-info {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .rows-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .rows-control select {
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .page-boxes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-box {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+        }
+
+        .page-box:hover:not(:disabled):not(.active) {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .page-box.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #FFFFFF;
+            box-shadow: none;
+        }
+
+        .page-box:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        /* TAMBAH BM / TAMBAH STAFF FORM LAYOUT (SESUAI WIREFRAME R02) */
+        .form-card {
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .form-card-head {
+            padding: 13px 20px;
+            background: #EFEBE6;
+            border-bottom: 1px solid var(--line);
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .person-form-panel {
+            padding: 28px;
+        }
+
+        .person-form-grid {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .photo-upload-box {
+            border: 1px dashed #B9AFA7;
+            border-radius: 16px;
+            background: #EFECE8;
+            height: 215px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--muted);
+            overflow: hidden;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: border-color .16s ease, background .16s ease;
+        }
+
+        .photo-upload-box:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .photo-upload-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-upload-box svg {
+            width: 48px;
+            height: 48px;
+            stroke: var(--secondary);
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        .photo-caption {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .fields-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 20px;
+        }
+
+        .field-span-2 {
+            grid-column: 1 / -1;
+        }
+
+        .field-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 7px;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .req {
+            color: var(--danger);
+        }
+
+        .neu-input,
+        .neu-select {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--card-white);
+            color: var(--text);
+            font-size: 13.5px;
+            padding: 11px 14px;
+            box-shadow: inset 2px 2px 5px rgba(163, 155, 148, .18), inset -2px -2px 5px rgba(255, 255, 255, .9);
+            outline: none;
+            transition: border-color .16s ease;
+        }
+
+        .neu-select {
+            padding-right: 34px;
+        }
+
+        .neu-input:focus,
+        .neu-select:focus {
+            border-color: var(--primary);
+        }
+
+        .neu-input.invalid,
+        .neu-select.invalid {
+            border-color: var(--danger);
+            background: #FFF9F9;
+        }
+
+        .gender-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gender-pill {
+            flex: 1;
+            min-width: 120px;
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        .char-counter {
+            margin-top: 4px;
+            text-align: right;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .field-error {
+            margin-top: 5px;
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        .form-actions-bar {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* DETAIL PERSONEL VIEW */
+        .detail-cards-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .detail-profile-body {
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 160px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .detail-photo-frame {
+            width: 160px;
+            height: 185px;
+            border-radius: 14px;
+            background: #EFECE8;
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            overflow: hidden;
+        }
+
+        .detail-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-photo-frame svg {
+            width: 60px;
+            height: 60px;
+            stroke: currentColor;
+            stroke-width: 1.4;
+            fill: none;
+        }
+
+        .detail-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 135px 14px minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-key {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .detail-key svg {
+            width: 17px;
+            height: 17px;
+            stroke: var(--primary);
+            stroke-width: 1.7;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .detail-colon {
+            color: var(--muted);
+            font-size: 13.5px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .detail-val {
+            color: var(--secondary);
+            font-size: 13.5px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        /* MODALS */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 24, 23, .45);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            position: relative;
+            width: min(460px, 100%);
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 18px;
+            background: var(--background);
+            padding: 34px 28px 30px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .24);
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 9999px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 18px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .status-circle {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px;
+            border-radius: 9999px;
+            display: grid;
+            place-items: center;
+            background: transparent;
+        }
+
+        .status-circle.success {
+            border: 2.2px solid var(--success);
+            color: var(--success);
+        }
+
+        .status-circle.error {
+            border: 2.2px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .status-circle svg {
+            width: 28px;
+            height: 28px;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            fill: none;
+        }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 3200;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: .2s ease;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.info { background: var(--info); }
+
+        @media (max-width: 960px) {
+            .person-form-grid,
+            .detail-cards-grid,
+            .detail-profile-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content { margin-left: 0; }
+            .mobile-menu-btn { display: grid; }
+            .topbar { padding: 12px 16px; }
+            .page-container { padding: 18px 16px 32px; }
+            .fields-grid-2 { grid-template-columns: 1fr; }
+            .detail-row { grid-template-columns: 120px 10px minmax(0, 1fr); }
+        }
     </style>
 </head>
 <body>
-    <div class="app-layout">
-        <div id="sidebar-container"></div>
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <h1>Daftar Personel (<span data-auth-region>Yogyakarta</span>)</h1>
-                    <p>Daftarkan Branch Manager (BM) dan Staff Cabang untuk region Anda (User Story R02).</p>
-                </div>
-                <button type="button" class="btn btn-primary" id="openAddBtn">+ Daftarkan BM / Staff</button>
-            </header>
+<div class="app-layout">
+    <div id="sidebar-container"></div>
 
-            <section class="panel">
-                <div class="toolbar">
-                    <input type="text" id="searchInput" placeholder="Cari nama, NIK, atau cabang...">
-                    <select id="roleFilter">
-                        <option value="Semua">Semua Posisi</option>
-                        <option value="Branch Manager">Branch Manager (BM)</option>
-                        <option value="Kasir">Kasir</option>
-                        <option value="Dapur">Dapur</option>
-                        <option value="Barista">Barista</option>
-                        <option value="Waiter">Waiter</option>
-                        <option value="Cleaning">Cleaning</option>
-                    </select>
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu">
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <div class="topbar-heading">
+                    <h1>Personel</h1>
+                    <p>Regional Manager <span data-auth-region>Yogyakarta</span></p>
                 </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama</th>
-                                <th>Posisi / Role</th>
-                                <th>NIK</th>
-                                <th>No. Telp</th>
-                                <th>Cabang Ditugaskan</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="staffRows"></tbody>
-                    </table>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.2"/>
+                        <circle cx="12" cy="9" r="3"/>
+                        <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                    </svg>
+                </div>
+                <span class="profile-divider" aria-hidden="true"></span>
+                <span>FFG Team's</span>
+            </div>
+        </header>
+
+        <div class="page-container">
+            <!-- VIEW 1: DAFTAR PERSONEL -->
+            <section class="view-section active" id="viewList">
+                <div class="section-top-row">
+                    <h2>Daftar Personel</h2>
+                    <div class="cta-pair">
+                        <button type="button" class="btn btn-primary" id="btnGoAddBm">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                            <span>Branch Manager</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="btnGoAddStaff">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                            <span>Staff</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+                            <input type="text" id="searchInput" placeholder="Cari nama, kontak, cabang">
+                        </div>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <div class="neu-select-wrap">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                            <select id="statusFilter" aria-label="Filter status penugasan">
+                                <option value="Semua">Status</option>
+                                <option value="Ditugaskan">Ditugaskan</option>
+                                <option value="Belum ditugaskan">Belum ditugaskan</option>
+                            </select>
+                        </div>
+
+                        <div class="neu-select-wrap">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>
+                            <select id="jenisFilter" aria-label="Filter jenis personel">
+                                <option value="Semua">Jenis Personel</option>
+                                <option value="BM">BM</option>
+                                <option value="Staff">Staff</option>
+                            </select>
+                        </div>
+
+                        <div class="neu-select-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                            <select id="roleFilter" aria-label="Filter role staff">
+                                <option value="Semua">Role</option>
+                                <option value="Kasir">Kasir</option>
+                                <option value="Dapur">Dapur</option>
+                                <option value="Barista">Barista</option>
+                                <option value="Waiter">Waiter</option>
+                                <option value="Cleaning">Cleaning</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn-icon" id="resetFilterBtn" title="Reset Filter" aria-label="Reset Filter">
+                            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="neu-card table-card">
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th class="center">Jenis</th>
+                                    <th class="center">Role</th>
+                                    <th>Cabang</th>
+                                    <th class="center">Status</th>
+                                    <th class="center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffRows"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span class="table-info" id="tableInfo">Menampilkan 0 data</span>
+                        <div class="footer-right">
+                            <label class="rows-control">
+                                <select id="rowsPerPage" aria-label="Baris per halaman">
+                                    <option value="5" selected>5</option>
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </label>
+                            <div class="page-boxes" id="pagination"></div>
+                        </div>
+                    </div>
                 </div>
             </section>
-        </main>
-    </div>
 
-    <!-- MODAL DAFTAR BM/STAFF -->
-    <div class="modal-backdrop" id="addModal">
-        <div class="modal">
-            <h2>Daftarkan BM / Staff Cabang</h2>
-            <p style="margin:0 0 14px;font-size:13px;color:#77716B;">Data tersimpan sementara di browser untuk simulasi prototype.</p>
-            <div class="alert-msg" id="addError"></div>
-            <form id="staffForm">
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="staffName">Nama Lengkap *</label>
-                        <input type="text" id="staffName" required>
+            <!-- VIEW 2: TAMBAH BRANCH MANAGER -->
+            <section class="view-section" id="viewAddBm">
+                <div class="section-top-row">
+                    <h2>Tambah Branch Manager</h2>
+                </div>
+
+                <div class="neu-card person-form-panel">
+                    <form id="bmForm" novalidate>
+                        <div class="person-form-grid">
+                            <div>
+                                <div class="photo-upload-box" id="bmPhotoBox" role="button" tabindex="0" title="Klik untuk unggah foto JPG/PNG">
+                                    <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+                                </div>
+                                <input type="file" id="bmPhotoInput" accept=".jpg,.jpeg,.png" hidden>
+                                <p class="photo-caption">Format JPG, PNG maksimal 2 MB</p>
+                                <div class="field-error" id="errBmPhoto" style="text-align:center;">Ukuran foto maksimal 2 MB (JPG/PNG)!</div>
+                            </div>
+
+                            <div>
+                                <div class="fields-grid-2">
+                                    <div>
+                                        <label class="field-label" for="bmName">Nama Branch Manager <span class="req">*</span></label>
+                                        <input type="text" id="bmName" class="neu-input" placeholder="Jhon Doe" required>
+                                        <div class="field-error" id="errBmName">Nama Branch Manager wajib diisi !</div>
+                                    </div>
+
+                                    <div>
+                                        <label class="field-label" for="bmNik">NIK <span class="req">*</span></label>
+                                        <input type="text" id="bmNik" class="neu-input" placeholder="xxxxxxxxxxxxxxxx" maxlength="16" inputmode="numeric" required>
+                                        <div class="char-counter"><span id="bmNikCount">0</span>/16</div>
+                                        <div class="field-error" id="errBmNik">NIK harus 16 digit angka yang belum terdaftar !</div>
+                                    </div>
+
+                                    <div>
+                                        <label class="field-label" for="bmPhone">Nomor Telepon <span class="req">*</span></label>
+                                        <input type="text" id="bmPhone" class="neu-input" placeholder="08xxxxxxxxxx" inputmode="numeric" required>
+                                        <div class="field-error" id="errBmPhone">Nomor telepon minimal 10 digit angka !</div>
+                                    </div>
+
+                                    <div>
+                                        <span class="field-label">Jenis Kelamin <span class="req">*</span></span>
+                                        <div class="gender-group">
+                                            <label class="gender-pill">
+                                                <input type="radio" name="bmGender" value="Perempuan" checked>
+                                                <span>Perempuan</span>
+                                            </label>
+                                            <label class="gender-pill">
+                                                <input type="radio" name="bmGender" value="Laki-laki">
+                                                <span>Laki - Laki</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="field-span-2">
+                                        <label class="field-label" for="bmAddress">Alamat <span class="req">*</span></label>
+                                        <input type="text" id="bmAddress" class="neu-input" placeholder="Jl. Nama Jalan, Kota, Provinsi" required>
+                                        <div class="field-error" id="errBmAddress">Alamat wajib diisi !</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions-bar">
+                                    <button type="button" class="btn btn-secondary" data-nav="list">Batal</button>
+                                    <button type="submit" class="btn btn-primary" id="saveBmBtn">Simpan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VIEW 3: TAMBAH STAFF -->
+            <section class="view-section" id="viewAddStaff">
+                <div class="section-top-row">
+                    <h2>Tambah Staff</h2>
+                </div>
+
+                <div class="neu-card person-form-panel">
+                    <form id="staffForm" novalidate>
+                        <div class="person-form-grid">
+                            <div>
+                                <div class="photo-upload-box" id="stPhotoBox" role="button" tabindex="0" title="Klik untuk unggah foto JPG/PNG">
+                                    <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+                                </div>
+                                <input type="file" id="stPhotoInput" accept=".jpg,.jpeg,.png" hidden>
+                                <p class="photo-caption">Format JPG, PNG maksimal 2 MB</p>
+                                <div class="field-error" id="errStPhoto" style="text-align:center;">Ukuran foto maksimal 2 MB (JPG/PNG)!</div>
+                            </div>
+
+                            <div>
+                                <div class="fields-grid-2">
+                                    <div>
+                                        <label class="field-label" for="stName">Nama Staff <span class="req">*</span></label>
+                                        <input type="text" id="stName" class="neu-input" placeholder="Jhon Doe" required>
+                                        <div class="field-error" id="errStName">Nama Staff wajib diisi !</div>
+                                    </div>
+
+                                    <div>
+                                        <label class="field-label" for="stNik">NIK <span class="req">*</span></label>
+                                        <input type="text" id="stNik" class="neu-input" placeholder="xxxxxxxxxxxxxxxx" maxlength="16" inputmode="numeric" required>
+                                        <div class="char-counter"><span id="stNikCount">0</span>/16</div>
+                                        <div class="field-error" id="errStNik">NIK harus 16 digit angka yang belum terdaftar !</div>
+                                    </div>
+
+                                    <div>
+                                        <label class="field-label" for="stPhone">Nomor Telepon <span class="req">*</span></label>
+                                        <input type="text" id="stPhone" class="neu-input" placeholder="08xxxxxxxxxx" inputmode="numeric" required>
+                                        <div class="field-error" id="errStPhone">Nomor telepon minimal 10 digit angka !</div>
+                                    </div>
+
+                                    <div>
+                                        <span class="field-label">Jenis Kelamin <span class="req">*</span></span>
+                                        <div class="gender-group">
+                                            <label class="gender-pill">
+                                                <input type="radio" name="stGender" value="Perempuan" checked>
+                                                <span>Perempuan</span>
+                                            </label>
+                                            <label class="gender-pill">
+                                                <input type="radio" name="stGender" value="Laki-laki">
+                                                <span>Laki - Laki</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="field-label" for="stAddress">Alamat <span class="req">*</span></label>
+                                        <input type="text" id="stAddress" class="neu-input" placeholder="Jl. Nama Jalan, Kota, Provinsi" required>
+                                        <div class="field-error" id="errStAddress">Alamat wajib diisi !</div>
+                                    </div>
+
+                                    <div>
+                                        <label class="field-label" for="stRole">Role <span class="req">*</span></label>
+                                        <select id="stRole" class="neu-select" required>
+                                            <option value="">Pilih Role Staff</option>
+                                            <option value="Kasir">Kasir</option>
+                                            <option value="Dapur">Dapur</option>
+                                            <option value="Barista">Barista</option>
+                                            <option value="Waiter">Waiter</option>
+                                            <option value="Cleaning">Cleaning</option>
+                                        </select>
+                                        <div class="field-error" id="errStRole">Role Staff wajib dipilih !</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions-bar">
+                                    <button type="button" class="btn btn-secondary" data-nav="list">Batal</button>
+                                    <button type="submit" class="btn btn-primary" id="saveStaffBtn">Simpan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VIEW 4: DETAIL PERSONEL -->
+            <section class="view-section" id="viewDetail">
+                <div class="section-top-row">
+                    <h2>Detail Personel</h2>
+                </div>
+
+                <div class="detail-cards-grid">
+                    <div class="neu-card form-card">
+                        <div class="form-card-head" id="detailCardHeading">Profil Branch Manager</div>
+                        <div class="detail-profile-body">
+                            <div class="detail-photo-frame" id="detailPhotoFrame">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>
+                            </div>
+
+                            <div class="detail-info-list">
+                                <div class="detail-row">
+                                    <span class="detail-key">Nama</span>
+                                    <span class="detail-colon">:</span>
+                                    <span class="detail-val" id="detailName">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-key">NIK</span>
+                                    <span class="detail-colon">:</span>
+                                    <span class="detail-val" id="detailNik">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-key">Jenis Kelamin</span>
+                                    <span class="detail-colon">:</span>
+                                    <span class="detail-val" id="detailGender">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-key">Nomor Telepon</span>
+                                    <span class="detail-colon">:</span>
+                                    <span class="detail-val" id="detailPhone">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-key">Alamat</span>
+                                    <span class="detail-colon">:</span>
+                                    <span class="detail-val" id="detailAddress">-</span>
+                                </div>
+                                <div class="detail-row" id="detailRoleRow" style="display:none;">
+                                    <span class="detail-key">Role</span>
+                                    <span class="detail-colon">:</span>
+                                    <span class="detail-val" id="detailRoleVal">-</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="field">
-                        <label for="staffNik">NIK *</label>
-                        <input type="text" id="staffNik" required>
+
+                    <div class="neu-card form-card">
+                        <div class="form-card-head">Assignment</div>
+                        <div class="detail-info-list" style="padding:22px;">
+                            <div class="detail-row" style="grid-template-columns:150px 14px minmax(0, 1fr);">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><path d="M3 9 4.8 4h14.4L21 9v11H3V9Z"/><path d="M9 20v-6h6v6"/></svg>
+                                    Cabang Saat Ini
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailBranch">-</span>
+                            </div>
+                            <div class="detail-row" style="grid-template-columns:150px 14px minmax(0, 1fr);">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                                    Status Penugasan
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailAssignStatus">-</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="staffGender">Jenis Kelamin *</label>
-                        <select id="staffGender" required>
-                            <option value="Laki-laki">Laki-laki</option>
-                            <option value="Perempuan">Perempuan</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="staffPhone">No. Telp *</label>
-                        <input type="text" id="staffPhone" required>
-                    </div>
+
+                <div class="form-actions-bar">
+                    <button type="button" class="btn btn-secondary" data-nav="list">Kembali</button>
+                    <a href="penugasan.html" class="btn btn-primary" id="detailAssignCta" style="text-decoration:none;">Penugasan Cabang</a>
                 </div>
-                <div class="field">
-                    <label for="staffRole">Posisi / Role *</label>
-                    <select id="staffRole" required>
-                        <option value="Branch Manager">Branch Manager (BM)</option>
-                        <option value="Kasir">Staff — Kasir</option>
-                        <option value="Dapur">Staff — Dapur</option>
-                        <option value="Barista">Staff — Barista</option>
-                        <option value="Waiter">Staff — Waiter</option>
-                        <option value="Cleaning">Staff — Cleaning</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="staffAddress">Alamat *</label>
-                    <textarea id="staffAddress" rows="2" required></textarea>
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-secondary" id="closeAddBtn">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                </div>
-            </form>
+            </section>
         </div>
-    </div>
+    </main>
+</div>
 
-    <!-- MODAL ASSIGN KE CABANG -->
-    <div class="modal-backdrop" id="assignModal">
-        <div class="modal">
-            <h2>Assign ke Cabang</h2>
-            <p id="assignTargetLabel" style="margin:0 0 14px;font-size:13px;color:#77716B;"></p>
-            <div class="alert-msg" id="assignError"></div>
-            <div class="field">
-                <label for="assignBranchSelect">Pilih Cabang Region <span data-auth-region>Yogyakarta</span></label>
-                <select id="assignBranchSelect"></select>
-            </div>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-secondary" id="closeAssignBtn">Batal</button>
-                <button type="button" class="btn btn-primary" id="confirmAssignBtn">Assign Sekarang</button>
-            </div>
+<!-- MODAL STATUS SUKSES / GAGAL -->
+<div class="modal-backdrop" id="statusModal">
+    <div class="modal-card">
+        <button type="button" class="modal-close" id="statusModalClose" aria-label="Tutup">×</button>
+        <div class="status-circle success" id="statusCircle">
+            <svg viewBox="0 0 24 24" id="statusSvg"><path d="m5 13 4 4L19 7"/></svg>
         </div>
+        <h3 id="statusTitle" style="color:var(--secondary);font-size:20px;font-weight:800;margin-bottom:8px;">-</h3>
+        <p id="statusMessage" style="color:var(--muted);font-size:13.5px;margin-bottom:0;line-height:1.55;">-</p>
     </div>
+</div>
 
-    <script>
-        const STAFF_KEY = 'eatz_staff';
-        const BRANCH_KEY = 'eatz_branches';
-        const session = window.EatzAuth.getSession() || { region: 'Yogyakarta' };
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        const DEFAULT_STAFF = [
-            { id: 1, name: 'Andi Wijaya', role: 'Branch Manager', gender: 'Laki-laki', phone: '081234567801', address: 'Jl. Parangtritis KM 4, Yogyakarta', nik: '3402010101900001', region: 'Yogyakarta', branchId: 1, branchName: 'Eatz and Chillz Bantul' },
-            { id: 2, name: 'Dimas Pratama', role: 'Barista', gender: 'Laki-laki', phone: '081234567802', address: 'Jl. Kaliurang KM 6, Sleman', nik: '3404010202950002', region: 'Yogyakarta', branchId: 1, branchName: 'Eatz and Chillz Bantul' },
-            { id: 3, name: 'Rina Marlina', role: 'Kasir', gender: 'Perempuan', phone: '081234567803', address: 'Jl. Taman Siswa, Yogyakarta', nik: '3471010303960003', region: 'Yogyakarta', branchId: 2, branchName: 'Eatz and Chillz Taman Siswa' },
-            { id: 4, name: 'Larasati Putri', role: 'Branch Manager', gender: 'Perempuan', phone: '081234567804', address: 'Jl. Dago Atas, Bandung', nik: '3273010404920004', region: 'Jawa Barat', branchId: 7, branchName: 'Eatz and Chillz Dago' }
-        ];
+<script>
+(() => {
+    "use strict";
 
-        let assigningStaffId = null;
+    const STAFF_STORAGE_KEY = "eatz_staff";
+    const MAX_PAGE_BOXES = 5;
 
-        function loadStaff() {
-            try {
-                const raw = localStorage.getItem(STAFF_KEY);
-                if (!raw) {
-                    localStorage.setItem(STAFF_KEY, JSON.stringify(DEFAULT_STAFF));
-                    return [...DEFAULT_STAFF];
-                }
-                return JSON.parse(raw) || [];
-            } catch {
-                return [...DEFAULT_STAFF];
+    const DEFAULT_STAFF = [
+        { id: 1, name: "Andi Wijaya", role: "Branch Manager", gender: "Laki-laki", phone: "081234567801", address: "Jl. Parangtritis KM 4, Yogyakarta", nik: "3402010101900001", region: "Yogyakarta", branchId: 1, branchName: "Eatz and Chillz Bantul" },
+        { id: 2, name: "Dimas Pratama", role: "Barista", gender: "Laki-laki", phone: "081234567802", address: "Jl. Kaliurang KM 6, Sleman", nik: "3404010202950002", region: "Yogyakarta", branchId: 1, branchName: "Eatz and Chillz Bantul" },
+        { id: 3, name: "Rina Marlina", role: "Branch Manager", gender: "Perempuan", phone: "081234567803", address: "Jl. Taman Siswa, Yogyakarta", nik: "3471010303960003", region: "Yogyakarta", branchId: 2, branchName: "Eatz and Chillz Taman Siswa" },
+        { id: 4, name: "Larasati Putri", role: "Branch Manager", gender: "Perempuan", phone: "081234567804", address: "Jl. Dago Atas, Bandung", nik: "3273010404920004", region: "Jawa Barat", branchId: 7, branchName: "Eatz and Chillz Dago" },
+        { id: 11, name: "Nabila Nasution", role: "Branch Manager", gender: "Perempuan", phone: "081234560011", address: "Jl. Palagan No. 11, Sleman", nik: "3404071234567890", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 12, name: "Azizah Aurelia", role: "Branch Manager", gender: "Perempuan", phone: "081234560012", address: "Jl. Magelang KM 5, Yogyakarta", nik: "3404081234567891", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 13, name: "Lulu Lutfiah", role: "Branch Manager", gender: "Perempuan", phone: "081234560013", address: "Jl. Solo No. 24, Sleman", nik: "3404091234567892", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 14, name: "Rizky Pratama", role: "Branch Manager", gender: "Laki-laki", phone: "081234560014", address: "Jl. Wates KM 3, Bantul", nik: "3404101234567893", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 15, name: "Deni Kurniawan", role: "Branch Manager", gender: "Laki-laki", phone: "081234560015", address: "Jl. Imogiri Timur No. 19, Bantul", nik: "3404111234567894", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 18, name: "Fatmawati", role: "Kasir", gender: "Perempuan", phone: "081234560018", address: "Jl. Gejayan No. 14, Sleman", nik: "3404141234567897", region: "Yogyakarta", branchId: 101, branchName: "Eatz and Chillz Malioboro" },
+        { id: 19, name: "Fatmawati Sari", role: "Dapur", gender: "Perempuan", phone: "081234560019", address: "Jl. Kusumanegara No. 8, Yogyakarta", nik: "3404151234567898", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 20, name: "Siti Rahma", role: "Waiter", gender: "Perempuan", phone: "081234560020", address: "Jl. Godean KM 4, Sleman", nik: "3404161234567899", region: "Yogyakarta", branchId: 4, branchName: "Eatz and Chillz Taman Tirto" },
+        { id: 21, name: "Bagas Adi", role: "Cleaning", gender: "Laki-laki", phone: "081234560021", address: "Jl. Wonosari KM 5, Bantul", nik: "3404171234567800", region: "Yogyakarta", branchId: null, branchName: "" }
+    ];
+
+    const session = window.EatzAuth.getSession() || { region: "Yogyakarta", name: "Regina Rana Nabila" };
+
+    const state = {
+        view: "list",
+        search: "",
+        status: "Semua",
+        jenis: "Semua",
+        role: "Semua",
+        rows: 5,
+        page: 1,
+        pageWindowStart: 1,
+        bmPhotoData: "",
+        stPhotoData: "",
+        statusReturnToList: false
+    };
+
+    function loadStaff() {
+        try {
+            const raw = localStorage.getItem(STAFF_STORAGE_KEY);
+            let list = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(list) || !list.length) {
+                list = [...DEFAULT_STAFF];
+                localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
+            } else {
+                let updated = false;
+                DEFAULT_STAFF.forEach(def => {
+                    if (!list.some(s => Number(s.id) === Number(def.id))) {
+                        list.push(def);
+                        updated = true;
+                    }
+                });
+                if (updated) localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
             }
+            return list;
+        } catch {
+            return [...DEFAULT_STAFF];
         }
+    }
 
-        function saveStaff(list) {
-            localStorage.setItem(STAFF_KEY, JSON.stringify(list));
+    function saveStaff(list) {
+        localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.className = "toast info show";
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function showStatusModal(isSuccess, title, message, returnToList = false) {
+        state.statusReturnToList = returnToList;
+        const circle = document.getElementById("statusCircle");
+        circle.className = `status-circle ${isSuccess ? "success" : "error"}`;
+        document.getElementById("statusSvg").innerHTML = isSuccess
+            ? '<path d="m5 13 4 4L19 7"/>'
+            : '<path d="M18 6 6 18M6 6l12 12"/>';
+        document.getElementById("statusTitle").textContent = title;
+        document.getElementById("statusMessage").textContent = message;
+        document.getElementById("statusModal").classList.add("open");
+    }
+
+    function switchView(viewName) {
+        state.view = viewName;
+        document.getElementById("viewList").classList.toggle("active", viewName === "list");
+        document.getElementById("viewAddBm").classList.toggle("active", viewName === "addBm");
+        document.getElementById("viewAddStaff").classList.toggle("active", viewName === "addStaff");
+        document.getElementById("viewDetail").classList.toggle("active", viewName === "detail");
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderPagination(totalPages) {
+        const container = document.getElementById("pagination");
+        container.innerHTML = "";
+
+        let startWin = state.pageWindowStart;
+        if (totalPages <= MAX_PAGE_BOXES) {
+            startWin = 1;
+        } else {
+            const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+            if (startWin > maxStart) startWin = maxStart;
+            if (state.page < startWin) startWin = state.page;
+            if (state.page >= startWin + MAX_PAGE_BOXES) startWin = state.page - MAX_PAGE_BOXES + 1;
+            startWin = Math.max(1, Math.min(maxStart, startWin));
         }
+        state.pageWindowStart = startWin;
 
-        function loadRegionalBranches() {
-            try {
-                const list = JSON.parse(localStorage.getItem(BRANCH_KEY) || '[]');
-                return list.filter(b => (b.region || '').toLowerCase() === (session.region || '').toLowerCase());
-            } catch {
-                return [];
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-box";
+        prevBtn.textContent = "‹";
+        prevBtn.disabled = state.page <= 1;
+        prevBtn.addEventListener("click", () => {
+            if (state.page > 1) {
+                state.page--;
+                renderStaffList();
             }
-        }
+        });
+        container.appendChild(prevBtn);
 
-        function render() {
-            const list = loadStaff().filter(s => (s.region || '').toLowerCase() === (session.region || '').toLowerCase());
-            const kw = document.getElementById('searchInput').value.trim().toLowerCase();
-            const roleF = document.getElementById('roleFilter').value;
-
-            const filtered = list.filter(s => {
-                const okRole = roleF === 'Semua' || s.role === roleF;
-                const okKw = !kw || [s.name, s.nik, s.branchName].some(v => String(v || '').toLowerCase().includes(kw));
-                return okRole && okKw;
+        const endPage = Math.min(totalPages, startWin + MAX_PAGE_BOXES - 1);
+        for (let p = startWin; p <= endPage; p++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `page-box${p === state.page ? " active" : ""}`;
+            btn.textContent = String(p);
+            btn.addEventListener("click", () => {
+                state.page = p;
+                renderStaffList();
             });
-
-            const tbody = document.getElementById('staffRows');
-            if (!filtered.length) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#77716B;padding:28px;">Belum ada data BM / Staff untuk region ini.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = filtered.map((s, idx) => `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td><strong>${s.name}</strong><div style="font-size:11.5px;color:#77716B;">${s.gender}</div></td>
-                    <td><span class="pill ${s.role === 'Branch Manager' ? 'pill-bm' : 'pill-staff'}">${s.role}</span></td>
-                    <td>${s.nik}</td>
-                    <td>${s.phone}</td>
-                    <td>${s.branchName || '<span style="color:#D97706;">Belum di-assign</span>'}</td>
-                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="openAssign(${s.id})">Assign Cabang</button></td>
-                </tr>
-            `).join('');
+            container.appendChild(btn);
         }
 
-        window.openAssign = function(staffId) {
-            assigningStaffId = staffId;
-            const list = loadStaff();
-            const person = list.find(s => s.id === staffId);
-            if (!person) return;
-
-            document.getElementById('assignError').classList.remove('show');
-            document.getElementById('assignTargetLabel').textContent = `${person.name} (${person.role})`;
-
-            const branches = loadRegionalBranches();
-            const select = document.getElementById('assignBranchSelect');
-            select.innerHTML = branches.length
-                ? branches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')
-                : '<option value="">Belum ada cabang di region ini</option>';
-
-            document.getElementById('assignModal').classList.add('open');
-        };
-
-        document.getElementById('confirmAssignBtn').addEventListener('click', () => {
-            const branchId = Number(document.getElementById('assignBranchSelect').value);
-            const errEl = document.getElementById('assignError');
-            errEl.classList.remove('show');
-
-            if (!branchId) {
-                errEl.textContent = 'Silakan buka cabang terlebih dahulu sebelum melakukan assign.';
-                errEl.classList.add('show');
-                return;
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-box";
+        nextBtn.textContent = "›";
+        nextBtn.disabled = state.page >= totalPages;
+        nextBtn.addEventListener("click", () => {
+            if (state.page < totalPages) {
+                state.page++;
+                renderStaffList();
             }
+        });
+        container.appendChild(nextBtn);
+    }
 
-            const staffList = loadStaff();
-            const branches = JSON.parse(localStorage.getItem(BRANCH_KEY) || '[]');
-            const targetPerson = staffList.find(s => s.id === assigningStaffId);
-            const targetBranch = branches.find(b => Number(b.id) === branchId);
-            if (!targetPerson || !targetBranch) return;
+    function renderStaffList() {
+        const list = loadStaff().filter(s => (s.region || "").toLowerCase() === (session.region || "").toLowerCase());
+        const kw = state.search.trim().toLowerCase();
 
-            // Aturan R02: 1 cabang hanya boleh memiliki 1 BM
-            if (targetPerson.role === 'Branch Manager') {
-                const existingBm = staffList.find(
-                    s => s.id !== targetPerson.id && s.role === 'Branch Manager' && Number(s.branchId) === branchId
-                );
-                if (existingBm) {
-                    errEl.textContent = `Cabang "${targetBranch.name}" sudah memiliki BM (${existingBm.name}). 1 cabang hanya boleh 1 BM.`;
-                    errEl.classList.add('show');
-                    return;
-                }
-                targetBranch.bm = targetPerson.name;
-                localStorage.setItem(BRANCH_KEY, JSON.stringify(branches));
-            }
+        const filtered = list.filter(s => {
+            const isBm = s.role === "Branch Manager";
+            const jenis = isBm ? "BM" : "Staff";
+            const assigned = Boolean(s.branchId);
+            const statusText = assigned ? "Ditugaskan" : "Belum ditugaskan";
 
-            targetPerson.branchId = branchId;
-            targetPerson.branchName = targetBranch.name;
-            saveStaff(staffList);
-            document.getElementById('assignModal').classList.remove('open');
-            render();
+            const okStatus = state.status === "Semua" || statusText === state.status;
+            const okJenis = state.jenis === "Semua" || jenis === state.jenis;
+            const okRole = state.role === "Semua" || (!isBm && s.role === state.role);
+            const okKw = !kw || [s.name, s.phone, s.nik, s.branchName, s.role].some(v => String(v || "").toLowerCase().includes(kw));
+            return okStatus && okJenis && okRole && okKw;
         });
 
-        const addModal = document.getElementById('addModal');
-        document.getElementById('openAddBtn').addEventListener('click', () => {
-            document.getElementById('addError').classList.remove('show');
-            addModal.classList.add('open');
-        });
-        document.getElementById('closeAddBtn').addEventListener('click', () => addModal.classList.remove('open'));
-        document.getElementById('closeAssignBtn').addEventListener('click', () => document.getElementById('assignModal').classList.remove('open'));
-        document.getElementById('searchInput').addEventListener('input', render);
-        document.getElementById('roleFilter').addEventListener('change', render);
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.rows));
+        state.page = Math.min(state.page, totalPages);
+        const startIdx = (state.page - 1) * state.rows;
+        const visible = filtered.slice(startIdx, startIdx + state.rows);
 
-        document.getElementById('staffForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const list = loadStaff();
-            const nik = document.getElementById('staffNik').value.trim();
-            if (list.some(s => s.nik === nik)) {
-                const err = document.getElementById('addError');
-                err.textContent = 'NIK sudah terdaftar.';
-                err.classList.add('show');
+        const tbody = document.getElementById("staffRows");
+        if (!visible.length) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">Belum ada data personel sesuai filter.</td></tr>`;
+        } else {
+            tbody.innerHTML = visible.map((s, idx) => {
+                const isBm = s.role === "Branch Manager";
+                const assigned = Boolean(s.branchId);
+                return `
+                    <tr>
+                        <td>${startIdx + idx + 1}</td>
+                        <td><strong>${s.name}</strong></td>
+                        <td class="center"><span class="pill ${isBm ? "pill-bm" : "pill-staff"}">${isBm ? "BM" : "Staff"}</span></td>
+                        <td class="center">${isBm ? "-" : s.role}</td>
+                        <td>${s.branchName || "-"}</td>
+                        <td class="center"><span class="pill ${assigned ? "pill-assigned" : "pill-unassigned"}">${assigned ? "Ditugaskan" : "Belum ditugaskan"}</span></td>
+                        <td class="center">
+                            <button type="button" class="eye-btn" data-detail-id="${s.id}" aria-label="Lihat detail ${s.name}" title="Detail Personel">
+                                <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("tableInfo").textContent = totalItems
+            ? `Menampilkan ${startIdx + 1} sampai ${startIdx + visible.length} dari ${totalItems} data`
+            : "Menampilkan 0 data";
+
+        renderPagination(totalPages);
+    }
+
+    function openDetailView(staffId) {
+        const s = loadStaff().find(item => Number(item.id) === Number(staffId));
+        if (!s) return;
+
+        const isBm = s.role === "Branch Manager";
+        document.getElementById("detailCardHeading").textContent = isBm ? "Profil Branch Manager" : "Profil Staff";
+        document.getElementById("detailName").textContent = s.name || "-";
+        document.getElementById("detailNik").textContent = s.nik || "-";
+        document.getElementById("detailGender").textContent = s.gender || "-";
+        document.getElementById("detailPhone").textContent = s.phone || "-";
+        document.getElementById("detailAddress").textContent = s.address || "-";
+
+        const roleRow = document.getElementById("detailRoleRow");
+        if (isBm) {
+            roleRow.style.display = "none";
+        } else {
+            roleRow.style.display = "grid";
+            document.getElementById("detailRoleVal").textContent = s.role || "-";
+        }
+
+        const photoFrame = document.getElementById("detailPhotoFrame");
+        photoFrame.innerHTML = s.photo
+            ? `<img src="${s.photo}" alt="${s.name}">`
+            : `<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>`;
+
+        const assigned = Boolean(s.branchId);
+        document.getElementById("detailBranch").textContent = s.branchName || "-";
+        document.getElementById("detailAssignStatus").innerHTML = assigned
+            ? '<span class="pill pill-assigned">Ditugaskan</span>'
+            : '<span class="pill pill-unassigned">Belum ditugaskan</span>';
+
+        document.getElementById("detailAssignCta").style.display = assigned ? "none" : "inline-flex";
+
+        switchView("detail");
+    }
+
+    function setupPhotoPicker(boxId, inputId, errId, stateKey) {
+        const box = document.getElementById(boxId);
+        const input = document.getElementById(inputId);
+        const err = document.getElementById(errId);
+
+        box.addEventListener("click", () => input.click());
+        box.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                input.click();
+            }
+        });
+
+        input.addEventListener("change", e => {
+            const file = e.target.files?.[0];
+            err.classList.remove("show");
+            if (!file) return;
+            if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+                err.classList.add("show");
                 return;
             }
-            const nextId = list.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
-            list.unshift({
-                id: nextId,
-                name: document.getElementById('staffName').value.trim(),
-                nik,
-                gender: document.getElementById('staffGender').value,
-                phone: document.getElementById('staffPhone').value.trim(),
-                role: document.getElementById('staffRole').value,
-                address: document.getElementById('staffAddress').value.trim(),
-                region: session.region,
-                branchId: null,
-                branchName: ''
-            });
-            saveStaff(list);
-            e.target.reset();
-            addModal.classList.remove('open');
-            render();
+            const reader = new FileReader();
+            reader.onload = ev => {
+                state[stateKey] = ev.target.result;
+                box.innerHTML = `<img src="${state[stateKey]}" alt="Preview Foto">`;
+            };
+            reader.readAsDataURL(file);
         });
+    }
 
-        fetch('../../../component/sidebar-RM.html')
-            .then(r => r.text())
-            .then(html => {
-                document.getElementById('sidebar-container').innerHTML = html;
-                window.EatzAuth.initSidebar();
-            });
+    function resetPhotoBox(boxId, stateKey) {
+        state[stateKey] = "";
+        document.getElementById(boxId).innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>`;
+    }
 
-        render();
-    </script>
+    setupPhotoPicker("bmPhotoBox", "bmPhotoInput", "errBmPhoto", "bmPhotoData");
+    setupPhotoPicker("stPhotoBox", "stPhotoInput", "errStPhoto", "stPhotoData");
+
+    document.getElementById("bmNik").addEventListener("input", e => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16);
+        document.getElementById("bmNikCount").textContent = String(e.target.value.length);
+    });
+    document.getElementById("bmPhone").addEventListener("input", e => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 14);
+    });
+
+    document.getElementById("stNik").addEventListener("input", e => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16);
+        document.getElementById("stNikCount").textContent = String(e.target.value.length);
+    });
+    document.getElementById("stPhone").addEventListener("input", e => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 14);
+    });
+
+    document.getElementById("btnGoAddBm").addEventListener("click", () => {
+        document.getElementById("bmForm").reset();
+        resetPhotoBox("bmPhotoBox", "bmPhotoData");
+        document.getElementById("bmNikCount").textContent = "0";
+        ["bmName", "bmNik", "bmPhone", "bmAddress"].forEach(id => document.getElementById(id).classList.remove("invalid"));
+        ["errBmPhoto", "errBmName", "errBmNik", "errBmPhone", "errBmAddress"].forEach(id => document.getElementById(id).classList.remove("show"));
+        switchView("addBm");
+    });
+
+    document.getElementById("btnGoAddStaff").addEventListener("click", () => {
+        document.getElementById("staffForm").reset();
+        resetPhotoBox("stPhotoBox", "stPhotoData");
+        document.getElementById("stNikCount").textContent = "0";
+        ["stName", "stNik", "stPhone", "stAddress", "stRole"].forEach(id => document.getElementById(id).classList.remove("invalid"));
+        ["errStPhoto", "errStName", "errStNik", "errStPhone", "errStAddress", "errStRole"].forEach(id => document.getElementById(id).classList.remove("show"));
+        switchView("addStaff");
+    });
+
+    document.querySelectorAll("[data-nav='list']").forEach(btn => {
+        btn.addEventListener("click", () => {
+            switchView("list");
+            renderStaffList();
+        });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+        state.search = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderStaffList();
+    });
+
+    document.getElementById("statusFilter").addEventListener("change", e => {
+        state.status = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderStaffList();
+    });
+
+    document.getElementById("jenisFilter").addEventListener("change", e => {
+        state.jenis = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderStaffList();
+    });
+
+    document.getElementById("roleFilter").addEventListener("change", e => {
+        state.role = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderStaffList();
+    });
+
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+        state.search = "";
+        state.status = "Semua";
+        state.jenis = "Semua";
+        state.role = "Semua";
+        state.page = 1;
+        state.pageWindowStart = 1;
+        document.getElementById("searchInput").value = "";
+        document.getElementById("statusFilter").value = "Semua";
+        document.getElementById("jenisFilter").value = "Semua";
+        document.getElementById("roleFilter").value = "Semua";
+        renderStaffList();
+        showToast("Filter daftar personel direset");
+    });
+
+    document.getElementById("rowsPerPage").addEventListener("change", e => {
+        state.rows = Number(e.target.value) || 5;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderStaffList();
+    });
+
+    document.getElementById("staffRows").addEventListener("click", e => {
+        const btn = e.target.closest("[data-detail-id]");
+        if (btn) openDetailView(btn.dataset.detailId);
+    });
+
+    /* SUBMIT TAMBAH BM */
+    document.getElementById("bmForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("bmName").value.trim();
+        const nik = document.getElementById("bmNik").value.trim();
+        const phone = document.getElementById("bmPhone").value.trim();
+        const gender = document.querySelector("input[name='bmGender']:checked")?.value || "Perempuan";
+        const address = document.getElementById("bmAddress").value.trim();
+
+        const list = loadStaff();
+        const dupNik = list.some(s => String(s.nik) === nik);
+        const nikOk = /^\d{16}$/.test(nik) && !dupNik;
+        const phoneOk = /^\d{10,14}$/.test(phone);
+
+        let valid = true;
+        document.getElementById("bmName").classList.toggle("invalid", !name);
+        document.getElementById("errBmName").classList.toggle("show", !name);
+        if (!name) valid = false;
+
+        document.getElementById("bmNik").classList.toggle("invalid", !nikOk);
+        document.getElementById("errBmNik").textContent = dupNik
+            ? "NIK sudah terdaftar pada sistem !"
+            : "NIK harus tepat 16 digit angka !";
+        document.getElementById("errBmNik").classList.toggle("show", !nikOk);
+        if (!nikOk) valid = false;
+
+        document.getElementById("bmPhone").classList.toggle("invalid", !phoneOk);
+        document.getElementById("errBmPhone").classList.toggle("show", !phoneOk);
+        if (!phoneOk) valid = false;
+
+        document.getElementById("bmAddress").classList.toggle("invalid", !address);
+        document.getElementById("errBmAddress").classList.toggle("show", !address);
+        if (!address) valid = false;
+
+        if (!valid) {
+            showStatusModal(false, "Pendaftaran Branch Manager Gagal", "Periksa Kembali Inputan !", false);
+            return;
+        }
+
+        const nextId = list.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
+        list.unshift({
+            id: nextId,
+            name,
+            role: "Branch Manager",
+            gender,
+            phone,
+            address,
+            nik,
+            photo: state.bmPhotoData || "",
+            region: session.region,
+            branchId: null,
+            branchName: ""
+        });
+        saveStaff(list);
+        state.page = 1;
+        state.pageWindowStart = 1;
+        showStatusModal(true, "Branch Manager Berhasil Didaftarkan", `${name} berhasil ditambahkan sebagai Branch Manager di region ${session.region}.`, true);
+    });
+
+    /* SUBMIT TAMBAH STAFF */
+    document.getElementById("staffForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("stName").value.trim();
+        const nik = document.getElementById("stNik").value.trim();
+        const phone = document.getElementById("stPhone").value.trim();
+        const gender = document.querySelector("input[name='stGender']:checked")?.value || "Perempuan";
+        const address = document.getElementById("stAddress").value.trim();
+        const role = document.getElementById("stRole").value.trim();
+
+        const list = loadStaff();
+        const dupNik = list.some(s => String(s.nik) === nik);
+        const nikOk = /^\d{16}$/.test(nik) && !dupNik;
+        const phoneOk = /^\d{10,14}$/.test(phone);
+
+        let valid = true;
+        document.getElementById("stName").classList.toggle("invalid", !name);
+        document.getElementById("errStName").classList.toggle("show", !name);
+        if (!name) valid = false;
+
+        document.getElementById("stNik").classList.toggle("invalid", !nikOk);
+        document.getElementById("errStNik").textContent = dupNik
+            ? "NIK sudah terdaftar pada sistem !"
+            : "NIK harus tepat 16 digit angka !";
+        document.getElementById("errStNik").classList.toggle("show", !nikOk);
+        if (!nikOk) valid = false;
+
+        document.getElementById("stPhone").classList.toggle("invalid", !phoneOk);
+        document.getElementById("errStPhone").classList.toggle("show", !phoneOk);
+        if (!phoneOk) valid = false;
+
+        document.getElementById("stAddress").classList.toggle("invalid", !address);
+        document.getElementById("errStAddress").classList.toggle("show", !address);
+        if (!address) valid = false;
+
+        document.getElementById("stRole").classList.toggle("invalid", !role);
+        document.getElementById("errStRole").classList.toggle("show", !role);
+        if (!role) valid = false;
+
+        if (!valid) {
+            showStatusModal(false, "Pendaftaran Staff Gagal", "Periksa Kembali Inputan !", false);
+            return;
+        }
+
+        const nextId = list.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
+        list.unshift({
+            id: nextId,
+            name,
+            role,
+            gender,
+            phone,
+            address,
+            nik,
+            photo: state.stPhotoData || "",
+            region: session.region,
+            branchId: null,
+            branchName: ""
+        });
+        saveStaff(list);
+        state.page = 1;
+        state.pageWindowStart = 1;
+        showStatusModal(true, "Staff Berhasil Didaftarkan", `${name} berhasil ditambahkan sebagai Staff (${role}) di region ${session.region}.`, true);
+    });
+
+    function closeStatusModal() {
+        const m = document.getElementById("statusModal");
+        if (!m.classList.contains("open")) return;
+        m.classList.remove("open");
+        if (state.statusReturnToList) {
+            switchView("list");
+            renderStaffList();
+        }
+    }
+
+    document.getElementById("statusModalClose").addEventListener("click", closeStatusModal);
+    document.getElementById("statusModal").addEventListener("click", e => {
+        if (e.target.id === "statusModal") closeStatusModal();
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar) sidebar.classList.toggle("mobile-open");
+    });
+
+    document.addEventListener("click", e => {
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar && sidebar.classList.contains("mobile-open") && !sidebar.contains(e.target) && !e.target.closest("#mobileMenuBtn")) {
+            sidebar.classList.remove("mobile-open");
+        }
+    });
+
+    fetch("../../../component/sidebar-RM.html")
+        .then(r => r.text())
+        .then(html => {
+            document.getElementById("sidebar-container").innerHTML = html;
+            window.EatzAuth.initSidebar();
+        })
+        .catch(err => console.error("Sidebar RM gagal dimuat:", err));
+
+    renderStaffList();
+})();
+</script>
 </body>
 </html>

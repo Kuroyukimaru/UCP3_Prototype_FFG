@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tren Makanan - Eatz & Chillz</title>
+    <title>Tren Makanan Nasional - General Manager | Eatz &amp; Chillz</title>
     <script src="../../js/auth.js" data-role="GM"></script>
     <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
 
     <style>
         :root {
             --primary: #E9652B;
-            --primary-dark: #D95620;
+            --primary-hover: #D95620;
             --secondary: #191817;
             --accent: #FFF2E9;
             --background: #FAF8F5;
@@ -18,10 +18,14 @@
             --text: #302C28;
             --muted: #77716B;
             --line: #E2DDD7;
-            --success: #299B61;
-            --warning: #E6A52A;
-            --danger: #D94A45;
-            --info: #3685C5;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+            --info: #2563EB;
+            --info-bg: #EFF6FF;
             --shadow-light: #FFFFFF;
             --shadow-dark: #DCD8D2;
         }
@@ -36,13 +40,15 @@
             min-width: 320px;
             background: var(--background);
             color: var(--text);
-            font-family: inherit;
+            font-family: "DM Sans", Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         button,
         input,
         select {
-            font: inherit;
+            font-family: inherit;
         }
 
         button {
@@ -52,11 +58,9 @@
         button:focus-visible,
         input:focus-visible,
         select:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 3px;
+            outline: 2px solid rgba(233, 101, 43, .55);
+            outline-offset: 2px;
         }
-
-        /* LAYOUT */
 
         .page-layout {
             display: flex;
@@ -72,13 +76,6 @@
             height: 100vh;
         }
 
-        #sidebar-container .sidebar {
-            width: 250px;
-            height: 100vh;
-        }
-
-        
-
         .main-content {
             flex: 1;
             min-width: 0;
@@ -87,124 +84,132 @@
         }
 
         /* HEADER */
+        .page-header {
+            min-height: 90px;
+            padding: 12px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: var(--background);
+            border-bottom: 1px solid rgba(160, 150, 140, .13);
+        }
 
-.page-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    width: 100%;
-    height: 80px;
-    min-height: 80px;
-    padding: 0 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    box-sizing: border-box;
-    background: var(--background);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 4px 12px rgba(25, 24, 23, .04);
-}
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
 
-.page-heading {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 3px;
-    margin: 0;
-    padding: 0;
-}
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            place-items: center;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+        }
 
-.page-heading h1 {
-    display: block;
-    margin: 0;
-    padding: 0;
-    color: var(--secondary);
-    font-size: 21px;
-    font-weight: 850;
-    letter-spacing: .2px;
-    line-height: 1.2;
-}
+        .mobile-menu-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
 
-.page-heading .page-subtitle {
-    display: block;
-    margin: 0;
-    padding: 0;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.3;
-}
+        .page-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin-bottom: 0;
+        }
 
-.profile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    margin: 0;
-    padding: 0;
-    color: var(--secondary);
-    font-size: 13px;
-    font-weight: 750;
-    white-space: nowrap;
-}
+        .page-heading h1 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
 
-.profile-icon {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--surface);
-    color: var(--secondary);
-    box-shadow:
-        4px 4px 8px var(--shadow-dark),
-        -4px -4px 8px var(--shadow-light);
-}
+        .page-heading .page-subtitle {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
 
-.profile-icon svg {
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
 
-.page-content {
-    width: 100%;
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 25px 28px 45px;
-    box-sizing: border-box;
-}
+        .profile-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(160, 150, 140, .3);
+            flex-shrink: 0;
+        }
 
-        /* NEUMORPHISM PANEL */
+        .profile-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 9999px;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: 4px 4px 9px rgba(163, 155, 148, .20), -4px -4px 9px rgba(255, 255, 255, .95);
+        }
 
+        .profile-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .page-content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px 32px 45px;
+        }
+
+        /* PANELS */
         .panel {
             position: relative;
             margin-bottom: 20px;
-            padding: 21px 23px;
-            border: 1px solid rgba(255, 255, 255, .8);
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, .85);
             border-radius: 16px;
             background: var(--surface);
-            box-shadow:
-                6px 6px 13px var(--shadow-dark),
-                -6px -6px 13px var(--shadow-light);
+            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
         }
 
         .panel-title {
-            margin-bottom: 17px;
+            margin-bottom: 12px;
             color: var(--secondary);
             font-size: 14px;
             font-weight: 800;
         }
 
         /* PERIODE */
-
         .period-panel {
             z-index: 30;
         }
@@ -213,377 +218,397 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .period-options {
             display: flex;
             flex-wrap: wrap;
-            gap: 9px;
+            gap: 8px;
         }
 
         .period-button,
         .reset-button {
-            min-width: 105px;
-            min-height: 39px;
-            padding: 0 16px;
-            border: 1px solid transparent;
-            border-radius: 9px;
+            min-height: 38px;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 8px;
             background: var(--surface);
             color: var(--text);
             font-size: 12px;
-            font-weight: 750;
-            box-shadow:
-                4px 4px 8px var(--shadow-dark),
-                -4px -4px 8px var(--shadow-light);
-            transition: .2s ease;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            transition: .18s ease;
         }
 
         .period-button:hover,
         .reset-button:hover {
             color: var(--primary);
+            background: var(--accent);
         }
 
         .period-button.active {
-            color: var(--primary);
-            border-color: rgba(233, 101, 43, .25);
-            background: var(--accent);
-            box-shadow:
-                inset 3px 3px 6px rgba(220, 216, 210, .8),
-                inset -3px -3px 6px #FFFFFF;
+            color: #FFFFFF;
+            background: var(--primary);
+            border-color: var(--primary);
         }
 
         .reset-button {
-            min-width: 90px;
-            color: var(--secondary);
+            color: var(--muted);
         }
 
         .period-display-row {
             display: flex;
             align-items: center;
-            gap: 11px;
-            margin-top: 17px;
-        }
-
-        .calendar-icon {
-            width: 21px;
-            height: 21px;
-            color: var(--primary);
-        }
-
-        .calendar-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+            gap: 10px;
+            margin-top: 12px;
         }
 
         .period-display {
-            min-height: 38px;
-            padding: 8px 14px;
+            min-height: 36px;
+            padding: 6px 12px;
             border: 1px solid var(--line);
-            border-radius: 9px;
+            border-radius: 8px;
             background: var(--surface);
-            color: var(--text);
-            font-size: 11px;
-            font-weight: 750;
-            box-shadow:
-                inset 3px 3px 6px var(--shadow-dark),
-                inset -3px -3px 6px var(--shadow-light);
-        }
-
-        .period-status {
-            margin-top: 9px;
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
         }
 
-        /* DATE PICKER */
+        .period-display:hover {
+            color: var(--primary);
+            border-color: rgba(233, 101, 43, .4);
+        }
 
-        .date-picker {
+        .period-display svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--primary);
+            stroke-width: 1.6;
+            fill: none;
+        }
+
+        /* COMPACT CALENDAR POPOVER */
+        .period-popover {
             display: none;
             position: absolute;
             top: calc(100% - 4px);
             left: 20px;
             z-index: 500;
-            width: 300px;
-            padding: 17px;
+            width: 312px;
+            padding: 14px;
             border: 1px solid var(--line);
-            border-radius: 14px;
-            background: var(--background);
-            box-shadow:
-                9px 9px 20px var(--shadow-dark),
-                -9px -9px 20px var(--shadow-light);
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 18px 40px rgba(25, 24, 23, .16);
         }
 
-        .date-picker.show {
+        .period-popover.open {
             display: block;
         }
 
-        .picker-heading {
-            margin-bottom: 13px;
+        .period-popover.yearly-single {
+            width: min(640px, calc(100vw - 40px));
+        }
+
+        .popover-head {
             text-align: center;
+            margin-bottom: 8px;
         }
 
-        .picker-heading h3 {
+        .popover-head h4 {
+            font-size: 13px;
+            font-weight: 800;
             color: var(--secondary);
-            font-size: 14px;
-            font-weight: 850;
         }
 
-        .picker-heading p {
-            margin-top: 4px;
+        .popover-head p {
+            margin-top: 2px;
+            font-size: 11px;
+            font-weight: 600;
             color: var(--muted);
-            font-size: 10px;
         }
 
-        .picker-selects {
+        .popover-controls {
             display: flex;
-            gap: 8px;
-            margin-bottom: 13px;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
-        .picker-selects select {
-            flex: 1;
-            min-width: 0;
-            height: 36px;
+        .popover-select {
+            height: 32px;
             padding: 0 8px;
             border: 1px solid var(--line);
             border-radius: 8px;
-            background: var(--surface);
+            background: #FFFFFF;
             color: var(--text);
-            font-size: 11px;
-            box-shadow:
-                inset 2px 2px 4px var(--shadow-dark),
-                inset -2px -2px 4px var(--shadow-light);
+            font-size: 12px;
+            font-weight: 700;
         }
 
-        .calendar-weekdays,
-        .calendar-days {
+        .popover-nav-btn {
+            width: 30px;
+            height: 32px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .popover-nav-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
+            gap: 2px;
             text-align: center;
+            margin-bottom: 8px;
         }
 
-        .calendar-weekdays {
-            margin-bottom: 7px;
-            color: var(--muted);
+        .cal-weekday {
             font-size: 10px;
-            font-weight: 750;
+            font-weight: 700;
+            color: var(--muted);
+            padding: 2px 0 4px;
         }
 
-        .calendar-day {
-            height: 33px;
+        .cal-day {
+            height: 30px;
             border: 0;
-            border-radius: 7px;
+            border-radius: 6px;
             background: transparent;
             color: var(--text);
-            font-size: 11px;
+            font-size: 11.5px;
+            font-weight: 600;
         }
 
-        .calendar-day:hover {
+        .cal-day:hover:not(:disabled) {
             background: var(--accent);
             color: var(--primary);
         }
 
-        .calendar-day.other-month {
-            color: #B9B5B0;
+        .cal-day.muted-day {
+            color: #C2BBB3;
         }
 
-        .calendar-day.in-range {
-            border-radius: 0;
-            background: #F5D9CB;
+        .cal-day.in-range {
+            background: #FFE2D2;
             color: var(--secondary);
-        }
-
-        .calendar-day.range-start,
-        .calendar-day.range-end {
-            border-radius: 7px;
-            background: var(--primary);
-            color: #FFFFFF;
-            font-weight: 800;
-        }
-
-        .picker-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .picker-info {
-            color: var(--muted);
-            font-size: 10px;
+            border-radius: 2px;
             font-weight: 700;
         }
 
-        .picker-done {
-            min-width: 82px;
-            height: 34px;
-            padding: 0 13px;
+        .cal-day.range-start,
+        .cal-day.range-end {
+            background: var(--primary) !important;
+            color: #FFFFFF !important;
+            font-weight: 800;
+            border-radius: 7px;
+        }
+
+        .year-months-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .mini-month {
+            border: 1px solid #EAE3DC;
+            border-radius: 8px;
+            padding: 5px;
+            background: #FFFFFF;
+        }
+
+        .mini-month-title {
+            text-align: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 3px;
+        }
+
+        .mini-month-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            text-align: center;
+        }
+
+        .mini-weekday {
+            font-size: 8px;
+            font-weight: 700;
+            color: var(--muted);
+            line-height: 12px;
+        }
+
+        .mini-day {
+            height: 15px;
+            padding: 0;
+            border: 0;
+            border-radius: 3px;
+            background: transparent;
+            color: var(--text);
+            font-size: 8.5px;
+            font-weight: 600;
+            line-height: 15px;
+        }
+
+        .mini-day:hover:not(.empty) {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .mini-day.empty {
+            cursor: default;
+        }
+
+        .mini-day.in-range {
+            background: #FFE2D2;
+            color: var(--secondary);
+            border-radius: 0;
+        }
+
+        .mini-day.range-start,
+        .mini-day.range-end {
+            background: var(--primary) !important;
+            color: #FFFFFF !important;
+            font-weight: 800;
+            border-radius: 3px;
+        }
+
+        .popover-alert {
+            display: none;
+            margin-bottom: 8px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .popover-alert.show { display: block; }
+        .popover-alert.warning { background: var(--warning-bg); color: #92400E; border: 1px solid #FCD34D; }
+        .popover-alert.error { background: var(--danger-bg); color: #991B1B; border: 1px solid #FCA5A5; }
+        .popover-alert.info { background: var(--info-bg); color: #1E40AF; border: 1px solid #BFDBFE; }
+
+        .popover-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #EFEAE4;
+        }
+
+        .popover-summary {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .popover-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .popover-cancel {
+            height: 32px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .popover-done {
+            height: 32px;
+            padding: 0 14px;
             border: 0;
             border-radius: 8px;
             background: var(--primary);
             color: #FFFFFF;
-            font-size: 11px;
-            font-weight: 800;
-            box-shadow: 3px 3px 7px rgba(160, 75, 37, .25);
+            font-size: 12px;
+            font-weight: 700;
         }
 
-        .picker-done:hover {
-            background: var(--primary-dark);
-        }
-
-        /* FILTER */
-
+        /* FILTER PANEL */
         .filter-panel {
             z-index: 20;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
+            gap: 16px;
         }
 
-        .filter-wrapper {
-            position: relative;
-            min-width: 0;
-        }
-
-        .filter-label {
+        .filter-group label {
             display: block;
-            margin-bottom: 9px;
+            margin-bottom: 6px;
             color: var(--muted);
-            font-size: 11px;
-            font-weight: 750;
+            font-size: 12px;
+            font-weight: 700;
         }
 
-        .filter-select-button {
+        .filter-select {
             width: 100%;
-            min-height: 45px;
-            padding: 0 15px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            height: 42px;
+            padding: 0 14px;
             border: 1px solid var(--line);
             border-radius: 10px;
             background: var(--surface);
             color: var(--secondary);
             font-size: 12px;
-            font-weight: 750;
-            text-align: left;
-            box-shadow:
-                4px 4px 8px var(--shadow-dark),
-                -4px -4px 8px var(--shadow-light);
-            transition: .2s ease;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
         }
 
-        .filter-select-button:hover,
-        .filter-select-button.open {
-            color: var(--primary);
-            border-color: rgba(233, 101, 43, .45);
-        }
-
-        .filter-arrow {
-            font-size: 20px;
-            transition: transform .2s ease;
-        }
-
-        .filter-select-button.open .filter-arrow {
-            transform: rotate(90deg);
-        }
-
-        .filter-dropdown {
-            display: none;
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            z-index: 200;
-            width: 100%;
-            max-height: 280px;
-            overflow-y: auto;
-            padding: 9px;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: var(--background);
-            box-shadow:
-                7px 7px 16px var(--shadow-dark),
-                -7px -7px 16px var(--shadow-light);
-        }
-
-        .filter-dropdown.show {
-            display: block;
-        }
-
-        .filter-option {
-            width: 100%;
-            min-height: 38px;
-            padding: 0 10px;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            color: var(--text);
-            font-size: 11px;
-            font-weight: 650;
-            text-align: left;
-        }
-
-        .filter-option:hover,
-        .filter-option.active {
-            background: var(--accent);
-            color: var(--primary);
-        }
-
-        .filter-option.active {
-            font-weight: 800;
-        }
-
-        .filter-option .check-mark {
-            margin-left: auto;
-            color: var(--primary);
-            font-weight: 900;
-        }
-
-        /* DAFTAR MAKANAN */
-
+        /* FOOD SECTION */
         .food-section {
-            margin-top: 27px;
+            margin-top: 24px;
         }
 
         .food-title {
-            margin-bottom: 7px;
+            margin-bottom: 4px;
             color: var(--secondary);
-            font-size: 22px;
-            font-weight: 850;
+            font-size: 20px;
+            font-weight: 800;
         }
 
         .food-subtitle {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             color: var(--muted);
             font-size: 12px;
-            line-height: 1.5;
         }
 
         .food-toolbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
-            margin-bottom: 16px;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
         }
 
         .search-box {
-            width: min(360px, 48%);
+            width: min(360px, 100%);
             min-width: 220px;
-            height: 44px;
+            height: 42px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -591,25 +616,16 @@
             border: 1px solid var(--line);
             border-radius: 10px;
             background: var(--surface);
-            box-shadow:
-                inset 4px 4px 7px var(--shadow-dark),
-                inset -4px -4px 7px var(--shadow-light);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
         }
 
-        .search-icon {
-            width: 20px;
-            height: 20px;
-            flex: 0 0 20px;
-            color: var(--muted);
-        }
-
-        .search-icon svg {
-            width: 100%;
-            height: 100%;
+        .search-box svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--primary);
+            stroke-width: 1.8;
             fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
+            flex-shrink: 0;
         }
 
         .search-box input {
@@ -621,75 +637,62 @@
             font-size: 12px;
         }
 
-        .search-box input::placeholder {
-            color: var(--muted);
-        }
-
-        /* STATUS TABS */
-
         .status-tabs {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .status-tab {
             min-width: 112px;
-            min-height: 42px;
+            min-height: 40px;
             padding: 0 14px;
-            border: 1px solid transparent;
+            border: 1px solid rgba(255, 255, 255, .85);
             border-radius: 9px;
             background: var(--surface);
             color: var(--secondary);
-            font-size: 11px;
-            font-weight: 750;
-            box-shadow:
-                4px 4px 8px var(--shadow-dark),
-                -4px -4px 8px var(--shadow-light);
-            transition: .2s ease;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            transition: .18s ease;
         }
 
         .status-tab:hover {
             color: var(--primary);
+            background: var(--accent);
         }
 
         .status-tab.active {
-            border-color: rgba(233, 101, 43, .25);
-            background: var(--accent);
-            color: var(--primary);
-            box-shadow:
-                inset 3px 3px 6px rgba(220, 216, 210, .8),
-                inset -3px -3px 6px #FFFFFF;
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #FFFFFF;
         }
 
         .food-information {
             margin-bottom: 10px;
             color: var(--muted);
-            font-size: 11px;
-            font-weight: 650;
+            font-size: 12px;
+            font-weight: 600;
         }
 
-        /* FOOD LIST */
-
-        .food-list {
+        .food-card {
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, .8);
-            border-radius: 14px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
             background: var(--surface);
-            box-shadow:
-                5px 5px 12px var(--shadow-dark),
-                -5px -5px 12px var(--shadow-light);
+            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
         }
 
         .food-row {
-            min-height: 112px;
-            padding: 15px 20px;
+            min-height: 98px;
+            padding: 14px 20px;
             display: grid;
-            grid-template-columns: 105px minmax(0, 1fr) minmax(130px, 190px) 30px;
+            grid-template-columns: 88px minmax(0, 1fr) minmax(130px, 180px);
             align-items: center;
-            gap: 20px;
+            gap: 18px;
             border-bottom: 1px solid var(--line);
-            transition: background .2s ease;
+            transition: background .18s ease;
         }
 
         .food-row:last-child {
@@ -701,64 +704,67 @@
         }
 
         .food-image {
-            width: 105px;
-            height: 82px;
+            width: 88px;
+            height: 70px;
             display: grid;
             place-items: center;
             overflow: hidden;
             border: 1px solid var(--line);
             border-radius: 10px;
-            background: #E9E5E0;
-            box-shadow:
-                inset 2px 2px 5px rgba(0, 0, 0, .06),
-                inset -2px -2px 5px rgba(255, 255, 255, .7);
+            background: var(--accent);
+            color: var(--primary);
         }
 
-        .food-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .image-placeholder {
-            color: #9A938B;
-            font-size: 10px;
-            font-weight: 700;
+        .food-image svg {
+            width: 28px;
+            height: 28px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
         }
 
         .food-name {
             color: var(--secondary);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
-            line-height: 1.4;
         }
 
-        .food-business {
-            margin-top: 6px;
-            color: var(--muted);
+        .food-meta {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .food-badge {
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background: var(--accent);
+            color: var(--primary);
             font-size: 11px;
-            font-weight: 650;
+            font-weight: 700;
         }
 
         .food-region {
-            margin-top: 4px;
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .food-sales {
             color: var(--secondary);
-            font-size: 16px;
-            font-weight: 850;
+            font-size: 15px;
+            font-weight: 800;
             text-align: center;
             white-space: nowrap;
         }
 
         .food-sales small {
             display: block;
-            margin-top: 4px;
+            margin-top: 2px;
             color: var(--muted);
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
         }
 
@@ -766,25 +772,26 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            color: var(--success);
+        }
+
+        .food-status-icon.not-sold {
+            color: var(--danger);
         }
 
         .food-status-icon svg {
-            width: 23px;
-            height: 23px;
+            width: 22px;
+            height: 22px;
             fill: none;
-            stroke: var(--success);
-            stroke-width: 1.8;
+            stroke: currentColor;
+            stroke-width: 1.7;
             stroke-linecap: round;
             stroke-linejoin: round;
         }
 
-        .food-status-icon.not-sold svg {
-            stroke: var(--danger);
-        }
-
         .empty-list {
-            min-height: 230px;
-            padding: 30px;
+            min-height: 240px;
+            padding: 32px 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -793,28 +800,39 @@
             text-align: center;
         }
 
-        .empty-list svg {
-            width: 43px;
-            height: 43px;
+        .empty-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: var(--warning-bg);
+            color: var(--warning);
+            display: grid;
+            place-items: center;
+        }
+
+        .empty-icon-wrap svg {
+            width: 28px;
+            height: 28px;
             fill: none;
-            stroke: var(--muted);
-            stroke-width: 1.5;
+            stroke: currentColor;
+            stroke-width: 1.6;
         }
 
         .empty-list h3 {
             color: var(--secondary);
-            font-size: 15px;
+            font-size: 16px;
+            font-weight: 800;
         }
 
         .empty-list p {
+            max-width: 440px;
             color: var(--muted);
-            font-size: 11px;
+            font-size: 12px;
         }
 
-        /* PAGINATION */
-
+        /* TABLE FOOTER & PAGINATION */
         .table-footer {
-            min-height: 65px;
+            min-height: 60px;
             padding: 12px 18px;
             display: flex;
             align-items: center;
@@ -822,1958 +840,943 @@
             gap: 12px;
             border-top: 1px solid var(--line);
             background: var(--surface);
+            flex-wrap: wrap;
         }
 
         .rows-control {
             display: flex;
             align-items: center;
-            gap: 9px;
-            color: var(--secondary);
-            font-size: 11px;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 12px;
             font-weight: 700;
-            white-space: nowrap;
         }
 
         .rows-control select {
-            min-width: 60px;
+            min-width: 66px;
             height: 34px;
-            padding: 0 8px;
+            padding: 0 10px;
             border: 1px solid var(--line);
             border-radius: 8px;
-            background: var(--surface);
-            color: var(--secondary);
-            font-size: 11px;
-            font-weight: 750;
-            box-shadow:
-                inset 2px 2px 4px var(--shadow-dark),
-                inset -2px -2px 4px var(--shadow-light);
+            background: #FFFFFF;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
         }
 
         .pagination {
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .page-button {
-            min-width: 30px;
-            height: 30px;
-            padding: 0 7px;
-            border: 0;
+            display: grid;
+            place-items: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--line);
             border-radius: 8px;
             background: var(--surface);
-            color: var(--secondary);
-            font-size: 11px;
-            font-weight: 750;
-            box-shadow:
-                3px 3px 6px var(--shadow-dark),
-                -3px -3px 6px var(--shadow-light);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
         }
 
-        .page-button:hover:not(:disabled) {
+        .page-button:hover:not(:disabled):not(.active) {
+            background: var(--accent);
             color: var(--primary);
         }
 
         .page-button.active {
             background: var(--primary);
+            border-color: var(--primary);
             color: #FFFFFF;
-            box-shadow: 3px 3px 6px rgba(160, 75, 37, .2);
         }
 
         .page-button:disabled {
-            opacity: .35;
+            opacity: .38;
             cursor: not-allowed;
-            box-shadow: none;
         }
 
-        .page-dots {
-            padding: 0 3px;
-            color: var(--muted);
-            font-weight: 900;
-        }
-
-        /* MODAL */
-
-        .modal-backdrop {
-            display: none;
+        .toast {
             position: fixed;
-            inset: 0;
-            z-index: 3000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(25, 24, 23, .5);
-            backdrop-filter: blur(4px);
+            right: 24px;
+            bottom: 24px;
+            z-index: 4000;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s ease;
         }
 
-        .modal-backdrop.show {
-            display: flex;
-        }
+        .toast.success { background: var(--success); }
+        .toast.info { background: var(--info); }
+        .toast.show { opacity: 1; }
 
-        .warning-modal {
-            position: relative;
-            width: min(440px, 100%);
-            min-height: 260px;
-            padding: 35px 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255, 255, 255, .8);
-            border-radius: 18px;
-            background: var(--background);
-            box-shadow:
-                10px 10px 25px rgba(0, 0, 0, .2),
-                -5px -5px 15px rgba(255, 255, 255, .6);
-            text-align: center;
-        }
-
-        .warning-close {
-            position: absolute;
-            top: 13px;
-            right: 14px;
-            width: 31px;
-            height: 31px;
-            border: 0;
-            border-radius: 50%;
-            background: var(--surface);
-            color: var(--secondary);
-            font-size: 20px;
-            box-shadow:
-                3px 3px 6px var(--shadow-dark),
-                -3px -3px 6px var(--shadow-light);
-        }
-
-        .warning-icon {
-            width: 65px;
-            height: 65px;
-            margin-bottom: 20px;
-            color: var(--warning);
-        }
-
-        .warning-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .warning-modal h2 {
-            max-width: 340px;
-            color: var(--secondary);
-            font-size: 17px;
-            font-weight: 850;
-            line-height: 1.5;
-        }
-
-        .warning-modal p {
-            margin-top: 9px;
-            color: var(--muted);
-            font-size: 11px;
-            line-height: 1.6;
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 1050px) {
-            .page-content {
-                padding: 20px;
-            }
-
-            .food-row {
-                grid-template-columns: 85px minmax(0, 1fr) minmax(110px, 150px) 25px;
-                gap: 14px;
-            }
-
-            .food-image {
-                width: 85px;
-                height: 72px;
-            }
-
-            .food-name {
-                font-size: 14px;
-            }
-
-            .food-sales {
-                font-size: 14px;
-            }
-
-            .status-tab {
-                min-width: 95px;
-                padding: 0 10px;
+        @media (max-width: 900px) {
+            .year-months-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 768px) {
-            #sidebar-container {
-                width: 0;
-            }
-
-            .main-content {
-                width: 100%;
-                margin-left: 0;
-            }
-
-            .page-header {
-                min-height: 70px;
-                padding: 10px 15px;
-            }
-
-            .page-heading h1 {
-                font-size: 17px;
-            }
-
-            .page-heading .page-subtitle {
-                font-size: 10px;
-            }
-
-            .page-content {
-                padding: 16px 14px 30px;
-            }
-
-            .panel {
-                padding: 17px;
-            }
-
-            .period-toolbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .period-options {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                width: 100%;
-            }
-
-            .period-button {
-                min-width: 0;
-            }
-
-            .reset-button {
-                align-self: flex-end;
-            }
-
-            .filter-panel {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .food-toolbar {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .search-box {
-                width: 100%;
-                min-width: 0;
-            }
-
-            .status-tabs {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 7px;
-            }
-
-            .status-tab {
-                min-width: 0;
-                padding: 0 5px;
-                font-size: 10px;
-            }
-
-            .food-row {
-                min-height: 95px;
-                padding: 11px;
-                grid-template-columns: 65px minmax(0, 1fr) auto;
-                gap: 11px;
-            }
-
-            .food-image {
-                width: 65px;
-                height: 62px;
-            }
-
-            .food-name {
-                font-size: 13px;
-            }
-
-            .food-business {
-                font-size: 10px;
-            }
-
-            .food-sales {
-                font-size: 12px;
-            }
-
-            .food-status-icon {
-                display: none;
-            }
-
-            .table-footer {
-                flex-wrap: wrap;
-            }
-
-            .date-picker {
-                left: 10px;
-                width: min(300px, calc(100% - 20px));
-            }
+            #sidebar-container { width: 0; }
+            .main-content { width: 100%; margin-left: 0; }
+            .mobile-menu-btn { display: grid; }
+            .page-header, .page-content { padding-left: 16px; padding-right: 16px; }
+            .filter-panel { grid-template-columns: 1fr; }
+            .food-row { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; }
+            .food-image { width: 64px; height: 56px; }
+            .food-status-icon { display: none; }
+            .period-popover { left: 12px; width: calc(100% - 24px); }
+            .year-months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-
-        @media (max-width: 420px) {
-            .profile {
-                gap: 6px;
-                font-size: 10px;
-            }
-
-            .profile-icon {
-                width: 31px;
-                height: 31px;
-            }
-
-            .food-row {
-                grid-template-columns: 55px minmax(0, 1fr);
-            }
-
-            .food-image {
-                width: 55px;
-                height: 55px;
-            }
-
-            .food-sales {
-                grid-column: 2;
-                text-align: left;
-                font-size: 11px;
-            }
-
-            .pagination {
-                margin-left: auto;
-            }
-
-            .rows-control {
-                font-size: 10px;
-            }
-        }
-
-        /* NEUMORPHISM ROWS DROPDOWN */
-
-.rows-select {
-    position: relative;
-    width: 72px;
-}
-
-.rows-select-trigger {
-    width: 100%;
-    height: 38px;
-    padding: 0 11px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border: 1px solid rgba(255, 255, 255, .8);
-    border-radius: 11px;
-    background: var(--surface);
-    color: var(--secondary);
-    font-size: 12px;
-    font-weight: 750;
-    cursor: pointer;
-    box-shadow:
-        4px 4px 8px var(--shadow-dark),
-        -4px -4px 8px var(--shadow-light);
-    transition: .2s ease;
-}
-
-.rows-select-trigger:hover {
-    color: var(--primary);
-}
-
-.rows-select.open .rows-select-trigger {
-    box-shadow:
-        inset 3px 3px 6px var(--shadow-dark),
-        inset -3px -3px 6px var(--shadow-light);
-}
-
-.rows-select-arrow {
-    width: 8px;
-    height: 8px;
-    border-right: 1.8px solid var(--secondary);
-    border-bottom: 1.8px solid var(--secondary);
-    transform: rotate(45deg) translateY(-2px);
-    transition: .2s ease;
-}
-
-.rows-select.open .rows-select-arrow {
-    transform: rotate(225deg) translate(-2px, -1px);
-}
-
-.rows-select-menu {
-    position: absolute;
-    bottom: calc(100% + 9px);
-    left: 0;
-    z-index: 500;
-    width: 100%;
-    padding: 7px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    border: 1px solid rgba(255, 255, 255, .8);
-    border-radius: 12px;
-    background: var(--surface);
-    box-shadow:
-        6px 6px 12px var(--shadow-dark),
-        -6px -6px 12px var(--shadow-light);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(7px);
-    transition: .2s ease;
-}
-
-.rows-select.open .rows-select-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.rows-select-option {
-    width: 100%;
-    min-height: 30px;
-    padding: 5px 9px;
-    border: 0;
-    border-radius: 7px;
-    background: var(--surface);
-    color: var(--secondary);
-    text-align: left;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-.rows-select-option:hover {
-    color: var(--primary);
-    background: var(--accent);
-}
-
-.rows-select-option.active {
-    color: var(--primary);
-    background: var(--accent);
-    box-shadow:
-        inset 2px 2px 4px var(--shadow-dark),
-        inset -2px -2px 4px var(--shadow-light);
-}
-
-.rows-select-native {
-    display: none;
-}
     </style>
 </head>
-
 <body>
-    <div class="page-layout">
 
-        <!-- SIDEBAR -->
-        <div id="sidebar-container"></div>
+<div class="page-layout">
+    <div id="sidebar-container"></div>
 
-        <main class="main-content">
-
-            <!-- HEADER -->
-            <header class="page-header">
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu">
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
                 <div class="page-heading">
-                    <h1>TREN MAKANAN</h1>
+                    <h1>Tren Makanan</h1>
                     <span class="page-subtitle">General Manager</span>
                 </div>
-
-                <div class="profile">
-                    <div class="profile-icon">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"></circle>
-                            <circle cx="12" cy="9" r="3"></circle>
-                            <path d="M5.5 19c1.4-3 3.6-4.5 6.5-4.5s5.1 1.5 6.5 4.5"></path>
-                        </svg>
-                    </div>
-                    <span>FFG Team’s</span>
-                </div>
-            </header>
-
-            <div class="page-content">
-
-                <!-- FILTER PERIODE -->
-                <section class="panel period-panel">
-                    <h2 class="panel-title">Pilih Periode</h2>
-
-                    <div class="period-toolbar">
-                        <div class="period-options">
-                            <button
-                                type="button"
-                                class="period-button active"
-                                data-period="weekly">
-                                Mingguan
-                            </button>
-
-                            <button
-                                type="button"
-                                class="period-button"
-                                data-period="monthly">
-                                Bulanan
-                            </button>
-
-                            <button
-                                type="button"
-                                class="period-button"
-                                data-period="yearly">
-                                Tahunan
-                            </button>
-
-                            <button
-                                type="button"
-                                class="period-button"
-                                data-period="custom">
-                                Custom
-                            </button>
-                        </div>
-
-                        <button
-                            type="button"
-                            class="reset-button"
-                            id="resetPeriod">
-                            Reset
-                        </button>
-                    </div>
-
-                    <div class="period-display-row">
-                        <span class="calendar-icon">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-                                <path d="M16 3v4M8 3v4M3 10h18"></path>
-                            </svg>
-                        </span>
-
-                        <button
-                            type="button"
-                            class="period-display"
-                            id="periodDisplay">
-                        </button>
-                    </div>
-
-                    <p class="period-status" id="periodStatus"></p>
-
-                    <!-- DATE PICKER -->
-                    <div class="date-picker" id="datePicker">
-
-                        <div class="picker-heading">
-                            <h3 id="pickerTitle">Mingguan</h3>
-                            <p id="pickerSubtitle">Pilih tanggal periode</p>
-                        </div>
-
-                        <div class="picker-selects">
-                            <select id="pickerMonth"></select>
-                            <select id="pickerYear"></select>
-                        </div>
-
-                        <div class="calendar-weekdays">
-                            <span>Min</span>
-                            <span>Sen</span>
-                            <span>Sel</span>
-                            <span>Rab</span>
-                            <span>Kam</span>
-                            <span>Jum</span>
-                            <span>Sab</span>
-                        </div>
-
-                        <div
-                            class="calendar-days"
-                            id="calendarDays">
-                        </div>
-
-                        <div class="picker-footer">
-                            <span
-                                class="picker-info"
-                                id="pickerInfo">
-                                Pilih tanggal
-                            </span>
-
-                            <button
-                                type="button"
-                                class="picker-done"
-                                id="pickerDone">
-                                Selesai
-                            </button>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- FILTER BENTUK USAHA DAN REGION -->
-                <section class="panel filter-panel">
-
-                    <!-- FILTER BENTUK USAHA -->
-                    <div class="filter-wrapper">
-
-                        <div>
-                            <label class="filter-label">
-                                Bentuk Usaha
-                            </label>
-
-                            <button
-                                type="button"
-                                class="filter-select-button"
-                                id="businessFilterButton">
-
-                                <span id="businessFilterLabel">
-                                    Semua Bentuk
-                                </span>
-
-                                <span class="filter-arrow">›</span>
-                            </button>
-                        </div>
-
-                        <div
-                            class="filter-dropdown"
-                            id="businessDropdown">
-
-                            <button
-                                type="button"
-                                class="filter-option active"
-                                data-business="Semua Bentuk">
-
-                                Semua Bentuk
-                                <span class="check-mark">✓</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-business="Dine - In">
-                                Dine - In
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-business="Coffee Shop">
-                                Coffee Shop
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-business="Express">
-                                Express
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-business="Snack Stall">
-                                Snack Stall
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-business="Drink Stall">
-                                Drink Stall
-                            </button>
-
-                        </div>
-                    </div>
-
-                    <!-- FILTER REGION -->
-                    <div class="filter-wrapper">
-
-                        <div>
-                            <label class="filter-label">
-                                Region
-                            </label>
-
-                            <button
-                                type="button"
-                                class="filter-select-button"
-                                id="regionFilterButton">
-
-                                <span id="regionFilterLabel">
-                                    Semua Region
-                                </span>
-
-                                <span class="filter-arrow">›</span>
-                            </button>
-                        </div>
-
-                        <div
-                            class="filter-dropdown"
-                            id="regionDropdown">
-
-                            <button
-                                type="button"
-                                class="filter-option active"
-                                data-region="Semua Region">
-
-                                Semua Region
-                                <span class="check-mark">✓</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Aceh">
-                                Aceh
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Bangka Belitung">
-                                Bangka Belitung
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Banten">
-                                Banten
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Bengkulu">
-                                Bengkulu
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="DKI Jakarta">
-                                DKI Jakarta
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="DI Yogyakarta">
-                                DI Yogyakarta
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Jawa Barat">
-                                Jawa Barat
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Jawa Tengah">
-                                Jawa Tengah
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Jawa Timur">
-                                Jawa Timur
-                            </button>
-
-                            <button
-                                type="button"
-                                class="filter-option"
-                                data-region="Bali">
-                                Bali
-                            </button>
-
-                        </div>
-                    </div>
-
-                </section>
-
-                <!-- DAFTAR MAKANAN -->
-                <section class="food-section">
-
-                    <h2 class="food-title">
-                        Daftar Makanan
-                    </h2>
-
-                    <p class="food-subtitle">
-                        Pantau performa penjualan makanan berdasarkan periode,
-                        bentuk usaha, dan region.
-                    </p>
-
-                    <div class="food-toolbar">
-
-                        <!-- PENCARIAN -->
-                        <div class="search-box">
-
-                            <span class="search-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <circle cx="10.8" cy="10.8" r="7.2"></circle>
-                                    <path d="m16 16 5 5"></path>
-                                </svg>
-                            </span>
-
-                            <input
-                                type="text"
-                                id="foodSearch"
-                                placeholder="Cari Nama Makanan"
-                                autocomplete="off">
-
-                        </div>
-
-                        <!-- STATUS MAKANAN -->
-                        <div class="status-tabs">
-
-                            <button
-                                type="button"
-                                class="status-tab active"
-                                data-status="laris">
-                                Laris
-                            </button>
-
-                            <button
-                                type="button"
-                                class="status-tab"
-                                data-status="kurang">
-                                Kurang Laris
-                            </button>
-
-                            <button
-                                type="button"
-                                class="status-tab"
-                                data-status="tidak">
-                                Tidak Terjual
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                    <!-- INFORMASI JUMLAH DATA -->
-                    <p
-                        class="food-information"
-                        id="foodInformation">
-                    </p>
-
-                    <!-- LIST MAKANAN -->
-                    <div
-                        class="food-list"
-                        id="foodList">
-                    </div>
-
-                    <!-- FOOTER DAN PAGINATION -->
-                    <div class="table-footer">
-
-                        <div class="rows-control">
-    <span>Baris Per Halaman</span>
-
-    <div class="rows-select" id="rowsSelect">
-        <button type="button" class="rows-select-trigger" id="rowsSelectTrigger" aria-expanded="false">
-            <span id="rowsSelected">5</span>
-            <span class="rows-select-arrow"></span>
-        </button>
-
-        <div class="rows-select-menu" id="rowsSelectMenu">
-            <button type="button" class="rows-select-option active" data-value="5">5</button>
-            <button type="button" class="rows-select-option" data-value="10">10</button>
-            <button type="button" class="rows-select-option" data-value="25">25</button>
-            <button type="button" class="rows-select-option" data-value="50">50</button>
-            <button type="button" class="rows-select-option" data-value="100">100</button>
-        </div>
-
-        <select id="rowsPerPage" class="rows-select-native" aria-hidden="true" tabindex="-1">
-            <option value="5" selected>5</option>
-            <option value="10">10</option>
-            <option value="25">25</option>
-            <option value="50">50</option>
-            <option value="100">100</option>
-        </select>
-    </div>
-</div>
-    <!-- MODAL DATA TIDAK TERSEDIA -->
-    <div
-        class="modal-backdrop"
-        id="unavailableModal">
-
-        <div class="warning-modal">
-
-            <button
-                type="button"
-                class="warning-close"
-                id="closeUnavailable">
-                ×
-            </button>
-
-            <div class="warning-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 3 22 20H2L12 3Z"></path>
-                    <path d="M12 9v5m0 3v.5"></path>
-                </svg>
             </div>
 
-            <h2>
-                Data Makanan Tidak Tersedia
-            </h2>
+            <div class="profile">
+                <div class="profile-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.2"/>
+                        <circle cx="12" cy="9" r="3"/>
+                        <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                    </svg>
+                </div>
+                <span class="profile-divider" aria-hidden="true"></span>
+                <span data-auth-name>FFG Team's</span>
+            </div>
+        </header>
 
-            <p>
-                Belum terdapat data makanan untuk bentuk usaha yang dipilih.
-            </p>
+        <div class="page-content">
+            <!-- PILIH PERIODE -->
+            <section class="panel period-panel" id="periodPanel">
+                <h2 class="panel-title">Pilih Periode</h2>
 
+                <div class="period-toolbar">
+                    <div class="period-options">
+                        <button type="button" class="period-button active" data-period="weekly">Mingguan</button>
+                        <button type="button" class="period-button" data-period="monthly">Bulanan</button>
+                        <button type="button" class="period-button" data-period="yearly">Tahunan</button>
+                        <button type="button" class="period-button" data-period="custom">Custom</button>
+                    </div>
+
+                    <button type="button" class="reset-button" id="resetPeriod">Reset</button>
+                </div>
+
+                <div class="period-display-row">
+                    <button type="button" class="period-display" id="periodDisplayBtn" title="Klik untuk memilih ulang periode">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                        <span id="periodDisplayText"></span>
+                    </button>
+                </div>
+
+                <div class="period-popover" id="periodPopover"></div>
+            </section>
+
+            <!-- FILTER BENTUK USAHA & REGION -->
+            <section class="panel filter-panel">
+                <div class="filter-group">
+                    <label for="businessSelect">Bentuk Usaha</label>
+                    <select class="filter-select" id="businessSelect">
+                        <option value="Semua Bentuk">Semua Bentuk</option>
+                        <option value="Dine-in">Dine-in</option>
+                        <option value="Coffee Shop">Coffee Shop</option>
+                        <option value="Express">Express</option>
+                        <option value="Snack Stall">Snack Stall</option>
+                        <option value="Drink Stall">Drink Stall</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="regionSelect">Region</label>
+                    <select class="filter-select" id="regionSelect">
+                        <option value="Semua Region">Semua Region</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- DAFTAR MAKANAN -->
+            <section class="food-section">
+                <h2 class="food-title">Daftar Makanan</h2>
+                <p class="food-subtitle">Pantau performa penjualan makanan secara nasional berdasarkan periode, bentuk usaha, dan region.</p>
+
+                <div class="food-toolbar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+                        <input type="text" id="foodSearch" placeholder="Cari Nama Makanan" autocomplete="off">
+                    </div>
+
+                    <div class="status-tabs">
+                        <button type="button" class="status-tab active" data-status="laris">Laris</button>
+                        <button type="button" class="status-tab" data-status="kurang">Kurang Laris</button>
+                        <button type="button" class="status-tab" data-status="tidak">Tidak Terjual</button>
+                    </div>
+                </div>
+
+                <p class="food-information" id="foodInformation"></p>
+
+                <div class="food-card">
+                    <div id="foodList"></div>
+
+                    <div class="table-footer">
+                        <div class="rows-control">
+                            <span>Baris Per Halaman</span>
+                            <select id="rowsPerPage">
+                                <option value="5" selected>5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+
+                        <div class="pagination" id="pagination"></div>
+                    </div>
+                </div>
+            </section>
         </div>
-    </div>
+    </main>
+</div>
 
-    <script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+    "use strict";
+
     /* =========================================
-       SIDEBAR
+       DATA REGION & MENU MAKANAN (TANPA SNACK/DRINK STALL)
     ========================================= */
+    const REGIONS = [
+        "Aceh", "Bali", "Bangka Belitung", "Banten", "Bengkulu",
+        "DI Yogyakarta", "DKI Jakarta", "Jawa Barat", "Jawa Tengah", "Jawa Timur",
+        "Kalimantan Barat", "Kalimantan Selatan", "Kalimantan Timur", "Kepulauan Riau", "Lampung",
+        "Sulawesi Selatan", "Sulawesi Utara", "Sumatera Barat", "Sumatera Selatan", "Sumatera Utara"
+    ];
 
-    async function loadSidebar() {
-        try {
-            const response = await fetch("../../component/sidebar-GM.html");
+    const FOOD_SEEDS = [
+        { id: 1, name: "Nasi Goreng Spesial", business: "Dine-in", region: "DI Yogyakarta", baseDaily: 29, price: 32000 },
+        { id: 2, name: "Ayam Bakar Madu", business: "Dine-in", region: "DI Yogyakarta", baseDaily: 26, price: 35000 },
+        { id: 3, name: "Mie Goreng Jawa", business: "Dine-in", region: "DI Yogyakarta", baseDaily: 24, price: 28000 },
+        { id: 4, name: "Sate Ayam Sambal Kacang", business: "Dine-in", region: "DKI Jakarta", baseDaily: 27, price: 34000 },
+        { id: 5, name: "Chicken Katsu Curry", business: "Dine-in", region: "Jawa Barat", baseDaily: 25, price: 36000 },
+        { id: 6, name: "Beef Teriyaki Bowl", business: "Express", region: "DKI Jakarta", baseDaily: 22, price: 38000 },
+        { id: 7, name: "Croissant Butter Savory", business: "Coffee Shop", region: "DI Yogyakarta", baseDaily: 20, price: 26000 },
+        { id: 8, name: "Nasi Ayam Geprek Sambal Matah", business: "Express", region: "Jawa Barat", baseDaily: 21, price: 27000 },
+        { id: 9, name: "Spaghetti Carbonara", business: "Dine-in", region: "Bali", baseDaily: 19, price: 39000 },
+        { id: 10, name: "Nasi Goreng Seafood", business: "Dine-in", region: "Jawa Timur", baseDaily: 18, price: 35000 },
+        { id: 11, name: "Sandwich Smoked Beef", business: "Coffee Shop", region: "Jawa Barat", baseDaily: 17, price: 29000 },
+        { id: 12, name: "Bento Chicken Teriyaki", business: "Express", region: "Banten", baseDaily: 16, price: 33000 },
+        { id: 13, name: "Soto Betawi Kuah Susu", business: "Dine-in", region: "DKI Jakarta", baseDaily: 15, price: 37000 },
+        { id: 14, name: "Pasta Aglio Olio Tuna", business: "Coffee Shop", region: "Bali", baseDaily: 14, price: 36000 },
+        { id: 15, name: "Nasi Kulit Crispy", business: "Express", region: "DI Yogyakarta", baseDaily: 13, price: 25000 },
+        { id: 16, name: "Iga Bakar Madu", business: "Dine-in", region: "Jawa Tengah", baseDaily: 12, price: 54000 },
+        { id: 17, name: "Chicken Quesadilla", business: "Coffee Shop", region: "DKI Jakarta", baseDaily: 11, price: 34000 },
+        { id: 18, name: "Rice Bowl Dori Sambal Dabu", business: "Express", region: "Sulawesi Utara", baseDaily: 10, price: 31000 },
+        { id: 19, name: "Bakmi Ayam Jamur", business: "Dine-in", region: "Aceh", baseDaily: 9, price: 27000 },
+        { id: 20, name: "Tuna Melt Toast", business: "Coffee Shop", region: "Jawa Tengah", baseDaily: 8, price: 28000 },
+        { id: 21, name: "Nasi Uduk Komplit", business: "Dine-in", region: "Banten", baseDaily: 5, price: 26000 },
+        { id: 22, name: "Ayam Crispy Sambal Ijo", business: "Express", region: "Sumatera Barat", baseDaily: 4, price: 25000 },
+        { id: 23, name: "Lasagna Panggang", business: "Coffee Shop", region: "Jawa Timur", baseDaily: 3, price: 42000 },
+        { id: 24, name: "Nasi Bakar Cakalang", business: "Dine-in", region: "Sulawesi Selatan", baseDaily: 3, price: 29000 },
+        { id: 25, name: "Spicy Chicken Wings Rice", business: "Express", region: "Lampung", baseDaily: 2, price: 28000 },
+        { id: 26, name: "Quiche Lorraine Mini", business: "Coffee Shop", region: "Kalimantan Timur", baseDaily: 2, price: 27000 },
+        { id: 27, name: "Mie Aceh Daging", business: "Dine-in", region: "Aceh", baseDaily: 2, price: 34000 },
+        { id: 28, name: "Chicken Wrap Herb", business: "Express", region: "Kepulauan Riau", baseDaily: 1, price: 26000 },
+        { id: 29, name: "Nasi Goreng Kampung", business: "Express", region: "Banten", baseDaily: 0, price: 24000 },
+        { id: 30, name: "Ayam Penyet Kremes", business: "Dine-in", region: "Jawa Timur", baseDaily: 0, price: 29000 },
+        { id: 31, name: "Rendang Sapi Spesial", business: "Dine-in", region: "Sumatera Barat", baseDaily: 0, price: 45000 },
+        { id: 32, name: "Rawon Daging Empuk", business: "Dine-in", region: "Jawa Timur", baseDaily: 0, price: 40000 },
+        { id: 33, name: "Sop Buntut Kuah Rempah", business: "Dine-in", region: "DKI Jakarta", baseDaily: 0, price: 58000 },
+        { id: 34, name: "Focaccia Rosemary Cheese", business: "Coffee Shop", region: "Bali", baseDaily: 0, price: 30000 },
+        { id: 35, name: "Pempek Kapal Selam Bakar", business: "Express", region: "Sumatera Selatan", baseDaily: 0, price: 28000 },
+        { id: 36, name: "Lontong Sayur Medan", business: "Dine-in", region: "Sumatera Utara", baseDaily: 1, price: 24000 },
+        { id: 37, name: "Soto Banjar Komplit", business: "Dine-in", region: "Kalimantan Selatan", baseDaily: 6, price: 31000 },
+        { id: 38, name: "Panini Ayam Pesto", business: "Coffee Shop", region: "DI Yogyakarta", baseDaily: 7, price: 33000 },
+        { id: 39, name: "Nasi Tempong Ayam", business: "Dine-in", region: "Bengkulu", baseDaily: 4, price: 29000 },
+        { id: 40, name: "Mie Koba Spesial", business: "Dine-in", region: "Bangka Belitung", baseDaily: 3, price: 27000 }
+    ];
 
-            if (!response.ok) {
-                throw new Error("Sidebar gagal dimuat.");
-            }
+    const EMPTY_BUSINESS_TYPES = ["Snack Stall", "Drink Stall"];
+    const WEEKDAYS_MON_FIRST = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+    const MINI_WEEKDAYS = ["S", "S", "R", "K", "J", "S", "M"];
+    const MONTHS_SHORT_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const MONTHS_LONG_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const YEAR_OPTIONS = [2023, 2024, 2025, 2026, 2027];
+    const MAX_PAGE_BOXES = 5;
 
-            const html = await response.text();
-            const container = document.getElementById("sidebar-container");
+    function normDate(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+    function daysBetween(start, end) {
+        const utc1 = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
+        const utc2 = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
+        return Math.round((utc2 - utc1) / 86400000) + 1;
+    }
+    function daysInMonth(year, month) { return new Date(year, month + 1, 0).getDate(); }
+    function isLeapYear(year) { return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0); }
+    function daysInYear(year) { return isLeapYear(year) ? 366 : 365; }
+    function getMondayOfWeek(d) {
+        const n = normDate(d);
+        n.setDate(n.getDate() - ((n.getDay() + 6) % 7));
+        return n;
+    }
+    function formatFullDateId(d) { return `${d.getDate()} ${MONTHS_SHORT_ID[d.getMonth()]} ${d.getFullYear()}`; }
+    function formatRangeId(s, e) { return `${formatFullDateId(s)} – ${formatFullDateId(e)}`; }
 
-            container.innerHTML = html;
+    function hashSeed(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) / 4294967295;
+    }
 
-            const sidebar = container.querySelector(".sidebar");
+    function computeFoodSalesForPeriod(food, start, end) {
+        if (food.baseDaily === 0) return 0;
+        const days = daysBetween(start, end);
+        const key = `${food.id}|${start.getFullYear()}-${start.getMonth()}-${start.getDate()}|${days}`;
+        const factor = 0.78 + hashSeed(key) * 0.45;
+        return Math.max(1, Math.round(food.baseDaily * days * factor));
+    }
 
-            if (!sidebar) return;
+    const state = {
+        period: "weekly",
+        start: new Date(2026, 11, 21),
+        end: new Date(2026, 11, 27),
+        business: "Semua Bentuk",
+        region: "Semua Region",
+        status: "laris",
+        search: "",
+        rows: 5,
+        page: 1,
+        pageWindowStart: 1
+    };
 
-            const currentFile = window.location.pathname
-                .split("/")
-                .pop()
-                .toLowerCase();
+    let draft = null;
+    const popover = document.getElementById("periodPopover");
 
-            sidebar.querySelectorAll(".nav-subitem").forEach(link => {
-                const targetFile = link.getAttribute("href")
-                    .split("/")
-                    .pop()
-                    .toLowerCase();
+    function buildMonthCells(year, month) {
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const totalDays = daysInMonth(year, month);
+        const totalCells = Math.ceil((startOffset + totalDays) / 7) * 7;
+        const gridStart = new Date(year, month, 1 - startOffset);
+        const cells = [];
+        for (let i = 0; i < totalCells; i++) cells.push(addDays(gridStart, i));
+        return cells;
+    }
 
-                if (targetFile === currentFile) {
-                    link.classList.add("active");
-
-                    const parent = link.closest(".nav-group");
-
-                    if (parent) parent.open = true;
-                } else {
-                    link.classList.remove("active");
+    function renderMiniYearHTML(year, selStart, selEnd) {
+        const sTime = selStart ? selStart.getTime() : null;
+        const eTime = selEnd ? selEnd.getTime() : null;
+        return `<div class="year-months-grid">
+            ${MONTHS_SHORT_ID.map((mName, mIdx) => {
+                const firstDow = (new Date(year, mIdx, 1).getDay() + 6) % 7;
+                const total = daysInMonth(year, mIdx);
+                let dayHtml = "";
+                for (let b = 0; b < firstDow; b++) dayHtml += `<span class="mini-day empty"></span>`;
+                for (let d = 1; d <= total; d++) {
+                    const dt = new Date(year, mIdx, d);
+                    const t = dt.getTime();
+                    const isStart = sTime !== null && t === sTime;
+                    const isEnd = eTime !== null && t === eTime;
+                    const inRange = sTime !== null && eTime !== null && t > sTime && t < eTime;
+                    const cls = ["mini-day", isStart ? "range-start" : "", isEnd ? "range-end" : "", inRange ? "in-range" : ""].filter(Boolean).join(" ");
+                    dayHtml += `<button type="button" class="${cls}" data-ts="${t}">${d}</button>`;
                 }
-            });
-
-            sidebar.querySelectorAll(".nav-group").forEach(group => {
-                group.addEventListener("toggle", function () {
-                    if (!this.open) return;
-
-                    sidebar.querySelectorAll(".nav-group").forEach(other => {
-                        if (other !== this) other.open = false;
-                    });
-                });
-            });
-
-            const logoutButton = sidebar.querySelector("#logoutButton");
-
-            if (logoutButton) {
-                logoutButton.addEventListener("click", () => {
-                    if (confirm("Apakah kamu yakin ingin logout?")) {
-                        window.location.href = "../../index.html";
-                    }
-                });
-            }
-
-        } catch (error) {
-            console.error("Gagal memuat sidebar:", error);
-        }
+                return `<div class="mini-month">
+                    <div class="mini-month-title">${mName} ${year}</div>
+                    <div class="mini-month-grid">
+                        ${MINI_WEEKDAYS.map(w => `<span class="mini-weekday">${w}</span>`).join("")}
+                        ${dayHtml}
+                    </div>
+                </div>`;
+            }).join("")}
+        </div>`;
     }
 
+    function renderMonthCalendarHTML(calYear, calMonth, selStart, selEnd, nav = true) {
+        const cells = buildMonthCells(calYear, calMonth);
+        const sT = selStart ? selStart.getTime() : null;
+        const eT = selEnd ? selEnd.getTime() : null;
 
-    /* =========================================
-       DATA MAKANAN
-       Contoh data untuk tampilan frontend.
-    ========================================= */
-
-    const foodData = [
-        { id: 1, name: "Nasi Goreng Spesial", business: "Dine - In", region: "DI Yogyakarta", sales: 206 },
-        { id: 2, name: "Mie Goreng", business: "Dine - In", region: "DI Yogyakarta", sales: 197 },
-        { id: 3, name: "Sate Ayam", business: "Dine - In", region: "DKI Jakarta", sales: 182 },
-        { id: 4, name: "Chicken Katsu", business: "Dine - In", region: "Jawa Barat", sales: 177 },
-        { id: 5, name: "Ayam Bakar", business: "Dine - In", region: "DI Yogyakarta", sales: 168 },
-        { id: 6, name: "Nasi Goreng Kampung", business: "Express", region: "Banten", sales: 0 },
-        { id: 7, name: "Ayam Penyet", business: "Dine - In", region: "Jawa Timur", sales: 0 },
-        { id: 8, name: "Rendang Sapi", business: "Coffee Shop", region: "Bali", sales: 0 },
-        { id: 9, name: "Rawon", business: "Dine - In", region: "Jawa Timur", sales: 0 },
-        { id: 10, name: "Sop Buntut", business: "Dine - In", region: "DKI Jakarta", sales: 0 },
-        { id: 11, name: "Ayam Crispy", business: "Express", region: "Jawa Barat", sales: 8 },
-        { id: 12, name: "Spicy Chicken", business: "Dine - In", region: "Banten", sales: 13 },
-        { id: 13, name: "Nasi Kulit", business: "Coffee Shop", region: "DI Yogyakarta", sales: 21 },
-        { id: 14, name: "Nasi Uduk", business: "Dine - In", region: "Jawa Tengah", sales: 35 },
-        { id: 15, name: "Mie Ayam", business: "Dine - In", region: "Aceh", sales: 44 },
-        { id: 16, name: "Kentang Goreng", business: "Snack Stall", region: "Bali", sales: 65 },
-        { id: 17, name: "Es Teh Manis", business: "Drink Stall", region: "Jawa Barat", sales: 92 },
-        { id: 18, name: "Kopi Susu", business: "Coffee Shop", region: "DI Yogyakarta", sales: 110 },
-        { id: 19, name: "Roti Bakar", business: "Snack Stall", region: "DKI Jakarta", sales: 15 },
-        { id: 20, name: "Es Cokelat", business: "Drink Stall", region: "Banten", sales: 28 }
-    ];
-
-
-    /* =========================================
-       STATE
-    ========================================= */
-
-    let selectedPeriod = "weekly";
-    let selectedBusiness = "Semua Bentuk";
-    let selectedRegion = "Semua Region";
-    let selectedStatus = "laris";
-
-    let searchKeyword = "";
-    let currentPage = 1;
-    let rowsPerPage = 5;
-
-    const defaultStart = new Date(2026, 11, 21);
-    const defaultEnd = new Date(2026, 11, 27);
-
-    let rangeStart = new Date(defaultStart);
-    let rangeEnd = new Date(defaultEnd);
-
-    let selectedDate = new Date(defaultStart);
-    let pickerStart = null;
-    let pickerEnd = null;
-
-    const monthNames = [
-        "Januari", "Februari", "Maret", "April",
-        "Mei", "Juni", "Juli", "Agustus",
-        "September", "Oktober", "November", "Desember"
-    ];
-
-    const shortMonths = [
-        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
-        "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
-    ];
-
-    const foodList = document.getElementById("foodList");
-    const foodInformation = document.getElementById("foodInformation");
-    const pagination = document.getElementById("pagination");
-
-
-    /* =========================================
-       FORMAT TANGGAL
-    ========================================= */
-
-    function normalizeDate(date) {
-        return new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate()
-        );
+        return `
+            <div class="popover-controls">
+                ${nav ? `<button type="button" class="popover-nav-btn" data-nav="prev" aria-label="Bulan sebelumnya">‹</button>` : ""}
+                <select class="popover-select" id="popMonth">
+                    ${MONTHS_LONG_ID.map((m, i) => `<option value="${i}" ${i === calMonth ? "selected" : ""}>${m}</option>`).join("")}
+                </select>
+                <select class="popover-select" id="popYear">
+                    ${YEAR_OPTIONS.map(y => `<option value="${y}" ${y === calYear ? "selected" : ""}>${y}</option>`).join("")}
+                </select>
+                ${nav ? `<button type="button" class="popover-nav-btn" data-nav="next" aria-label="Bulan berikutnya">›</button>` : ""}
+            </div>
+            <div class="calendar-grid">
+                ${WEEKDAYS_MON_FIRST.map(w => `<div class="cal-weekday">${w}</div>`).join("")}
+                ${cells.map(c => {
+                    const t = c.getTime();
+                    const isMuted = c.getMonth() !== calMonth;
+                    const isStart = sT !== null && t === sT;
+                    const isEnd = eT !== null && t === eT;
+                    const inRange = sT !== null && eT !== null && t > sT && t < eT;
+                    const cls = ["cal-day", isMuted ? "muted-day" : "", inRange ? "in-range" : "", isStart ? "range-start" : "", isEnd ? "range-end" : ""].filter(Boolean).join(" ");
+                    return `<button type="button" class="${cls}" data-ts="${t}">${c.getDate()}</button>`;
+                }).join("")}
+            </div>
+        `;
     }
 
-    function formatDate(date) {
-        return `${date.getDate()} / ${shortMonths[date.getMonth()]} / ${date.getFullYear()}`;
-    }
-
-    function formatRange(start, end) {
-        return `${formatDate(start)} - ${formatDate(end)}`;
-    }
-
-    function sameDate(a, b) {
-        return a && b &&
-            a.getDate() === b.getDate() &&
-            a.getMonth() === b.getMonth() &&
-            a.getFullYear() === b.getFullYear();
-    }
-
-
-    /* =========================================
-       PERIODE
-    ========================================= */
-
-    function updatePeriodDisplay() {
-        const range = formatRange(rangeStart, rangeEnd);
-
-        document.getElementById("periodDisplay").textContent = range;
-
-        document.getElementById("periodStatus").textContent =
-            `Periode aktif: ${range}`;
-
-        document.getElementById("pickerSubtitle").textContent = range;
-    }
-
-    function setPeriod(period) {
-        selectedPeriod = period;
-
-        document.querySelectorAll(".period-button").forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.period === period
-            );
-        });
-
-        const today = new Date(2026, 11, 21);
-
-        if (period === "weekly") {
-            rangeStart = new Date(today);
-            rangeEnd = new Date(today);
-            rangeEnd.setDate(rangeStart.getDate() + 6);
-        }
-
-        if (period === "monthly") {
-            rangeStart = new Date(
-                today.getFullYear(),
-                today.getMonth(),
-                1
-            );
-
-            rangeEnd = new Date(
-                today.getFullYear(),
-                today.getMonth() + 1,
-                0
-            );
-        }
-
-        if (period === "yearly") {
-            rangeStart = new Date(today.getFullYear(), 0, 1);
-            rangeEnd = new Date(today.getFullYear(), 11, 31);
-        }
-
-        pickerStart = null;
-        pickerEnd = null;
-
-        updatePeriodDisplay();
-
+    function openPopover(period) {
         if (period === "custom") {
-            openDatePicker();
-        } else {
-            document.getElementById("datePicker").classList.remove("show");
+            const canReuse = state.period === "custom" && daysBetween(state.start, state.end) <= 30;
+            draft = {
+                period: "custom",
+                alertMsg: "",
+                alertType: "warning",
+                start: canReuse ? normDate(state.start) : null,
+                end: canReuse ? normDate(state.end) : null,
+                customStart: canReuse ? normDate(state.start) : null,
+                customEnd: canReuse ? normDate(state.end) : null,
+                calYear: state.start.getFullYear(),
+                calMonth: state.start.getMonth()
+            };
+            document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === "custom"));
+            renderPopover();
+            popover.classList.add("open");
+            return;
         }
 
-        currentPage = 1;
-        renderFoods();
-    }
+        state.period = period;
+        document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === period));
 
-    document.querySelectorAll(".period-button").forEach(button => {
-        button.addEventListener("click", () => {
-            setPeriod(button.dataset.period);
-        });
-    });
+        if (period === "weekly" && daysBetween(state.start, state.end) !== 7) {
+            const mon = getMondayOfWeek(state.start);
+            state.start = mon;
+            state.end = addDays(mon, 6);
+        } else if (period === "monthly") {
+            state.start = new Date(state.start.getFullYear(), state.start.getMonth(), 1);
+            state.end = new Date(state.start.getFullYear(), state.start.getMonth(), daysInMonth(state.start.getFullYear(), state.start.getMonth()));
+        } else if (period === "yearly") {
+            state.start = new Date(state.start.getFullYear(), 0, 1);
+            state.end = new Date(state.start.getFullYear(), 11, 31);
+        }
 
-    document.getElementById("resetPeriod").addEventListener("click", () => {
-        selectedPeriod = "weekly";
-
-        rangeStart = new Date(defaultStart);
-        rangeEnd = new Date(defaultEnd);
-
-        document.querySelectorAll(".period-button").forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.period === "weekly"
-            );
-        });
-
-        document.getElementById("datePicker").classList.remove("show");
-
-        updatePeriodDisplay();
-
-        currentPage = 1;
-        renderFoods();
-    });
-
-
-    /* =========================================
-       DATE PICKER
-    ========================================= */
-
-    const pickerMonth = document.getElementById("pickerMonth");
-    const pickerYear = document.getElementById("pickerYear");
-
-    monthNames.forEach((month, index) => {
-        const option = document.createElement("option");
-
-        option.value = index;
-        option.textContent = month;
-
-        pickerMonth.appendChild(option);
-    });
-
-    for (let year = 2024; year <= 2035; year++) {
-        const option = document.createElement("option");
-
-        option.value = year;
-        option.textContent = year;
-
-        pickerYear.appendChild(option);
-    }
-
-    function openDatePicker() {
-        const picker = document.getElementById("datePicker");
-
-        pickerStart = null;
-        pickerEnd = null;
-
-        selectedDate = new Date(rangeStart);
-
-        pickerMonth.value = selectedDate.getMonth();
-        pickerYear.value = selectedDate.getFullYear();
-
-        const titles = {
-            weekly: "Mingguan",
-            monthly: "Bulanan",
-            yearly: "Tahunan",
-            custom: "Custom"
+        draft = {
+            period,
+            alertMsg: "",
+            alertType: "warning",
+            start: normDate(state.start),
+            end: normDate(state.end),
+            customStart: normDate(state.start),
+            customEnd: normDate(state.end),
+            calYear: state.start.getFullYear(),
+            calMonth: state.start.getMonth()
         };
 
-        document.getElementById("pickerTitle").textContent =
-            titles[selectedPeriod];
-
-        picker.classList.add("show");
-
-        renderCalendar();
-    }
-
-    document.getElementById("periodDisplay").addEventListener("click", () => {
-        const picker = document.getElementById("datePicker");
-
-        if (picker.classList.contains("show")) {
-            picker.classList.remove("show");
-        } else {
-            openDatePicker();
-        }
-    });
-
-    pickerMonth.addEventListener("change", () => {
-        selectedDate.setMonth(Number(pickerMonth.value));
-        renderCalendar();
-    });
-
-    pickerYear.addEventListener("change", () => {
-        selectedDate.setFullYear(Number(pickerYear.value));
-        renderCalendar();
-    });
-
-    function renderCalendar() {
-        const year = Number(pickerYear.value);
-        const month = Number(pickerMonth.value);
-
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const previousMonthDays = new Date(year, month, 0).getDate();
-
-        const calendar = document.getElementById("calendarDays");
-
-        calendar.innerHTML = "";
-
-        for (let i = 0; i < 42; i++) {
-            let day;
-            let date;
-            let otherMonth = false;
-
-            if (i < firstDay) {
-                day = previousMonthDays - firstDay + i + 1;
-                date = new Date(year, month - 1, day);
-                otherMonth = true;
-            } else if (i >= firstDay + daysInMonth) {
-                day = i - firstDay - daysInMonth + 1;
-                date = new Date(year, month + 1, day);
-                otherMonth = true;
-            } else {
-                day = i - firstDay + 1;
-                date = new Date(year, month, day);
-            }
-
-            const button = document.createElement("button");
-
-            button.type = "button";
-            button.className = "calendar-day";
-            button.textContent = day;
-
-            if (otherMonth) {
-                button.classList.add("other-month");
-            }
-
-            if (pickerStart && sameDate(date, pickerStart)) {
-                button.classList.add("range-start");
-            }
-
-            if (pickerEnd && sameDate(date, pickerEnd)) {
-                button.classList.add("range-end");
-            }
-
-            if (
-                pickerStart &&
-                pickerEnd &&
-                date > pickerStart &&
-                date < pickerEnd
-            ) {
-                button.classList.add("in-range");
-            }
-
-            button.addEventListener("click", () => {
-                const clickedDate = normalizeDate(date);
-
-                if (selectedPeriod === "monthly") {
-                    rangeStart = new Date(
-                        clickedDate.getFullYear(),
-                        clickedDate.getMonth(),
-                        1
-                    );
-
-                    rangeEnd = new Date(
-                        clickedDate.getFullYear(),
-                        clickedDate.getMonth() + 1,
-                        0
-                    );
-
-                    pickerStart = new Date(rangeStart);
-                    pickerEnd = new Date(rangeEnd);
-
-                } else if (selectedPeriod === "yearly") {
-                    rangeStart = new Date(
-                        clickedDate.getFullYear(),
-                        0,
-                        1
-                    );
-
-                    rangeEnd = new Date(
-                        clickedDate.getFullYear(),
-                        11,
-                        31
-                    );
-
-                    pickerStart = new Date(rangeStart);
-                    pickerEnd = new Date(rangeEnd);
-
-                } else if (!pickerStart || pickerEnd) {
-                    pickerStart = clickedDate;
-                    pickerEnd = null;
-
-                } else {
-                    pickerEnd = clickedDate;
-
-                    if (pickerEnd < pickerStart) {
-                        const temporary = pickerStart;
-
-                        pickerStart = pickerEnd;
-                        pickerEnd = temporary;
-                    }
-                }
-
-                renderCalendar();
-            });
-
-            calendar.appendChild(button);
-        }
-
-        updatePickerInfo();
-    }
-
-    function updatePickerInfo() {
-        const info = document.getElementById("pickerInfo");
-
-        if (pickerStart && pickerEnd) {
-            const totalDays =
-                Math.round((pickerEnd - pickerStart) / 86400000) + 1;
-
-            info.textContent = `${totalDays} hari dipilih`;
-
-        } else if (pickerStart) {
-            info.textContent = "Pilih tanggal akhir";
-
-        } else {
-            info.textContent = "Pilih tanggal awal";
-        }
-    }
-
-    document.getElementById("pickerDone").addEventListener("click", () => {
-        if (
-            selectedPeriod === "monthly" ||
-            selectedPeriod === "yearly"
-        ) {
-            updatePeriodDisplay();
-
-            document.getElementById("datePicker").classList.remove("show");
-
-            renderFoods();
-
-            return;
-        }
-
-        if (!pickerStart || !pickerEnd) {
-            alert("Silakan pilih tanggal awal dan tanggal akhir.");
-            return;
-        }
-
-        rangeStart = new Date(pickerStart);
-        rangeEnd = new Date(pickerEnd);
-
+        renderPopover();
+        popover.classList.add("open");
         updatePeriodDisplay();
-
-        document.getElementById("datePicker").classList.remove("show");
-
-        currentPage = 1;
-
         renderFoods();
-    });
-
-
-    /* =========================================
-       DROPDOWN FILTER
-    ========================================= */
-
-    function closeAllDropdowns() {
-        document.querySelectorAll(".filter-dropdown").forEach(dropdown => {
-            dropdown.classList.remove("show");
-        });
-
-        document.querySelectorAll(".filter-select-button").forEach(button => {
-            button.classList.remove("open");
-        });
     }
 
-    function toggleDropdown(buttonId, dropdownId) {
-        const button = document.getElementById(buttonId);
-        const dropdown = document.getElementById(dropdownId);
-
-        const isOpen = dropdown.classList.contains("show");
-
-        closeAllDropdowns();
-
-        if (!isOpen) {
-            dropdown.classList.add("show");
-            button.classList.add("open");
-        }
-    }
-
-    document.getElementById("businessFilterButton").addEventListener("click", () => {
-        toggleDropdown("businessFilterButton", "businessDropdown");
-    });
-
-    document.getElementById("regionFilterButton").addEventListener("click", () => {
-        toggleDropdown("regionFilterButton", "regionDropdown");
-    });
-
-    /* =========================================
-   CUSTOM ROWS DROPDOWN
-========================================= */
-
-const rowsSelect = document.getElementById("rowsSelect");
-const rowsSelectTrigger = document.getElementById("rowsSelectTrigger");
-const rowsSelectMenu = document.getElementById("rowsSelectMenu");
-const rowsSelected = document.getElementById("rowsSelected");
-const rowsNativeSelect = document.getElementById("rowsPerPage");
-
-rowsSelectTrigger.addEventListener("click", () => {
-    const isOpen = rowsSelect.classList.contains("open");
-
-    rowsSelect.classList.toggle("open", !isOpen);
-    rowsSelectTrigger.setAttribute("aria-expanded", String(!isOpen));
-});
-
-document.querySelectorAll(".rows-select-option").forEach(option => {
-    option.addEventListener("click", () => {
-        const value = option.dataset.value;
-
-        rowsSelected.textContent = value;
-        rowsNativeSelect.value = value;
-
-        document.querySelectorAll(".rows-select-option").forEach(item => {
-            item.classList.toggle("active", item.dataset.value === value);
-        });
-
-        rowsSelect.classList.remove("open");
-        rowsSelectTrigger.setAttribute("aria-expanded", "false");
-
-        rowsNativeSelect.dispatchEvent(new Event("change"));
-    });
-});
-
-document.addEventListener("click", event => {
-    if (!rowsSelect.contains(event.target)) {
-        rowsSelect.classList.remove("open");
-        rowsSelectTrigger.setAttribute("aria-expanded", "false");
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        rowsSelect.classList.remove("open");
-        rowsSelectTrigger.setAttribute("aria-expanded", "false");
-    }
-});
-
-
-    /* =========================================
-       UPDATE PILIHAN FILTER
-    ========================================= */
-
-    function updateFilterSelection(selector, value, labelId) {
-        document.querySelectorAll(selector).forEach(option => {
-            const isActive =
-                option.dataset.business === value ||
-                option.dataset.region === value;
-
-            option.classList.toggle("active", isActive);
-
-            const oldCheck = option.querySelector(".check-mark");
-
-            if (oldCheck) {
-                oldCheck.remove();
-            }
-
-            if (isActive) {
-                const mark = document.createElement("span");
-
-                mark.className = "check-mark";
-                mark.textContent = "✓";
-
-                option.appendChild(mark);
-            }
-        });
-
-        document.getElementById(labelId).textContent = value;
-    }
-
-
-    /* =========================================
-       FILTER BENTUK USAHA
-    ========================================= */
-
-    document.querySelectorAll("[data-business]").forEach(button => {
-        button.addEventListener("click", () => {
-            const business = button.dataset.business;
-
-            selectedBusiness = business;
-
-            updateFilterSelection(
-                "[data-business]",
-                business,
-                "businessFilterLabel"
-            );
-
-            closeAllDropdowns();
-
-            currentPage = 1;
-
-            renderFoods();
-        });
-    });
-
-
-    /* =========================================
-       FILTER REGION
-    ========================================= */
-
-    document.querySelectorAll("[data-region]").forEach(button => {
-        button.addEventListener("click", () => {
-            selectedRegion = button.dataset.region;
-
-            updateFilterSelection(
-                "[data-region]",
-                selectedRegion,
-                "regionFilterLabel"
-            );
-
-            closeAllDropdowns();
-
-            currentPage = 1;
-
-            renderFoods();
-        });
-    });
-
-
-    /* =========================================
-       FILTER STATUS
-    ========================================= */
-
-    document.querySelectorAll(".status-tab").forEach(button => {
-        button.addEventListener("click", () => {
-            selectedStatus = button.dataset.status;
-
-            document.querySelectorAll(".status-tab").forEach(tab => {
-                tab.classList.toggle(
-                    "active",
-                    tab.dataset.status === selectedStatus
-                );
-            });
-
-            currentPage = 1;
-
-            renderFoods();
-        });
-    });
-
-
-    /* =========================================
-       PENCARIAN
-    ========================================= */
-
-    document.getElementById("foodSearch").addEventListener("input", event => {
-        searchKeyword = event.target.value.trim().toLowerCase();
-
-        currentPage = 1;
-
-        renderFoods();
-    });
-
-
-    /* =========================================
-       JUMLAH BARIS
-    ========================================= */
-
-    document.getElementById("rowsPerPage").addEventListener("change", event => {
-        rowsPerPage = Number(event.target.value);
-
-        currentPage = 1;
-
-        renderFoods();
-    });
-
-
-    /* =========================================
-       FILTER DAN PENGURUTAN DATA
-    ========================================= */
-
-    function getFilteredFoods() {
-        const filtered = foodData.filter(food => {
-            const matchesBusiness =
-                selectedBusiness === "Semua Bentuk" ||
-                food.business === selectedBusiness;
-
-            const matchesRegion =
-                selectedRegion === "Semua Region" ||
-                food.region === selectedRegion;
-
-            const matchesSearch =
-                food.name.toLowerCase().includes(searchKeyword);
-
-            let matchesStatus = true;
-
-            if (selectedStatus === "laris") {
-                matchesStatus = food.sales >= 100;
-            }
-
-            if (selectedStatus === "kurang") {
-                matchesStatus = food.sales > 0 && food.sales < 100;
-            }
-
-            if (selectedStatus === "tidak") {
-                matchesStatus = food.sales === 0;
-            }
-
-            return (
-                matchesBusiness &&
-                matchesRegion &&
-                matchesSearch &&
-                matchesStatus
-            );
-        });
-
-        /*
-         * URUTAN PENJUALAN:
-         * Laris        = terbesar ke terkecil.
-         * Kurang Laris = terkecil ke terbesar.
-         * Tidak Terjual = seluruh data bernilai 0.
-         */
-
-        if (selectedStatus === "laris") {
-            filtered.sort((a, b) => b.sales - a.sales);
-
-        } else if (selectedStatus === "kurang") {
-            filtered.sort((a, b) => a.sales - b.sales);
-
+    function renderPopover() {
+        if (!draft) return;
+        const p = draft.period;
+        popover.classList.toggle("yearly-single", p === "yearly");
+
+        const activeStart = p === "custom" ? draft.customStart : draft.start;
+        const activeEnd = p === "custom" ? draft.customEnd : draft.end;
+
+        let bodyHtml = "";
+        let summaryText = "";
+
+        if (p === "weekly") {
+            bodyHtml = renderMonthCalendarHTML(draft.calYear, draft.calMonth, activeStart, activeEnd, true);
+            summaryText = `${daysBetween(activeStart, activeEnd)} hari (Sen–Min)`;
+        } else if (p === "monthly") {
+            bodyHtml = renderMonthCalendarHTML(draft.calYear, draft.calMonth, activeStart, activeEnd, false);
+            summaryText = `${MONTHS_LONG_ID[activeStart.getMonth()]} ${activeStart.getFullYear()} (${daysBetween(activeStart, activeEnd)} hari)`;
+        } else if (p === "yearly") {
+            bodyHtml = `
+                <div class="popover-controls">
+                    <select class="popover-select" id="popYear">
+                        ${YEAR_OPTIONS.map(y => `<option value="${y}" ${y === activeStart.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                    </select>
+                </div>
+                ${renderMiniYearHTML(activeStart.getFullYear(), activeStart, activeEnd)}
+            `;
+            summaryText = `Tahun ${activeStart.getFullYear()} (${daysInYear(activeStart.getFullYear())} hari)`;
         } else {
-            filtered.sort((a, b) => a.name.localeCompare(b.name));
+            bodyHtml = renderMonthCalendarHTML(draft.calYear, draft.calMonth, activeStart, activeEnd, true);
+            summaryText = (activeStart && activeEnd)
+                ? `${daysBetween(activeStart, activeEnd)} hari terpilih`
+                : (activeStart ? "Pilih tanggal akhir" : "Pilih tanggal awal");
         }
 
-        return filtered;
+        const titleMap = { weekly: "Mingguan (Senin – Minggu)", monthly: "Bulanan", yearly: "Tahunan", custom: "Custom (Maks. 30 Hari)" };
+        const subText = activeStart && activeEnd
+            ? formatRangeId(activeStart, activeEnd)
+            : (activeStart ? `Mulai: ${formatFullDateId(activeStart)} – Pilih akhir` : "Belum ada rentang terpilih");
+
+        popover.innerHTML = `
+            <div class="popover-head">
+                <h4>${titleMap[p]}</h4>
+                <p>${subText}</p>
+            </div>
+            ${bodyHtml}
+            <div class="popover-alert ${draft.alertType} ${draft.alertMsg ? "show" : ""}">${draft.alertMsg}</div>
+            <div class="popover-footer">
+                <span class="popover-summary">${summaryText}</span>
+                <div class="popover-btn-group">
+                    <button type="button" class="popover-cancel" id="popCancelBtn">Batal</button>
+                    <button type="button" class="popover-done" id="popDoneBtn">Selesai</button>
+                </div>
+            </div>
+        `;
+
+        popover.querySelectorAll("[data-nav]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const d = new Date(draft.calYear, draft.calMonth + (btn.dataset.nav === "next" ? 1 : -1), 1);
+                draft.calYear = d.getFullYear();
+                draft.calMonth = d.getMonth();
+                renderPopover();
+            });
+        });
+
+        const popMonth = document.getElementById("popMonth");
+        if (popMonth) {
+            popMonth.addEventListener("change", () => {
+                draft.alertMsg = "";
+                draft.calMonth = Number(popMonth.value);
+                if (p === "monthly") {
+                    draft.start = new Date(draft.calYear, draft.calMonth, 1);
+                    draft.end = new Date(draft.calYear, draft.calMonth, daysInMonth(draft.calYear, draft.calMonth));
+                }
+                renderPopover();
+            });
+        }
+
+        const popYear = document.getElementById("popYear");
+        if (popYear) {
+            popYear.addEventListener("change", () => {
+                draft.alertMsg = "";
+                const y = Number(popYear.value);
+                draft.calYear = y;
+                if (p === "monthly") {
+                    draft.start = new Date(y, draft.calMonth, 1);
+                    draft.end = new Date(y, draft.calMonth, daysInMonth(y, draft.calMonth));
+                } else if (p === "yearly") {
+                    draft.start = new Date(y, 0, 1);
+                    draft.end = new Date(y, 11, 31);
+                }
+                renderPopover();
+            });
+        }
+
+        popover.querySelectorAll("[data-ts]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                draft.alertMsg = "";
+                const clicked = new Date(Number(btn.dataset.ts));
+                if (p === "weekly") {
+                    const mon = getMondayOfWeek(clicked);
+                    draft.start = mon;
+                    draft.end = addDays(mon, 6);
+                    draft.calYear = mon.getFullYear();
+                    draft.calMonth = mon.getMonth();
+                } else if (p === "monthly") {
+                    draft.calYear = clicked.getFullYear();
+                    draft.calMonth = clicked.getMonth();
+                    draft.start = new Date(draft.calYear, draft.calMonth, 1);
+                    draft.end = new Date(draft.calYear, draft.calMonth, daysInMonth(draft.calYear, draft.calMonth));
+                } else if (p === "yearly") {
+                    const y = clicked.getFullYear();
+                    draft.start = new Date(y, 0, 1);
+                    draft.end = new Date(y, 11, 31);
+                } else {
+                    if (!draft.customStart || draft.customEnd) {
+                        draft.customStart = clicked;
+                        draft.customEnd = null;
+                    } else if (clicked < draft.customStart) {
+                        draft.customStart = clicked;
+                        draft.customEnd = null;
+                        draft.alertMsg = "Tanggal awal diperbarui. Pilih tanggal akhir (maksimal 30 hari).";
+                        draft.alertType = "info";
+                    } else {
+                        const span = daysBetween(draft.customStart, clicked);
+                        if (span > 30) {
+                            draft.alertMsg = `Periode Custom maksimal 30 hari (pilihan Anda ${span} hari). Tanggal awal (${formatFullDateId(draft.customStart)}) tetap dipertahankan.`;
+                            draft.alertType = "error";
+                        } else {
+                            draft.customEnd = clicked;
+                        }
+                    }
+                    draft.start = draft.customStart;
+                    draft.end = draft.customEnd;
+                }
+                renderPopover();
+            });
+        });
+
+        document.getElementById("popCancelBtn").addEventListener("click", () => {
+            popover.classList.remove("open");
+            document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+        });
+
+        document.getElementById("popDoneBtn").addEventListener("click", () => {
+            if (p === "custom" && (!draft.customStart || !draft.customEnd)) {
+                draft.alertMsg = "Silakan pilih tanggal awal dan tanggal akhir terlebih dahulu (maksimal 30 hari).";
+                draft.alertType = "warning";
+                renderPopover();
+                return;
+            }
+            state.period = p;
+            state.start = normDate(draft.start);
+            state.end = normDate(draft.end);
+            document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+            popover.classList.remove("open");
+            document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+            state.page = 1;
+            state.pageWindowStart = 1;
+            updatePeriodDisplay();
+            renderFoods();
+            showToast("Periode tren makanan diperbarui", "success");
+        });
     }
 
+    function updatePeriodDisplay() {
+        document.getElementById("periodDisplayText").textContent =
+            `Periode aktif : ${formatRangeId(state.start, state.end)}`;
+    }
 
     /* =========================================
-       RENDER MAKANAN
+       DATA FILTERING & PAGINATION (MAX 5 NO DOTS)
     ========================================= */
+    function getFilteredFoods() {
+        if (EMPTY_BUSINESS_TYPES.includes(state.business)) {
+            return { emptyBusiness: true, list: [] };
+        }
+
+        const kw = state.search.trim().toLowerCase();
+        const computed = FOOD_SEEDS
+            .filter(f => (state.business === "Semua Bentuk" || f.business === state.business))
+            .filter(f => (state.region === "Semua Region" || f.region === state.region))
+            .filter(f => !kw || f.name.toLowerCase().includes(kw))
+            .map(f => ({
+                ...f,
+                sales: computeFoodSalesForPeriod(f, state.start, state.end)
+            }));
+
+        const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales);
+        const zero = computed.filter(f => f.sales === 0).sort((a, b) => a.name.localeCompare(b.name));
+
+        if (state.status === "tidak") {
+            return { emptyBusiness: false, list: zero };
+        }
+
+        if (nonZero.length === 0) {
+            return { emptyBusiness: false, list: [] };
+        }
+
+        // Dynamic split by median so every period length populates Laris & Kurang Laris meaningfully
+        const splitIdx = Math.max(1, Math.ceil(nonZero.length * 0.6));
+        if (state.status === "laris") {
+            return { emptyBusiness: false, list: nonZero.slice(0, splitIdx) };
+        }
+        // Kurang Laris: remaining non-zero items sorted from lowest to highest
+        const lowList = nonZero.slice(splitIdx).sort((a, b) => a.sales - b.sales);
+        return { emptyBusiness: false, list: lowList.length ? lowList : [...nonZero].sort((a, b) => a.sales - b.sales) };
+    }
+
+    function renderPagination(totalPages) {
+        const container = document.getElementById("pagination");
+        container.innerHTML = "";
+
+        if (totalPages <= MAX_PAGE_BOXES) {
+            state.pageWindowStart = 1;
+        } else {
+            const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+            if (state.pageWindowStart > maxStart) state.pageWindowStart = maxStart;
+            if (state.pageWindowStart < 1) state.pageWindowStart = 1;
+            if (state.page < state.pageWindowStart) {
+                state.pageWindowStart = state.page;
+            } else if (state.page > state.pageWindowStart + MAX_PAGE_BOXES - 1) {
+                state.pageWindowStart = state.page - MAX_PAGE_BOXES + 1;
+            }
+        }
+
+        const windowEnd = Math.min(totalPages, state.pageWindowStart + MAX_PAGE_BOXES - 1);
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-button";
+        prevBtn.textContent = "‹";
+        prevBtn.disabled = state.page <= 1;
+        prevBtn.setAttribute("aria-label", "Halaman sebelumnya");
+        prevBtn.addEventListener("click", () => {
+            if (state.page > 1) {
+                state.page--;
+                renderFoods();
+            }
+        });
+        container.appendChild(prevBtn);
+
+        for (let p = state.pageWindowStart; p <= windowEnd; p++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "page-button" + (p === state.page ? " active" : "");
+            btn.textContent = String(p);
+            btn.addEventListener("click", () => {
+                state.page = p;
+                renderFoods();
+            });
+            container.appendChild(btn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-button";
+        nextBtn.textContent = "›";
+        nextBtn.disabled = state.page >= totalPages;
+        nextBtn.setAttribute("aria-label", "Halaman berikutnya");
+        nextBtn.addEventListener("click", () => {
+            if (state.page < totalPages) {
+                state.page++;
+                renderFoods();
+            }
+        });
+        container.appendChild(nextBtn);
+    }
 
     function renderFoods() {
-        const filteredFoods = getFilteredFoods();
+        const { emptyBusiness, list } = getFilteredFoods();
+        const foodList = document.getElementById("foodList");
+        const foodInfo = document.getElementById("foodInformation");
 
-        const totalItems = filteredFoods.length;
-
-        const totalPages = Math.max(
-            1,
-            Math.ceil(totalItems / rowsPerPage)
-        );
-
-        if (currentPage > totalPages) {
-            currentPage = totalPages;
-        }
-
-        const startIndex = (currentPage - 1) * rowsPerPage;
-
-        const endIndex = Math.min(
-            startIndex + rowsPerPage,
-            totalItems
-        );
-
-        const visibleFoods = filteredFoods.slice(
-            startIndex,
-            endIndex
-        );
-
-        foodList.innerHTML = "";
-
-        if (totalItems === 0) {
+        if (emptyBusiness) {
+            foodInfo.textContent = `Tidak ada data makanan untuk bentuk usaha ${state.business}.`;
             foodList.innerHTML = `
                 <div class="empty-list">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <path d="m16 16 5 5M8 11h6"></path>
-                    </svg>
-
-                    <h3>Data makanan tidak ditemukan</h3>
-
-                    <p>
-                        Coba gunakan kata kunci atau filter yang berbeda.
-                    </p>
+                    <div class="empty-icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3.5v.5"/></svg>
+                    </div>
+                    <h3>Data Makanan Tidak Tersedia</h3>
+                    <p>Bentuk usaha <strong>${state.business}</strong> tidak memiliki kategori makanan sesuai spesifikasi bisnis. Pilih <em>Semua Bentuk</em>, <em>Dine-in</em>, <em>Coffee Shop</em>, atau <em>Express</em> untuk melihat tren makanan.</p>
                 </div>
             `;
-
-            foodInformation.textContent =
-                "Tidak ada makanan yang ditampilkan.";
-
-            renderPagination(0);
-
+            renderPagination(1);
             return;
         }
 
-        visibleFoods.forEach(food => {
-            const row = document.createElement("div");
+        const totalItems = list.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.rows));
+        state.page = Math.min(state.page, totalPages);
 
-            row.className = "food-row";
+        const startIdx = (state.page - 1) * state.rows;
+        const visible = list.slice(startIdx, startIdx + state.rows);
 
-            const statusIcon = food.sales > 0
-                ? `
-                    <div class="food-status-icon">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"></circle>
-                            <path d="m7 12 3.5 3.5L17 9"></path>
-                        </svg>
+        if (!visible.length) {
+            foodInfo.textContent = "Menampilkan 0 makanan.";
+            foodList.innerHTML = `
+                <div class="empty-list">
+                    <div class="empty-icon-wrap" style="background:var(--accent);color:var(--primary);">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
                     </div>
-                `
-                : `
-                    <div class="food-status-icon not-sold">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"></circle>
-                            <path d="m9 9 6 6m0-6-6 6"></path>
-                        </svg>
-                    </div>
-                `;
-
-            row.innerHTML = `
-                <div class="food-image">
-                    <div class="image-placeholder">Food Image</div>
+                    <h3>Data Makanan Tidak Ditemukan</h3>
+                    <p>Belum ada makanan yang sesuai dengan filter atau pencarian pada tab ini.</p>
                 </div>
-
-                <div class="food-description">
-                    <h3 class="food-name">${food.name}</h3>
-                    <p class="food-business">${food.business}</p>
-                    <p class="food-region">${food.region}</p>
-                </div>
-
-                <div class="food-sales">
-                    ${food.sales} Terjual
-                    <small>Jumlah penjualan</small>
-                </div>
-
-                ${statusIcon}
             `;
+            renderPagination(1);
+            return;
+        }
 
-            foodList.appendChild(row);
-        });
+        foodList.innerHTML = visible.map(food => {
+            return `
+                <div class="food-row">
+                    <div class="food-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 12h16M5 12a7 7 0 0 1 14 0M6 16h12l-1 4H7l-1-4Z"/></svg>
+                    </div>
+                    <div>
+                        <div class="food-name">${food.name}</div>
+                        <div class="food-meta">
+                            <span class="food-badge">${food.business}</span>
+                            <span class="food-region">${food.region}</span>
+                        </div>
+                    </div>
+                    <div class="food-sales">
+                        ${food.sales.toLocaleString("id-ID")} Terjual
+                        <small>Jumlah pembelian</small>
+                    </div>
+                </div>
+            `;
+        }).join("");
 
-        foodInformation.textContent =
-            `Menampilkan ${startIndex + 1}–${endIndex} dari ${totalItems} makanan`;
-
+        foodInfo.textContent = `Menampilkan ${startIdx + 1}–${startIdx + visible.length} dari ${totalItems} makanan`;
         renderPagination(totalPages);
     }
 
+    function showToast(msg, type = "info") {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.className = `toast ${type} show`;
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
 
     /* =========================================
-       PAGINATION
+       INIT & EVENTS
     ========================================= */
+    const regionSelect = document.getElementById("regionSelect");
+    REGIONS.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r;
+        opt.textContent = r;
+        regionSelect.appendChild(opt);
+    });
 
-    function renderPagination(totalPages) {
-        pagination.innerHTML = "";
-
-        const previousButton = document.createElement("button");
-
-        previousButton.type = "button";
-        previousButton.className = "page-button";
-        previousButton.textContent = "‹";
-        previousButton.disabled = currentPage <= 1;
-
-        previousButton.addEventListener("click", () => {
-            if (currentPage > 1) {
-                currentPage--;
-                renderFoods();
-            }
+    document.querySelectorAll(".period-button").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openPopover(btn.dataset.period);
         });
+    });
 
-        pagination.appendChild(previousButton);
-
-        if (totalPages > 0) {
-            const pages = [];
-
-            if (totalPages <= 5) {
-                for (let i = 1; i <= totalPages; i++) {
-                    pages.push(i);
-                }
-            } else {
-                pages.push(1);
-
-                if (currentPage > 3) {
-                    pages.push("...");
-                }
-
-                const start = Math.max(2, currentPage - 1);
-                const end = Math.min(totalPages - 1, currentPage + 1);
-
-                for (let i = start; i <= end; i++) {
-                    pages.push(i);
-                }
-
-                if (currentPage < totalPages - 2) {
-                    pages.push("...");
-                }
-
-                pages.push(totalPages);
-            }
-
-            pages.forEach(page => {
-                if (page === "...") {
-                    const dots = document.createElement("span");
-
-                    dots.className = "page-dots";
-                    dots.textContent = "...";
-
-                    pagination.appendChild(dots);
-
-                    return;
-                }
-
-                const button = document.createElement("button");
-
-                button.type = "button";
-                button.className = "page-button";
-                button.textContent = page;
-
-                if (page === currentPage) {
-                    button.classList.add("active");
-                }
-
-                button.addEventListener("click", () => {
-                    currentPage = page;
-                    renderFoods();
-                });
-
-                pagination.appendChild(button);
-            });
-        }
-
-        const nextButton = document.createElement("button");
-
-        nextButton.type = "button";
-        nextButton.className = "page-button";
-        nextButton.textContent = "›";
-
-        nextButton.disabled =
-            totalPages === 0 || currentPage >= totalPages;
-
-        nextButton.addEventListener("click", () => {
-            if (currentPage < totalPages) {
-                currentPage++;
-                renderFoods();
-            }
-        });
-
-        pagination.appendChild(nextButton);
-    }
-
-
-    /* =========================================
-       MODAL
-    ========================================= */
-
-    function showUnavailableModal() {
-        document.getElementById("unavailableModal").classList.add("show");
-    }
-
-    function closeUnavailableModal() {
-        document.getElementById("unavailableModal").classList.remove("show");
-    }
-
-    document.getElementById("closeUnavailable").addEventListener(
-        "click",
-        closeUnavailableModal
-    );
-
-    document.getElementById("unavailableModal").addEventListener(
-        "click",
-        event => {
-            if (event.target.id === "unavailableModal") {
-                closeUnavailableModal();
-            }
-        }
-    );
-
-
-    /* =========================================
-       TUTUP DROPDOWN DAN MODAL
-    ========================================= */
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            closeUnavailableModal();
-
-            document.getElementById("datePicker").classList.remove("show");
-
-            closeAllDropdowns();
+    document.getElementById("periodDisplayBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (popover.classList.contains("open")) {
+            popover.classList.remove("open");
+            document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+        } else {
+            openPopover(state.period);
         }
     });
 
-    document.addEventListener("click", event => {
-        if (
-            !event.target.closest(".filter-wrapper") &&
-            !event.target.closest(".date-picker") &&
-            !event.target.closest("#periodDisplay")
-        ) {
-            closeAllDropdowns();
-        }
-
-        if (
-            !event.target.closest(".period-panel") &&
-            !event.target.closest("#periodDisplay")
-        ) {
-            document.getElementById("datePicker").classList.remove("show");
-        }
-    });
-
-
-    /* =========================================
-       INITIALIZATION
-    ========================================= */
-
-    async function initializePage() {
-        await loadSidebar();
-
+    document.getElementById("resetPeriod").addEventListener("click", () => {
+        popover.classList.remove("open");
+        state.period = "weekly";
+        state.start = new Date(2026, 11, 21);
+        state.end = new Date(2026, 11, 27);
+        state.business = "Semua Bentuk";
+        state.region = "Semua Region";
+        state.search = "";
+        state.page = 1;
+        state.pageWindowStart = 1;
+        document.getElementById("businessSelect").value = "Semua Bentuk";
+        document.getElementById("regionSelect").value = "Semua Region";
+        document.getElementById("foodSearch").value = "";
+        document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === "weekly"));
         updatePeriodDisplay();
-
         renderFoods();
-    }
+        showToast("Filter & periode berhasil direset", "info");
+    });
 
-    initializePage();
+    document.getElementById("businessSelect").addEventListener("change", e => {
+        state.business = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+    });
+
+    document.getElementById("regionSelect").addEventListener("change", e => {
+        state.region = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+    });
+
+    document.getElementById("foodSearch").addEventListener("input", e => {
+        state.search = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+    });
+
+    document.querySelectorAll(".status-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+            state.status = tab.dataset.status;
+            document.querySelectorAll(".status-tab").forEach(t => t.classList.toggle("active", t.dataset.status === state.status));
+            state.page = 1;
+            state.pageWindowStart = 1;
+            renderFoods();
+        });
+    });
+
+    document.getElementById("rowsPerPage").addEventListener("change", e => {
+        const val = Number(e.target.value);
+        if (![5, 10, 25, 50, 100].includes(val)) return;
+        state.rows = val;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar) sidebar.classList.toggle("mobile-open");
+    });
+
+    popover.addEventListener("click", e => {
+        e.stopPropagation();
+    });
+
+    document.addEventListener("click", e => {
+        const clickedInsidePopover = popover.contains(e.target) || (typeof e.composedPath === "function" && e.composedPath().includes(popover));
+        if (
+            popover.classList.contains("open") &&
+            !clickedInsidePopover &&
+            !e.target.closest(".period-button") &&
+            !e.target.closest("#periodDisplayBtn")
+        ) {
+            popover.classList.remove("open");
+            document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+        }
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar && sidebar.classList.contains("mobile-open") && !sidebar.contains(e.target) && !e.target.closest("#mobileMenuBtn")) {
+            sidebar.classList.remove("mobile-open");
+        }
+    });
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") popover.classList.remove("open");
+    });
+
+    fetch("../../component/sidebar-GM.html")
+        .then(r => r.text())
+        .then(html => {
+            document.getElementById("sidebar-container").innerHTML = html;
+            window.EatzAuth.initSidebar();
+        })
+        .catch(err => console.error("Sidebar GM gagal dimuat:", err));
+
+    updatePeriodDisplay();
+    renderFoods();
+})();
 </script>
 
 </body>

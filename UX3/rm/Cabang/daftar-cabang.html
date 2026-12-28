@@ -3,347 +3,2478 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cabang Region - Regional Manager | Eatz &amp; Chillz</title>
+    <meta name="theme-color" content="#FAF8F5">
+    <title>Cabang Region — Regional Manager | Eatz &amp; Chillz</title>
     <script src="../../../js/auth.js" data-role="RM"></script>
     <link rel="stylesheet" href="../../../css/eatz_and_chillz.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
         :root {
             --primary: #E9652B;
             --primary-hover: #D4541E;
             --secondary: #191817;
-            --bg: #FAF8F5;
-            --surface: #FFFFFF;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
+            --card-white: #FFFFFF;
             --text: #302C28;
             --muted: #77716B;
-            --border: #E7E2DC;
+            --line: #E5DED7;
+            --shadow-dark: rgba(163, 155, 148, .22);
+            --shadow-light: rgba(255, 255, 255, .95);
             --success: #16A34A;
             --success-bg: #DCFCE7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+            --info: #2563EB;
+            --info-bg: #EFF6FF;
         }
-        * { box-sizing: border-box; }
-        body {
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            font-family: "DM Sans", Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            padding: 0;
         }
-        .app-layout { display: flex; min-height: 100vh; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 250px;
+            z-index: 1000;
+        }
+
         .main-content {
             flex: 1;
+            min-width: 0;
             margin-left: 250px;
-            padding: 28px 32px;
+            min-height: 100vh;
+            background: var(--background);
         }
+
+        /* TOPBAR (CONSISTENT WITH UX1/UX2) */
         .topbar {
+            min-height: 90px;
+            padding: 12px 34px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
+            background: var(--background);
+            border-bottom: 1px solid rgba(160, 150, 140, .13);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            place-items: center;
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .mobile-menu-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        .topbar-heading h1 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .topbar-heading p {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .topbar-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 9999px;
+            color: var(--primary);
+            background: var(--background);
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .profile-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(160, 150, 140, .3);
+            flex-shrink: 0;
+        }
+
+        /* PAGE CONTAINER */
+        .page-container {
+            width: 100%;
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 24px 32px 40px;
+        }
+
+        /* BREADCRUMBS */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .crumb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 6px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: .16s ease;
+        }
+
+        .crumb-link:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .crumb-link svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        .crumb-sep {
+            color: #B4ABA3;
+            font-weight: 700;
+        }
+
+        .crumb-current {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* BACK LINK */
+        .back-inline-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            transition: .18s ease;
+        }
+
+        .back-inline-btn:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .back-inline-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--secondary);
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .section-heading p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 240px;
+            max-width: 380px;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+        }
+
+        .search-box svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--primary);
+            stroke-width: 1.8;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .neu-select-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            height: 44px;
+            padding: 0 12px;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .neu-select-wrap svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--primary);
+            stroke-width: 1.7;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .neu-select-wrap select {
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding-right: 4px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .18s ease;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 4px 4px 10px rgba(233, 101, 43, .28), -3px -3px 8px rgba(255, 255, 255, .8);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--secondary);
+            border-color: rgba(255, 255, 255, .85);
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .btn-secondary:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .btn-icon {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+        }
+
+        .btn-icon:hover {
+            background: var(--accent);
+        }
+
+        .btn-icon svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        /* TABLE CARD */
+        .neu-card {
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+        }
+
+        .table-card {
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            min-width: 820px;
+            border-collapse: collapse;
+        }
+
+        .data-table thead th {
+            padding: 14px 16px;
+            background: #EFEBE6;
+            color: var(--secondary);
+            font-size: 12.5px;
+            font-weight: 800;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .data-table thead th.center,
+        .data-table tbody td.center {
+            text-align: center;
+        }
+
+        .sort-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-weight: 800;
+        }
+
+        .sort-btn:hover {
+            color: var(--primary);
+        }
+
+        .data-table tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #EFEAE4;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover td {
+            background: var(--accent);
+        }
+
+        .branch-name-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .branch-name-cell strong {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* BADGES & PILLS (R01 REVISI) */
+        .pill-new {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: 9999px;
+            background: var(--success-bg);
+            color: var(--success);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .pill-biz {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 9999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pill-dinein { background: #FFF2E9; color: #E9652B; }
+        .pill-coffee { background: #EDE9FE; color: #6D28D9; }
+        .pill-express { background: #EFF6FF; color: #2563EB; }
+        .pill-snack { background: #DCFCE7; color: #16A34A; }
+        .pill-drink { background: #FEF3C7; color: #D97706; }
+
+        .pill-status-ready {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 9999px;
+            background: var(--success-bg);
+            color: var(--success);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .pill-status-busy {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 9999px;
+            background: var(--warning-bg);
+            color: var(--warning);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .eye-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            display: inline-grid;
+            place-items: center;
+            box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+            transition: .18s ease;
+        }
+
+        .eye-btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .eye-btn svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            fill: none;
+        }
+
+        /* PAGINATION FOOTER */
+        .table-footer {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: var(--surface);
+        }
+
+        .table-info {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
             gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .rows-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .rows-control select {
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .page-boxes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-box {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+        }
+
+        .page-box:hover:not(:disabled):not(.active) {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .page-box.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #FFFFFF;
+            box-shadow: none;
+        }
+
+        .page-box:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        /* TAMBAH CABANG FORM VIEW */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-card {
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .form-card-head {
+            padding: 13px 20px;
+            background: #EFEBE6;
+            border-bottom: 1px solid var(--line);
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .form-card-body {
+            padding: 20px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .field-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 7px;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .req {
+            color: var(--danger);
+        }
+
+        .neu-input,
+        .neu-select,
+        .neu-textarea {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--card-white);
+            color: var(--text);
+            font-size: 13.5px;
+            padding: 10px 14px;
+            box-shadow: inset 2px 2px 5px rgba(163, 155, 148, .18), inset -2px -2px 5px rgba(255, 255, 255, .9);
+            outline: none;
+            transition: border-color .16s ease;
+        }
+
+        .neu-input:focus,
+        .neu-select:focus,
+        .neu-textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .neu-input.invalid,
+        .neu-select.invalid,
+        .neu-textarea.invalid {
+            border-color: var(--danger);
+            background: #FFF9F9;
+        }
+
+        .neu-textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .neu-select {
+            padding-right: 34px;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon-wrap svg {
+            position: absolute;
+            left: 12px;
+            width: 18px;
+            height: 18px;
+            stroke: var(--muted);
+            stroke-width: 1.7;
+            fill: none;
+            pointer-events: none;
+        }
+
+        .input-icon-wrap .neu-input {
+            padding-left: 38px;
+        }
+
+        .field-error {
+            margin-top: 5px;
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        .bm-center-wrap {
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .bm-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bm-info-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            text-align: left;
+            max-width: 270px;
+            line-height: 1.3;
+        }
+
+        .bm-info-chip svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--primary);
+            stroke-width: 1.8;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .bm-center-wrap .neu-input {
+            width: 100%;
+            max-width: 460px;
+            background: #F4F0EB;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .bm-btn-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .bm-btn-row .btn {
+            min-width: 140px;
+        }
+
+        .info-banner {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .info-banner svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--primary);
+            stroke-width: 1.8;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .form-actions-bar {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* DETAIL CABANG VIEW */
+        .detail-hero {
+            display: flex;
+            align-items: center;
+            gap: 18px;
             margin-bottom: 24px;
             flex-wrap: wrap;
         }
-        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
-        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
-        .btn {
-            border: 0;
-            border-radius: 10px;
-            padding: 11px 18px;
-            font: inherit;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s ease;
-        }
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-secondary { background: #EFEAE4; color: var(--text); }
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-        .stat-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 18px 20px;
-        }
-        .stat-card span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-        .stat-card strong { display: block; margin-top: 6px; font-size: 24px; color: var(--secondary); }
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
+
+        .detail-shop-icon {
+            width: 72px;
+            height: 72px;
             border-radius: 16px;
-            padding: 20px;
+            background: var(--surface);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+            flex-shrink: 0;
         }
-        .toolbar {
+
+        .detail-shop-icon svg {
+            width: 34px;
+            height: 34px;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            fill: none;
+        }
+
+        .detail-title-row {
             display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
+            align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
         }
-        .toolbar input, .toolbar select {
-            height: 40px;
-            padding: 0 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            font: inherit;
+
+        .detail-title-row h2 {
+            color: var(--secondary);
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .detail-sub {
+            margin-top: 4px;
+            color: var(--muted);
             font-size: 13.5px;
+            font-weight: 600;
         }
-        .toolbar input { flex: 1; min-width: 220px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid #EFEAE4; }
-        th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-        .badge-new {
-            display: inline-block;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 11px;
+
+        .detail-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .detail-info-list {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 160px 14px minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-colon {
+            color: var(--muted);
+            font-size: 13.5px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .detail-key {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 13px;
             font-weight: 700;
-            background: var(--success-bg);
-            color: var(--success);
-            margin-left: 6px;
         }
+
+        .detail-key svg {
+            width: 17px;
+            height: 17px;
+            stroke: var(--primary);
+            stroke-width: 1.7;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .detail-val {
+            color: var(--secondary);
+            font-size: 13.5px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        /* MODALS */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(25, 24, 23, .45);
+            z-index: 2500;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 20px;
-            z-index: 2000;
+            background: rgba(25, 24, 23, .45);
+            backdrop-filter: blur(4px);
         }
-        .modal-backdrop.open { display: flex; }
-        .modal {
-            width: min(520px, 100%);
-            background: var(--surface);
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: min(760px, 100%);
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, .9);
             border-radius: 18px;
+            background: var(--background);
             padding: 24px;
-            box-shadow: 0 24px 60px rgba(0,0,0,.22);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .24);
         }
-        .modal h2 { margin: 0 0 6px; font-size: 20px; }
-        .modal p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
-        .field { margin-bottom: 14px; }
-        .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
-        .field input, .field select, .field textarea {
+
+        .modal-card.compact {
+            width: min(460px, 100%);
+            text-align: center;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .modal-header p {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 9999px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 18px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .modal-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .modal-toolbar .search-box {
+            max-width: none;
+            flex: 1;
+        }
+
+        .bm-avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            background: var(--accent);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .bm-avatar-sm img {
             width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            font: inherit;
-            font-size: 13.5px;
+            height: 100%;
+            object-fit: cover;
         }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+        .bm-avatar-sm svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            fill: none;
+        }
+
+        .bm-modal-grid {
+            display: grid;
+            grid-template-columns: 185px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .photo-upload-box {
+            border: 1px dashed #B9AFA7;
+            border-radius: 14px;
+            background: #EFECE8;
+            height: 175px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--muted);
+            overflow: hidden;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: border-color .16s ease, background .16s ease;
+        }
+
+        .photo-upload-box:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .photo-upload-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-upload-box svg {
+            width: 44px;
+            height: 44px;
+            stroke: var(--secondary);
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        .photo-caption {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .gender-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gender-pill {
+            flex: 1;
+            min-width: 110px;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        .char-counter {
+            margin-top: 4px;
+            text-align: right;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .success-circle {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px;
+            border-radius: 9999px;
+            background: var(--success-bg);
+            color: var(--success);
+            display: grid;
+            place-items: center;
+        }
+
+        .success-circle svg {
+            width: 30px;
+            height: 30px;
+            stroke: currentColor;
+            stroke-width: 2.4;
+            fill: none;
+        }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 3200;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: .2s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+
+        @media (max-width: 960px) {
+            .form-grid-2,
+            .detail-cards-grid,
+            .bm-modal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
-            .main-content { margin-left: 0; padding: 20px; }
-            .stats-row { grid-template-columns: 1fr; }
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: grid;
+            }
+
+            .topbar {
+                padding: 12px 16px;
+            }
+
+            .page-container {
+                padding: 18px 16px 32px;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="app-layout">
-        <div id="sidebar-container"></div>
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <h1>Cabang Region <span data-auth-region>Yogyakarta</span></h1>
-                    <p>Kelola dan buka cabang baru di region Anda (<span data-auth-name>Regional Manager</span> — <span data-auth-role>Regional Manager</span>)</p>
-                </div>
-                <button type="button" class="btn btn-primary" id="openModalBtn">+ Buka Cabang Baru</button>
-            </header>
+<div class="app-layout">
+    <div id="sidebar-container"></div>
 
-            <section class="stats-row">
-                <div class="stat-card">
-                    <span>Total Cabang Region</span>
-                    <strong id="statTotal">0</strong>
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu">
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <div class="topbar-heading">
+                    <h1>Cabang</h1>
+                    <p>Regional Manager <span data-auth-region>Yogyakarta</span></p>
                 </div>
-                <div class="stat-card">
-                    <span>Cabang Baru Dibuka</span>
-                    <strong id="statNew">0</strong>
-                </div>
-                <div class="stat-card">
-                    <span>Sudah Memiliki BM</span>
-                    <strong id="statWithBm">0</strong>
-                </div>
-            </section>
+            </div>
 
-            <section class="panel">
+            <div class="topbar-profile">
+                <div class="profile-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.2"/>
+                        <circle cx="12" cy="9" r="3"/>
+                        <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                    </svg>
+                </div>
+                <span class="profile-divider" aria-hidden="true"></span>
+                <span>FFG Team's</span>
+            </div>
+        </header>
+
+        <div class="page-container">
+            <!-- VIEW 1: DAFTAR CABANG -->
+            <section class="view-section active" id="viewList">
+                <div class="section-heading">
+                    <h2>Daftar Cabang</h2>
+                </div>
+
                 <div class="toolbar">
-                    <input type="text" id="searchInput" placeholder="Cari nama cabang, alamat, atau BM...">
-                    <select id="businessFilter">
-                        <option value="Semua">Semua Bentuk Cabang</option>
-                        <option value="Dine-in">Dine-in</option>
-                        <option value="Coffee Shop">Coffee Shop</option>
-                        <option value="Express">Express</option>
-                        <option value="Snack Stall">Snack Stall</option>
-                        <option value="Drink Stall">Drink Stall</option>
-                    </select>
+                    <div class="toolbar-left">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+                            <input type="text" id="searchInput" placeholder="Cari nama, alamat, Branch Manager">
+                        </div>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <div class="neu-select-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                            <select id="businessFilter" aria-label="Filter bentuk cabang">
+                                <option value="Semua">Bentuk Cabang</option>
+                                <option value="Dine-in">Dine-in</option>
+                                <option value="Coffee Shop">Coffee Shop</option>
+                                <option value="Express">Express</option>
+                                <option value="Snack Stall">Snack Stall</option>
+                                <option value="Drink Stall">Drink Stall</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn-icon" id="resetFilterBtn" title="Reset Filter" aria-label="Reset Filter">
+                            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg>
+                        </button>
+
+                        <button type="button" class="btn btn-primary" id="btnGoAdd">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                            <span>Cabang</span>
+                        </button>
+                    </div>
                 </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama Cabang</th>
-                                <th>Alamat</th>
-                                <th>Bentuk</th>
-                                <th>Kontak</th>
-                                <th>Branch Manager</th>
-                                <th>Tanggal Buka</th>
-                            </tr>
-                        </thead>
-                        <tbody id="branchRows"></tbody>
-                    </table>
+
+                <div class="neu-card table-card">
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <button type="button" class="sort-btn" id="sortNoBtn">
+                                            <span>No</span>
+                                            <span id="sortNoArrow">↕</span>
+                                        </button>
+                                    </th>
+                                    <th>Nama Cabang</th>
+                                    <th>Alamat</th>
+                                    <th>Bentuk</th>
+                                    <th>Nama BM</th>
+                                    <th>Kontak</th>
+                                    <th class="center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branchRows"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span class="table-info" id="tableInfo">Menampilkan 0 data</span>
+                        <div class="footer-right">
+                            <label class="rows-control">
+                                <span>Baris per halaman</span>
+                                <select id="rowsPerPage">
+                                    <option value="5" selected>5</option>
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </label>
+                            <div class="page-boxes" id="pagination"></div>
+                        </div>
+                    </div>
                 </div>
             </section>
-        </main>
-    </div>
 
-    <div class="modal-backdrop" id="branchModal">
-        <div class="modal">
-            <h2>Buka Cabang Baru</h2>
-            <p>Cabang baru akan tersimpan sementara di browser dan langsung terpantau oleh General Manager.</p>
-            <form id="branchForm">
-                <div class="field">
-                    <label for="branchName">Nama Cabang *</label>
-                    <input type="text" id="branchName" placeholder="Contoh: Eatz and Chillz Malioboro" required>
+            <!-- VIEW 2: TAMBAH CABANG -->
+            <section class="view-section" id="viewAdd">
+                <div class="section-heading">
+                    <h2>Tambah Cabang</h2>
                 </div>
-                <div class="field">
-                    <label for="branchBusiness">Bentuk Cabang *</label>
-                    <select id="branchBusiness" required>
-                        <option value="Dine-in">Dine-in</option>
-                        <option value="Coffee Shop">Coffee Shop</option>
-                        <option value="Express">Express</option>
-                        <option value="Snack Stall">Snack Stall</option>
-                        <option value="Drink Stall">Drink Stall</option>
-                    </select>
+
+                <form id="branchForm" novalidate>
+                    <div class="form-grid-2">
+                        <div class="neu-card form-card">
+                            <div class="form-card-head">Identitas Cabang</div>
+                            <div class="form-card-body">
+                                <div class="field">
+                                    <label class="field-label" for="branchName">Nama Cabang <span class="req">*</span></label>
+                                    <input type="text" id="branchName" class="neu-input" placeholder="cabang kota" required>
+                                    <div class="field-error" id="errBranchName">Nama cabang wajib diisi!</div>
+                                </div>
+
+                                <div class="field">
+                                    <label class="field-label" for="branchBusiness">Bentuk Cabang <span class="req">*</span></label>
+                                    <select id="branchBusiness" class="neu-select" required>
+                                        <option value="">pilih bentuk cabang</option>
+                                        <option value="Dine-in">Dine-in</option>
+                                        <option value="Coffee Shop">Coffee Shop</option>
+                                        <option value="Express">Express</option>
+                                        <option value="Snack Stall">Snack Stall</option>
+                                        <option value="Drink Stall">Drink Stall</option>
+                                    </select>
+                                    <div class="field-error" id="errBranchBusiness">Bentuk cabang wajib dipilih!</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="neu-card form-card">
+                            <div class="form-card-head">Lokasi Cabang</div>
+                            <div class="form-card-body">
+                                <div class="field">
+                                    <label class="field-label" for="branchAddress">Alamat Cabang <span class="req">*</span></label>
+                                    <textarea id="branchAddress" class="neu-textarea" style="min-height:46px;" placeholder="Jl. xxxxx No. xx, xxxx" required></textarea>
+                                    <div class="field-error" id="errBranchAddress">Alamat cabang wajib diisi!</div>
+                                </div>
+
+                                <div class="field">
+                                    <label class="field-label" for="branchEmail">Kontak <span class="req">*</span></label>
+                                    <div class="input-icon-wrap">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                                        <input type="email" id="branchEmail" class="neu-input" placeholder="contoh@domain.com" required>
+                                    </div>
+                                    <div class="field-error" id="errBranchEmail">Format email tidak valid !</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="neu-card form-card">
+                        <div class="form-card-head" style="text-align:center;">Penanggung Jawab Cabang</div>
+                        <div class="form-card-body">
+                            <div class="bm-center-wrap">
+                                <div class="bm-label-row">
+                                    <label class="field-label" for="selectedBmDisplay" style="margin-bottom:0;">Nama Branch Manager <span class="req">*</span></label>
+                                    <div class="bm-info-chip">
+                                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
+                                        <span>Pilih Branch Manager (BM) yang tersedia atau daftar yang baru.</span>
+                                    </div>
+                                </div>
+
+                                <input type="text" id="selectedBmDisplay" class="neu-input" value="Belum Ada BM yang dipilih" readonly>
+                                <div class="field-error" id="errBranchBm" style="margin-top:-6px;">Silakan pilih atau daftarkan Branch Manager terlebih dahulu!</div>
+
+                                <div class="bm-btn-row">
+                                    <button type="button" class="btn btn-secondary" id="openPickBmBtn">
+                                        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+                                        <span>Pilih BM</span>
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" id="openNewBmBtn">
+                                        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+                                        <span>BM</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions-bar">
+                        <button type="button" class="btn btn-secondary" id="cancelAddBtn">Batal</button>
+                        <button type="submit" class="btn btn-primary" id="saveBranchBtn">Simpan</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- VIEW 3: DETAIL CABANG -->
+            <section class="view-section" id="viewDetail">
+
+                <div class="detail-hero">
+                    <div class="detail-shop-icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9 4.8 4h14.4L21 9v1.2a2.6 2.6 0 0 1-4.4 1.8 2.6 2.6 0 0 1-3.6 0 2.6 2.6 0 0 1-3.6 0A2.6 2.6 0 0 1 3 10.2V9ZM5 13h14v8H5Z"/><path d="M9 17h6v4H9z"/></svg>
+                    </div>
+                    <div>
+                        <div class="detail-title-row">
+                            <h2 id="detailName">-</h2>
+                            <span class="pill-new" id="detailNewBadge">Baru</span>
+                        </div>
+                        <p class="detail-sub" id="detailSub">-</p>
+                    </div>
                 </div>
-                <div class="field">
-                    <label for="branchAddress">Alamat Lengkap *</label>
-                    <textarea id="branchAddress" rows="2" placeholder="Masukkan alamat cabang" required></textarea>
+
+                <div class="detail-cards-grid">
+                    <div class="neu-card form-card">
+                        <div class="form-card-head">Informasi Cabang</div>
+                        <div class="detail-info-list">
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+                                    Bentuk Cabang
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailBusiness">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                    Alamat Cabang
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailAddress">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                                    Kontak Cabang
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailContact">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>
+                                    Nama BM
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailBm">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="neu-card form-card">
+                        <div class="form-card-head">Informasi Region</div>
+                        <div class="detail-info-list">
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><path d="M3 9 4.8 4h14.4L21 9v11H3V9Z"/><path d="M9 20v-6h6v6"/></svg>
+                                    Region Saat Ini
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailRegion">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+                                    Tanggal Daftar
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailDate">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                                    Status Cabang
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailStatus">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-key">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>
+                                    Nama RM
+                                </span>
+                                <span class="detail-colon">:</span>
+                                <span class="detail-val" id="detailRm">-</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="field">
-                    <label for="branchContact">Kontak Cabang *</label>
-                    <input type="text" id="branchContact" placeholder="Contoh: 0274-555123" required>
+
+                <div class="form-actions-bar">
+                    <button type="button" class="btn btn-secondary" data-nav="list">Kembali</button>
                 </div>
-                <div class="field">
-                    <label for="branchBm">Nama Branch Manager (BM)</label>
-                    <input type="text" id="branchBm" placeholder="Kosongkan jika belum ditentukan">
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- MODAL PILIH BRANCH MANAGER (SESUAI WIREFRAME R01) -->
+<div class="modal-backdrop" id="pickBmModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>Pilih Branch Manager</h3>
+            <button type="button" class="modal-close" data-close-modal="pickBmModal">×</button>
+        </div>
+
+        <div class="modal-toolbar">
+            <div class="search-box" style="max-width:340px;">
+                <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+                <input type="text" id="bmSearchInput" placeholder="Cari nama, region">
+            </div>
+        </div>
+
+        <div class="neu-card table-card">
+            <div class="table-scroll">
+                <table class="data-table" style="min-width:580px;">
+                    <thead>
+                        <tr>
+                            <th class="center">Pilih</th>
+                            <th class="center">Foto</th>
+                            <th>Nama</th>
+                            <th class="center">Penugasan</th>
+                            <th class="center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bmModalRows"></tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span class="table-info" id="bmTableInfo">Menampilkan 0 data</span>
+                <div class="footer-right">
+                    <label class="rows-control">
+                        <select id="bmRowsPerPage" aria-label="Baris per halaman BM">
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                        </select>
+                    </label>
+                    <div class="page-boxes" id="bmPagination"></div>
                 </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-secondary" id="closeModalBtn">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan Cabang</button>
-                </div>
-            </form>
+            </div>
+        </div>
+
+        <div class="form-actions-bar" style="justify-content:space-between;margin-top:16px;">
+            <div class="info-banner" style="margin-top:0;flex:1;min-width:240px;max-width:440px;">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
+                <span>Hanya menampilkan branch manager yang belum ditugaskan ke cabang ini</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="confirmPickBmBtn" style="min-width:120px;">Simpan</button>
         </div>
     </div>
+</div>
 
-    <script>
-        const BRANCH_STORAGE_KEY = 'eatz_branches';
-        const DEFAULT_BRANCHES = [
-            { id: 1, name: 'Eatz and Chillz Bantul', address: 'Jl. Bantul No. 10, Bantul, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: '0274-367110', bm: 'Andi Wijaya', date: '15 Oktober 2026', isNew: true },
-            { id: 2, name: 'Eatz and Chillz Taman Siswa', address: 'Jl. Siswa No. 12, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: '0274-381220', bm: 'Sari Dewi', date: '15 Oktober 2026', isNew: true },
-            { id: 4, name: 'Eatz and Chillz Taman Tirto', address: 'Jl. Tirto No. 6, Tirto, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: '0274-410099', bm: 'Rama Putra', date: '10 Februari 2026', isNew: false },
-            { id: 6, name: 'Eatz and Chillz Jakarta Selatan', address: 'Jl. Fatmawati No. 20, Jakarta Selatan', business: 'Coffee Shop', region: 'Jakarta', contact: '021-7501122', bm: 'Bima Pratama', date: '12 Maret 2026', isNew: false },
-            { id: 7, name: 'Eatz and Chillz Dago', address: 'Jl. Dago No. 15, Bandung', business: 'Snack Stall', region: 'Jawa Barat', contact: '022-2501122', bm: 'Larasati Putri', date: '20 April 2026', isNew: false },
-            { id: 11, name: 'Eatz and Chillz Padang', address: 'Jl. Sudirman No. 45, Padang', business: 'Coffee Shop', region: 'Sumatra Barat', contact: '0751-442211', bm: 'Rizky Maulana', date: '11 Mei 2026', isNew: false }
-        ];
+<!-- MODAL PROFIL SINGKAT BM (AKSI MATA DI PILIH BM) -->
+<div class="modal-backdrop" id="bmProfileModal" style="z-index:2600;">
+    <div class="modal-card compact" style="text-align:left;width:min(460px,100%);">
+        <div class="modal-header">
+            <h3>Profil Branch Manager</h3>
+            <button type="button" class="modal-close" data-close-modal="bmProfileModal">×</button>
+        </div>
+        <div class="detail-info-list" style="padding:0 0 16px;">
+            <div class="detail-row"><span class="detail-key">Nama</span><span class="detail-val" id="profBmName">-</span></div>
+            <div class="detail-row"><span class="detail-key">NIK</span><span class="detail-val" id="profBmNik">-</span></div>
+            <div class="detail-row"><span class="detail-key">Jenis Kelamin</span><span class="detail-val" id="profBmGender">-</span></div>
+            <div class="detail-row"><span class="detail-key">No. Telepon</span><span class="detail-val" id="profBmPhone">-</span></div>
+            <div class="detail-row"><span class="detail-key">Alamat</span><span class="detail-val" id="profBmAddress">-</span></div>
+            <div class="detail-row"><span class="detail-key">Status Penugasan</span><span class="detail-val" id="profBmStatus">-</span></div>
+        </div>
+        <div class="form-actions-bar" style="margin-top:8px;">
+            <button type="button" class="btn btn-secondary" data-close-modal="bmProfileModal">Tutup</button>
+        </div>
+    </div>
+</div>
 
-        const session = window.EatzAuth.getSession() || { region: 'Yogyakarta', name: 'Regional Manager' };
+<!-- MODAL TAMBAH BRANCH MANAGER BARU (SESUAI WIREFRAME R01) -->
+<div class="modal-backdrop" id="newBmModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>Tambah Branch Manager</h3>
+            <button type="button" class="modal-close" data-close-modal="newBmModal">×</button>
+        </div>
 
-        function loadBranches() {
-            try {
-                const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
-                if (!raw) {
-                    localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(DEFAULT_BRANCHES));
-                    return [...DEFAULT_BRANCHES];
-                }
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) ? parsed : [...DEFAULT_BRANCHES];
-            } catch {
-                return [...DEFAULT_BRANCHES];
+        <form id="newBmForm" novalidate>
+            <div class="bm-modal-grid">
+                <div>
+                    <div class="photo-upload-box" id="bmPhotoPreview" role="button" tabindex="0" title="Klik untuk unggah foto JPG/PNG">
+                        <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+                    </div>
+                    <input type="file" id="bmPhotoInput" accept=".jpg,.jpeg,.png" hidden>
+                    <p class="photo-caption">Format JPG, PNG maksimal 2 MB</p>
+                    <div class="field-error" id="errBmPhoto" style="text-align:center;">Ukuran foto maksimal 2 MB dengan format JPG/PNG!</div>
+                </div>
+
+                <div>
+                    <div class="form-grid-2" style="gap:12px;margin-bottom:12px;">
+                        <div class="field" style="margin-bottom:0;">
+                            <label class="field-label" for="newBmName">Nama Branch Manager <span class="req">*</span></label>
+                            <input type="text" id="newBmName" class="neu-input" placeholder="Jhon Doe" required>
+                            <div class="field-error" id="errNewBmName">Nama wajib diisi!</div>
+                        </div>
+
+                        <div class="field" style="margin-bottom:0;">
+                            <label class="field-label" for="newBmNik">NIK <span class="req">*</span></label>
+                            <input type="text" id="newBmNik" class="neu-input" placeholder="xxxxxxxxxxxxxxxx" maxlength="16" inputmode="numeric" required>
+                            <div class="char-counter"><span id="nikCounter">0</span>/16</div>
+                            <div class="field-error" id="errNewBmNik">NIK harus terdiri dari 16 digit angka yang belum terdaftar!</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2" style="gap:12px;margin-bottom:12px;">
+                        <div class="field" style="margin-bottom:0;">
+                            <label class="field-label" for="newBmPhone">Nomor Telepon <span class="req">*</span></label>
+                            <input type="text" id="newBmPhone" class="neu-input" placeholder="08xxxxxxxxxx" inputmode="numeric" required>
+                            <div class="field-error" id="errNewBmPhone">Nomor telepon minimal 10 digit angka!</div>
+                        </div>
+
+                        <div class="field" style="margin-bottom:0;">
+                            <span class="field-label">Jenis Kelamin <span class="req">*</span></span>
+                            <div class="gender-group">
+                                <label class="gender-pill">
+                                    <input type="radio" name="newBmGender" value="Perempuan" checked>
+                                    <span>Perempuan</span>
+                                </label>
+                                <label class="gender-pill">
+                                    <input type="radio" name="newBmGender" value="Laki-laki">
+                                    <span>Laki - Laki</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field" style="margin-bottom:0;">
+                        <label class="field-label" for="newBmAddress">Alamat <span class="req">*</span></label>
+                        <input type="text" id="newBmAddress" class="neu-input" placeholder="Jl. Nama Jalan, Kota, Provinsi" required>
+                        <div class="field-error" id="errNewBmAddress">Alamat wajib diisi!</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions-bar" style="justify-content:space-between;margin-top:20px;">
+                <div class="info-banner" style="margin-top:0;flex:1;min-width:240px;max-width:440px;">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
+                    <span>Branch Manager baru akan langsung tersedia dan terpilih untuk cabang ini</span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="min-width:120px;">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL GAGAL PEMBUATAN CABANG (SESUAI WIREFRAME R01) -->
+<div class="modal-backdrop" id="errorBranchModal">
+    <div class="modal-card compact" style="position:relative;padding:34px 28px 30px;">
+        <button type="button" class="modal-close" data-close-modal="errorBranchModal" aria-label="Tutup" style="position:absolute;top:16px;right:16px;">×</button>
+        <div class="success-circle" style="background:transparent;border:2.2px solid var(--danger);color:var(--danger);">
+            <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </div>
+        <h3 style="color:var(--secondary);font-size:20px;font-weight:800;margin-bottom:8px;">Pembuatan Cabang Gagal</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin-bottom:0;line-height:1.55;">Periksa Kembali Inputan !</p>
+    </div>
+</div>
+
+<!-- MODAL SUKSES PEMBUATAN CABANG (SESUAI WIREFRAME R01) -->
+<div class="modal-backdrop" id="successBranchModal">
+    <div class="modal-card compact" style="position:relative;padding:34px 28px 30px;">
+        <button type="button" class="modal-close" id="successBranchCloseBtn" aria-label="Tutup" style="position:absolute;top:16px;right:16px;">×</button>
+        <div class="success-circle" style="background:transparent;border:2px solid var(--success);">
+            <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+        </div>
+        <h3 style="color:var(--secondary);font-size:20px;font-weight:800;margin-bottom:8px;">Pembuatan Cabang Berhasil</h3>
+        <p id="successBranchMessage" style="color:var(--muted);font-size:13.5px;margin-bottom:0;line-height:1.55;">-</p>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+    "use strict";
+
+    const BRANCH_STORAGE_KEY = "eatz_branches";
+    const STAFF_STORAGE_KEY = "eatz_staff";
+    const MAX_PAGE_BOXES = 5;
+
+    const DEFAULT_BRANCHES = [
+        { id: 1, name: "Eatz and Chillz Bantul", address: "Jl. Bantul No. 10, Bantul, Yogyakarta", business: "Dine-in", region: "Yogyakarta", contact: "bantul@eatzchillz.com", bm: "Andi Wijaya", rm: "Regina Rana Nabila", date: "15 Oktober 2026", isNew: true },
+        { id: 2, name: "Eatz and Chillz Taman Siswa", address: "Jl. Taman Siswa No. 12, Yogyakarta", business: "Dine-in", region: "Yogyakarta", contact: "tamansiswa@eatzchillz.com", bm: "Rina Marlina", rm: "Regina Rana Nabila", date: "15 Oktober 2026", isNew: true },
+        { id: 3, name: "Eatz and Chillz Sleman", address: "Jl. Jombor No. 5, Sleman, Yogyakarta", business: "Coffee Shop", region: "Yogyakarta", contact: "sleman@eatzchillz.com", bm: "Budi Hartono", rm: "Regina Rana Nabila", date: "14 Oktober 2026", isNew: true },
+        { id: 4, name: "Eatz and Chillz Taman Tirto", address: "Jl. Tirto No. 6, Kasihan, Yogyakarta", business: "Express", region: "Yogyakarta", contact: "tamantirto@eatzchillz.com", bm: "Rama Putra", rm: "Regina Rana Nabila", date: "10 Februari 2026", isNew: false },
+        { id: 5, name: "Eatz and Chillz Godean", address: "Jl. Godean KM 6, Sleman, Yogyakarta", business: "Express", region: "Yogyakarta", contact: "godean@eatzchillz.com", bm: "Dian Kusuma", rm: "Regina Rana Nabila", date: "9 Januari 2026", isNew: false },
+        { id: 101, name: "Eatz and Chillz Malioboro", address: "Jl. Malioboro No. 45, Yogyakarta", business: "Dine-in", region: "Yogyakarta", contact: "malioboro@eatzchillz.com", bm: "Fajar Hidayat", rm: "Regina Rana Nabila", date: "12 Maret 2026", isNew: false },
+        { id: 102, name: "Eatz and Chillz Gejayan", address: "Jl. Affandi No. 18, Sleman, Yogyakarta", business: "Coffee Shop", region: "Yogyakarta", contact: "gejayan@eatzchillz.com", bm: "Tari Maharani", rm: "Regina Rana Nabila", date: "22 Maret 2026", isNew: false },
+        { id: 103, name: "Eatz and Chillz Seturan", address: "Jl. Seturan Raya No. 88, Yogyakarta", business: "Snack Stall", region: "Yogyakarta", contact: "seturan@eatzchillz.com", bm: "Bagus Permana", rm: "Regina Rana Nabila", date: "4 April 2026", isNew: false },
+        { id: 104, name: "Eatz and Chillz Kaliurang", address: "Jl. Kaliurang KM 9, Sleman, Yogyakarta", business: "Coffee Shop", region: "Yogyakarta", contact: "kaliurang@eatzchillz.com", bm: "Sinta Lestari", rm: "Regina Rana Nabila", date: "18 Mei 2026", isNew: false },
+        { id: 105, name: "Eatz and Chillz Kotagede", address: "Jl. Kemasan No. 23, Yogyakarta", business: "Drink Stall", region: "Yogyakarta", contact: "kotagede@eatzchillz.com", bm: "Gilang Ramadhan", rm: "Regina Rana Nabila", date: "2 Juni 2026", isNew: false },
+        { id: 106, name: "Eatz and Chillz Maguwo", address: "Jl. Raya Tajem No. 14, Sleman, Yogyakarta", business: "Express", region: "Yogyakarta", contact: "maguwo@eatzchillz.com", bm: "Nadia Putri", rm: "Regina Rana Nabila", date: "19 Juli 2026", isNew: false },
+        { id: 107, name: "Eatz and Chillz Condongcatur", address: "Jl. Ring Road Utara No. 7, Yogyakarta", business: "Snack Stall", region: "Yogyakarta", contact: "condongcatur@eatzchillz.com", bm: "Reza Mahendra", rm: "Regina Rana Nabila", date: "8 Agustus 2026", isNew: false },
+        { id: 6, name: "Eatz and Chillz Jakarta Selatan", address: "Jl. Fatmawati No. 20, Jakarta Selatan", business: "Coffee Shop", region: "Jakarta", contact: "jaksel@eatzchillz.com", bm: "Bima Pratama", rm: "Regional Manager", date: "12 Maret 2026", isNew: false },
+        { id: 7, name: "Eatz and Chillz Dago", address: "Jl. Dago No. 15, Bandung", business: "Snack Stall", region: "Jawa Barat", contact: "dago@eatzchillz.com", bm: "Larasati Putri", rm: "Putri Aulia Syafira Arif", date: "20 April 2026", isNew: false },
+        { id: 11, name: "Eatz and Chillz Padang", address: "Jl. Sudirman No. 45, Padang", business: "Coffee Shop", region: "Sumatra Barat", contact: "padang@eatzchillz.com", bm: "Rizky Maulana", rm: "Faradila Fasya", date: "11 Mei 2026", isNew: false }
+    ];
+
+    const DEFAULT_STAFF = [
+        { id: 1, name: "Andi Wijaya", role: "Branch Manager", gender: "Laki-laki", phone: "081234567801", address: "Jl. Parangtritis KM 4, Yogyakarta", nik: "3402010101900001", region: "Yogyakarta", branchId: 1, branchName: "Eatz and Chillz Bantul" },
+        { id: 2, name: "Dimas Pratama", role: "Barista", gender: "Laki-laki", phone: "081234567802", address: "Jl. Kaliurang KM 6, Sleman", nik: "3404010202950002", region: "Yogyakarta", branchId: 1, branchName: "Eatz and Chillz Bantul" },
+        { id: 3, name: "Rina Marlina", role: "Branch Manager", gender: "Perempuan", phone: "081234567803", address: "Jl. Taman Siswa, Yogyakarta", nik: "3471010303960003", region: "Yogyakarta", branchId: 2, branchName: "Eatz and Chillz Taman Siswa" },
+        { id: 4, name: "Larasati Putri", role: "Branch Manager", gender: "Perempuan", phone: "081234567804", address: "Jl. Dago Atas, Bandung", nik: "3273010404920004", region: "Jawa Barat", branchId: 7, branchName: "Eatz and Chillz Dago" },
+        { id: 11, name: "Nabila Nasution", role: "Branch Manager", gender: "Perempuan", phone: "081234560011", address: "Jl. Palagan No. 11, Sleman", nik: "3404071234567890", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 12, name: "Azizah Aurelia", role: "Branch Manager", gender: "Perempuan", phone: "081234560012", address: "Jl. Magelang KM 5, Yogyakarta", nik: "3404081234567891", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 13, name: "Lulu Lutfiah", role: "Branch Manager", gender: "Perempuan", phone: "081234560013", address: "Jl. Solo No. 24, Sleman", nik: "3404091234567892", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 14, name: "Rizky Pratama", role: "Branch Manager", gender: "Laki-laki", phone: "081234560014", address: "Jl. Wates KM 3, Bantul", nik: "3404101234567893", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 15, name: "Deni Kurniawan", role: "Branch Manager", gender: "Laki-laki", phone: "081234560015", address: "Jl. Imogiri Timur No. 19, Bantul", nik: "3404111234567894", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 16, name: "Hana Kartika", role: "Branch Manager", gender: "Perempuan", phone: "081234560016", address: "Jl. Monjali No. 9, Sleman", nik: "3404121234567895", region: "Yogyakarta", branchId: null, branchName: "" },
+        { id: 17, name: "Yoga Prakoso", role: "Branch Manager", gender: "Laki-laki", phone: "081234560017", address: "Jl. Kusumanegara No. 32, Yogyakarta", nik: "3404131234567896", region: "Yogyakarta", branchId: null, branchName: "" }
+    ];
+
+    const session = window.EatzAuth.getSession() || { region: "Yogyakarta", name: "Regina Rana Nabila" };
+
+    const state = {
+        view: "list",
+        search: "",
+        business: "Semua",
+        sortAsc: true,
+        rows: 5,
+        page: 1,
+        pageWindowStart: 1,
+        selectedBmId: null,
+        selectedBmName: "",
+        bmModalSearch: "",
+        bmModalStatus: "Tersedia",
+        bmModalSortKey: "name",
+        bmModalSortAsc: true,
+        bmModalRows: 5,
+        bmModalPage: 1,
+        bmModalWindowStart: 1,
+        tempPickedBmId: null,
+        newBmPhotoData: ""
+    };
+
+    function loadBranches() {
+        try {
+            const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
+            let list = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(list) || !list.length) {
+                list = [...DEFAULT_BRANCHES];
+                localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
+            } else {
+                let updated = false;
+                DEFAULT_BRANCHES.forEach(def => {
+                    const existing = list.find(b => Number(b.id) === Number(def.id));
+                    if (!existing) {
+                        list.push(def);
+                        updated = true;
+                    } else {
+                        if (!existing.address || existing.address.startsWith("Cabang Region ")) {
+                            existing.address = def.address;
+                            updated = true;
+                        }
+                        if (!existing.contact || existing.contact === "0812-0000-0000") {
+                            existing.contact = def.contact;
+                            updated = true;
+                        }
+                        if (!existing.date || /^\d{4}$/.test(String(existing.date).trim())) {
+                            existing.date = def.date;
+                            updated = true;
+                        }
+                        if (def.isNew && existing.isNew === undefined) {
+                            existing.isNew = true;
+                            updated = true;
+                        }
+                    }
+                });
+                if (updated) localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
             }
+            return list;
+        } catch {
+            return [...DEFAULT_BRANCHES];
         }
+    }
 
-        function saveBranches(list) {
-            localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
-        }
+    function saveBranches(list) {
+        localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
+    }
 
-        function render() {
-            const all = loadBranches();
-            const regional = all.filter(b => (b.region || '').toLowerCase() === (session.region || '').toLowerCase());
-            const kw = document.getElementById('searchInput').value.trim().toLowerCase();
-            const biz = document.getElementById('businessFilter').value;
-
-            const filtered = regional.filter(b => {
-                const okBiz = biz === 'Semua' || (b.business || '').replace(/\s*-\s*/g, '-') === biz;
-                const okKw = !kw || [b.name, b.address, b.bm].some(v => String(v || '').toLowerCase().includes(kw));
-                return okBiz && okKw;
-            });
-
-            document.getElementById('statTotal').textContent = regional.length;
-            document.getElementById('statNew').textContent = regional.filter(b => b.isNew).length;
-            document.getElementById('statWithBm').textContent = regional.filter(b => b.bm && b.bm !== 'Belum ditentukan').length;
-
-            const tbody = document.getElementById('branchRows');
-            if (!filtered.length) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#77716B;padding:28px;">Belum ada cabang pada region ini.</td></tr>';
-                return;
+    function loadStaff() {
+        try {
+            const raw = localStorage.getItem(STAFF_STORAGE_KEY);
+            let list = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(list) || !list.length) {
+                list = [...DEFAULT_STAFF];
+                localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
+            } else {
+                let updated = false;
+                DEFAULT_STAFF.forEach(def => {
+                    if (!list.some(s => Number(s.id) === Number(def.id))) {
+                        list.push(def);
+                        updated = true;
+                    }
+                });
+                if (updated) localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
             }
+            return list;
+        } catch {
+            return [...DEFAULT_STAFF];
+        }
+    }
 
-            tbody.innerHTML = filtered.map((b, i) => `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td><strong>${b.name}</strong>${b.isNew ? '<span class="badge-new">Baru</span>' : ''}</td>
-                    <td>${b.address}</td>
-                    <td>${b.business}</td>
-                    <td>${b.contact || '-'}</td>
-                    <td>${b.bm || '<span style="color:#D97706;font-weight:600;">Belum ada BM</span>'}</td>
-                    <td>${b.date || '-'}</td>
-                </tr>
-            `).join('');
+    function saveStaff(list) {
+        localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function businessPillHTML(biz) {
+        const norm = String(biz || "").toLowerCase();
+        let cls = "pill-dinein";
+        if (norm.includes("coffee")) cls = "pill-coffee";
+        else if (norm.includes("express")) cls = "pill-express";
+        else if (norm.includes("snack")) cls = "pill-snack";
+        else if (norm.includes("drink")) cls = "pill-drink";
+        return `<span class="pill-biz ${cls}">${biz || "-"}</span>`;
+    }
+
+    function showToast(msg, type = "info") {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.className = `toast ${type} show`;
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function switchView(viewName) {
+        state.view = viewName;
+        document.getElementById("viewList").classList.toggle("active", viewName === "list");
+        document.getElementById("viewAdd").classList.toggle("active", viewName === "add");
+        document.getElementById("viewDetail").classList.toggle("active", viewName === "detail");
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderSlidingPagination(containerId, totalPages, currentPage, windowStart, onChange) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+
+        let startWin = windowStart;
+        if (totalPages <= MAX_PAGE_BOXES) {
+            startWin = 1;
+        } else {
+            const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+            if (startWin > maxStart) startWin = maxStart;
+            if (currentPage < startWin) startWin = currentPage;
+            if (currentPage >= startWin + MAX_PAGE_BOXES) startWin = currentPage - MAX_PAGE_BOXES + 1;
+            startWin = Math.max(1, Math.min(maxStart, startWin));
         }
 
-        const modal = document.getElementById('branchModal');
-        document.getElementById('openModalBtn').addEventListener('click', () => modal.classList.add('open'));
-        document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
-        document.getElementById('searchInput').addEventListener('input', render);
-        document.getElementById('businessFilter').addEventListener('change', render);
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-box";
+        prevBtn.textContent = "‹";
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 1) onChange(currentPage - 1, startWin);
+        });
+        container.appendChild(prevBtn);
 
-        document.getElementById('branchForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const list = loadBranches();
-            const nextId = list.reduce((max, b) => Math.max(max, Number(b.id) || 0), 100) + 1;
-            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-            list.unshift({
-                id: nextId,
-                name: document.getElementById('branchName').value.trim(),
-                business: document.getElementById('branchBusiness').value,
-                address: document.getElementById('branchAddress').value.trim(),
-                contact: document.getElementById('branchContact').value.trim(),
-                bm: document.getElementById('branchBm').value.trim() || 'Belum ditentukan',
-                region: session.region,
-                rm: session.name,
-                date: today,
-                isNew: true
+        const endPage = Math.min(totalPages, startWin + MAX_PAGE_BOXES - 1);
+        for (let p = startWin; p <= endPage; p++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `page-box${p === currentPage ? " active" : ""}`;
+            btn.textContent = String(p);
+            btn.addEventListener("click", () => {
+                onChange(p, startWin);
             });
-            saveBranches(list);
-            e.target.reset();
-            modal.classList.remove('open');
-            render();
+            container.appendChild(btn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-box";
+        nextBtn.textContent = "›";
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.addEventListener("click", () => {
+            if (currentPage < totalPages) onChange(currentPage + 1, startWin);
+        });
+        container.appendChild(nextBtn);
+        return startWin;
+    }
+
+    /* =========================================
+       VIEW 1: DAFTAR CABANG
+    ========================================= */
+    function renderBranchList() {
+        const all = loadBranches();
+        const regional = all.filter(b => (b.region || "").toLowerCase() === (session.region || "").toLowerCase());
+        const kw = state.search.trim().toLowerCase();
+
+        const filtered = regional.filter(b => {
+            const okBiz = state.business === "Semua" || String(b.business || "").toLowerCase() === state.business.toLowerCase();
+            const okKw = !kw || [b.name, b.address, b.bm, b.contact].some(v => String(v || "").toLowerCase().includes(kw));
+            return okBiz && okKw;
         });
 
-        fetch('../../../component/sidebar-RM.html')
-            .then(r => r.text())
-            .then(html => {
-                document.getElementById('sidebar-container').innerHTML = html;
-                window.EatzAuth.initSidebar();
-            });
+        const indexed = filtered.map((b, idx) => ({ ...b, rowNo: idx + 1 }));
+        if (!state.sortAsc) indexed.reverse();
 
-        render();
-    </script>
+        const totalItems = indexed.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.rows));
+        state.page = Math.min(state.page, totalPages);
+        const startIdx = (state.page - 1) * state.rows;
+        const visible = indexed.slice(startIdx, startIdx + state.rows);
+
+        const tbody = document.getElementById("branchRows");
+        if (!visible.length) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">Cabang tidak ditemukan pada region ini.</td></tr>`;
+        } else {
+            tbody.innerHTML = visible.map(b => `
+                <tr>
+                    <td>${b.rowNo}</td>
+                    <td>
+                        <div class="branch-name-cell">
+                            <strong>${b.name}</strong>
+                            ${b.isNew ? '<span class="pill-new">Baru</span>' : ''}
+                        </div>
+                    </td>
+                    <td>${b.address || "-"}</td>
+                    <td>${businessPillHTML(b.business)}</td>
+                    <td>${b.bm || '<span style="color:var(--warning);font-weight:700;">Belum ada BM</span>'}</td>
+                    <td>${b.contact || "-"}</td>
+                    <td class="center">
+                        <button type="button" class="eye-btn" data-detail-id="${b.id}" aria-label="Lihat detail ${b.name}" title="Lihat Detail Cabang">
+                            <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        document.getElementById("sortNoArrow").textContent = state.sortAsc ? "↑" : "↓";
+        document.getElementById("tableInfo").textContent = totalItems
+            ? `Menampilkan ${startIdx + 1} sampai ${startIdx + visible.length} dari ${totalItems} data`
+            : "Menampilkan 0 data";
+
+        state.pageWindowStart = renderSlidingPagination("pagination", totalPages, state.page, state.pageWindowStart, (nextPage, nextWin) => {
+            state.page = nextPage;
+            state.pageWindowStart = nextWin;
+            renderBranchList();
+        });
+    }
+
+    /* =========================================
+       VIEW 3: DETAIL CABANG
+    ========================================= */
+    function openDetailView(branchId) {
+        const list = loadBranches();
+        const b = list.find(item => Number(item.id) === Number(branchId));
+        if (!b) return;
+
+        document.getElementById("detailName").textContent = b.name || "-";
+        document.getElementById("detailNewBadge").style.display = b.isNew ? "inline-flex" : "none";
+        document.getElementById("detailSub").textContent = `${b.business || "-"}  |  ${b.region || session.region}`;
+        document.getElementById("detailBusiness").innerHTML = businessPillHTML(b.business);
+        document.getElementById("detailAddress").textContent = b.address || "-";
+        document.getElementById("detailContact").textContent = b.contact || "-";
+        document.getElementById("detailBm").textContent = b.bm || "Belum ditentukan";
+        document.getElementById("detailRegion").textContent = b.region || session.region;
+        document.getElementById("detailDate").textContent = b.date || "-";
+        document.getElementById("detailStatus").innerHTML = b.isNew
+            ? '<span class="pill-new">Baru</span>'
+            : '<span class="pill-status-ready">Aktif</span>';
+        document.getElementById("detailRm").textContent = b.rm || session.name || "Regional Manager";
+
+        switchView("detail");
+    }
+
+    /* =========================================
+       MODAL PILIH BRANCH MANAGER
+    ========================================= */
+    function renderPickBmTable() {
+        const allStaff = loadStaff();
+        const bms = allStaff.filter(s =>
+            s.role === "Branch Manager" &&
+            (!s.region || s.region.toLowerCase() === (session.region || "").toLowerCase()) &&
+            !s.branchId
+        );
+
+        const kw = state.bmModalSearch.trim().toLowerCase();
+        const filtered = bms.filter(bm =>
+            !kw || [bm.name, bm.region, bm.nik].some(v => String(v || "").toLowerCase().includes(kw))
+        );
+
+        filtered.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / state.bmModalRows));
+        state.bmModalPage = Math.min(state.bmModalPage, totalPages);
+        const startIdx = (state.bmModalPage - 1) * state.bmModalRows;
+        const visible = filtered.slice(startIdx, startIdx + state.bmModalRows);
+
+        const tbody = document.getElementById("bmModalRows");
+        if (!visible.length) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada Branch Manager yang tersedia. Silakan klik "+ BM".</td></tr>`;
+        } else {
+            tbody.innerHTML = visible.map(bm => {
+                const checked = Number(state.tempPickedBmId) === Number(bm.id);
+                const avatar = bm.photo
+                    ? `<img src="${bm.photo}" alt="${bm.name}">`
+                    : `<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>`;
+                return `
+                    <tr>
+                        <td class="center">
+                            <input type="radio" name="pickBmRadio" value="${bm.id}" ${checked ? "checked" : ""}>
+                        </td>
+                        <td class="center"><div class="bm-avatar-sm">${avatar}</div></td>
+                        <td><strong>${bm.name}</strong></td>
+                        <td class="center">Belum ditugaskan</td>
+                        <td class="center">
+                            <button type="button" class="eye-btn" data-bm-profile="${bm.id}" title="Lihat Profil ${bm.name}" aria-label="Lihat Profil ${bm.name}">
+                                <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("bmTableInfo").textContent = total
+            ? `Menampilkan ${startIdx + 1} sampai ${startIdx + visible.length} dari ${total} data`
+            : "Menampilkan 0 data";
+
+        state.bmModalWindowStart = renderSlidingPagination("bmPagination", totalPages, state.bmModalPage, state.bmModalWindowStart, (p, win) => {
+            state.bmModalPage = p;
+            state.bmModalWindowStart = win;
+            renderPickBmTable();
+        });
+    }
+
+    function clearBranchErrors() {
+        ["branchName", "branchBusiness", "branchAddress", "branchEmail", "selectedBmDisplay"].forEach(id => {
+            document.getElementById(id).classList.remove("invalid");
+        });
+        ["errBranchName", "errBranchBusiness", "errBranchAddress", "errBranchEmail", "errBranchBm"].forEach(id => {
+            document.getElementById(id).classList.remove("show");
+        });
+    }
+
+    function resetAddForm() {
+        document.getElementById("branchForm").reset();
+        state.selectedBmId = null;
+        state.selectedBmName = "";
+        document.getElementById("selectedBmDisplay").value = "Belum Ada BM yang dipilih";
+        clearBranchErrors();
+    }
+
+    /* =========================================
+       EVENTS
+    ========================================= */
+    document.querySelectorAll("[data-nav='list']").forEach(el => {
+        el.addEventListener("click", () => {
+            switchView("list");
+            renderBranchList();
+        });
+    });
+
+    document.getElementById("btnGoAdd").addEventListener("click", () => {
+        resetAddForm();
+        switchView("add");
+    });
+
+    document.getElementById("cancelAddBtn").addEventListener("click", () => {
+        switchView("list");
+        renderBranchList();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+        state.search = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderBranchList();
+    });
+
+    document.getElementById("businessFilter").addEventListener("change", e => {
+        state.business = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderBranchList();
+    });
+
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+        state.search = "";
+        state.business = "Semua";
+        state.sortAsc = true;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        document.getElementById("searchInput").value = "";
+        document.getElementById("businessFilter").value = "Semua";
+        renderBranchList();
+        showToast("Filter daftar cabang direset", "info");
+    });
+
+    document.getElementById("sortNoBtn").addEventListener("click", () => {
+        state.sortAsc = !state.sortAsc;
+        renderBranchList();
+    });
+
+    document.getElementById("rowsPerPage").addEventListener("change", e => {
+        state.rows = Number(e.target.value) || 5;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderBranchList();
+    });
+
+    document.getElementById("branchRows").addEventListener("click", e => {
+        const btn = e.target.closest("[data-detail-id]");
+        if (btn) openDetailView(btn.dataset.detailId);
+    });
+
+    /* PICK BM MODAL EVENTS */
+    document.getElementById("openPickBmBtn").addEventListener("click", () => {
+        state.tempPickedBmId = state.selectedBmId;
+        state.bmModalSearch = "";
+        state.bmModalPage = 1;
+        state.bmModalWindowStart = 1;
+        document.getElementById("bmSearchInput").value = "";
+        renderPickBmTable();
+        document.getElementById("pickBmModal").classList.add("open");
+    });
+
+    document.getElementById("bmSearchInput").addEventListener("input", e => {
+        state.bmModalSearch = e.target.value;
+        state.bmModalPage = 1;
+        state.bmModalWindowStart = 1;
+        renderPickBmTable();
+    });
+
+    document.getElementById("bmRowsPerPage").addEventListener("change", e => {
+        state.bmModalRows = Number(e.target.value) || 5;
+        state.bmModalPage = 1;
+        state.bmModalWindowStart = 1;
+        renderPickBmTable();
+    });
+
+    document.getElementById("bmModalRows").addEventListener("click", e => {
+        const profBtn = e.target.closest("[data-bm-profile]");
+        if (!profBtn) return;
+        const bm = loadStaff().find(s => Number(s.id) === Number(profBtn.dataset.bmProfile));
+        if (!bm) return;
+        document.getElementById("profBmName").textContent = bm.name || "-";
+        document.getElementById("profBmNik").textContent = bm.nik || "-";
+        document.getElementById("profBmGender").textContent = bm.gender || "-";
+        document.getElementById("profBmPhone").textContent = bm.phone || "-";
+        document.getElementById("profBmAddress").textContent = bm.address || "-";
+        document.getElementById("profBmStatus").textContent = bm.branchId ? `Ditugaskan (${bm.branchName})` : "Belum ditugaskan";
+        document.getElementById("bmProfileModal").classList.add("open");
+    });
+
+    document.getElementById("bmModalRows").addEventListener("change", e => {
+        if (e.target.name === "pickBmRadio") {
+            state.tempPickedBmId = Number(e.target.value);
+        }
+    });
+
+    document.getElementById("confirmPickBmBtn").addEventListener("click", () => {
+        if (!state.tempPickedBmId) {
+            showToast("Pilih salah satu Branch Manager terlebih dahulu", "error");
+            return;
+        }
+        const bm = loadStaff().find(s => Number(s.id) === Number(state.tempPickedBmId));
+        if (!bm) return;
+        state.selectedBmId = bm.id;
+        state.selectedBmName = bm.name;
+        document.getElementById("selectedBmDisplay").value = bm.name;
+        document.getElementById("selectedBmDisplay").classList.remove("invalid");
+        document.getElementById("errBranchBm").classList.remove("show");
+        document.getElementById("pickBmModal").classList.remove("open");
+        showToast(`BM ${bm.name} dipilih`, "success");
+    });
+
+    /* NEW BM MODAL EVENTS */
+    document.getElementById("openNewBmBtn").addEventListener("click", () => {
+        document.getElementById("newBmForm").reset();
+        state.newBmPhotoData = "";
+        document.getElementById("nikCounter").textContent = "0";
+        document.getElementById("bmPhotoPreview").innerHTML = `
+            <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+        `;
+        ["errBmPhoto", "errNewBmName", "errNewBmNik", "errNewBmPhone", "errNewBmAddress"].forEach(id => {
+            document.getElementById(id).classList.remove("show");
+        });
+        document.getElementById("newBmModal").classList.add("open");
+    });
+
+    document.getElementById("bmPhotoPreview").addEventListener("click", () => {
+        document.getElementById("bmPhotoInput").click();
+    });
+
+    document.getElementById("bmPhotoPreview").addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            document.getElementById("bmPhotoInput").click();
+        }
+    });
+
+    document.getElementById("bmPhotoInput").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        const err = document.getElementById("errBmPhoto");
+        err.classList.remove("show");
+        if (!file) return;
+        if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+            err.classList.add("show");
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+            state.newBmPhotoData = ev.target.result;
+            document.getElementById("bmPhotoPreview").innerHTML = `<img src="${state.newBmPhotoData}" alt="Preview Foto BM">`;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.getElementById("newBmNik").addEventListener("input", e => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16);
+        document.getElementById("nikCounter").textContent = String(e.target.value.length);
+    });
+
+    document.getElementById("newBmPhone").addEventListener("input", e => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 14);
+    });
+
+    document.getElementById("newBmForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("newBmName").value.trim();
+        const nik = document.getElementById("newBmNik").value.trim();
+        const phone = document.getElementById("newBmPhone").value.trim();
+        const gender = document.querySelector("input[name='newBmGender']:checked")?.value || "Perempuan";
+        const address = document.getElementById("newBmAddress").value.trim();
+
+        const staffList = loadStaff();
+        const dupNik = staffList.some(s => String(s.nik) === nik);
+
+        let valid = true;
+        document.getElementById("errNewBmName").classList.toggle("show", !name);
+        if (!name) valid = false;
+
+        const nikOk = /^\d{16}$/.test(nik) && !dupNik;
+        document.getElementById("errNewBmNik").textContent = dupNik
+            ? "NIK sudah terdaftar pada sistem!"
+            : "NIK harus tepat 16 digit angka!";
+        document.getElementById("errNewBmNik").classList.toggle("show", !nikOk);
+        if (!nikOk) valid = false;
+
+        const phoneOk = /^\d{10,14}$/.test(phone);
+        document.getElementById("errNewBmPhone").classList.toggle("show", !phoneOk);
+        if (!phoneOk) valid = false;
+
+        document.getElementById("errNewBmAddress").classList.toggle("show", !address);
+        if (!address) valid = false;
+
+        if (!valid) return;
+
+        const nextId = staffList.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
+        const newBm = {
+            id: nextId,
+            name,
+            role: "Branch Manager",
+            gender,
+            phone: `0${phone.replace(/^0+/, "")}`,
+            address,
+            nik,
+            photo: state.newBmPhotoData || "",
+            region: session.region,
+            branchId: null,
+            branchName: ""
+        };
+        staffList.unshift(newBm);
+        saveStaff(staffList);
+
+        state.selectedBmId = newBm.id;
+        state.selectedBmName = newBm.name;
+        document.getElementById("selectedBmDisplay").value = newBm.name;
+        document.getElementById("selectedBmDisplay").classList.remove("invalid");
+        document.getElementById("errBranchBm").classList.remove("show");
+        document.getElementById("newBmModal").classList.remove("open");
+        showToast(`BM ${newBm.name} berhasil didaftarkan & dipilih`, "success");
+    });
+
+    /* SUBMIT TAMBAH CABANG */
+    document.getElementById("branchForm").addEventListener("submit", e => {
+        e.preventDefault();
+        clearBranchErrors();
+
+        const name = document.getElementById("branchName").value.trim();
+        const business = document.getElementById("branchBusiness").value.trim();
+        const address = document.getElementById("branchAddress").value.trim();
+        const email = document.getElementById("branchEmail").value.trim();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        let valid = true;
+        if (!name) {
+            document.getElementById("branchName").classList.add("invalid");
+            document.getElementById("errBranchName").classList.add("show");
+            valid = false;
+        }
+        if (!business) {
+            document.getElementById("branchBusiness").classList.add("invalid");
+            document.getElementById("errBranchBusiness").classList.add("show");
+            valid = false;
+        }
+        if (!address) {
+            document.getElementById("branchAddress").classList.add("invalid");
+            document.getElementById("errBranchAddress").classList.add("show");
+            valid = false;
+        }
+        if (!emailOk) {
+            document.getElementById("branchEmail").classList.add("invalid");
+            document.getElementById("errBranchEmail").classList.add("show");
+            valid = false;
+        }
+        if (!state.selectedBmId || !state.selectedBmName) {
+            document.getElementById("selectedBmDisplay").classList.add("invalid");
+            document.getElementById("errBranchBm").classList.add("show");
+            valid = false;
+        }
+
+        if (!valid) {
+            document.getElementById("errorBranchModal").classList.add("open");
+            return;
+        }
+
+        const branches = loadBranches();
+        const nextId = branches.reduce((m, b) => Math.max(m, Number(b.id) || 0), 200) + 1;
+        const todayStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+        const created = {
+            id: nextId,
+            name,
+            address,
+            business,
+            region: session.region,
+            contact: email,
+            bm: state.selectedBmName,
+            rm: session.name || "Regional Manager",
+            date: todayStr,
+            isNew: true
+        };
+        branches.unshift(created);
+        saveBranches(branches);
+
+        const staffList = loadStaff();
+        const bmObj = staffList.find(s => Number(s.id) === Number(state.selectedBmId));
+        if (bmObj) {
+            bmObj.branchId = nextId;
+            bmObj.branchName = name;
+            saveStaff(staffList);
+        }
+
+        document.getElementById("successBranchMessage").textContent =
+            `Cabang ${name} dengan Branch Manager ${state.selectedBmName} berhasil dibuat pada ${todayStr}.`;
+        document.getElementById("successBranchModal").classList.add("open");
+    });
+
+    function closeSuccessModalAndReturn() {
+        const m = document.getElementById("successBranchModal");
+        if (!m.classList.contains("open")) return;
+        m.classList.remove("open");
+        state.page = 1;
+        state.pageWindowStart = 1;
+        switchView("list");
+        renderBranchList();
+    }
+
+    document.getElementById("successBranchCloseBtn").addEventListener("click", closeSuccessModalAndReturn);
+
+    /* MODALS & MOBILE MENU */
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.getElementById(btn.dataset.closeModal).classList.remove("open");
+        });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+        backdrop.addEventListener("click", e => {
+            if (e.target !== backdrop) return;
+            if (backdrop.id === "successBranchModal") {
+                closeSuccessModalAndReturn();
+            } else {
+                backdrop.classList.remove("open");
+            }
+        });
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar) sidebar.classList.toggle("mobile-open");
+    });
+
+    document.addEventListener("click", e => {
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar && sidebar.classList.contains("mobile-open") && !sidebar.contains(e.target) && !e.target.closest("#mobileMenuBtn")) {
+            sidebar.classList.remove("mobile-open");
+        }
+    });
+
+    fetch("../../../component/sidebar-RM.html")
+        .then(r => r.text())
+        .then(html => {
+            document.getElementById("sidebar-container").innerHTML = html;
+            window.EatzAuth.initSidebar();
+        })
+        .catch(err => console.error("Sidebar RM gagal dimuat:", err));
+
+    renderBranchList();
+})();
+</script>
 </body>
 </html>

@@ -6,164 +6,2450 @@
     <title>Tren Makanan Region - Regional Manager | Eatz &amp; Chillz</title>
     <script src="../../js/auth.js" data-role="RM"></script>
     <link rel="stylesheet" href="../../css/eatz_and_chillz.css">
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
         :root {
             --primary: #E9652B;
+            --primary-hover: #D95620;
             --secondary: #191817;
-            --bg: #FAF8F5;
-            --surface: #FFFFFF;
+            --accent: #FFF2E9;
+            --background: #FAF8F5;
+            --surface: #FAF8F5;
             --text: #302C28;
             --muted: #77716B;
-            --border: #E7E2DC;
+            --line: #E2DDD7;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
+            --warning: #D97706;
+            --warning-bg: #FEF3C7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+            --info: #2563EB;
+            --info-bg: #EFF6FF;
+            --shadow-light: #FFFFFF;
+            --shadow-dark: #DCD8D2;
         }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--text); }
-        .app-layout { display: flex; min-height: 100vh; }
-        .main-content { flex: 1; margin-left: 250px; padding: 28px 32px; }
-        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-        .topbar h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--secondary); }
-        .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
-        .filters { display: flex; gap: 10px; flex-wrap: wrap; }
-        .filters select { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: 13.5px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
-        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-        .panel h2 { margin: 0 0 14px; font-size: 17px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #EFEAE4; }
-        th { font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
-        .compare-box { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
-        .compare-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-        .compare-card strong { font-size: 22px; display: block; margin: 6px 0; color: var(--primary); }
-        @media (max-width: 900px) { .grid-2, .compare-box { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) { .main-content { margin-left: 0; padding: 20px; } }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid rgba(233, 101, 43, .55);
+            outline-offset: 2px;
+        }
+
+        .page-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        #sidebar-container {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            width: 250px;
+            height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            width: calc(100% - 250px);
+            margin-left: 250px;
+        }
+
+        /* HEADER */
+        .page-header {
+            min-height: 90px;
+            padding: 12px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: var(--background);
+            border-bottom: 1px solid rgba(160, 150, 140, .13);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            place-items: center;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+        }
+
+        .mobile-menu-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        .page-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin-bottom: 0;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .page-heading .page-subtitle {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(160, 150, 140, .3);
+            flex-shrink: 0;
+        }
+
+        .profile-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 9999px;
+            background: var(--background);
+            color: var(--primary);
+            box-shadow: 4px 4px 9px rgba(163, 155, 148, .20), -4px -4px 9px rgba(255, 255, 255, .95);
+        }
+
+        .profile-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .page-content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px 32px 45px;
+        }
+
+        /* PANELS */
+        .panel {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+        }
+
+        .panel-title {
+            margin-bottom: 12px;
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* PERIODE */
+        .period-panel {
+            z-index: 30;
+        }
+
+        .period-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .period-options,
+        .period-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .period-button,
+        .report-button {
+            min-height: 38px;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            transition: .18s ease;
+        }
+
+        .period-button svg,
+        .report-button svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .period-button:hover,
+        .report-button:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .period-button.active,
+        .report-button.active,
+        .report-button.primary {
+            color: #FFFFFF;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .report-button.reset {
+            color: var(--muted);
+        }
+
+        .period-display-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .period-display {
+            min-height: 36px;
+            padding: 6px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
+        }
+
+        .period-display:hover {
+            color: var(--primary);
+            border-color: rgba(233, 101, 43, .4);
+        }
+
+        .period-display svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--primary);
+            stroke-width: 1.6;
+            fill: none;
+        }
+
+        /* COMPACT CALENDAR POPOVER */
+        .period-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% - 4px);
+            left: 20px;
+            z-index: 500;
+            width: 312px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 18px 40px rgba(25, 24, 23, .16);
+        }
+
+        .period-popover.open { display: block; }
+        .period-popover.yearly-single { width: min(640px, calc(100vw - 40px)); }
+        .period-popover.compare-dual { width: min(670px, calc(100vw - 40px)); }
+        .period-popover.compare-dual.yearly-dual { width: min(1040px, calc(100vw - 40px)); }
+
+        .dual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .dual-col {
+            border: 1px solid #EFEAE4;
+            border-radius: 12px;
+            padding: 12px;
+            background: #FAF8F5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .popover-head { text-align: center; margin-bottom: 8px; }
+        .popover-head h4 { font-size: 13px; font-weight: 800; color: var(--secondary); }
+        .popover-head p { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
+
+        .popover-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .popover-select {
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .popover-nav-btn {
+            width: 30px;
+            height: 32px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .cal-weekday {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            padding: 2px 0 4px;
+        }
+
+        .cal-day {
+            height: 30px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .cal-day:hover:not(:disabled) { background: var(--accent); color: var(--primary); }
+        .cal-day.muted-day { color: #C2BBB3; }
+        .cal-day.in-range { background: #FFE2D2; color: var(--secondary); border-radius: 2px; font-weight: 700; }
+        .cal-day.range-start, .cal-day.range-end { background: var(--primary) !important; color: #FFFFFF !important; font-weight: 800; border-radius: 7px; }
+
+        .year-months-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .compare-dual .year-months-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .mini-month { border: 1px solid #EAE3DC; border-radius: 8px; padding: 5px; background: #FFFFFF; }
+        .mini-month-title { text-align: center; font-size: 10px; font-weight: 800; color: var(--secondary); margin-bottom: 3px; }
+        .mini-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; text-align: center; }
+        .mini-weekday { font-size: 8px; font-weight: 700; color: var(--muted); line-height: 12px; }
+        .mini-day { height: 15px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--text); font-size: 8.5px; font-weight: 600; line-height: 15px; }
+        .mini-day:hover:not(.empty) { background: var(--accent); color: var(--primary); }
+        .mini-day.empty { cursor: default; }
+        .mini-day.in-range { background: #FFE2D2; color: var(--secondary); border-radius: 0; }
+        .mini-day.range-start, .mini-day.range-end { background: var(--primary) !important; color: #FFFFFF !important; font-weight: 800; border-radius: 3px; }
+
+        .popover-alert { display: none; margin-bottom: 8px; padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 1.4; }
+        .popover-alert.show { display: block; }
+        .popover-alert.warning { background: var(--warning-bg); color: #92400E; border: 1px solid #FCD34D; }
+        .popover-alert.error { background: var(--danger-bg); color: #991B1B; border: 1px solid #FCA5A5; }
+        .popover-alert.info { background: var(--info-bg); color: #1E40AF; border: 1px solid #BFDBFE; }
+
+        .popover-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #EFEAE4; }
+        .popover-summary { font-size: 11px; font-weight: 700; color: var(--muted); }
+        .popover-btn-group { display: flex; align-items: center; gap: 6px; }
+        .popover-cancel { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF; color: var(--muted); font-size: 12px; font-weight: 700; }
+        .popover-done { height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--primary); color: #FFFFFF; font-size: 12px; font-weight: 700; }
+
+        /* FILTER PANEL */
+        .filter-panel {
+            z-index: 20;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .filter-select {
+            width: 100%;
+            height: 42px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+        }
+
+        /* MENU COMPARISON PANEL */
+        .compare-section {
+            display: none;
+            margin-bottom: 24px;
+        }
+
+        .compare-section.show {
+            display: block;
+        }
+
+        .compare-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .compare-controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .compare-slot {
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #FFFFFF;
+        }
+
+        .compare-slot-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .slot-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+        }
+
+        .compare-slot select {
+            width: 100%;
+            height: 38px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .slot-timeline-btn {
+            width: 100%;
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .chart-body-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .chart-legend-box {
+            flex: 0 0 190px;
+            align-self: flex-start;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #FFFFFF;
+            box-shadow: 3px 3px 8px rgba(220, 216, 210, .45);
+        }
+
+        .legend-box-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .legend-swatch {
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .chart-container {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            height: 270px;
+        }
+
+        .chart-container.tall-custom {
+            height: 315px;
+        }
+
+        .chart-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .compare-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .compare-stat {
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #FFFFFF;
+        }
+
+        .compare-stat small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+        .compare-stat strong { display: block; margin-top: 4px; color: var(--primary); font-size: 18px; font-weight: 800; }
+        .compare-stat span { font-size: 11px; color: var(--muted); }
+
+        /* FOOD SECTION */
+        .food-section {
+            margin-top: 24px;
+        }
+
+        .food-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .food-title {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .food-subtitle {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .food-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            width: min(360px, 100%);
+            min-width: 220px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .search-box svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--primary);
+            stroke-width: 1.8;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .status-tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-tab {
+            min-width: 112px;
+            min-height: 40px;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            transition: .18s ease;
+        }
+
+        .status-tab:hover { color: var(--primary); background: var(--accent); }
+        .status-tab.active { border-color: var(--primary); background: var(--primary); color: #FFFFFF; }
+
+        .select-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--info-bg);
+            border: 1px solid #BFDBFE;
+            color: #1E40AF;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .select-banner.show { display: flex; }
+
+        .food-information {
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .food-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+        }
+
+        .food-row {
+            min-height: 98px;
+            padding: 14px 20px;
+            display: grid;
+            grid-template-columns: 88px minmax(0, 1fr) minmax(130px, 180px) 32px;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 1px solid var(--line);
+            transition: background .18s ease;
+        }
+
+        .food-row.selectable {
+            grid-template-columns: 28px 88px minmax(0, 1fr) minmax(130px, 180px) 32px;
+        }
+
+        .food-row:last-child { border-bottom: 0; }
+        .food-row:hover { background: rgba(255, 242, 233, .65); }
+
+        .food-check {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .food-image {
+            width: 88px;
+            height: 70px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .food-image svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+        .food-name { color: var(--secondary); font-size: 15px; font-weight: 800; }
+
+        .food-meta {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .food-badge {
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .food-branch { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+        .food-sales { color: var(--secondary); font-size: 15px; font-weight: 800; text-align: center; white-space: nowrap; }
+        .food-sales small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 600; }
+
+        .food-status-icon { display: flex; align-items: center; justify-content: center; color: var(--success); }
+        .food-status-icon.not-sold { color: var(--danger); }
+        .food-status-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+        .empty-list {
+            min-height: 240px;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .empty-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: var(--warning-bg);
+            color: var(--warning);
+            display: grid;
+            place-items: center;
+        }
+
+        .empty-icon-wrap svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+        .empty-list h3 { color: var(--secondary); font-size: 16px; font-weight: 800; }
+        .empty-list p { max-width: 460px; color: var(--muted); font-size: 12px; }
+
+        /* TABLE FOOTER & PAGINATION */
+        .table-footer {
+            min-height: 60px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid var(--line);
+            background: var(--surface);
+            flex-wrap: wrap;
+        }
+
+        .rows-control { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-weight: 700; }
+        .rows-control select { min-width: 66px; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF; color: var(--primary); font-size: 12px; font-weight: 800; }
+
+        .pagination { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .page-button {
+            display: grid;
+            place-items: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+        }
+        .page-button:hover:not(:disabled):not(.active) { background: var(--accent); color: var(--primary); }
+        .page-button.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+        .page-button:disabled { opacity: .38; cursor: not-allowed; }
+
+        /* MODAL & TOAST */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(25, 24, 23, .45);
+            backdrop-filter: blur(4px);
+        }
+        .modal-backdrop.open { display: flex; }
+
+        .warning-modal {
+            position: relative;
+            width: min(430px, 100%);
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+        }
+        .warning-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border: 0; border-radius: 9999px; background: #F0EDE8; font-size: 18px; }
+        .warning-icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 9999px; border: 2px solid var(--warning); background: var(--warning-bg); color: var(--warning); display: grid; place-items: center; font-size: 28px; font-weight: 800; }
+        .warning-modal h3 { font-size: 16px; font-weight: 800; color: var(--secondary); }
+        .warning-modal p { margin: 8px 0 18px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 4000;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s ease;
+        }
+        .toast.success { background: var(--success); }
+        .toast.warning { background: var(--warning); }
+        .toast.error { background: var(--danger); }
+        .toast.info { background: var(--info); }
+        .toast.show { opacity: 1; }
+
+        @media (max-width: 960px) {
+            .chart-body-row { flex-direction: column; }
+            .chart-legend-box { width: 100%; flex: none; }
+            .compare-controls-grid, .compare-summary-grid, .dual-grid { grid-template-columns: 1fr; }
+            .year-months-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            #sidebar-container { width: 0; }
+            .main-content { width: 100%; margin-left: 0; }
+            .mobile-menu-btn { display: grid; }
+            .page-header, .page-content { padding-left: 16px; padding-right: 16px; }
+            .filter-panel { grid-template-columns: 1fr; }
+            .food-row, .food-row.selectable { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; }
+            .food-image { width: 58px; height: 52px; }
+            .food-status-icon { display: none; }
+            .period-popover { left: 12px; width: calc(100% - 24px); }
+            .year-months-grid, .compare-dual .year-months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
     </style>
 </head>
 <body>
-    <div class="app-layout">
-        <div id="sidebar-container"></div>
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <h1>Tren Makanan Region <span data-auth-region>Yogyakarta</span></h1>
-                    <p>Daftar menu paling laris, kurang laris, dan perbandingan 2 menu berbeda (User Story R05).</p>
+
+<div class="page-layout">
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="header-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu">
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <div class="page-heading">
+                    <h1 id="pageHeaderTitle">Tren Makanan</h1>
+                    <span class="page-subtitle">Regional Manager · <span data-auth-region>Yogyakarta</span></span>
                 </div>
-                <div class="filters">
-                    <select id="businessFilter">
-                        <option value="Semua">Semua Bentuk</option>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.2"/>
+                        <circle cx="12" cy="9" r="3"/>
+                        <path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/>
+                    </svg>
+                </div>
+                <span class="profile-divider" aria-hidden="true"></span>
+                <span data-auth-name>Regional Manager</span>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <!-- PILIH PERIODE -->
+            <section class="panel period-panel" id="periodPanel">
+                <h2 class="panel-title">Pilih Periode</h2>
+
+                <div class="period-toolbar">
+                    <div class="period-options">
+                        <button type="button" class="period-button active" data-period="weekly">Mingguan</button>
+                        <button type="button" class="period-button" data-period="monthly">Bulanan</button>
+                        <button type="button" class="period-button" data-period="yearly">Tahunan</button>
+                        <button type="button" class="period-button" data-period="custom">Custom</button>
+                    </div>
+
+                    <div class="period-actions">
+                        <button type="button" class="report-button reset" id="resetPeriod">Reset</button>
+                        <button type="button" class="report-button" id="compareMenuBtn">
+                            <svg viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+                            <span>Bandingkan Menu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="period-display-row">
+                    <button type="button" class="period-display" id="periodDisplayBtn" title="Klik untuk memilih ulang periode">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                        <span id="periodDisplayText"></span>
+                    </button>
+                </div>
+
+                <div class="period-popover" id="periodPopover"></div>
+            </section>
+
+            <!-- FILTER BENTUK USAHA & CABANG -->
+            <section class="panel filter-panel">
+                <div class="filter-group">
+                    <label for="businessSelect">Bentuk Usaha</label>
+                    <select class="filter-select" id="businessSelect">
+                        <option value="Semua Bentuk">Semua Bentuk</option>
                         <option value="Dine-in">Dine-in</option>
                         <option value="Coffee Shop">Coffee Shop</option>
                         <option value="Express">Express</option>
                         <option value="Snack Stall">Snack Stall</option>
                         <option value="Drink Stall">Drink Stall</option>
                     </select>
-                    <select id="timelineFilter">
-                        <option value="0.25">Mingguan (Senin–Minggu)</option>
-                        <option value="1" selected>Bulanan</option>
-                        <option value="11">Tahunan</option>
+                </div>
+
+                <div class="filter-group">
+                    <label for="branchSelect">Cabang (<span data-auth-region>Yogyakarta</span>)</label>
+                    <select class="filter-select" id="branchSelect">
+                        <option value="Semua Cabang">Semua Cabang</option>
                     </select>
                 </div>
-            </header>
-
-            <section class="grid-2">
-                <div class="panel">
-                    <h2>Menu Paling Laris</h2>
-                    <table>
-                        <thead><tr><th>Menu</th><th>Bentuk</th><th>Terjual</th></tr></thead>
-                        <tbody id="topMenuRows"></tbody>
-                    </table>
-                </div>
-                <div class="panel">
-                    <h2>Menu Kurang Laris</h2>
-                    <table>
-                        <thead><tr><th>Menu</th><th>Bentuk</th><th>Terjual</th></tr></thead>
-                        <tbody id="lowMenuRows"></tbody>
-                    </table>
-                </div>
             </section>
 
-            <section class="panel">
-                <h2>Bandingkan 2 Menu Berbeda (Durasi Sama)</h2>
-                <div class="filters">
-                    <select id="compareMenuA"></select>
-                    <select id="compareMenuB"></select>
+            <!-- GRAFIK PERBANDINGAN 2 MENU (MUNCUL SAAT BANDINGKAN MENU AKTIF) -->
+            <section class="panel compare-section" id="compareSection">
+                <div class="compare-header">
+                    <div>
+                        <h2 class="panel-title" style="margin-bottom:2px;">PERBANDINGAN TREN PENJUALAN 2 MENU</h2>
+                        <p style="font-size:12px;color:var(--muted);" id="compareChartSubtitle"></p>
+                    </div>
+                    <button type="button" class="report-button reset" id="closeCompareBtn">Tutup Perbandingan</button>
                 </div>
-                <div class="compare-box">
-                    <div class="compare-card" id="compareCardA"></div>
-                    <div class="compare-card" id="compareCardB"></div>
+
+                <div class="compare-controls-grid">
+                    <div class="compare-slot">
+                        <div class="compare-slot-head">
+                            <span class="slot-dot" style="background:#E9652B;"></span>
+                            <span>Menu 1 (Timeline 1)</span>
+                        </div>
+                        <select id="compareMenuOne"></select>
+                        <button type="button" class="slot-timeline-btn" id="compareTimelineOneBtn"></button>
+                    </div>
+                    <div class="compare-slot">
+                        <div class="compare-slot-head">
+                            <span class="slot-dot" style="background:#191817;"></span>
+                            <span>Menu 2 (Timeline 2)</span>
+                        </div>
+                        <select id="compareMenuTwo"></select>
+                        <button type="button" class="slot-timeline-btn" id="compareTimelineTwoBtn"></button>
+                    </div>
+                </div>
+
+                <div class="chart-body-row">
+                    <aside class="chart-legend-box" id="compareLegendBox"></aside>
+                    <div class="chart-container" id="compareChartWrap">
+                        <canvas id="compareMenuChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="compare-summary-grid" id="compareSummaryGrid"></div>
+            </section>
+
+            <!-- DAFTAR MAKANAN -->
+            <section class="food-section">
+                <div class="food-header-row">
+                    <div>
+                        <h2 class="food-title">Daftar Makanan</h2>
+                        <p class="food-subtitle">Pantau penjualan makanan pada cabang di region <span data-auth-region>Yogyakarta</span>.</p>
+                    </div>
+                </div>
+
+                <div class="select-banner" id="selectBanner">
+                    <span id="selectBannerText">Pilih 2 menu untuk dibandingkan (0/2 terpilih).</span>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" class="report-button" id="cancelSelectBtn">Batal</button>
+                        <button type="button" class="report-button primary" id="applySelectBtn">Tampilkan Grafik Perbandingan</button>
+                    </div>
+                </div>
+
+                <div class="food-toolbar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+                        <input type="text" id="foodSearch" placeholder="Cari Nama Makanan" autocomplete="off">
+                    </div>
+
+                    <div class="status-tabs">
+                        <button type="button" class="status-tab active" data-status="laris">Laris</button>
+                        <button type="button" class="status-tab" data-status="kurang">Kurang Laris</button>
+                        <button type="button" class="status-tab" data-status="tidak">Tidak Terjual</button>
+                    </div>
+                </div>
+
+                <p class="food-information" id="foodInformation"></p>
+
+                <div class="food-card">
+                    <div id="foodList"></div>
+
+                    <div class="table-footer">
+                        <div class="rows-control">
+                            <span>Baris Per Halaman</span>
+                            <select id="rowsPerPage">
+                                <option value="5" selected>5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+
+                        <div class="pagination" id="pagination"></div>
+                    </div>
                 </div>
             </section>
-        </main>
+        </div>
+    </main>
+</div>
+
+<!-- MODAL WARNING -->
+<div class="modal-backdrop" id="warningModal">
+    <div class="warning-modal" role="alertdialog" aria-modal="true" aria-labelledby="warningTitle">
+        <button type="button" class="warning-close" id="closeWarningModal" aria-label="Tutup">×</button>
+        <div class="warning-icon">!</div>
+        <h3 id="warningTitle">Perhatian</h3>
+        <p id="warningDesc"></p>
+        <button type="button" class="report-button primary" id="okWarningModal">Mengerti</button>
     </div>
+</div>
 
-    <script>
-        const MENU_TREND_DATA = [
-            { name: 'Kopi Susu Gula Aren', business: 'Coffee Shop', sold: 1420, revenue: 39760000 },
-            { name: 'Ayam Bakar Madu', business: 'Dine-in', sold: 1180, revenue: 37760000 },
-            { name: 'Milk Tea & Boba', business: 'Express', sold: 940, revenue: 23500000 },
-            { name: 'Cheese Coin Cake', business: 'Dine-in', sold: 610, revenue: 13420000 },
-            { name: 'Kentang Goreng', business: 'Snack Stall', sold: 520, revenue: 8320000 },
-            { name: 'Lemon Tea', business: 'Drink Stall', sold: 310, revenue: 5270000 },
-            { name: 'Jas Jus Strawberry', business: 'Drink Stall', sold: 185, revenue: 3700000 },
-            { name: 'Roti Bakar Cokelat', business: 'Express', sold: 140, revenue: 2660000 }
-        ];
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        function populateCompare() {
-            const selA = document.getElementById('compareMenuA');
-            const selB = document.getElementById('compareMenuB');
-            const options = MENU_TREND_DATA.map((m, i) => `<option value="${i}">${m.name}</option>`).join('');
-            selA.innerHTML = options;
-            selB.innerHTML = options;
-            selB.selectedIndex = 1;
+<script>
+(() => {
+    "use strict";
+
+    const BRANCH_STORAGE_KEY = "eatz_branches";
+    const SEED_MARKER_KEY = "eatz_branches_profit_seed_v2";
+    const EMPTY_BUSINESS_TYPES = ["Snack Stall", "Drink Stall"];
+    const WEEKDAYS_ID = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const WEEKDAYS_MON_FIRST = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+    const MINI_WEEKDAYS = ["S", "S", "R", "K", "J", "S", "M"];
+    const MONTHS_SHORT_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const MONTHS_LONG_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const YEAR_OPTIONS = [2023, 2024, 2025, 2026, 2027];
+    const MAX_PAGE_BOXES = 5;
+
+    const session = window.EatzAuth.getSession() || { name: "Regina Rana Nabila", region: "Yogyakarta" };
+    const regionName = session.region || "Yogyakarta";
+
+    const DEFAULT_REGION_BRANCHES = [
+        { id: 1, name: "Eatz and Chillz Bantul", business: "Dine-in", region: "Yogyakarta" },
+        { id: 2, name: "Eatz and Chillz Taman Siswa", business: "Dine-in", region: "Yogyakarta" },
+        { id: 3, name: "Eatz and Chillz Sleman", business: "Coffee Shop", region: "Yogyakarta" },
+        { id: 4, name: "Eatz and Chillz Taman Tirto", business: "Express", region: "Yogyakarta" },
+        { id: 5, name: "Eatz and Chillz Godean", business: "Express", region: "Yogyakarta" },
+        { id: 101, name: "Eatz and Chillz Malioboro", business: "Dine-in", region: "Yogyakarta" },
+        { id: 102, name: "Eatz and Chillz Gejayan", business: "Coffee Shop", region: "Yogyakarta" },
+        { id: 201, name: "Eatz and Chillz Dago", business: "Coffee Shop", region: "Jawa Barat" },
+        { id: 202, name: "Eatz and Chillz Braga", business: "Dine-in", region: "Jawa Barat" },
+        { id: 203, name: "Eatz and Chillz Setiabudi", business: "Express", region: "Jawa Barat" },
+        { id: 301, name: "Eatz and Chillz Padang Pusat", business: "Dine-in", region: "Sumatra Barat" },
+        { id: 302, name: "Eatz and Chillz Bukittinggi", business: "Coffee Shop", region: "Sumatra Barat" },
+        { id: 303, name: "Eatz and Chillz Payakumbuh", business: "Express", region: "Sumatra Barat" }
+    ];
+
+    // Menu makanan khusus makanan (tanpa Snack Stall / Drink Stall palsu)
+    const BASE_FOOD_CATALOG = [
+        { id: 1, name: "Nasi Goreng Spesial", business: "Dine-in", baseDaily: 18, price: 32000 },
+        { id: 2, name: "Ayam Bakar Madu", business: "Dine-in", baseDaily: 16, price: 35000 },
+        { id: 3, name: "Mie Goreng Jawa", business: "Dine-in", baseDaily: 14, price: 28000 },
+        { id: 4, name: "Croissant Butter Savory", business: "Coffee Shop", baseDaily: 13, price: 26000 },
+        { id: 5, name: "Nasi Ayam Geprek Sambal Matah", business: "Express", baseDaily: 12, price: 27000 },
+        { id: 6, name: "Chicken Katsu Curry", business: "Dine-in", baseDaily: 11, price: 36000 },
+        { id: 7, name: "Sandwich Smoked Beef", business: "Coffee Shop", baseDaily: 10, price: 29000 },
+        { id: 8, name: "Beef Teriyaki Bowl", business: "Express", baseDaily: 9, price: 38000 },
+        { id: 9, name: "Nasi Kulit Crispy", business: "Express", baseDaily: 8, price: 25000 },
+        { id: 10, name: "Panini Ayam Pesto", business: "Coffee Shop", baseDaily: 7, price: 33000 },
+        { id: 11, name: "Sate Ayam Sambal Kacang", business: "Dine-in", baseDaily: 6, price: 34000 },
+        { id: 12, name: "Spaghetti Carbonara", business: "Dine-in", baseDaily: 4, price: 39000 },
+        { id: 13, name: "Tuna Melt Toast", business: "Coffee Shop", baseDaily: 3, price: 28000 },
+        { id: 14, name: "Bento Chicken Teriyaki", business: "Express", baseDaily: 3, price: 33000 },
+        { id: 15, name: "Bakmi Ayam Jamur", business: "Dine-in", baseDaily: 2, price: 27000 },
+        { id: 16, name: "Lasagna Panggang", business: "Coffee Shop", baseDaily: 2, price: 42000 },
+        { id: 17, name: "Rice Bowl Dori Sambal Dabu", business: "Express", baseDaily: 1, price: 31000 },
+        { id: 18, name: "Nasi Uduk Komplit", business: "Dine-in", baseDaily: 1, price: 26000 },
+        { id: 19, name: "Nasi Goreng Kampung", business: "Express", baseDaily: 0, price: 24000 },
+        { id: 20, name: "Ayam Penyet Kremes", business: "Dine-in", baseDaily: 0, price: 29000 },
+        { id: 21, name: "Rendang Sapi Spesial", business: "Dine-in", baseDaily: 0, price: 45000 },
+        { id: 22, name: "Focaccia Rosemary Cheese", business: "Coffee Shop", baseDaily: 0, price: 30000 },
+        { id: 23, name: "Sop Buntut Kuah Rempah", business: "Dine-in", baseDaily: 0, price: 58000 }
+    ];
+
+    function normDate(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+    function daysBetween(start, end) {
+        const utc1 = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
+        const utc2 = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
+        return Math.round((utc2 - utc1) / 86400000) + 1;
+    }
+    function daysInMonth(year, month) { return new Date(year, month + 1, 0).getDate(); }
+    function isLeapYear(year) { return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0); }
+    function daysInYear(year) { return isLeapYear(year) ? 366 : 365; }
+    function dayOfYear(d) { return daysBetween(new Date(d.getFullYear(), 0, 1), d); }
+    function dateFromDayOfYear(year, doy) { return new Date(year, 0, doy); }
+    function getMondayOfWeek(d) {
+        const n = normDate(d);
+        n.setDate(n.getDate() - ((n.getDay() + 6) % 7));
+        return n;
+    }
+    function formatShortId(d) { return `${WEEKDAYS_ID[d.getDay()]}, ${d.getDate()} ${MONTHS_SHORT_ID[d.getMonth()]}`; }
+    function formatFullDateId(d) { return `${d.getDate()} ${MONTHS_SHORT_ID[d.getMonth()]} ${d.getFullYear()}`; }
+    function formatRangeId(s, e) { return `${formatFullDateId(s)} – ${formatFullDateId(e)}`; }
+    function normalizeBizName(raw) {
+        const cleaned = String(raw || "Dine-in").trim().toLowerCase();
+        if (cleaned.includes("dine")) return "Dine-in";
+        if (cleaned.includes("coffee")) return "Coffee Shop";
+        if (cleaned.includes("express")) return "Express";
+        if (cleaned.includes("snack")) return "Snack Stall";
+        if (cleaned.includes("drink")) return "Drink Stall";
+        return "Dine-in";
+    }
+
+    function loadRegionBranches() {
+        let list = [];
+        try {
+            const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
+            list = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(list)) list = [];
+        } catch {
+            list = [];
         }
 
-        function render() {
-            const biz = document.getElementById('businessFilter').value;
-            const factor = Number(document.getElementById('timelineFilter').value) || 1;
-            const list = MENU_TREND_DATA
-                .filter(m => biz === 'Semua' || m.business === biz)
-                .map(m => ({ ...m, qty: Math.round(m.sold * factor), rev: Math.round(m.revenue * factor) }))
-                .sort((a, b) => b.qty - a.qty);
-
-            const top = list.slice(0, 4);
-            const low = [...list].reverse().slice(0, 4);
-
-            document.getElementById('topMenuRows').innerHTML = top.map(m =>
-                `<tr><td><strong>${m.name}</strong></td><td>${m.business}</td><td>${m.qty.toLocaleString('id-ID')} porsi</td></tr>`
-            ).join('');
-
-            document.getElementById('lowMenuRows').innerHTML = low.map(m =>
-                `<tr><td><strong>${m.name}</strong></td><td>${m.business}</td><td>${m.qty.toLocaleString('id-ID')} porsi</td></tr>`
-            ).join('');
-
-            const mA = MENU_TREND_DATA[Number(document.getElementById('compareMenuA').value) || 0];
-            const mB = MENU_TREND_DATA[Number(document.getElementById('compareMenuB').value) || 1];
-
-            document.getElementById('compareCardA').innerHTML = `
-                <div>${mA.name} (${mA.business})</div>
-                <strong>${Math.round(mA.sold * factor).toLocaleString('id-ID')} porsi</strong>
-                <div style="font-size:12.5px;color:#77716B;">Omzet: Rp ${Math.round(mA.revenue * factor).toLocaleString('id-ID')}</div>
-            `;
-            document.getElementById('compareCardB').innerHTML = `
-                <div>${mB.name} (${mB.business})</div>
-                <strong>${Math.round(mB.sold * factor).toLocaleString('id-ID')} porsi</strong>
-                <div style="font-size:12.5px;color:#77716B;">Omzet: Rp ${Math.round(mB.revenue * factor).toLocaleString('id-ID')}</div>
-            `;
+        if (!list.length && !localStorage.getItem(SEED_MARKER_KEY)) {
+            list = DEFAULT_REGION_BRANCHES.map(b => ({ ...b }));
         }
 
-        populateCompare();
-        ['businessFilter', 'timelineFilter', 'compareMenuA', 'compareMenuB'].forEach(id => {
-            document.getElementById(id).addEventListener('change', render);
+        const regional = list.filter(b => (b.region || "").toLowerCase() === regionName.toLowerCase());
+        if (!regional.length) {
+            return DEFAULT_REGION_BRANCHES.filter(b => b.region.toLowerCase() === regionName.toLowerCase());
+        }
+        return regional.map(b => ({ ...b, business: normalizeBizName(b.business) }));
+    }
+
+    function hashSeed(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) / 4294967295;
+    }
+
+    function dailyFoodSold(food, branchScope, dateObj) {
+        if (food.baseDaily === 0) return 0;
+        const dow = dateObj.getDay();
+        const weekendBoost = (dow === 0 || dow === 6) ? 1.25 : 0.95;
+        const branchFactor = branchScope === "Semua Cabang" ? 1.0 : 0.35;
+        const key = `${regionName}|${branchScope}|${food.id}|${dateObj.getFullYear()}-${dateObj.getMonth()}-${dateObj.getDate()}`;
+        const noise = 0.72 + hashSeed(key) * 0.56;
+        return Math.max(1, Math.round(food.baseDaily * branchFactor * weekendBoost * noise));
+    }
+
+    function computeFoodSeries(food, branchScope, start, end) {
+        const days = daysBetween(start, end);
+        const points = [];
+        for (let i = 0; i < days; i++) {
+            const cur = addDays(start, i);
+            points.push({ date: cur, sold: dailyFoodSold(food, branchScope, cur) });
+        }
+        return {
+            points,
+            totalSold: points.reduce((s, p) => s + p.sold, 0)
+        };
+    }
+
+    const state = {
+        period: "weekly",
+        start: new Date(2026, 11, 21),
+        end: new Date(2026, 11, 27),
+        business: "Semua Bentuk",
+        branch: "Semua Cabang",
+        status: "laris",
+        search: "",
+        rows: 5,
+        page: 1,
+        pageWindowStart: 1,
+        selectingCompare: false,
+        selectedIds: [],
+        compareActive: false,
+        compareMenuId1: 1,
+        compareMenuId2: 2,
+        compareOneStart: new Date(2026, 11, 21),
+        compareOneEnd: new Date(2026, 11, 27),
+        compareTwoStart: new Date(2026, 11, 21),
+        compareTwoEnd: new Date(2026, 11, 27)
+    };
+
+    let draft = null;
+    const popover = document.getElementById("periodPopover");
+
+    /* =========================================
+       BUILD BRANCH DROPDOWN & FOOD CATALOG FOR REGION
+    ========================================= */
+    const regionalBranches = loadRegionBranches();
+    const foodBranches = regionalBranches.filter(b => !EMPTY_BUSINESS_TYPES.includes(b.business));
+
+    const branchSelect = document.getElementById("branchSelect");
+    regionalBranches.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b.name;
+        opt.textContent = `${b.name} (${b.business})`;
+        branchSelect.appendChild(opt);
+    });
+
+    function getRegionFoods() {
+        return BASE_FOOD_CATALOG.map((f, idx) => {
+            const matching = foodBranches.filter(b => b.business === f.business);
+            const assignedBranch = matching.length ? matching[idx % matching.length] : foodBranches[idx % Math.max(1, foodBranches.length)];
+            return {
+                ...f,
+                branch: assignedBranch ? assignedBranch.name : `Cabang ${regionName}`
+            };
+        });
+    }
+
+    /* =========================================
+       COMPACT CALENDAR POPOVER (SINGLE & DUAL COMPARE)
+    ========================================= */
+    function buildMonthCells(year, month) {
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const totalDays = daysInMonth(year, month);
+        const totalCells = Math.ceil((startOffset + totalDays) / 7) * 7;
+        const gridStart = new Date(year, month, 1 - startOffset);
+        const cells = [];
+        for (let i = 0; i < totalCells; i++) cells.push(addDays(gridStart, i));
+        return cells;
+    }
+
+    function renderMiniYearHTML(sideKey, year, selStart, selEnd) {
+        const sTime = selStart ? selStart.getTime() : null;
+        const eTime = selEnd ? selEnd.getTime() : null;
+        return `<div class="year-months-grid">
+            ${MONTHS_SHORT_ID.map((mName, mIdx) => {
+                const firstDow = (new Date(year, mIdx, 1).getDay() + 6) % 7;
+                const total = daysInMonth(year, mIdx);
+                let dayHtml = "";
+                for (let b = 0; b < firstDow; b++) dayHtml += `<span class="mini-day empty"></span>`;
+                for (let d = 1; d <= total; d++) {
+                    const dt = new Date(year, mIdx, d);
+                    const t = dt.getTime();
+                    const isStart = sTime !== null && t === sTime;
+                    const isEnd = eTime !== null && t === eTime;
+                    const inRange = sTime !== null && eTime !== null && t > sTime && t < eTime;
+                    const cls = ["mini-day", isStart ? "range-start" : "", isEnd ? "range-end" : "", inRange ? "in-range" : ""].filter(Boolean).join(" ");
+                    dayHtml += `<button type="button" class="${cls}" data-side="${sideKey}" data-ts="${t}">${d}</button>`;
+                }
+                return `<div class="mini-month">
+                    <div class="mini-month-title">${mName} ${year}</div>
+                    <div class="mini-month-grid">
+                        ${MINI_WEEKDAYS.map(w => `<span class="mini-weekday">${w}</span>`).join("")}
+                        ${dayHtml}
+                    </div>
+                </div>`;
+            }).join("")}
+        </div>`;
+    }
+
+    function renderMonthCalendarHTML(sideKey, calYear, calMonth, selStart, selEnd, nav = true) {
+        const cells = buildMonthCells(calYear, calMonth);
+        const sT = selStart ? selStart.getTime() : null;
+        const eT = selEnd ? selEnd.getTime() : null;
+        return `
+            <div class="popover-controls">
+                ${nav ? `<button type="button" class="popover-nav-btn" data-nav="${sideKey}-prev">‹</button>` : ""}
+                <select class="popover-select" data-sel-month="${sideKey}">
+                    ${MONTHS_LONG_ID.map((m, i) => `<option value="${i}" ${i === calMonth ? "selected" : ""}>${m}</option>`).join("")}
+                </select>
+                <select class="popover-select" data-sel-year="${sideKey}">
+                    ${YEAR_OPTIONS.map(y => `<option value="${y}" ${y === calYear ? "selected" : ""}>${y}</option>`).join("")}
+                </select>
+                ${nav ? `<button type="button" class="popover-nav-btn" data-nav="${sideKey}-next">›</button>` : ""}
+            </div>
+            <div class="calendar-grid">
+                ${WEEKDAYS_MON_FIRST.map(w => `<div class="cal-weekday">${w}</div>`).join("")}
+                ${cells.map(c => {
+                    const t = c.getTime();
+                    const isMuted = c.getMonth() !== calMonth;
+                    const isStart = sT !== null && t === sT;
+                    const isEnd = eT !== null && t === eT;
+                    const inRange = sT !== null && eT !== null && t > sT && t < eT;
+                    const cls = ["cal-day", isMuted ? "muted-day" : "", inRange ? "in-range" : "", isStart ? "range-start" : "", isEnd ? "range-end" : ""].filter(Boolean).join(" ");
+                    return `<button type="button" class="${cls}" data-side="${sideKey}" data-ts="${t}">${c.getDate()}</button>`;
+                }).join("")}
+            </div>
+        `;
+    }
+
+    function openSinglePopover(period) {
+        if (state.compareActive) {
+            openComparePopover(period);
+            return;
+        }
+
+        if (period === "custom") {
+            const canReuse = state.period === "custom" && daysBetween(state.start, state.end) <= 30;
+            draft = {
+                mode: "single",
+                period: "custom",
+                alertMsg: "",
+                alertType: "warning",
+                start: canReuse ? normDate(state.start) : null,
+                end: canReuse ? normDate(state.end) : null,
+                customStart: canReuse ? normDate(state.start) : null,
+                customEnd: canReuse ? normDate(state.end) : null,
+                calYear: state.start.getFullYear(),
+                calMonth: state.start.getMonth()
+            };
+            document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === "custom"));
+            renderPopover();
+            popover.classList.add("open");
+            return;
+        }
+
+        state.period = period;
+        document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === period));
+
+        if (period === "weekly" && daysBetween(state.start, state.end) !== 7) {
+            const mon = getMondayOfWeek(state.start);
+            state.start = mon;
+            state.end = addDays(mon, 6);
+        } else if (period === "monthly") {
+            state.start = new Date(state.start.getFullYear(), state.start.getMonth(), 1);
+            state.end = new Date(state.start.getFullYear(), state.start.getMonth(), daysInMonth(state.start.getFullYear(), state.start.getMonth()));
+        } else if (period === "yearly") {
+            state.start = new Date(state.start.getFullYear(), 0, 1);
+            state.end = new Date(state.start.getFullYear(), 11, 31);
+        }
+
+        draft = {
+            mode: "single",
+            period,
+            alertMsg: "",
+            alertType: "warning",
+            start: normDate(state.start),
+            end: normDate(state.end),
+            customStart: normDate(state.start),
+            customEnd: normDate(state.end),
+            calYear: state.start.getFullYear(),
+            calMonth: state.start.getMonth()
+        };
+
+        renderPopover();
+        popover.classList.add("open");
+        updatePeriodDisplay();
+        renderFoods();
+    }
+
+    function openComparePopover(period) {
+        document.querySelectorAll(".period-option").forEach(b => b.classList.toggle("active", b.dataset.period === period));
+        if (period !== "custom") {
+            state.period = period;
+        }
+        const t1s = normDate(state.compareOneStart || state.start);
+        const t1e = normDate(state.compareOneEnd || state.end);
+        const t2s = normDate(state.compareTwoStart || state.start);
+        const t2e = normDate(state.compareTwoEnd || state.end);
+        const validCustom1 = period !== "custom" || daysBetween(t1s, t1e) <= 30;
+        const validCustom2 = period !== "custom" || daysBetween(t2s, t2e) <= 30;
+
+        draft = {
+            mode: "compare",
+            period,
+            alertMsg: "",
+            alertType: "warning",
+            one: {
+                start: validCustom1 ? t1s : null, end: validCustom1 ? t1e : null,
+                customStart: validCustom1 ? t1s : null, customEnd: validCustom1 ? t1e : null,
+                calYear: t1s.getFullYear(), calMonth: t1s.getMonth(),
+                yearView: t1s.getFullYear(), monthViewYear: t1s.getFullYear(), monthViewMonth: t1s.getMonth(),
+                startOffsetDay: period === "monthly" ? t1s.getDate() : (period === "yearly" ? dayOfYear(t1s) : 1)
+            },
+            two: {
+                start: validCustom2 ? t2s : null, end: validCustom2 ? t2e : null,
+                customStart: validCustom2 ? t2s : null, customEnd: validCustom2 ? t2e : null,
+                calYear: t2s.getFullYear(), calMonth: t2s.getMonth(),
+                yearView: t2s.getFullYear(), monthViewYear: t2s.getFullYear(), monthViewMonth: t2s.getMonth(),
+                startOffsetDay: period === "monthly" ? t2s.getDate() : (period === "yearly" ? dayOfYear(t2s) : 1)
+            }
+        };
+        syncSharedCompareDurations();
+        renderPopover();
+        popover.classList.add("open");
+    }
+
+    function syncSharedCompareDurations() {
+        if (!draft || draft.mode !== "compare") return;
+        if (draft.period === "monthly") {
+            const d1 = daysInMonth(draft.one.monthViewYear, draft.one.monthViewMonth);
+            const d2 = daysInMonth(draft.two.monthViewYear, draft.two.monthViewMonth);
+            const dur = Math.min(d1, d2);
+            draft.one.startOffsetDay = Math.min(Math.max(1, draft.one.startOffsetDay || 1), d1 - dur + 1);
+            draft.one.start = new Date(draft.one.monthViewYear, draft.one.monthViewMonth, draft.one.startOffsetDay);
+            draft.one.end = new Date(draft.one.monthViewYear, draft.one.monthViewMonth, draft.one.startOffsetDay + dur - 1);
+            draft.two.startOffsetDay = Math.min(Math.max(1, draft.two.startOffsetDay || 1), d2 - dur + 1);
+            draft.two.start = new Date(draft.two.monthViewYear, draft.two.monthViewMonth, draft.two.startOffsetDay);
+            draft.two.end = new Date(draft.two.monthViewYear, draft.two.monthViewMonth, draft.two.startOffsetDay + dur - 1);
+        } else if (draft.period === "yearly") {
+            const d1 = daysInYear(draft.one.yearView);
+            const d2 = daysInYear(draft.two.yearView);
+            const dur = Math.min(d1, d2);
+            draft.one.startOffsetDay = Math.min(Math.max(1, draft.one.startOffsetDay || 1), d1 - dur + 1);
+            draft.one.start = dateFromDayOfYear(draft.one.yearView, draft.one.startOffsetDay);
+            draft.one.end = dateFromDayOfYear(draft.one.yearView, draft.one.startOffsetDay + dur - 1);
+            draft.two.startOffsetDay = Math.min(Math.max(1, draft.two.startOffsetDay || 1), d2 - dur + 1);
+            draft.two.start = dateFromDayOfYear(draft.two.yearView, draft.two.startOffsetDay);
+            draft.two.end = dateFromDayOfYear(draft.two.yearView, draft.two.startOffsetDay + dur - 1);
+        }
+    }
+
+    function renderPopover() {
+        if (!draft) return;
+        popover.classList.remove("compare-dual", "yearly-single", "yearly-dual");
+
+        if (draft.mode === "single") {
+            const p = draft.period;
+            if (p === "yearly") popover.classList.add("yearly-single");
+            const activeStart = p === "custom" ? draft.customStart : draft.start;
+            const activeEnd = p === "custom" ? draft.customEnd : draft.end;
+
+            let bodyHtml = "";
+            let summaryText = "";
+            if (p === "weekly") {
+                bodyHtml = renderMonthCalendarHTML("single", draft.calYear, draft.calMonth, activeStart, activeEnd, true);
+                summaryText = `${daysBetween(activeStart, activeEnd)} hari (Sen–Min)`;
+            } else if (p === "monthly") {
+                bodyHtml = renderMonthCalendarHTML("single", draft.calYear, draft.calMonth, activeStart, activeEnd, false);
+                summaryText = `${MONTHS_LONG_ID[activeStart.getMonth()]} ${activeStart.getFullYear()}`;
+            } else if (p === "yearly") {
+                bodyHtml = `
+                    <div class="popover-controls">
+                        <select class="popover-select" data-sel-year="single">
+                            ${YEAR_OPTIONS.map(y => `<option value="${y}" ${y === activeStart.getFullYear() ? "selected" : ""}>${y}</option>`).join("")}
+                        </select>
+                    </div>
+                    ${renderMiniYearHTML("single", activeStart.getFullYear(), activeStart, activeEnd)}
+                `;
+                summaryText = `Tahun ${activeStart.getFullYear()} (${daysInYear(activeStart.getFullYear())} hari)`;
+            } else {
+                bodyHtml = renderMonthCalendarHTML("single", draft.calYear, draft.calMonth, activeStart, activeEnd, true);
+                summaryText = (activeStart && activeEnd) ? `${daysBetween(activeStart, activeEnd)} hari terpilih` : (activeStart ? "Pilih tanggal akhir" : "Pilih tanggal awal");
+            }
+
+            const titleMap = { weekly: "Mingguan (Senin – Minggu)", monthly: "Bulanan", yearly: "Tahunan", custom: "Custom (Maks. 30 Hari)" };
+            const subText = activeStart && activeEnd ? formatRangeId(activeStart, activeEnd) : (activeStart ? `Mulai: ${formatFullDateId(activeStart)}` : "Pilih rentang");
+
+            popover.innerHTML = `
+                <div class="popover-head"><h4>${titleMap[p]}</h4><p>${subText}</p></div>
+                ${bodyHtml}
+                <div class="popover-alert ${draft.alertType} ${draft.alertMsg ? "show" : ""}">${draft.alertMsg}</div>
+                <div class="popover-footer">
+                    <span class="popover-summary">${summaryText}</span>
+                    <div class="popover-btn-group">
+                        <button type="button" class="popover-cancel" id="popCancelBtn">Batal</button>
+                        <button type="button" class="popover-done" id="popDoneBtn">Selesai</button>
+                    </div>
+                </div>
+            `;
+            bindPopoverEvents();
+            return;
+        }
+
+        popover.classList.add("compare-dual");
+        if (draft.period === "yearly") popover.classList.add("yearly-dual");
+
+        const renderCol = (sideKey, label) => {
+            const col = draft[sideKey];
+            const s = draft.period === "custom" ? col.customStart : col.start;
+            const e = draft.period === "custom" ? col.customEnd : col.end;
+            let body = "";
+            if (draft.period === "weekly") {
+                body = renderMonthCalendarHTML(sideKey, col.calYear, col.calMonth, s, e, true);
+            } else if (draft.period === "monthly") {
+                body = renderMonthCalendarHTML(sideKey, col.monthViewYear, col.monthViewMonth, s, e, false);
+            } else if (draft.period === "yearly") {
+                body = `
+                    <div class="popover-controls">
+                        <select class="popover-select" data-sel-year="${sideKey}">
+                            ${YEAR_OPTIONS.map(y => `<option value="${y}" ${y === col.yearView ? "selected" : ""}>${y} (${daysInYear(y)} hr)</option>`).join("")}
+                        </select>
+                    </div>
+                    ${renderMiniYearHTML(sideKey, col.yearView, s, e)}
+                `;
+            } else {
+                body = renderMonthCalendarHTML(sideKey, col.calYear, col.calMonth, s, e, true);
+            }
+            return `
+                <div class="dual-col">
+                    <div class="popover-head"><h4>${label}</h4><p>${s && e ? formatRangeId(s, e) : "Pilih rentang"}</p></div>
+                    ${body}
+                    <div style="font-size:11px;font-weight:700;color:var(--muted);text-align:center;margin-top:auto;">${s && e ? `${daysBetween(s, e)} hari` : "Wajib dipilih"}</div>
+                </div>
+            `;
+        };
+
+        const d1 = draft.one.start && draft.one.end ? daysBetween(draft.one.start, draft.one.end) : 0;
+        const d2 = draft.two.start && draft.two.end ? daysBetween(draft.two.start, draft.two.end) : 0;
+
+        popover.innerHTML = `
+            <div class="dual-grid">${renderCol("one", "Timeline 1 (Menu 1)")}${renderCol("two", "Timeline 2 (Menu 2)")}</div>
+            <div class="popover-alert ${draft.alertType} ${draft.alertMsg ? "show" : ""}" style="margin-top:10px;">${draft.alertMsg}</div>
+            <div class="popover-footer" style="margin-top:10px;">
+                <span class="popover-summary">${d1 && d2 ? (d1 === d2 ? `Durasi cocok: ${d1} hari` : `Durasi beda: ${d1} vs ${d2} hr`) : "Lengkapi kedua timeline"}</span>
+                <div class="popover-btn-group">
+                    <button type="button" class="popover-cancel" id="popCancelBtn">Batal</button>
+                    <button type="button" class="popover-done" id="popDoneBtn">Selesai</button>
+                </div>
+            </div>
+        `;
+        bindPopoverEvents();
+    }
+
+    function bindPopoverEvents() {
+        popover.querySelectorAll("[data-nav]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const [sideKey, dir] = btn.dataset.nav.split("-");
+                const target = draft.mode === "single" ? draft : draft[sideKey];
+                const d = new Date(target.calYear, target.calMonth + (dir === "next" ? 1 : -1), 1);
+                target.calYear = d.getFullYear();
+                target.calMonth = d.getMonth();
+                renderPopover();
+            });
         });
 
-        fetch('../../component/sidebar-RM.html')
-            .then(r => r.text())
-            .then(html => {
-                document.getElementById('sidebar-container').innerHTML = html;
-                window.EatzAuth.initSidebar();
+        popover.querySelectorAll("[data-sel-month]").forEach(sel => {
+            sel.addEventListener("change", () => {
+                const sideKey = sel.dataset.selMonth;
+                const m = Number(sel.value);
+                draft.alertMsg = "";
+                const target = draft.mode === "single" ? draft : draft[sideKey];
+                if (draft.period === "monthly") {
+                    if (draft.mode === "single") {
+                        target.calMonth = m;
+                        target.start = new Date(target.calYear, m, 1);
+                        target.end = new Date(target.calYear, m, daysInMonth(target.calYear, m));
+                    } else {
+                        target.monthViewMonth = m;
+                        syncSharedCompareDurations();
+                    }
+                } else {
+                    target.calMonth = m;
+                }
+                renderPopover();
             });
+        });
 
-        render();
-    </script>
+        popover.querySelectorAll("[data-sel-year]").forEach(sel => {
+            sel.addEventListener("change", () => {
+                const sideKey = sel.dataset.selYear;
+                const y = Number(sel.value);
+                draft.alertMsg = "";
+                const target = draft.mode === "single" ? draft : draft[sideKey];
+                if (draft.period === "monthly") {
+                    if (draft.mode === "single") {
+                        target.calYear = y;
+                        target.start = new Date(y, target.calMonth, 1);
+                        target.end = new Date(y, target.calMonth, daysInMonth(y, target.calMonth));
+                    } else {
+                        target.monthViewYear = y;
+                        syncSharedCompareDurations();
+                    }
+                } else if (draft.period === "yearly") {
+                    if (draft.mode === "single") {
+                        target.start = new Date(y, 0, 1);
+                        target.end = new Date(y, 11, 31);
+                    } else {
+                        target.yearView = y;
+                        syncSharedCompareDurations();
+                    }
+                } else {
+                    target.calYear = y;
+                }
+                renderPopover();
+            });
+        });
+
+        popover.querySelectorAll("[data-ts]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                draft.alertMsg = "";
+                const sideKey = btn.dataset.side;
+                const clicked = new Date(Number(btn.dataset.ts));
+                const target = draft.mode === "single" ? draft : draft[sideKey];
+
+                if (draft.period === "weekly") {
+                    const mon = getMondayOfWeek(clicked);
+                    target.start = mon;
+                    target.end = addDays(mon, 6);
+                    target.calYear = mon.getFullYear();
+                    target.calMonth = mon.getMonth();
+                } else if (draft.period === "monthly") {
+                    if (draft.mode === "single") {
+                        target.calYear = clicked.getFullYear();
+                        target.calMonth = clicked.getMonth();
+                        target.start = new Date(target.calYear, target.calMonth, 1);
+                        target.end = new Date(target.calYear, target.calMonth, daysInMonth(target.calYear, target.calMonth));
+                    } else if (clicked.getFullYear() === target.monthViewYear && clicked.getMonth() === target.monthViewMonth) {
+                        const sharedDur = Math.min(daysInMonth(draft.one.monthViewYear, draft.one.monthViewMonth), daysInMonth(draft.two.monthViewYear, draft.two.monthViewMonth));
+                        const maxStart = daysInMonth(target.monthViewYear, target.monthViewMonth) - sharedDur + 1;
+                        if (clicked.getDate() > maxStart) {
+                            draft.alertMsg = `Untuk durasi ${sharedDur} hari, tanggal mulai maksimal adalah tanggal ${maxStart}.`;
+                            draft.alertType = "warning";
+                        } else {
+                            target.startOffsetDay = clicked.getDate();
+                            syncSharedCompareDurations();
+                        }
+                    }
+                } else if (draft.period === "yearly") {
+                    if (draft.mode === "single") {
+                        const y = clicked.getFullYear();
+                        target.start = new Date(y, 0, 1);
+                        target.end = new Date(y, 11, 31);
+                    } else {
+                        const sharedDur = Math.min(daysInYear(draft.one.yearView), daysInYear(draft.two.yearView));
+                        const maxDoy = daysInYear(target.yearView) - sharedDur + 1;
+                        const doy = dayOfYear(clicked);
+                        if (doy > maxDoy) {
+                            draft.alertMsg = `Untuk durasi ${sharedDur} hari di tahun ${target.yearView}, tanggal mulai maksimal adalah ${formatFullDateId(dateFromDayOfYear(target.yearView, maxDoy))}.`;
+                            draft.alertType = "warning";
+                        } else {
+                            target.startOffsetDay = doy;
+                            syncSharedCompareDurations();
+                        }
+                    }
+                } else {
+                    if (!target.customStart || target.customEnd) {
+                        target.customStart = clicked;
+                        target.customEnd = null;
+                    } else if (clicked < target.customStart) {
+                        target.customStart = clicked;
+                        target.customEnd = null;
+                        draft.alertMsg = "Tanggal awal diperbarui. Pilih tanggal akhir (maksimal 30 hari).";
+                        draft.alertType = "info";
+                    } else {
+                        const span = daysBetween(target.customStart, clicked);
+                        if (span > 30) {
+                            draft.alertMsg = `Periode Custom maksimal 30 hari (pilihan Anda ${span} hari). Tanggal awal (${formatFullDateId(target.customStart)}) tetap dipertahankan.`;
+                            draft.alertType = "error";
+                        } else {
+                            target.customEnd = clicked;
+                        }
+                    }
+                    target.start = target.customStart;
+                    target.end = target.customEnd;
+                }
+                renderPopover();
+            });
+        });
+
+        document.getElementById("popCancelBtn").addEventListener("click", () => {
+            popover.classList.remove("open");
+            document.querySelectorAll(".period-option").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+        });
+        document.getElementById("popDoneBtn").addEventListener("click", () => {
+            if (draft.mode === "single") {
+                if (draft.period === "custom" && (!draft.customStart || !draft.customEnd)) {
+                    draft.alertMsg = "Silakan pilih tanggal awal dan tanggal akhir terlebih dahulu (maksimal 30 hari).";
+                    draft.alertType = "warning";
+                    renderPopover();
+                    return;
+                }
+                state.period = draft.period;
+                state.start = normDate(draft.start);
+                state.end = normDate(draft.end);
+                state.compareOneStart = normDate(draft.start);
+                state.compareOneEnd = normDate(draft.end);
+                state.compareTwoStart = normDate(draft.start);
+                state.compareTwoEnd = normDate(draft.end);
+                document.querySelectorAll(".period-option").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+                popover.classList.remove("open");
+                state.page = 1;
+                state.pageWindowStart = 1;
+                updatePeriodDisplay();
+                renderFoods();
+                showToast("Periode tren makanan diperbarui", "success");
+                return;
+            }
+
+            if (!draft.one.start || !draft.one.end || !draft.two.start || !draft.two.end) {
+                draft.alertMsg = "Lengkapi kedua timeline terlebih dahulu.";
+                draft.alertType = "warning";
+                renderPopover();
+                return;
+            }
+            const d1 = daysBetween(draft.one.start, draft.one.end);
+            const d2 = daysBetween(draft.two.start, draft.two.end);
+            if (d1 !== d2) {
+                showWarningModal(`Durasi Timeline 1 (${d1} hari) dan Timeline 2 (${d2} hari) harus sama untuk membandingkan dua menu.`);
+                return;
+            }
+            state.period = draft.period;
+            state.compareOneStart = normDate(draft.one.start);
+            state.compareOneEnd = normDate(draft.one.end);
+            state.compareTwoStart = normDate(draft.two.start);
+            state.compareTwoEnd = normDate(draft.two.end);
+            popover.classList.remove("open");
+            renderComparisonChart();
+            showToast("Timeline perbandingan menu diperbarui", "success");
+        });
+    }
+
+    function updatePeriodDisplay() {
+        document.getElementById("periodDisplayText").textContent = `Periode aktif : ${formatRangeId(state.start, state.end)}`;
+    }
+
+    /* =========================================
+       MENU COMPARISON CHART
+    ========================================= */
+    function drawCompareLineChart(canvasId, labels, seriesList, rotateLabels) {
+        const canvas = document.getElementById(canvasId);
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        const left = 72;
+        const right = w - 42;
+        const top = 18;
+        const bottom = rotateLabels ? h - 76 : h - 46;
+        const gw = Math.max(40, right - left);
+        const gh = Math.max(40, bottom - top);
+
+        ctx.clearRect(0, 0, w, h);
+
+        const allVals = seriesList.flatMap(s => s.values);
+        const maxVal = Math.max(...allVals, 1) * 1.18;
+        const grids = 4;
+
+        ctx.font = "11px DM Sans, Arial, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i <= grids; i++) {
+            const y = bottom - (gh / grids) * i;
+            const val = Math.round((maxVal / grids) * i);
+            ctx.strokeStyle = "#E5DED7";
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(left, y);
+            ctx.lineTo(right, y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#77716B";
+            ctx.fillText(`${val} porsi`, left - 8, y);
+        }
+
+        ctx.save();
+        ctx.translate(16, top + gh / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#302C28";
+        ctx.font = "bold 12px DM Sans, Arial, sans-serif";
+        ctx.fillText("Penjualan", 0, 0);
+        ctx.restore();
+
+        ctx.strokeStyle = "#191817";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(left, top);
+        ctx.lineTo(left, bottom);
+        ctx.lineTo(right, bottom);
+        ctx.stroke();
+
+        const xGap = labels.length > 1 ? gw / (labels.length - 1) : 0;
+        const singleX = left + gw / 2;
+
+        seriesList.forEach(s => {
+            ctx.strokeStyle = s.color;
+            ctx.fillStyle = s.color;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            s.values.forEach((v, i) => {
+                const x = labels.length > 1 ? left + xGap * i : singleX;
+                const y = bottom - (v / maxVal) * gh;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            const r = labels.length > 18 ? 2.5 : 3.8;
+            s.values.forEach((v, i) => {
+                const x = labels.length > 1 ? left + xGap * i : singleX;
+                const y = bottom - (v / maxVal) * gh;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        });
+
+        ctx.fillStyle = "#302C28";
+        ctx.font = rotateLabels ? "10px DM Sans, Arial, sans-serif" : "11px DM Sans, Arial, sans-serif";
+        labels.forEach((lbl, i) => {
+            const x = labels.length > 1 ? left + xGap * i : singleX;
+            if (rotateLabels) {
+                ctx.save();
+                ctx.translate(x, bottom + 8);
+                ctx.rotate(-Math.PI / 3.4);
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.fillText(lbl, 0, 0);
+                ctx.restore();
+            } else {
+                ctx.textAlign = "center";
+                ctx.textBaseline = "top";
+                ctx.fillText(lbl, x, bottom + 10);
+            }
+        });
+
+        ctx.fillStyle = "#302C28";
+        ctx.font = "bold 12px DM Sans, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("Waktu", left + gw / 2, h - 6);
+    }
+
+    function bucketComparePoints(points1, points2) {
+        const sameRange = formatRangeId(points1[0].date, points1[points1.length - 1].date) === formatRangeId(points2[0].date, points2[points2.length - 1].date);
+        if (state.period === "yearly") {
+            const labels = MONTHS_SHORT_ID;
+            const v1 = MONTHS_SHORT_ID.map((_, m) => points1.filter(p => p.date.getMonth() === m).reduce((s, p) => s + p.sold, 0));
+            const v2 = MONTHS_SHORT_ID.map((_, m) => points2.filter(p => p.date.getMonth() === m).reduce((s, p) => s + p.sold, 0));
+            return { labels, v1, v2, rotateLabels: false };
+        }
+        if (state.period === "monthly") {
+            const labels = [];
+            const v1 = [];
+            const v2 = [];
+            for (let i = 0; i < points1.length; i += 7) {
+                labels.push(`Pekan ${labels.length + 1}`);
+                v1.push(points1.slice(i, i + 7).reduce((s, p) => s + p.sold, 0));
+                v2.push(points2.slice(i, i + 7).reduce((s, p) => s + p.sold, 0));
+            }
+            return { labels, v1, v2, rotateLabels: false };
+        }
+        const labels = points1.map((p, idx) => sameRange ? formatShortId(p.date) : `Hari ${idx + 1}`);
+        return {
+            labels,
+            v1: points1.map(p => p.sold),
+            v2: points2.map(p => p.sold),
+            rotateLabels: labels.length > 7
+        };
+    }
+
+    function renderComparisonChart() {
+        const section = document.getElementById("compareSection");
+        if (!state.compareActive) {
+            section.classList.remove("show");
+            return;
+        }
+        section.classList.add("show");
+
+        const foods = getRegionFoods().filter(f =>
+            (state.business === "Semua Bentuk" || f.business === state.business) &&
+            (state.branch === "Semua Cabang" || f.branch === state.branch)
+        );
+        const pool = foods.length ? foods : getRegionFoods();
+
+        const sel1 = document.getElementById("compareMenuOne");
+        const sel2 = document.getElementById("compareMenuTwo");
+        sel1.innerHTML = pool.map(f => `<option value="${f.id}">${f.name} (${f.business})</option>`).join("");
+        sel2.innerHTML = pool.map(f => `<option value="${f.id}">${f.name} (${f.business})</option>`).join("");
+
+        if (!pool.some(f => f.id === state.compareMenuId1)) state.compareMenuId1 = pool[0].id;
+        if (!pool.some(f => f.id === state.compareMenuId2)) state.compareMenuId2 = pool[Math.min(1, pool.length - 1)].id;
+        sel1.value = String(state.compareMenuId1);
+        sel2.value = String(state.compareMenuId2);
+
+        const menu1 = pool.find(f => f.id === state.compareMenuId1);
+        const menu2 = pool.find(f => f.id === state.compareMenuId2);
+
+        const str1 = formatRangeId(state.compareOneStart, state.compareOneEnd);
+        const str2 = formatRangeId(state.compareTwoStart, state.compareTwoEnd);
+
+        document.getElementById("compareTimelineOneBtn").textContent = `Timeline 1: ${str1}`;
+        document.getElementById("compareTimelineTwoBtn").textContent = `Timeline 2: ${str2}`;
+        document.getElementById("compareChartSubtitle").textContent =
+            `${menu1.name} (${str1}) vs ${menu2.name} (${str2}) · Durasi sama: ${daysBetween(state.compareOneStart, state.compareOneEnd)} hari`;
+
+        const res1 = computeFoodSeries(menu1, state.branch, state.compareOneStart, state.compareOneEnd);
+        const res2 = computeFoodSeries(menu2, state.branch, state.compareTwoStart, state.compareTwoEnd);
+
+        const bucketed = bucketComparePoints(res1.points, res2.points);
+        document.getElementById("compareChartWrap").classList.toggle("tall-custom", bucketed.rotateLabels);
+
+        document.getElementById("compareLegendBox").innerHTML = `
+            <div class="legend-box-title">Perbandingan Menu</div>
+            <div class="legend-item">
+                <span class="legend-swatch" style="background:#E9652B"></span>
+                <span>${menu1.name}<br><small style="color:var(--muted);font-weight:600;">Timeline 1 (${str1})</small></span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-swatch" style="background:#191817"></span>
+                <span>${menu2.name}<br><small style="color:var(--muted);font-weight:600;">Timeline 2 (${str2})</small></span>
+            </div>
+        `;
+
+        drawCompareLineChart(
+            "compareMenuChart",
+            bucketed.labels,
+            [
+                { color: "#E9652B", values: bucketed.v1 },
+                { color: "#191817", values: bucketed.v2 }
+            ],
+            bucketed.rotateLabels
+        );
+
+        const diff = res1.totalSold - res2.totalSold;
+        const leader = diff === 0 ? "Seimbang" : (diff > 0 ? menu1.name : menu2.name);
+        document.getElementById("compareSummaryGrid").innerHTML = `
+            <div class="compare-stat">
+                <small>${menu1.name} (Timeline 1)</small>
+                <strong>${res1.totalSold.toLocaleString("id-ID")} porsi</strong>
+                <span>Estimasi omzet Rp ${(res1.totalSold * menu1.price).toLocaleString("id-ID")}</span>
+            </div>
+            <div class="compare-stat">
+                <small>${menu2.name} (Timeline 2)</small>
+                <strong style="color:var(--secondary);">${res2.totalSold.toLocaleString("id-ID")} porsi</strong>
+                <span>Estimasi omzet Rp ${(res2.totalSold * menu2.price).toLocaleString("id-ID")}</span>
+            </div>
+            <div class="compare-stat">
+                <small>Selisih Performa</small>
+                <strong style="color:var(--success);">${Math.abs(diff).toLocaleString("id-ID")} porsi</strong>
+                <span>Lebih tinggi: ${leader}</span>
+            </div>
+        `;
+    }
+
+    /* =========================================
+       FOOD LIST & 5-PAGE SLIDING PAGINATION
+    ========================================= */
+    function getFilteredFoods() {
+        if (EMPTY_BUSINESS_TYPES.includes(state.business)) {
+            return { emptyBusiness: true, reason: `Bentuk usaha <strong>${state.business}</strong> tidak memiliki kategori makanan sesuai spesifikasi bisnis.`, list: [] };
+        }
+        const selectedBranchObj = regionalBranches.find(b => b.name === state.branch);
+        if (selectedBranchObj && EMPTY_BUSINESS_TYPES.includes(selectedBranchObj.business)) {
+            return { emptyBusiness: true, reason: `Cabang <strong>${selectedBranchObj.name}</strong> bertipe <strong>${selectedBranchObj.business}</strong> yang tidak memiliki kategori makanan.`, list: [] };
+        }
+
+        const kw = state.search.trim().toLowerCase();
+        const computed = getRegionFoods()
+            .filter(f => state.business === "Semua Bentuk" || f.business === state.business)
+            .filter(f => state.branch === "Semua Cabang" || f.branch === state.branch)
+            .filter(f => !kw || f.name.toLowerCase().includes(kw))
+            .map(f => ({
+                ...f,
+                sales: computeFoodSeries(f, state.branch, state.start, state.end).totalSold
+            }));
+
+        const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales);
+        const zero = computed.filter(f => f.sales === 0).sort((a, b) => a.name.localeCompare(b.name));
+
+        if (state.status === "tidak") return { emptyBusiness: false, list: zero };
+        if (nonZero.length === 0) return { emptyBusiness: false, list: [] };
+
+        const splitIdx = Math.max(1, Math.ceil(nonZero.length * 0.6));
+        if (state.status === "laris") return { emptyBusiness: false, list: nonZero.slice(0, splitIdx) };
+        const lowList = nonZero.slice(splitIdx).sort((a, b) => a.sales - b.sales);
+        return { emptyBusiness: false, list: lowList.length ? lowList : [...nonZero].sort((a, b) => a.sales - b.sales) };
+    }
+
+    function renderPagination(totalPages) {
+        const container = document.getElementById("pagination");
+        container.innerHTML = "";
+
+        if (totalPages <= MAX_PAGE_BOXES) {
+            state.pageWindowStart = 1;
+        } else {
+            const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+            if (state.pageWindowStart > maxStart) state.pageWindowStart = maxStart;
+            if (state.pageWindowStart < 1) state.pageWindowStart = 1;
+            if (state.page < state.pageWindowStart) {
+                state.pageWindowStart = state.page;
+            } else if (state.page > state.pageWindowStart + MAX_PAGE_BOXES - 1) {
+                state.pageWindowStart = state.page - MAX_PAGE_BOXES + 1;
+            }
+        }
+
+        const windowEnd = Math.min(totalPages, state.pageWindowStart + MAX_PAGE_BOXES - 1);
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-button";
+        prevBtn.textContent = "‹";
+        prevBtn.disabled = state.page <= 1;
+        prevBtn.addEventListener("click", () => {
+            if (state.page > 1) { state.page--; renderFoods(); }
+        });
+        container.appendChild(prevBtn);
+
+        for (let p = state.pageWindowStart; p <= windowEnd; p++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "page-button" + (p === state.page ? " active" : "");
+            btn.textContent = String(p);
+            btn.addEventListener("click", () => { state.page = p; renderFoods(); });
+            container.appendChild(btn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-button";
+        nextBtn.textContent = "›";
+        nextBtn.disabled = state.page >= totalPages;
+        nextBtn.addEventListener("click", () => {
+            if (state.page < totalPages) { state.page++; renderFoods(); }
+        });
+        container.appendChild(nextBtn);
+    }
+
+    function renderFoods() {
+        const { emptyBusiness, reason, list } = getFilteredFoods();
+        const foodList = document.getElementById("foodList");
+        const foodInfo = document.getElementById("foodInformation");
+
+        if (emptyBusiness) {
+            foodInfo.textContent = "Tidak ada data makanan untuk filter yang dipilih.";
+            foodList.innerHTML = `
+                <div class="empty-list">
+                    <div class="empty-icon-wrap">
+                        <svg viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3.5v.5"/></svg>
+                    </div>
+                    <h3>Data Makanan Tidak Tersedia</h3>
+                    <p>${reason} Pilih <em>Semua Bentuk</em>, <em>Dine-in</em>, <em>Coffee Shop</em>, atau <em>Express</em>.</p>
+                </div>
+            `;
+            renderPagination(1);
+            return;
+        }
+
+        const totalItems = list.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.rows));
+        state.page = Math.min(state.page, totalPages);
+
+        const startIdx = (state.page - 1) * state.rows;
+        const visible = list.slice(startIdx, startIdx + state.rows);
+
+        if (!visible.length) {
+            foodInfo.textContent = "Menampilkan 0 makanan.";
+            foodList.innerHTML = `
+                <div class="empty-list">
+                    <div class="empty-icon-wrap" style="background:var(--accent);color:var(--primary);">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+                    </div>
+                    <h3>Data Makanan Tidak Ditemukan</h3>
+                    <p>Coba gunakan kata kunci atau filter cabang/bentuk usaha yang berbeda.</p>
+                </div>
+            `;
+            renderPagination(1);
+            return;
+        }
+
+        foodList.innerHTML = visible.map(food => {
+            const checked = state.selectedIds.includes(food.id) ? "checked" : "";
+            const checkBox = state.selectingCompare
+                ? `<input type="checkbox" class="food-check" data-food-id="${food.id}" ${checked} aria-label="Pilih ${food.name}">`
+                : "";
+            const statusIcon = food.sales > 0
+                ? `<div class="food-status-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3L16.5 9"/></svg></div>`
+                : `<div class="food-status-icon not-sold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg></div>`;
+
+            return `
+                <div class="food-row ${state.selectingCompare ? "selectable" : ""}">
+                    ${checkBox}
+                    <div class="food-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 12h16M5 12a7 7 0 0 1 14 0M6 16h12l-1 4H7l-1-4Z"/></svg>
+                    </div>
+                    <div>
+                        <div class="food-name">${food.name}</div>
+                        <div class="food-meta">
+                            <span class="food-badge">${food.business}</span>
+                            <span class="food-branch">${state.branch === "Semua Cabang" ? `${food.branch} · ${regionName}` : state.branch}</span>
+                        </div>
+                    </div>
+                    <div class="food-sales">
+                        ${food.sales.toLocaleString("id-ID")} Terjual
+                        <small>Jumlah pembelian</small>
+                    </div>
+                    ${statusIcon}
+                </div>
+            `;
+        }).join("");
+
+        foodInfo.textContent = `Menampilkan ${startIdx + 1}–${startIdx + visible.length} dari ${totalItems} makanan`;
+        renderPagination(totalPages);
+    }
+
+    function showWarningModal(desc) {
+        document.getElementById("warningDesc").textContent = desc;
+        document.getElementById("warningModal").classList.add("open");
+    }
+
+    function showToast(msg, type = "info") {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.className = `toast ${type} show`;
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    /* =========================================
+       EVENTS
+    ========================================= */
+    document.querySelectorAll(".period-button").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSinglePopover(btn.dataset.period);
+        });
+    });
+
+    document.getElementById("periodDisplayBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (popover.classList.contains("open")) popover.classList.remove("open");
+        else openSinglePopover(state.period);
+    });
+
+    document.getElementById("resetPeriod").addEventListener("click", () => {
+        popover.classList.remove("open");
+        state.period = "weekly";
+        state.start = new Date(2026, 11, 21);
+        state.end = new Date(2026, 11, 27);
+        state.compareOneStart = new Date(2026, 11, 21);
+        state.compareOneEnd = new Date(2026, 11, 27);
+        state.compareTwoStart = new Date(2026, 11, 21);
+        state.compareTwoEnd = new Date(2026, 11, 27);
+        state.business = "Semua Bentuk";
+        state.branch = "Semua Cabang";
+        state.search = "";
+        state.selectingCompare = false;
+        state.compareActive = false;
+        state.selectedIds = [];
+        state.page = 1;
+        state.pageWindowStart = 1;
+        document.getElementById("businessSelect").value = "Semua Bentuk";
+        document.getElementById("branchSelect").value = "Semua Cabang";
+        document.getElementById("foodSearch").value = "";
+        document.getElementById("selectBanner").classList.remove("show");
+        document.getElementById("compareMenuBtn").classList.remove("active");
+        document.querySelectorAll(".period-button").forEach(b => b.classList.toggle("active", b.dataset.period === "weekly"));
+        updatePeriodDisplay();
+        renderComparisonChart();
+        renderFoods();
+        showToast("Filter & perbandingan berhasil direset", "info");
+    });
+
+    document.getElementById("compareMenuBtn").addEventListener("click", () => {
+        if (EMPTY_BUSINESS_TYPES.includes(state.business)) {
+            showWarningModal(`Bentuk usaha ${state.business} tidak memiliki menu makanan untuk dibandingkan.`);
+            return;
+        }
+        state.selectingCompare = !state.selectingCompare;
+        state.selectedIds = [];
+        document.getElementById("selectBanner").classList.toggle("show", state.selectingCompare);
+        document.getElementById("selectBannerText").textContent = "Pilih 2 menu untuk dibandingkan (0/2 terpilih).";
+        document.getElementById("compareMenuBtn").classList.toggle("active", state.selectingCompare || state.compareActive);
+        renderFoods();
+    });
+
+    document.getElementById("cancelSelectBtn").addEventListener("click", () => {
+        state.selectingCompare = false;
+        state.selectedIds = [];
+        document.getElementById("selectBanner").classList.remove("show");
+        document.getElementById("compareMenuBtn").classList.toggle("active", state.compareActive);
+        renderFoods();
+    });
+
+    document.getElementById("applySelectBtn").addEventListener("click", () => {
+        if (state.selectedIds.length !== 2) {
+            showWarningModal("Silakan centang tepat 2 menu makanan berbeda untuk membandingkan tren penjualannya.");
+            return;
+        }
+        state.compareMenuId1 = state.selectedIds[0];
+        state.compareMenuId2 = state.selectedIds[1];
+        state.compareOneStart = normDate(state.start);
+        state.compareOneEnd = normDate(state.end);
+        state.compareTwoStart = normDate(state.start);
+        state.compareTwoEnd = normDate(state.end);
+        state.selectingCompare = false;
+        state.compareActive = true;
+        document.getElementById("selectBanner").classList.remove("show");
+        document.getElementById("compareMenuBtn").classList.add("active");
+        renderFoods();
+        renderComparisonChart();
+        document.getElementById("compareSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("closeCompareBtn").addEventListener("click", () => {
+        state.compareActive = false;
+        document.getElementById("compareMenuBtn").classList.remove("active");
+        renderComparisonChart();
+    });
+
+    document.getElementById("compareMenuOne").addEventListener("change", (e) => {
+        state.compareMenuId1 = Number(e.target.value);
+        renderComparisonChart();
+    });
+    document.getElementById("compareMenuTwo").addEventListener("change", (e) => {
+        state.compareMenuId2 = Number(e.target.value);
+        renderComparisonChart();
+    });
+    document.getElementById("compareTimelineOneBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openComparePopover(state.period);
+    });
+    document.getElementById("compareTimelineTwoBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openComparePopover(state.period);
+    });
+
+    document.getElementById("foodList").addEventListener("change", (e) => {
+        const cb = e.target.closest(".food-check");
+        if (!cb) return;
+        const id = Number(cb.dataset.foodId);
+        if (cb.checked) {
+            if (state.selectedIds.length >= 2) {
+                cb.checked = false;
+                showToast("Maksimal pilih 2 menu untuk dibandingkan", "warning");
+                return;
+            }
+            if (!state.selectedIds.includes(id)) state.selectedIds.push(id);
+        } else {
+            state.selectedIds = state.selectedIds.filter(x => x !== id);
+        }
+        document.getElementById("selectBannerText").textContent =
+            `Pilih 2 menu untuk dibandingkan (${state.selectedIds.length}/2 terpilih).`;
+    });
+
+    document.getElementById("businessSelect").addEventListener("change", e => {
+        state.business = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+        if (state.compareActive) renderComparisonChart();
+    });
+
+    document.getElementById("branchSelect").addEventListener("change", e => {
+        state.branch = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+        if (state.compareActive) renderComparisonChart();
+    });
+
+    document.getElementById("foodSearch").addEventListener("input", e => {
+        state.search = e.target.value;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+    });
+
+    document.querySelectorAll(".status-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+            state.status = tab.dataset.status;
+            document.querySelectorAll(".status-tab").forEach(t => t.classList.toggle("active", t.dataset.status === state.status));
+            state.page = 1;
+            state.pageWindowStart = 1;
+            renderFoods();
+        });
+    });
+
+    document.getElementById("rowsPerPage").addEventListener("change", e => {
+        const val = Number(e.target.value);
+        if (![5, 10, 25, 50, 100].includes(val)) return;
+        state.rows = val;
+        state.page = 1;
+        state.pageWindowStart = 1;
+        renderFoods();
+    });
+
+    document.getElementById("closeWarningModal").addEventListener("click", () => document.getElementById("warningModal").classList.remove("open"));
+    document.getElementById("okWarningModal").addEventListener("click", () => document.getElementById("warningModal").classList.remove("open"));
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar) sidebar.classList.toggle("mobile-open");
+    });
+
+    popover.addEventListener("click", e => {
+        e.stopPropagation();
+    });
+
+    document.addEventListener("click", e => {
+        const clickedInsidePopover = popover.contains(e.target) || (typeof e.composedPath === "function" && e.composedPath().includes(popover));
+        if (
+            popover.classList.contains("open") &&
+            !clickedInsidePopover &&
+            !e.target.closest(".period-button") &&
+            !e.target.closest("#periodDisplayBtn") &&
+            !e.target.closest("#compareTimelineOneBtn") &&
+            !e.target.closest("#compareTimelineTwoBtn")
+        ) {
+            popover.classList.remove("open");
+            document.querySelectorAll(".period-option").forEach(b => b.classList.toggle("active", b.dataset.period === state.period));
+        }
+        const sidebar = document.querySelector("#sidebar-container .sidebar");
+        if (sidebar && sidebar.classList.contains("mobile-open") && !sidebar.contains(e.target) && !e.target.closest("#mobileMenuBtn")) {
+            sidebar.classList.remove("mobile-open");
+        }
+    });
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+            popover.classList.remove("open");
+            document.getElementById("warningModal").classList.remove("open");
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (state.compareActive) renderComparisonChart();
+    });
+
+    fetch("../../component/sidebar-RM.html")
+        .then(r => r.text())
+        .then(html => {
+            document.getElementById("sidebar-container").innerHTML = html;
+            window.EatzAuth.initSidebar();
+        })
+        .catch(err => console.error("Sidebar RM gagal dimuat:", err));
+
+    document.getElementById("pageHeaderTitle").textContent = `Tren Makanan ${regionName}`;
+    updatePeriodDisplay();
+    renderFoods();
+})();
+</script>
+
 </body>
 </html>

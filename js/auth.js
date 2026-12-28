@@ -24,7 +24,7 @@
             password: '123',
             role: 'GM',
             roleLabel: 'General Manager',
-            name: 'Budi Santoso',
+            name: "FFG Team's",
             region: 'Nasional'
         },
         {
@@ -107,7 +107,7 @@
             return setSession({
                 username: cleanUser,
                 role: chosenRole,
-                name: chosenRole === 'GM' ? 'General Manager' : cleanUser.replace(/\./g, ' '),
+                name: chosenRole === 'GM' ? "FFG Team's" : cleanUser.replace(/\./g, ' '),
                 region: chosenRole === 'RM' ? (regionOverride || 'Yogyakarta') : 'Nasional'
             });
         }
@@ -159,9 +159,12 @@
 
     function applySessionUI(session) {
         if (!session) return;
+        const displayName = (session.role === 'GM' && (!session.name || session.name === 'Budi Santoso' || session.name === 'General Manager'))
+            ? "FFG Team's"
+            : session.name;
 
         document.querySelectorAll('[data-auth-name]').forEach(el => {
-            el.textContent = session.name;
+            el.textContent = displayName;
         });
         document.querySelectorAll('[data-auth-role]').forEach(el => {
             el.textContent = session.roleLabel;
