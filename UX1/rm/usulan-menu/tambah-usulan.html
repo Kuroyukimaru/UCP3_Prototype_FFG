@@ -188,8 +188,9 @@
             gap: 12px;
             padding: 12px 16px;
             border-radius: 10px;
-            background: #FFFFFF;
-            border: 1px solid var(--border);
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
             margin-bottom: 20px;
             font-size: 13px;
             line-height: 1.45;
@@ -199,11 +200,13 @@
             width: 24px;
             height: 24px;
             flex: 0 0 24px;
-            color: var(--secondary);
+            background: #F59E0B;
+            color: #FFFFFF;
+            border-radius: 50%;
             display: grid;
             place-items: center;
             font-weight: 800;
-            font-size: 20px;
+            font-size: 15px;
         }
 
         .rule-alert p {
@@ -549,7 +552,7 @@
             padding: 0 22px;
             border: 0;
             border-radius: 10px;
-            background: var(--primary);
+            background: var(--success);
             color: #FFFFFF;
             font-size: 13px;
             font-weight: 700;
@@ -559,7 +562,7 @@
         }
 
         .popup-btn:hover {
-            background: var(--primary-hover);
+            background: #15803D;
         }
 
         .popup-card.error .popup-btn {
@@ -687,7 +690,7 @@
                                         autocomplete="off"
                                         required>
                                 </div>
-                                <small class="field-hint">Masukkan angka saja (Rp 1.000 – Rp 500.000). Pemisah ribuan ditambahkan otomatis.</small>
+                                <small class="field-hint">Masukkan angka saja (Rp 5.000 – Rp 500.000). Pemisah ribuan ditambahkan otomatis.</small>
                                 <span class="field-error" id="errorPrice"></span>
                             </div>
 
@@ -749,7 +752,7 @@
         (() => {
             const STORAGE_KEY = "eatz_usulan_menu";
             const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
-            const MIN_PRICE = 1000;
+            const MIN_PRICE = 5000;
             const MAX_PRICE = 500000;
             const ALLOWED_TYPES = ["image/png", "image/jpeg"];
             const session = window.EatzAuth.getSession() || {
@@ -853,8 +856,8 @@
 
             priceInput.addEventListener("input", () => {
                 setFieldError("groupPrice", "errorPrice", "");
-                const digits = priceInput.value.replace(/\D/g, "");
-                priceInput.value = digits ? Number(digits).toLocaleString("id-ID") : "";
+                const digits = priceInput.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+                priceInput.value = digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : "";
             });
 
             function resetPhoto() {
@@ -941,7 +944,7 @@
                 }
 
                 if (!hargaDigits || harga < MIN_PRICE || harga > MAX_PRICE) {
-                    const priceMsg = "Harga harus antara Rp 1.000 sampai Rp 500.000.";
+                    const priceMsg = "Harga harus antara Rp 5.000 sampai Rp 500.000.";
                     setFieldError("groupPrice", "errorPrice", priceMsg);
                     errors.push(priceMsg);
                     firstFocusTarget = firstFocusTarget || priceInput;

@@ -437,16 +437,105 @@
             color: var(--primary);
         }
 
-        /* CHECKBOX MULTI-SELECT CAKUPAN MENU */
+        /* DROPDOWN MULTI-SELECT CHECKBOX CAKUPAN MENU */
 
-        .scope-box {
+        .multi-dropdown {
+            position: relative;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .multi-dropdown.open {
+            z-index: 250;
+        }
+
+        .multi-dropdown-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
             border: 1px solid rgba(255,255,255,.78);
-            border-radius: 14px;
+            border-radius: 12px;
+            background: var(--background);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 650;
+            text-align: left;
+            cursor: pointer;
+            box-shadow:
+                4px 4px 9px rgba(163,155,148,.18),
+                -4px -4px 9px rgba(255,255,255,.95);
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .multi-dropdown.open .multi-dropdown-trigger {
+            border-color: rgba(233,101,43,.55);
+            box-shadow: 0 0 0 3px rgba(233,101,43,.11);
+        }
+
+        .multi-dropdown-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .multi-dropdown-label.placeholder {
+            color: #A5A09A;
+            font-weight: 500;
+        }
+
+        .multi-dropdown-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .multi-dropdown-arrow {
+            width: 8px;
+            height: 8px;
+            margin-top: -3px;
+            border-right: 1.8px solid var(--primary);
+            border-bottom: 1.8px solid var(--primary);
+            transform: rotate(45deg);
+            transition: transform .2s ease, margin-top .2s ease;
+        }
+
+        .multi-dropdown.open .multi-dropdown-arrow {
+            margin-top: 3px;
+            transform: rotate(225deg);
+        }
+
+        .multi-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            z-index: 300;
+            display: none;
             padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
             background: var(--background);
             box-shadow:
-                inset 3px 3px 7px rgba(163,155,148,.16),
-                inset -3px -3px 7px rgba(255,255,255,.92);
+                10px 10px 24px rgba(163,155,148,.24),
+                -6px -6px 18px #FFFFFF;
+        }
+
+        .multi-dropdown.open .multi-dropdown-menu {
+            display: block;
+            animation: dropdownIn .16s ease;
+        }
+
+        @keyframes dropdownIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .scope-box-head {
@@ -496,7 +585,7 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px 10px;
-            max-height: 195px;
+            max-height: 220px;
             overflow-y: auto;
             overflow-x: hidden;
             padding-right: 4px;
@@ -508,7 +597,7 @@
             gap: 8px;
             padding: 7px 9px;
             border-radius: 9px;
-            background: rgba(255,255,255,.65);
+            background: rgba(255,255,255,.7);
             border: 1px solid var(--border);
             font-size: 11.5px;
             font-weight: 650;
@@ -520,6 +609,68 @@
         .scope-cb-item:hover {
             border-color: rgba(233,101,43,.45);
             background: var(--accent);
+        }
+
+        .scope-empty {
+            grid-column: 1 / -1;
+            padding: 12px 10px;
+            color: var(--muted);
+            font-size: 11.5px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .business-conflict-warn {
+            display: none;
+            margin-top: 6px;
+            padding: 8px 11px;
+            border-radius: 9px;
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .popup-rule {
+            display: none;
+            margin: 0 auto 22px;
+            padding: 14px 18px;
+            max-width: 470px;
+            border-radius: 12px;
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
+            color: #334155;
+            text-align: left;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .popup-rule-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--info);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .popup-rule-bang {
+            display: inline-grid;
+            place-items: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--info);
+            color: #FFFFFF;
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        .popup-rule ul {
+            margin: 0;
+            padding-left: 22px;
         }
 
         .menu-form-group input.is-invalid {
@@ -783,45 +934,64 @@
                         <div class="menu-form-grid">
 
                             <div class="menu-form-group" id="businessCheckboxGroup">
-                                <label>
+                                <label for="businessDropdownTrigger">
                                     Jenis Bentuk Usaha
                                     <span class="required">*</span>
                                 </label>
-                                <div class="scope-box">
-                                    <div class="scope-box-head">
-                                        <label class="scope-select-all">
-                                            <input type="checkbox" id="selectAllBusiness" data-select-all="business">
-                                            <span>Pilih Semua Bentuk Usaha</span>
-                                        </label>
-                                        <span class="scope-badge" id="businessCountBadge">0 dipilih</span>
-                                    </div>
-                                    <div class="scope-cb-grid" id="businessCheckboxGrid">
-                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Dine-in"><span>Dine-in</span></label>
-                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Coffee Shop"><span>Coffee Shop</span></label>
-                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Express"><span>Express</span></label>
-                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Snack Stall"><span>Snack Stall</span></label>
-                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Drink Stall"><span>Drink Stall</span></label>
+                                <div class="multi-dropdown" id="businessDropdown">
+                                    <button type="button" class="multi-dropdown-trigger" id="businessDropdownTrigger" aria-expanded="false">
+                                        <span class="multi-dropdown-label placeholder" id="businessDropdownLabel">Pilih Bentuk Usaha</span>
+                                        <span class="multi-dropdown-meta">
+                                            <span class="scope-badge" id="businessCountBadge">0 dipilih</span>
+                                            <span class="multi-dropdown-arrow"></span>
+                                        </span>
+                                    </button>
+                                    <div class="multi-dropdown-menu" id="businessDropdownMenu">
+                                        <div class="scope-box-head">
+                                            <label class="scope-select-all">
+                                                <input type="checkbox" id="selectAllBusiness" data-select-all="business">
+                                                <span>Pilih Semua Bentuk Usaha</span>
+                                            </label>
+                                        </div>
+                                        <div class="scope-cb-grid" id="businessCheckboxGrid">
+                                            <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Dine-in"><span>Dine-in</span></label>
+                                            <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Coffee Shop"><span>Coffee Shop</span></label>
+                                            <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Express"><span>Express</span></label>
+                                            <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Snack Stall"><span>Snack Stall</span></label>
+                                            <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Drink Stall"><span>Drink Stall</span></label>
+                                        </div>
                                     </div>
                                 </div>
-                                <small>Dapat memilih lebih dari satu atau seluruh jenis bentuk usaha.</small>
+                                <div class="business-conflict-warn" id="businessConflictWarning" role="alert">
+                                    Snack Stall hanya dapat menggunakan kategori <strong>Snack</strong> dan Drink Stall hanya menggunakan <strong>Minuman Instan</strong>, sehingga keduanya tidak dapat digabung dalam satu menu.
+                                </div>
+                                <small>Klik dropdown untuk memilih satu, beberapa, atau seluruh jenis bentuk usaha.</small>
                             </div>
 
                             <div class="menu-form-group" id="regionCheckboxGroup">
-                                <label>
+                                <label for="regionDropdownTrigger">
                                     Region
                                     <span class="required">*</span>
                                 </label>
-                                <div class="scope-box">
-                                    <div class="scope-box-head">
-                                        <label class="scope-select-all">
-                                            <input type="checkbox" id="selectAllRegion" data-select-all="region">
-                                            <span>Pilih Semua Region</span>
-                                        </label>
-                                        <span class="scope-badge" id="regionCountBadge">0 dipilih</span>
+                                <div class="multi-dropdown" id="regionDropdown">
+                                    <button type="button" class="multi-dropdown-trigger" id="regionDropdownTrigger" aria-expanded="false">
+                                        <span class="multi-dropdown-label placeholder" id="regionDropdownLabel">Pilih Region</span>
+                                        <span class="multi-dropdown-meta">
+                                            <span class="scope-badge" id="regionCountBadge">0 dipilih</span>
+                                            <span class="multi-dropdown-arrow"></span>
+                                        </span>
+                                    </button>
+                                    <div class="multi-dropdown-menu" id="regionDropdownMenu">
+                                        <div class="scope-box-head">
+                                            <label class="scope-select-all">
+                                                <input type="checkbox" id="selectAllRegion" data-select-all="region">
+                                                <span>Pilih Semua Region</span>
+                                            </label>
+                                        </div>
+                                        <div class="scope-cb-grid" id="regionCheckboxGrid"></div>
                                     </div>
-                                    <div class="scope-cb-grid" id="regionCheckboxGrid"></div>
                                 </div>
-                                <small>Daftar region mengikuti data Regional pada General Manager.</small>
+                                <small>Klik dropdown untuk memilih region (mengikuti data Regional GM).</small>
                             </div>
 
                         </div>
@@ -882,13 +1052,13 @@
                                             placeholder="23.000"
                                             inputmode="numeric"
                                             autocomplete="off"
-                                            maxlength="7"
+                                            maxlength="9"
                                             required
                                         >
                                     </div>
 
                                     <small>
-                                        Masukkan harga Rp1–Rp500.000.
+                                        Masukkan harga Rp5.000–Rp500.000.
                                     </small>
                                 </div>
 
@@ -1039,6 +1209,8 @@
         <p class="popup-message" id="popupMessage">
             Menu baru berhasil disimpan dan kini tersedia di daftar menu.
         </p>
+
+        <div class="popup-rule" id="popupRule"></div>
 
         <div class="popup-actions" id="popupActions"></div>
 

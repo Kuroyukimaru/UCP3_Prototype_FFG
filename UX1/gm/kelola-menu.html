@@ -451,54 +451,52 @@ svg {
 
 /* 08. STATISTICS */
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(5,minmax(0,1fr));
-    gap: 18px;
-    margin-bottom: 27px;
-}
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 22px;
+        }
 
-.stat-card {
-    min-width: 0;
-    padding: 19px;
-    border: 1px solid rgba(255,255,255,.7);
-    border-radius: 16px;
-    background: var(--background);
-    box-shadow: var(--neu-raised);
-    transition: .2s ease;
-}
+        .stat-card {
+            min-width: 0;
+            min-height: 98px;
+            padding: 16px 18px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 12px;
+            background: var(--background);
+            box-shadow: var(--neu-raised);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: default;
+            user-select: text;
+            transition: none !important;
+        }
 
-.stat-card:hover {
-    transform: translateY(-3px);
-}
+        .stat-card:hover {
+            transform: none !important;
+            box-shadow: var(--neu-raised) !important;
+        }
 
-.stat-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-}
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 650;
+        }
 
-.stat-icon {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
-    place-items: center;
-    border-radius: 10px;
-    background: var(--accent);
-    color: var(--primary);
-}
-
-.stat-value {
-    margin-top: 14px;
-    color: var(--text);
-    font-size: 28px;
-    font-weight: 800;
-}
+        .stat-value {
+            margin-top: 8px;
+            color: var(--text);
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1;
+        }
 
 /* 09. TOOLBAR */
 
@@ -865,8 +863,10 @@ svg {
 /* 13. TABLE */
 
 .table-card {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    overflow: hidden;
+    overflow: visible;
     border: 1px solid rgba(255,255,255,.7);
     border-radius: 18px;
     background: var(--background);
@@ -876,6 +876,7 @@ svg {
 .table-scroll {
     width: 100%;
     overflow-x: auto;
+    border-radius: 18px 18px 0 0;
 }
 
 .table-scroll table {
@@ -995,6 +996,7 @@ svg {
 
 /* VIEW BUTTON — ORANGE EYE */
 
+.table-scroll .actions .detail,
 .table-scroll .actions .view,
 .table-scroll .actions .btn-view,
 .table-scroll .actions .action-view {
@@ -1002,6 +1004,7 @@ svg {
     color: var(--primary) !important;
 }
 
+.table-scroll .actions .detail:hover,
 .table-scroll .actions .view:hover,
 .table-scroll .actions .btn-view:hover,
 .table-scroll .actions .action-view:hover {
@@ -1116,76 +1119,191 @@ svg {
 /* 16. TABLE FOOTER AND PAGINATION */
 
 .table-footer {
+    position: relative;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 15px;
-    padding: 15px 18px;
+    min-height: 66px;
+    padding: 14px 22px;
     border-top: 1px solid var(--border);
-    background: var(--background);
+    border-radius: 0 0 18px 18px;
+    background: #FFFFFF;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#tableInfo,
+.table-info {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rows-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    z-index: 50;
+}
+
+.rows-label {
+    color: #6B655F;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rows-dropdown select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.rows-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    min-width: 78px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #E5DFD9;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(25, 24, 23, .05);
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.rows-trigger:hover,
+.rows-dropdown.open .rows-trigger {
+    border-color: rgba(233,101,43,.45);
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.rows-arrow {
+    width: 8px;
+    height: 8px;
+    border-right: 1.8px solid var(--primary);
+    border-bottom: 1.8px solid var(--primary);
+    transform: rotate(45deg) translateY(-2px);
+    transition: .2s ease;
+}
+
+.rows-dropdown.open .rows-arrow {
+    transform: rotate(225deg) translate(-2px,-2px);
+}
+
+.rows-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: 86px;
+    padding: 7px;
+    border: 1px solid #E5DFD9;
+    border-radius: 13px;
+    background: #FFFFFF;
+    box-shadow: 7px 7px 17px rgba(163,155,148,.22), -5px -5px 14px #FFFFFF;
+    z-index: 200;
+}
+
+.rows-dropdown.open .rows-menu {
+    display: block;
+}
+
+.rows-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 36px;
+    padding: 0 11px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.rows-option:hover,
+.rows-option.active {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.rows-option.active {
+    font-weight: 800;
 }
 
 .pagination {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 8px;
 }
 
-.pagination label {
-    color: var(--text);
-    font-size: 11px;
-}
-
-.pagination select {
-    height: 34px;
-    min-width: 55px;
-    padding: 0 8px;
-    border: 0;
-    border-radius: 9px;
-    outline: none;
-    background: var(--background);
-    color: var(--text);
-    font-size: 11px;
-    box-shadow: var(--neu-inset);
-    cursor: pointer;
-}
-
-.page-btn {
+.page-number,
+.page-arrow {
     display: grid;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     place-items: center;
-    border: 0;
-    border-radius: 9px;
-    background: var(--background);
-    color: var(--primary);
-    font-size: 20px;
-    box-shadow: var(--neu-raised-sm);
-    transition: .2s ease;
+    border: 1px solid #EBE5DF;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--secondary);
+    box-shadow: 0 3px 8px rgba(25, 24, 23, .06);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .18s ease;
 }
 
-.page-btn:hover:not(:disabled) {
+.page-arrow {
+    color: #6B655F;
+    font-size: 17px;
+}
+
+.page-number.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(233, 101, 43, .28);
+}
+
+.page-arrow:hover:not(:disabled),
+.page-number:hover:not(.active) {
     background: var(--accent);
+    color: var(--primary);
+    border-color: rgba(233, 101, 43, .3);
 }
 
-.page-btn:active:not(:disabled) {
-    box-shadow: var(--neu-inset);
-}
-
-.page-btn:disabled {
+.page-arrow:disabled {
     opacity: .4;
     cursor: not-allowed;
-}
-
-.page-current {
-    min-width: 38px;
-    color: var(--text);
-    font-size: 11px;
-    text-align: center;
 }
 
 /* 17. FORM PANEL */
@@ -2120,42 +2238,27 @@ textarea:focus-visible {
             <div class="stats">
 
                 <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Makanan</span>
-                        <span class="stat-icon">♨</span>
-                    </div>
+                    <div class="stat-top">Makanan</div>
                     <div class="stat-value" id="countMakanan">0</div>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Minuman</span>
-                        <span class="stat-icon">♧</span>
-                    </div>
+                    <div class="stat-top">Minuman</div>
                     <div class="stat-value" id="countMinuman">0</div>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Kopi</span>
-                        <span class="stat-icon">☕</span>
-                    </div>
+                    <div class="stat-top">Kopi</div>
                     <div class="stat-value" id="countKopi">0</div>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Snack</span>
-                        <span class="stat-icon">✧</span>
-                    </div>
+                    <div class="stat-top">Snack</div>
                     <div class="stat-value" id="countSnack">0</div>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Minuman Instan</span>
-                        <span class="stat-icon">◉</span>
-                    </div>
+                    <div class="stat-top">Minuman Instan</div>
                     <div class="stat-value" id="countInstan">0</div>
                 </div>
 
@@ -2277,48 +2380,38 @@ textarea:focus-visible {
 
                 <!-- TABLE FOOTER -->
                 <div class="table-footer">
+                    <div class="footer-left">
+                        <div class="rows-dropdown" id="rowsDropdown">
+                            <span class="rows-label">Baris Per Halaman</span>
 
-                    <span id="tableInfo">
-                        Menampilkan data menu
-                    </span>
+                            <select id="pageSize" data-skip-neo="true" aria-label="Jumlah baris per halaman">
+                                <option value="5" selected>5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
 
-                    <div class="pagination">
+                            <button type="button" class="rows-trigger" id="rowsTrigger" aria-haspopup="listbox" aria-expanded="false">
+                                <span id="rowsSelected">5</span>
+                                <span class="rows-arrow"></span>
+                            </button>
 
-                        <label for="pageSize">Baris:</label>
+                            <div class="rows-menu" id="rowsMenu" role="listbox">
+                                <button type="button" class="rows-option active" data-value="5">5</button>
+                                <button type="button" class="rows-option" data-value="10">10</button>
+                                <button type="button" class="rows-option" data-value="25">25</button>
+                                <button type="button" class="rows-option" data-value="50">50</button>
+                                <button type="button" class="rows-option" data-value="100">100</button>
+                            </div>
+                        </div>
 
-                        <select id="pageSize" aria-label="Jumlah baris per halaman">
-                            <option value="5" selected>5</option>
-                            <option value="10">10</option>
-                            <option value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                        </select>
-
-                        <button
-                            type="button"
-                            class="page-btn"
-                            id="prev"
-                            onclick="changePage(-1)"
-                            disabled
-                            aria-label="Halaman sebelumnya">
-                            ‹
-                        </button>
-
-                        <span class="page-current" id="pageInfo" aria-live="polite">
-                            1 / 1
-                        </span>
-
-                        <button
-                            type="button"
-                            class="page-btn"
-                            id="next"
-                            onclick="changePage(1)"
-                            disabled
-                            aria-label="Halaman berikutnya">
-                            ›
-                        </button>
-
+                        <div class="table-info" id="tableInfo">
+                            Menampilkan 0 data menu
+                        </div>
                     </div>
+
+                    <div class="pagination" id="paginationContainer" aria-label="Navigasi halaman"></div>
                 </div>
 
             </div>

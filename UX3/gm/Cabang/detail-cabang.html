@@ -11,42 +11,44 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         :root {
             --primary: #E9652B;
+            --primary-hover: #D95420;
             --secondary: #191817;
             --accent: #FFF2E9;
             --background: #FAF8F5;
             --surface: #FAF8F5;
             --text: #302C28;
-            --muted: #817A73;
-            --line: #E7E1DA;
+            --muted: #85817D;
+            --line: #E8E2DC;
 
             --shadow-light: #FFFFFF;
             --shadow-dark: #DDD8D1;
 
-            --success: #299B61;
+            --success: #16A34A;
+            --success-bg: #DCFCE7;
 
             --shadow-sm:
-                3px 3px 6px var(--shadow-dark),
-                -3px -3px 6px var(--shadow-light);
+                4px 4px 8px rgba(163, 155, 148, .18),
+                -4px -4px 8px var(--shadow-light);
 
             --shadow-md:
-                6px 6px 12px var(--shadow-dark),
-                -6px -6px 12px var(--shadow-light);
+                5px 5px 14px rgba(163, 155, 148, .20),
+                -5px -5px 14px var(--shadow-light);
 
             --shadow-lg:
-                9px 9px 18px var(--shadow-dark),
-                -9px -9px 18px var(--shadow-light);
+                8px 8px 18px rgba(163, 155, 148, .22),
+                -8px -8px 18px var(--shadow-light);
 
             --radius-sm: 8px;
             --radius-md: 16px;
-            --radius-lg: 24px;
-            --radius-full: 999px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
         }
 
         * {
@@ -60,8 +62,8 @@
             min-height: 100vh;
             background: var(--background);
             color: var(--text);
-            font-family: 'Itim', cursive;
-            font-size: 16px;
+            font-family: "DM Sans", "Nunito", Inter, Arial, sans-serif;
+            font-size: 14px;
             line-height: 1.5;
         }
 
@@ -183,26 +185,28 @@
         .branch-heading {
             display: flex;
             align-items: center;
-            gap: 20px;
-            margin-bottom: 32px;
+            gap: 18px;
+            margin-bottom: 24px;
         }
 
         .branch-icon {
-            width: 76px;
-            height: 76px;
+            width: 68px;
+            height: 68px;
             flex-shrink: 0;
 
             display: grid;
             place-items: center;
 
+            border: 1px solid rgba(255, 255, 255, .85);
             border-radius: var(--radius-md);
             background: var(--surface);
-            color: var(--secondary);
+            color: var(--primary);
             box-shadow: var(--shadow-md);
         }
 
         .branch-icon i {
-            font-size: 38px;
+            font-size: 28px;
+            color: var(--primary);
         }
 
         .branch-identity {
@@ -213,14 +217,14 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 12px;
         }
 
         .branch-title h2 {
             color: var(--secondary);
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.3;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
         }
 
         .branch-status {
@@ -228,20 +232,26 @@
             align-items: center;
             justify-content: center;
 
-            padding: 5px 16px;
+            padding: 5px 14px;
             border-radius: var(--radius-full);
 
             background: var(--accent);
             color: var(--primary);
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 700;
-            box-shadow: var(--shadow-sm);
+            box-shadow: none;
+        }
+
+        .branch-status.registered {
+            background: var(--success-bg);
+            color: #15803D;
         }
 
         .branch-subtitle {
             margin-top: 4px;
-            color: var(--text);
-            font-size: 18px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
             line-height: 1.4;
         }
 
@@ -256,10 +266,10 @@
 
         .information-card {
             min-width: 0;
-            min-height: 220px;
+            min-height: 210px;
             padding: 24px;
 
-            border: 1px solid rgba(221, 216, 209, 0.8);
+            border: 1px solid rgba(255, 255, 255, .85);
             border-radius: var(--radius-md);
 
             background: var(--surface);
@@ -267,49 +277,52 @@
         }
 
         .information-card h3 {
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             color: var(--secondary);
-            font-size: 24px;
-            font-weight: 700;
+            font-size: 18px;
+            font-weight: 800;
             line-height: 1.3;
         }
 
         .information-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .information-item {
             display: grid;
-            grid-template-columns: 24px minmax(115px, 130px) 12px minmax(0, 1fr);
+            grid-template-columns: 22px minmax(115px, 130px) 10px minmax(0, 1fr);
             align-items: start;
             gap: 8px;
 
             color: var(--text);
-            font-size: 15px;
+            font-size: 14px;
             line-height: 1.5;
         }
 
         .information-item i {
             padding-top: 3px;
             color: var(--primary);
-            font-size: 16px;
+            font-size: 15px;
             text-align: center;
         }
 
         .information-label {
             font-weight: 700;
+            color: var(--muted);
         }
 
         .information-colon {
             text-align: center;
+            color: var(--muted);
         }
 
         .information-value {
             min-width: 0;
             overflow-wrap: anywhere;
-            font-weight: 400;
+            font-weight: 600;
+            color: var(--text);
         }
 
         /* ACTION BUTTON */
@@ -317,32 +330,36 @@
         .action-area {
             display: flex;
             justify-content: flex-end;
-            margin-top: 28px;
+            margin-top: 24px;
         }
 
         .back-button {
-            min-width: 150px;
-            min-height: 48px;
-            padding: 10px 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 135px;
+            height: 44px;
+            padding: 0 22px;
 
-            border: none;
-            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 12px;
 
             background: var(--surface);
-            color: var(--secondary);
+            color: var(--text);
 
-            font-size: 18px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
 
-            box-shadow: var(--shadow-md);
+            box-shadow: var(--shadow-sm);
             transition: all 0.2s ease;
         }
 
         .back-button:hover {
+            background: var(--accent);
             color: var(--primary);
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
         }
 
         .back-button:active {
@@ -532,11 +549,13 @@
         <!-- CONTENT -->
         <section class="page-content">
 
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--muted);font-size:13px;font-weight:700;">
-                <a href="daftar-cabang.html" style="color:var(--primary);text-decoration:none;">Cabang</a>
-                <span>›</span>
-                <span>Detail Cabang</span>
-            </div>
+            <nav class="page-breadcrumb" aria-label="Breadcrumb">
+                <a href="daftar-cabang.html">Cabang</a>
+                <span>&rsaquo;</span>
+                <a href="daftar-cabang.html">Daftar Cabang</a>
+                <span>&rsaquo;</span>
+                <strong>Detail Cabang</strong>
+            </nav>
 
             <!-- IDENTITAS CABANG -->
             <div class="branch-heading">
@@ -872,43 +891,68 @@
         /* MENAMPILKAN DETAIL CABANG */
 
         function displayBranchDetail(branch) {
-            document.getElementById("branchName").textContent = branch.name;
-            document.getElementById("branchStatus").textContent = branch.status;
+            const statusText = (branch.status && String(branch.status).trim())
+                ? String(branch.status).trim()
+                : (branch.isNew ? "Baru" : "Terdaftar");
+            const isRegistered = !branch.isNew && statusText.toLowerCase() !== "baru";
 
-            document.getElementById("branchType").textContent = branch.business;
-            document.getElementById("branchLocation").textContent = branch.location;
+            document.getElementById("branchName").textContent = branch.name || "-";
+            const statusEl = document.getElementById("branchStatus");
+            statusEl.textContent = statusText;
+            statusEl.classList.toggle("registered", isRegistered);
 
-            document.getElementById("infoBusiness").textContent = branch.business;
-            document.getElementById("infoAddress").textContent = branch.address;
-            document.getElementById("infoContact").textContent = branch.contact;
-            document.getElementById("infoBM").textContent = branch.bm;
+            document.getElementById("branchType").textContent = branch.business || "-";
+            document.getElementById("branchLocation").textContent = branch.location || branch.region || "-";
 
-            document.getElementById("infoRegion").textContent = branch.region;
-            document.getElementById("infoDate").textContent = branch.date;
-            document.getElementById("infoStatus").textContent = branch.status;
-            document.getElementById("infoRM").textContent = branch.rm;
+            document.getElementById("infoBusiness").textContent = branch.business || "-";
+            document.getElementById("infoAddress").textContent = branch.address || "-";
+            document.getElementById("infoContact").textContent = branch.contact || "Belum tersedia";
+            document.getElementById("infoBM").textContent = branch.bm || "Belum ditentukan";
+
+            document.getElementById("infoRegion").textContent = branch.region || "-";
+            document.getElementById("infoDate").textContent = branch.date || "-";
+            document.getElementById("infoStatus").textContent = statusText;
+
+            let rmName = branch.rm;
+            if ((!rmName || rmName === "Regional Manager") && window.EatzMasterData && branch.region) {
+                const regMatch = window.EatzMasterData.getAllRegions().find(r =>
+                    window.EatzMasterData.regionsMatch(r.name, branch.region)
+                );
+                if (regMatch && regMatch.manager && regMatch.manager !== "-") {
+                    rmName = regMatch.manager;
+                }
+            }
+            document.getElementById("infoRM").textContent = rmName || "Belum ditentukan";
         }
 
-        /* AMBIL ID CABANG DARI URL */
+        /* AMBIL ID CABANG DARI URL / SESSION */
 
         function loadBranchDetail() {
             const params = new URLSearchParams(window.location.search);
             const branchId = Number(params.get("id"));
+            let sessionBranch = null;
+            try {
+                const raw = sessionStorage.getItem("eatz_gm_selected_branch");
+                if (raw) sessionBranch = JSON.parse(raw);
+            } catch {}
 
-            if (!branchId) {
-                alert("ID cabang tidak ditemukan.");
-                window.location.href = "daftar-cabang.html";
-                return;
+            let selectedBranch = null;
+            if (branchId) {
+                selectedBranch = branchData.find(branch => Number(branch.id) === branchId);
+                if (!selectedBranch && sessionBranch && Number(sessionBranch.id) === branchId) {
+                    selectedBranch = {
+                        ...sessionBranch,
+                        status: sessionBranch.isNew ? "Baru" : "Terdaftar",
+                        location: sessionBranch.location || sessionBranch.region || "-",
+                        contact: sessionBranch.contact || `cabang.${branchId}@eatzchillz.com`,
+                        bm: sessionBranch.bm || "Branch Manager Aktif",
+                        rm: sessionBranch.rm || `Regional Manager ${sessionBranch.region || ""}`.trim()
+                    };
+                }
             }
 
-            const selectedBranch = branchData.find(
-                branch => branch.id === branchId
-            );
-
             if (!selectedBranch) {
-                alert("Data cabang tidak ditemukan.");
-                window.location.href = "daftar-cabang.html";
-                return;
+                selectedBranch = sessionBranch || branchData[0];
             }
 
             displayBranchDetail(selectedBranch);

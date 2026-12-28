@@ -32,6 +32,7 @@
     const state = {
         menus: loadMenus(),
         currentPage: 1,
+        pageWindowStart: 1,
         uploadedImage: '',
         sidebarPromise: null
     };
@@ -56,6 +57,7 @@
         'Drink Stall': ['Minuman Instan']
     };
 
+    const MIN_MENU_PRICE = 5000;
     const MAX_MENU_PRICE = 500000;
 
     function splitMultiField(rawArr, rawStr) {
@@ -172,7 +174,7 @@
        POPUP
     ===================================================== */
 
-    function showPopup(type, title, message, callback = null) {
+    function showPopup(type, title, message, callback = null, options = {}) {
         const overlay = document.getElementById('popupOverlay');
 
         if (!overlay) {
@@ -190,10 +192,12 @@
 
         const popupType = String(type || '').toLowerCase();
         const isSuccess = popupType === 'success';
+        const isRuleError = popupType === 'rule-error';
 
         if (card) {
-            card.classList.remove('success', 'error', 'warning', 'info');
+            card.classList.remove('success', 'error', 'warning', 'info', 'rule-error');
             card.classList.add(popupType);
+            if (isRuleError) card.classList.add('error');
         }
 
         if (icon) {
@@ -206,6 +210,10 @@
                 icon.style.setProperty('border-color', '#16A34A', 'important');
                 icon.style.setProperty('background-color', '#DCFCE7', 'important');
                 icon.style.setProperty('color', '#16A34A', 'important');
+            } else if (isRuleError || popupType === 'error') {
+                icon.style.setProperty('border-color', '#DC2626', 'important');
+                icon.style.setProperty('background-color', '#FEE2E2', 'important');
+                icon.style.setProperty('color', '#DC2626', 'important');
             } else {
                 icon.style.removeProperty('border-color');
                 icon.style.removeProperty('background-color');
@@ -217,8 +225,19 @@
         if (description) description.textContent = message;
 
         if (rule) {
-            rule.style.display = 'none';
-            rule.innerHTML = '';
+            if (options.showRules) {
+                rule.style.display = 'block';
+                rule.innerHTML = `
+                    <div class="popup-rule-title"><span class="popup-rule-bang">!</span> Aturan Bentuk Usaha:</div>
+                    <ul>
+                        <li><strong>Snack Stall</strong> hanya dapat menggunakan kategori <strong>Snack</strong></li>
+                        <li><strong>Drink Stall</strong> hanya dapat menggunakan kategori <strong>Minuman Instan</strong></li>
+                    </ul>
+                `;
+            } else {
+                rule.style.display = 'none';
+                rule.innerHTML = '';
+            }
         }
 
         if (actions) {
@@ -226,10 +245,10 @@
 
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'btn btn-primary';
-            button.textContent = callback
+            button.className = isRuleError ? 'btn btn-rule-fix' : 'btn btn-primary';
+            button.textContent = options.buttonText || (callback
                 ? 'Kembali ke daftar menu'
-                : 'Tutup';
+                : 'Tutup');
 
             if (isSuccess) {
                 button.style.setProperty('background-color', '#16A34A', 'important');
@@ -242,6 +261,18 @@
 
                 button.addEventListener('mouseleave', function () {
                     this.style.setProperty('background-color', '#16A34A', 'important');
+                });
+            } else if (isRuleError || popupType === 'error') {
+                button.style.setProperty('background-color', '#DC2626', 'important');
+                button.style.setProperty('border-color', '#DC2626', 'important');
+                button.style.setProperty('color', '#FFFFFF', 'important');
+
+                button.addEventListener('mouseenter', function () {
+                    this.style.setProperty('background-color', '#B91C1C', 'important');
+                });
+
+                button.addEventListener('mouseleave', function () {
+                    this.style.setProperty('background-color', '#DC2626', 'important');
                 });
             }
 
@@ -550,28 +581,77 @@
 
         if (info) {
             info.textContent = data.length
-                ? `Menampilkan ${start + 1}–${Math.min(start + pageSize, data.length)} dari ${data.length} data menu`
-                : 'Menampilkan 0 data menu';
+                ? `Menampilkan ${start + 1} sampai ${Math.min(start + pageSize, data.length)} dari ${data.length} data`
+                : 'Menampilkan 0 sampai 0 dari 0 data';
         }
 
-        const pageInfo = document.getElementById('pageInfo');
-
-        if (pageInfo) {
-            pageInfo.textContent = `${state.currentPage} / ${totalPages}`;
-        }
-
-        const previous = document.getElementById('prev');
-        const next = document.getElementById('next');
-
-        if (previous) {
-            previous.disabled = state.currentPage === 1 || data.length === 0;
-        }
-
-        if (next) {
-            next.disabled = state.currentPage === totalPages || data.length === 0;
-        }
-
+        renderMenuPagination(totalPages, data.length);
         renderStatistics();
+    }
+
+    function renderMenuPagination(totalPages, totalItems) {
+        const container = document.getElementById('paginationContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const MAX_PAGE_BOXES = 5;
+        if (totalPages <= MAX_PAGE_BOXES) {
+            state.pageWindowStart = 1;
+        } else {
+            const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+            if (state.pageWindowStart > maxStart) state.pageWindowStart = maxStart;
+            if (state.pageWindowStart < 1) state.pageWindowStart = 1;
+            if (state.currentPage < state.pageWindowStart) {
+                state.pageWindowStart = state.currentPage;
+            } else if (state.currentPage > state.pageWindowStart + MAX_PAGE_BOXES - 1) {
+                state.pageWindowStart = state.currentPage - MAX_PAGE_BOXES + 1;
+            }
+        }
+
+        const windowEnd = Math.min(totalPages, state.pageWindowStart + MAX_PAGE_BOXES - 1);
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'page-arrow';
+        prevBtn.textContent = '‹';
+        prevBtn.title = 'Halaman sebelumnya';
+        prevBtn.setAttribute('aria-label', 'Halaman sebelumnya');
+        prevBtn.disabled = state.currentPage <= 1 || totalItems === 0;
+        prevBtn.addEventListener('click', () => {
+            if (state.currentPage > 1) {
+                state.currentPage--;
+                renderTable();
+            }
+        });
+        container.appendChild(prevBtn);
+
+        for (let p = state.pageWindowStart; p <= windowEnd; p++) {
+            const numBtn = document.createElement('button');
+            numBtn.type = 'button';
+            numBtn.className = 'page-number' + (p === state.currentPage ? ' active' : '');
+            numBtn.textContent = String(p);
+            numBtn.setAttribute('aria-label', `Halaman ${p}`);
+            numBtn.addEventListener('click', () => {
+                state.currentPage = p;
+                renderTable();
+            });
+            container.appendChild(numBtn);
+        }
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'page-arrow';
+        nextBtn.textContent = '›';
+        nextBtn.title = 'Halaman berikutnya';
+        nextBtn.setAttribute('aria-label', 'Halaman berikutnya');
+        nextBtn.disabled = state.currentPage >= totalPages || totalItems === 0;
+        nextBtn.addEventListener('click', () => {
+            if (state.currentPage < totalPages) {
+                state.currentPage++;
+                renderTable();
+            }
+        });
+        container.appendChild(nextBtn);
     }
 
     function changePage(direction) {
@@ -590,6 +670,9 @@
             totalPages
         );
 
+        document.getElementById('pageSize')?.addEventListener('change', syncRowsDropdown);
+
+        initRowsDropdown();
         renderTable();
     }
 
@@ -607,6 +690,9 @@
 
         state.currentPage = 1;
 
+        document.getElementById('pageSize')?.addEventListener('change', syncRowsDropdown);
+
+        initRowsDropdown();
         renderTable();
         syncDropdowns();
     }
@@ -620,6 +706,9 @@
             window.EatzMasterData.populateRegionSelect(document.getElementById('filterRegion'), 'Semua Region');
         }
 
+        document.getElementById('pageSize')?.addEventListener('change', syncRowsDropdown);
+
+        initRowsDropdown();
         renderTable();
 
         [
@@ -639,7 +728,10 @@
                 id === 'search' ? 'input' : 'change',
                 () => {
                     state.currentPage = 1;
-                    renderTable();
+                    document.getElementById('pageSize')?.addEventListener('change', syncRowsDropdown);
+
+        initRowsDropdown();
+        renderTable();
                     syncDropdowns();
                 }
             );
@@ -690,43 +782,58 @@
         }
     }
 
+    function hasBusinessCategoryConflict(businesses) {
+        return Array.isArray(businesses) &&
+            businesses.includes('Snack Stall') &&
+            businesses.includes('Drink Stall');
+    }
+
     function getAllowedCategoriesForBusinesses(businesses) {
         if (!businesses || businesses.length === 0) return [];
-        const allowed = new Set();
-        businesses.forEach(b => {
-            (CATEGORY_RULES[b] || []).forEach(c => allowed.add(c));
-        });
-        return ['Makanan', 'Minuman', 'Kopi', 'Snack', 'Minuman Instan'].filter(c => allowed.has(c));
+        const allCats = ['Makanan', 'Minuman', 'Kopi', 'Snack', 'Minuman Instan'];
+        return allCats.filter(cat =>
+            businesses.every(b => (CATEGORY_RULES[b] || []).includes(cat))
+        );
     }
 
     function validateMenu(data) {
         if (!data.name) {
-            return 'Nama menu wajib diisi.';
+            return { message: 'Nama menu wajib diisi.' };
         }
 
         if (window.EatzValidators && window.EatzValidators.hasDigits(data.name)) {
-            return 'Nama menu tidak boleh mengandung angka!';
+            return { message: 'Nama menu tidak boleh mengandung angka!' };
         }
 
         if (!data.businesses || data.businesses.length === 0) {
-            return 'Pilih minimal satu Jenis Bentuk Usaha.';
+            return { message: 'Pilih minimal satu Jenis Bentuk Usaha.' };
         }
 
         if (!data.regions || data.regions.length === 0) {
-            return 'Pilih minimal satu Region.';
+            return { message: 'Pilih minimal satu Region.' };
+        }
+
+        if (hasBusinessCategoryConflict(data.businesses)) {
+            return {
+                ruleError: true,
+                message: 'Menu tidak dapat ditambahkan karena tidak sesuai aturan bentuk usaha'
+            };
         }
 
         if (!data.category) {
-            return 'Kategori menu wajib dipilih.';
+            return { message: 'Kategori menu wajib dipilih.' };
         }
 
         const allowedCats = getAllowedCategoriesForBusinesses(data.businesses);
         if (!allowedCats.includes(data.category)) {
-            return 'Kategori tidak sesuai dengan bentuk usaha yang dipilih.';
+            return {
+                ruleError: true,
+                message: 'Menu tidak dapat ditambahkan karena tidak sesuai aturan bentuk usaha'
+            };
         }
 
-        if (!Number.isFinite(data.price) || data.price <= 0 || data.price > MAX_MENU_PRICE) {
-            return `Harga menu harus antara Rp 1 sampai Rp ${MAX_MENU_PRICE.toLocaleString('id-ID')}.`;
+        if (!Number.isFinite(data.price) || data.price < MIN_MENU_PRICE || data.price > MAX_MENU_PRICE) {
+            return { message: `Harga menu minimal Rp ${formatNumberWithDots(MIN_MENU_PRICE)} dan maksimal Rp ${formatNumberWithDots(MAX_MENU_PRICE)}.` };
         }
 
         return null;
@@ -785,13 +892,20 @@
         }
     }
 
+    function formatNumberWithDots(value) {
+        const digits = String(value ?? '').replace(/\D/g, '');
+        if (!digits) return '';
+        const cleaned = digits.replace(/^0+(?=\d)/, '');
+        return cleaned.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
     function setFormData(menu) {
         const fields = {
             menuName: menu.name,
             menuBusiness: menu.business,
             menuRegion: menu.region,
             menuCategory: menu.category,
-            menuPrice: Number(menu.price || 0).toLocaleString('id-ID'),
+            menuPrice: formatNumberWithDots(menu.price || 0),
             menuDescription: menu.description
         };
 
@@ -802,12 +916,14 @@
         });
 
         if (document.getElementById('businessCheckboxGrid')) {
-            setCheckedValues('businessCheckboxGrid', menu.businesses || splitMultiField(null, menu.business), 'selectAllBusiness');
-            updateScopeCounter('businessCheckboxGrid', 'businessCountBadge');
+            const bizVals = menu.businesses || splitMultiField(null, menu.business);
+            setCheckedValues('businessCheckboxGrid', bizVals, 'selectAllBusiness');
+            updateScopeCounter('businessCheckboxGrid', 'businessCountBadge', 'businessDropdownLabel', 'Pilih Bentuk Usaha');
+            refreshRegionsForSelectedBusinesses();
         }
         if (document.getElementById('regionCheckboxGrid')) {
             setCheckedValues('regionCheckboxGrid', menu.regions || splitMultiField(null, menu.region), 'selectAllRegion');
-            updateScopeCounter('regionCheckboxGrid', 'regionCountBadge');
+            updateScopeCounter('regionCheckboxGrid', 'regionCountBadge', 'regionDropdownLabel', 'Pilih Region');
         }
 
         state.uploadedImage = menu.image || '';
@@ -830,26 +946,124 @@
         counter.textContent = `${description.value.length}/${maxLength}`;
     }
 
-    function updateScopeCounter(gridId, badgeId) {
+    function updateScopeCounter(gridId, badgeId, labelId, placeholderText) {
         const badge = document.getElementById(badgeId);
-        if (!badge) return;
-        const count = getCheckedValues(gridId).length;
-        badge.textContent = `${count} dipilih`;
+        const labelEl = document.getElementById(labelId);
+        const checked = getCheckedValues(gridId);
+        if (badge) badge.textContent = `${checked.length} dipilih`;
+        if (labelEl) {
+            const totalCbs = document.querySelectorAll(`#${gridId} input[type="checkbox"]:not([data-select-all])`).length;
+            if (checked.length === 0) {
+                labelEl.textContent = placeholderText;
+                labelEl.classList.add('placeholder');
+            } else if (totalCbs > 0 && checked.length === totalCbs) {
+                labelEl.textContent = `Semua terpilih (${checked.length})`;
+                labelEl.classList.remove('placeholder');
+            } else if (checked.length <= 2) {
+                labelEl.textContent = checked.join(', ');
+                labelEl.classList.remove('placeholder');
+            } else {
+                labelEl.textContent = `${checked.slice(0, 2).join(', ')} (+${checked.length - 2} lainnya)`;
+                labelEl.classList.remove('placeholder');
+            }
+        }
+    }
+
+    function closeMultiDropdowns(except = null) {
+        document.querySelectorAll('.multi-dropdown.open').forEach(dd => {
+            if (dd === except) return;
+            dd.classList.remove('open');
+            dd.querySelector('.multi-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    function refreshRegionsForSelectedBusinesses() {
+        const regionGrid = document.getElementById('regionCheckboxGrid');
+        const allRegCb = document.getElementById('selectAllRegion');
+        if (!regionGrid) return;
+
+        const selectedBusinesses = getCheckedValues('businessCheckboxGrid');
+        const previouslyChecked = new Set(getCheckedValues('regionCheckboxGrid'));
+
+        if (selectedBusinesses.length === 0) {
+            regionGrid.innerHTML = `<div class="scope-empty">Pilih minimal 1 Jenis Bentuk Usaha terlebih dahulu untuk melihat region yang tersedia.</div>`;
+            if (allRegCb) {
+                allRegCb.checked = false;
+                allRegCb.disabled = true;
+            }
+            updateScopeCounter('regionCheckboxGrid', 'regionCountBadge', 'regionDropdownLabel', 'Pilih Bentuk Usaha dahulu');
+            return;
+        }
+
+        const regions = window.EatzMasterData
+            ? window.EatzMasterData.getRegionNamesForBusinesses(selectedBusinesses)
+            : [];
+
+        if (regions.length === 0) {
+            regionGrid.innerHTML = `<div class="scope-empty">Tidak ada region dengan bentuk usaha terpilih.</div>`;
+            if (allRegCb) {
+                allRegCb.checked = false;
+                allRegCb.disabled = true;
+            }
+            updateScopeCounter('regionCheckboxGrid', 'regionCountBadge', 'regionDropdownLabel', 'Tidak ada region tersedia');
+            return;
+        }
+
+        if (allRegCb) allRegCb.disabled = false;
+
+        regionGrid.innerHTML = regions.map(name => {
+            const keepChecked = previouslyChecked.has(name) ||
+                (window.EatzMasterData && Array.from(previouslyChecked).some(p => window.EatzMasterData.regionsMatch(p, name)));
+            return `
+                <label class="scope-cb-item">
+                    <input type="checkbox" name="menuRegionCb" value="${escapeHTML(name)}" ${keepChecked ? 'checked' : ''}>
+                    <span>${escapeHTML(name)}</span>
+                </label>
+            `;
+        }).join('');
+
+        const cbs = Array.from(regionGrid.querySelectorAll('input[type="checkbox"]'));
+        if (allRegCb) allRegCb.checked = cbs.length > 0 && cbs.every(c => c.checked);
+        updateScopeCounter('regionCheckboxGrid', 'regionCountBadge', 'regionDropdownLabel', 'Pilih Region');
     }
 
     function renderCheckboxScopes() {
-        const regionGrid = document.getElementById('regionCheckboxGrid');
-        if (regionGrid && window.EatzMasterData) {
-            const regions = window.EatzMasterData.getAllRegionNames();
-            regionGrid.innerHTML = regions.map(name => `
-                <label class="scope-cb-item">
-                    <input type="checkbox" name="menuRegionCb" value="${escapeHTML(name)}">
-                    <span>${escapeHTML(name)}</span>
-                </label>
-            `).join('');
+        refreshRegionsForSelectedBusinesses();
+
+        const initDropdownToggle = (dropdownId, triggerId) => {
+            const dd = document.getElementById(dropdownId);
+            const trigger = document.getElementById(triggerId);
+            if (!dd || !trigger || trigger.dataset.menuBound === 'true') return;
+            trigger.dataset.menuBound = 'true';
+            trigger.addEventListener('click', e => {
+                e.stopPropagation();
+                closeDropdowns();
+                const opening = !dd.classList.contains('open');
+                closeMultiDropdowns(opening ? dd : null);
+                dd.classList.toggle('open', opening);
+                trigger.setAttribute('aria-expanded', String(opening));
+            });
+            dd.querySelector('.multi-dropdown-menu')?.addEventListener('click', e => {
+                e.stopPropagation();
+            });
+        };
+
+        initDropdownToggle('businessDropdown', 'businessDropdownTrigger');
+        initDropdownToggle('regionDropdown', 'regionDropdownTrigger');
+
+        if (document.body.dataset.multiDropdownBound !== 'true') {
+            document.body.dataset.multiDropdownBound = 'true';
+            document.addEventListener('click', e => {
+                if (!e.target.closest('.multi-dropdown')) {
+                    closeMultiDropdowns();
+                }
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeMultiDropdowns();
+            });
         }
 
-        const bindGroup = (gridId, selectAllId, badgeId, onChange) => {
+        const bindGroup = (gridId, selectAllId, badgeId, labelId, placeholderText, onChange) => {
             const grid = document.getElementById(gridId);
             const allCb = document.getElementById(selectAllId);
             if (!grid) return;
@@ -857,7 +1071,7 @@
             const syncAll = () => {
                 const cbs = Array.from(grid.querySelectorAll('input[type="checkbox"]'));
                 if (allCb) allCb.checked = cbs.length > 0 && cbs.every(c => c.checked);
-                updateScopeCounter(gridId, badgeId);
+                updateScopeCounter(gridId, badgeId, labelId, placeholderText);
                 if (onChange) onChange();
             };
 
@@ -874,8 +1088,11 @@
             syncAll();
         };
 
-        bindGroup('businessCheckboxGrid', 'selectAllBusiness', 'businessCountBadge', () => updateCategoryOptions());
-        bindGroup('regionCheckboxGrid', 'selectAllRegion', 'regionCountBadge');
+        bindGroup('businessCheckboxGrid', 'selectAllBusiness', 'businessCountBadge', 'businessDropdownLabel', 'Pilih Bentuk Usaha', () => {
+            refreshRegionsForSelectedBusinesses();
+            updateCategoryOptions();
+        });
+        bindGroup('regionCheckboxGrid', 'selectAllRegion', 'regionCountBadge', 'regionDropdownLabel', 'Pilih Bentuk Usaha dahulu');
     }
 
     function submitMenu(event) {
@@ -891,7 +1108,19 @@
         const validation = validateMenu(data);
 
         if (validation) {
-            showPopup('error', 'Data Menu Belum Valid', validation);
+            if (validation.ruleError) {
+                showPopup(
+                    'rule-error',
+                    editId ? 'Gagal Mengubah Menu' : 'Gagal Menambahkan Menu',
+                    editId
+                        ? 'Menu tidak dapat diubah karena tidak sesuai aturan bentuk usaha'
+                        : 'Menu tidak dapat ditambahkan karena tidak sesuai aturan bentuk usaha',
+                    null,
+                    { showRules: true, buttonText: 'Perbaiki lagi Formnya' }
+                );
+            } else {
+                showPopup('error', 'Data Menu Belum Valid', validation.message || validation);
+            }
             return;
         }
 
@@ -985,11 +1214,12 @@
         if (menuPriceInput && menuPriceInput.dataset.menuBound !== 'true') {
             menuPriceInput.dataset.menuBound = 'true';
             menuPriceInput.addEventListener('input', () => {
-                const digits = menuPriceInput.value.replace(/\D/g, '');
-                menuPriceInput.value = digits ? Number(digits).toLocaleString('id-ID') : '';
+                const formatted = formatNumberWithDots(menuPriceInput.value);
+                menuPriceInput.value = formatted;
+                const digits = formatted.replace(/\D/g, '');
                 const num = Number(digits);
-                if (digits && (num < 1 || num > MAX_MENU_PRICE)) {
-                    menuPriceInput.setCustomValidity(`Harga harus antara Rp 1 sampai Rp ${MAX_MENU_PRICE.toLocaleString('id-ID')}.`);
+                if (digits && (num < MIN_MENU_PRICE || num > MAX_MENU_PRICE)) {
+                    menuPriceInput.setCustomValidity(`Harga harus antara Rp ${formatNumberWithDots(MIN_MENU_PRICE)} sampai Rp ${formatNumberWithDots(MAX_MENU_PRICE)}.`);
                     menuPriceInput.classList.add('is-invalid');
                 } else {
                     menuPriceInput.setCustomValidity('');
@@ -1108,12 +1338,18 @@
     function updateCategoryOptions(preferredCategory) {
         const business = document.getElementById('menuBusiness');
         const category = document.getElementById('menuCategory');
+        const conflictWarn = document.getElementById('businessConflictWarning');
 
         if (!category) return;
 
         const selectedBusinesses = document.getElementById('businessCheckboxGrid')
             ? getCheckedValues('businessCheckboxGrid')
             : (business?.value ? [business.value] : []);
+
+        const conflict = hasBusinessCategoryConflict(selectedBusinesses);
+        if (conflictWarn) {
+            conflictWarn.style.display = conflict ? 'block' : 'none';
+        }
 
         const allowedCategories = getAllowedCategoriesForBusinesses(selectedBusinesses);
         const currentVal = preferredCategory !== undefined ? preferredCategory : category.value;
@@ -1122,10 +1358,14 @@
 
         [...category.options].forEach(option => {
             if (!option.value) return;
-            option.disabled = !allowedCategories.includes(option.value);
+            option.disabled = conflict ? false : !allowedCategories.includes(option.value);
         });
 
-        if (currentVal && allowedCategories.includes(currentVal)) {
+        if (conflict) {
+            if (currentVal && [...category.options].some(o => o.value === currentVal)) {
+                category.value = currentVal;
+            }
+        } else if (currentVal && allowedCategories.includes(currentVal)) {
             category.value = currentVal;
         } else if (category.selectedOptions[0]?.disabled || selectedBusinesses.length === 0) {
             category.value = '';
@@ -1236,6 +1476,9 @@ Deskripsi: ${menu.description || '-'}`
 
         state.currentPage = Math.min(state.currentPage, totalPages);
 
+        document.getElementById('pageSize')?.addEventListener('change', syncRowsDropdown);
+
+        initRowsDropdown();
         renderTable();
 
         const successOverlay = document.getElementById('successOverlay');
@@ -1381,9 +1624,61 @@ Deskripsi: ${menu.description || '-'}`
         }
     }
 
+    function syncRowsDropdown() {
+        const pageSize = document.getElementById('pageSize');
+        const rowsSelected = document.getElementById('rowsSelected');
+        const rowsMenu = document.getElementById('rowsMenu');
+        if (!pageSize || !rowsSelected || !rowsMenu) return;
+        rowsSelected.textContent = pageSize.value;
+        rowsMenu.querySelectorAll('.rows-option').forEach(opt => {
+            opt.classList.toggle('active', opt.dataset.value === pageSize.value);
+        });
+    }
+
+    function initRowsDropdown() {
+        const rowsDropdown = document.getElementById('rowsDropdown');
+        const rowsTrigger = document.getElementById('rowsTrigger');
+        const rowsMenu = document.getElementById('rowsMenu');
+        const pageSize = document.getElementById('pageSize');
+        if (!rowsDropdown || !rowsTrigger || !rowsMenu || !pageSize) return;
+        if (rowsDropdown.dataset.rowsBound === 'true') return;
+        rowsDropdown.dataset.rowsBound = 'true';
+
+        rowsTrigger.addEventListener('click', event => {
+            event.stopPropagation();
+            closeDropdowns();
+            const isOpen = rowsDropdown.classList.toggle('open');
+            rowsTrigger.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        rowsMenu.querySelectorAll('.rows-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                pageSize.value = opt.dataset.value;
+                pageSize.dispatchEvent(new Event('change', { bubbles: true }));
+                rowsDropdown.classList.remove('open');
+                rowsTrigger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        document.addEventListener('click', event => {
+            if (!event.target.closest('#rowsDropdown')) {
+                rowsDropdown.classList.remove('open');
+                rowsTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        syncRowsDropdown();
+    }
+
     function initCustomDropdowns() {
         document.querySelectorAll('select').forEach(select => {
-            if (select.dataset.neoEnhanced === 'true') return;
+            if (
+                select.dataset.neoEnhanced === 'true' ||
+                select.dataset.eatzEnhanced === 'true' ||
+                select.closest('.eatz-select-wrap') ||
+                select.dataset.skipNeo === 'true' ||
+                select.id === 'pageSize'
+            ) return;
 
             select.dataset.neoEnhanced = 'true';
 

@@ -176,76 +176,41 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
-            margin-bottom: 27px;
+            margin-bottom: 24px;
         }
 
         .stat-card {
             min-width: 0;
-            min-height: 112px;
-            padding: 19px;
+            min-height: 98px;
+            padding: 16px 18px;
             border: 1px solid rgba(255, 255, 255, .8);
             border-radius: 16px;
             background: var(--background);
             box-shadow: var(--shadow-raised);
-            transition: transform .2s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: default;
+            user-select: text;
         }
 
         .stat-top {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            justify-content: center;
             color: var(--muted);
-            font-size: 11px;
+            font-size: 12.5px;
             font-weight: 650;
         }
 
-        .stat-icon {
-            display: grid;
-            flex: 0 0 34px;
-            width: 34px;
-            height: 34px;
-            place-items: center;
-            border-radius: 10px;
-            background: var(--accent);
-            color: var(--primary);
-        }
-
-        .stat-icon svg {
-            width: 18px;
-            height: 18px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
         .stat-value {
-            margin-top: 14px;
+            margin-top: 8px;
             color: var(--text);
-            font-size: 28px;
+            font-size: 30px;
             font-weight: 800;
             line-height: 1;
-        }
-
-        .stat-card.waiting .stat-icon {
-            background: var(--warning-bg);
-            color: var(--warning);
-        }
-
-        .stat-card.approved .stat-icon {
-            background: var(--success-bg);
-            color: var(--success);
-        }
-
-        .stat-card.rejected .stat-icon {
-            background: var(--danger-bg);
-            color: var(--danger);
         }
 
         .toolbar {
@@ -628,70 +593,104 @@
 
         .table-footer {
             position: relative;
-            z-index: 5;
+            z-index: 10;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 15px;
-            min-height: 61px;
-            padding: 10px 20px;
+            min-height: 66px;
+            padding: 14px 22px;
             border-top: 1px solid var(--border);
             border-radius: 0 0 18px 18px;
-            background: var(--background);
+            background: #FFFFFF;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .table-info {
             color: var(--muted);
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .pagination {
             display: flex;
             align-items: center;
-            gap: 12px;
-        }
-
-        .rows-label {
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 600;
+            gap: 8px;
         }
 
         .rows-dropdown {
             position: relative;
-            z-index: 20;
-            width: 65px;
-            height: 34px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 40px;
+            z-index: 50;
+        }
+
+        .rows-label {
+            color: #6B655F;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .rows-dropdown-trigger {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            width: 100%;
-            height: 100%;
-            padding: 0 9px;
-            border: 1px solid rgba(255, 255, 255, .85);
-            border-radius: 9px;
-            background: var(--background);
-            color: var(--text);
-            font-size: 12px;
-            font-weight: 650;
-            box-shadow: var(--shadow-inset);
+            gap: 22px;
+            min-width: 78px;
+            height: 40px;
+            padding: 0 14px;
+            border: 1px solid #E5DFD9;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(25, 24, 23, .05);
+            transition: .2s ease;
+        }
+
+        .rows-dropdown-trigger:hover,
+        .rows-dropdown.open .rows-dropdown-trigger {
+            border-color: rgba(233,101,43,.45);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .rows-arrow {
+            width: 8px;
+            height: 8px;
+            border-right: 1.8px solid var(--primary);
+            border-bottom: 1.8px solid var(--primary);
+            transform: rotate(45deg) translateY(-2px);
+            transition: .2s ease;
+        }
+
+        .rows-dropdown.open .rows-arrow {
+            transform: rotate(225deg) translate(-2px,-2px);
         }
 
         .rows-dropdown-menu {
             position: absolute;
-            bottom: calc(100% + 8px);
-            left: 0;
+            right: 0;
+            bottom: calc(100% + 10px);
             z-index: 300;
             display: none;
-            width: 100%;
-            padding: 6px;
-            border: 1px solid rgba(255, 255, 255, .9);
-            border-radius: 12px;
-            background: var(--background);
-            box-shadow: var(--shadow-raised);
+            width: 86px;
+            padding: 7px;
+            border: 1px solid #E5DFD9;
+            border-radius: 13px;
+            background: #FFFFFF;
+            box-shadow: 7px 7px 17px rgba(163,155,148,.22), -5px -5px 14px #FFFFFF;
         }
 
         .rows-dropdown.open .rows-dropdown-menu {
@@ -700,69 +699,71 @@
         }
 
         .rows-dropdown-option {
-            display: block;
+            display: flex;
+            align-items: center;
             width: 100%;
-            min-height: 30px;
-            padding: 5px 8px;
+            height: 36px;
+            padding: 0 11px;
             border: none;
-            border-radius: 7px;
+            border-radius: 9px;
             background: transparent;
             color: var(--text);
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 600;
             text-align: left;
+            transition: .18s ease;
         }
 
         .rows-dropdown-option:hover,
         .rows-dropdown-option.active {
             background: var(--accent);
             color: var(--primary);
-            font-weight: 700;
         }
 
-        .page-navigation {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0;
-            height: 42px;
-            padding: 4px 6px;
-            border: 1px solid rgba(255, 255, 255, .85);
-            border-radius: 13px;
-            background: var(--background);
-            box-shadow: var(--shadow-raised-sm);
+        .rows-dropdown-option.active {
+            font-weight: 800;
         }
 
-        .page-btn {
+        .page-number,
+        .page-arrow {
             display: grid;
-            flex-shrink: 0;
-            width: 34px;
-            height: 32px;
+            width: 36px;
+            height: 36px;
             place-items: center;
-            padding: 0;
-            border: none;
-            border-radius: 9px;
-            background: transparent;
-            color: var(--primary);
-            font-size: 22px;
-            line-height: 1;
-            transition: .2s ease;
+            border: 1px solid #EBE5DF;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--secondary);
+            box-shadow: 0 3px 8px rgba(25, 24, 23, .06);
+            font-size: 13px;
+            font-weight: 700;
+            transition: .18s ease;
         }
 
-        .page-btn:hover:not(:disabled) {
+        .page-arrow {
+            color: #6B655F;
+            font-size: 17px;
+        }
+
+        .page-number.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #FFFFFF;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(233, 101, 43, .28);
+        }
+
+        .page-arrow:hover:not(:disabled),
+        .page-number:hover:not(.active) {
             background: var(--accent);
+            color: var(--primary);
+            border-color: rgba(233, 101, 43, .3);
         }
 
-        .page-btn:active:not(:disabled) {
-            box-shadow: var(--shadow-inset);
-        }
-
-        .page-btn:disabled {
-            opacity: .35;
+        .page-arrow:disabled {
+            opacity: .4;
             cursor: not-allowed;
         }
-
-        .page-current {
-            display: flex;
             align-items: center;
             justify-content: center;
             min-width: 48px;
@@ -978,52 +979,22 @@
                 <div class="stats">
 
                     <div class="stat-card">
-                        <div class="stat-top">
-                            <span>Total Usulan</span>
-                            <span class="stat-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M8 4h8M8 4v2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2V4"/>
-                                    <path d="M8 12h8M8 16h5"/>
-                                </svg>
-                            </span>
-                        </div>
+                        <div class="stat-top">Total Usulan</div>
                         <div class="stat-value" id="totalUsulan">0</div>
                     </div>
 
                     <div class="stat-card waiting">
-                        <div class="stat-top">
-                            <span>Menunggu Ditinjau</span>
-                            <span class="stat-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="9"/>
-                                    <path d="M12 7v5l3 2"/>
-                                </svg>
-                            </span>
-                        </div>
+                        <div class="stat-top">Menunggu Ditinjau</div>
                         <div class="stat-value" id="totalMenunggu">0</div>
                     </div>
 
                     <div class="stat-card approved">
-                        <div class="stat-top">
-                            <span>Disetujui</span>
-                            <span class="stat-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="m5 12 5 5L20 7"/>
-                                </svg>
-                            </span>
-                        </div>
+                        <div class="stat-top">Disetujui</div>
                         <div class="stat-value" id="totalDisetujui">0</div>
                     </div>
 
                     <div class="stat-card rejected">
-                        <div class="stat-top">
-                            <span>Ditolak</span>
-                            <span class="stat-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="m6 6 12 12M18 6 6 18"/>
-                                </svg>
-                            </span>
-                        </div>
+                        <div class="stat-top">Ditolak</div>
                         <div class="stat-value" id="totalDitolak">0</div>
                     </div>
 
@@ -1145,16 +1116,10 @@
                     </div>
 
                     <div class="table-footer">
-
-                        <span class="table-info" id="tableInfo">
-                            Menampilkan data usulan
-                        </span>
-
-                        <div class="pagination">
-
-                            <span class="rows-label">Baris:</span>
-
+                        <div class="footer-left">
                             <div class="rows-dropdown" id="rowsDropdown">
+                                <span class="rows-label">Baris Per Halaman</span>
+
                                 <select
                                     id="pageSize"
                                     class="native-select"
@@ -1172,31 +1137,18 @@
                                     aria-haspopup="listbox"
                                     aria-expanded="false">
                                     <span id="rowsSelected">5</span>
-                                    <span class="custom-dropdown-arrow"></span>
+                                    <span class="rows-arrow"></span>
                                 </button>
 
                                 <div class="rows-dropdown-menu" role="listbox"></div>
                             </div>
 
-                            <div class="page-navigation">
-                                <button
-                                    type="button"
-                                    class="page-btn"
-                                    id="prevPage"
-                                    aria-label="Halaman sebelumnya"
-                                    disabled>‹</button>
-
-                                <span class="page-current" id="pageInfo">1 / 1</span>
-
-                                <button
-                                    type="button"
-                                    class="page-btn"
-                                    id="nextPage"
-                                    aria-label="Halaman berikutnya"
-                                    disabled>›</button>
-                            </div>
-
+                            <span class="table-info" id="tableInfo">
+                                Menampilkan data usulan
+                            </span>
                         </div>
+
+                        <div class="pagination" id="paginationContainer" aria-label="Navigasi halaman"></div>
                     </div>
 
                 </div>
@@ -1333,9 +1285,7 @@
                 waiting: document.getElementById("totalMenunggu"),
                 approved: document.getElementById("totalDisetujui"),
                 rejected: document.getElementById("totalDitolak"),
-                pageInfo: document.getElementById("pageInfo"),
-                previous: document.getElementById("prevPage"),
-                next: document.getElementById("nextPage"),
+                paginationContainer: document.getElementById("paginationContainer"),
                 rowsDropdown: document.getElementById("rowsDropdown"),
                 rowsSelected: document.getElementById("rowsSelected"),
                 detailOverlay: document.getElementById("detailUsulanOverlay"),
@@ -1345,6 +1295,7 @@
 
             let proposals = loadProposals();
             let currentPage = 1;
+            let pageWindowStart = 1;
             let toastTimer = null;
 
             function loadProposals() {
@@ -1754,14 +1705,73 @@
                 }
 
                 elements.tableInfo.textContent = filtered.length === 0
-                    ? "Tidak ada data yang ditampilkan"
+                    ? "Menampilkan 0 sampai 0 dari 0 data"
                     : `Menampilkan ${start + 1} sampai ${end} dari ${filtered.length} data`;
 
-                elements.pageInfo.textContent =
-                    `${currentPage} / ${totalPages}`;
+                renderPagination(totalPages, filtered.length);
+            }
 
-                elements.previous.disabled = currentPage <= 1;
-                elements.next.disabled = currentPage >= totalPages;
+            function renderPagination(totalPages, totalItems) {
+                const container = elements.paginationContainer;
+                if (!container) return;
+                container.innerHTML = "";
+
+                const MAX_PAGE_BOXES = 5;
+                if (totalPages <= MAX_PAGE_BOXES) {
+                    pageWindowStart = 1;
+                } else {
+                    const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+                    if (pageWindowStart > maxStart) pageWindowStart = maxStart;
+                    if (pageWindowStart < 1) pageWindowStart = 1;
+                    if (currentPage < pageWindowStart) {
+                        pageWindowStart = currentPage;
+                    } else if (currentPage > pageWindowStart + MAX_PAGE_BOXES - 1) {
+                        pageWindowStart = currentPage - MAX_PAGE_BOXES + 1;
+                    }
+                }
+
+                const windowEnd = Math.min(totalPages, pageWindowStart + MAX_PAGE_BOXES - 1);
+
+                const prevBtn = document.createElement("button");
+                prevBtn.type = "button";
+                prevBtn.className = "page-arrow";
+                prevBtn.textContent = "‹";
+                prevBtn.title = "Halaman sebelumnya";
+                prevBtn.disabled = currentPage <= 1 || totalItems === 0;
+                prevBtn.addEventListener("click", () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderTable();
+                    }
+                });
+                container.appendChild(prevBtn);
+
+                for (let p = pageWindowStart; p <= windowEnd; p++) {
+                    const numBtn = document.createElement("button");
+                    numBtn.type = "button";
+                    numBtn.className = "page-number" + (p === currentPage ? " active" : "");
+                    numBtn.textContent = String(p);
+                    numBtn.setAttribute("aria-label", `Halaman ${p}`);
+                    numBtn.addEventListener("click", () => {
+                        currentPage = p;
+                        renderTable();
+                    });
+                    container.appendChild(numBtn);
+                }
+
+                const nextBtn = document.createElement("button");
+                nextBtn.type = "button";
+                nextBtn.className = "page-arrow";
+                nextBtn.textContent = "›";
+                nextBtn.title = "Halaman berikutnya";
+                nextBtn.disabled = currentPage >= totalPages || totalItems === 0;
+                nextBtn.addEventListener("click", () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderTable();
+                    }
+                });
+                container.appendChild(nextBtn);
             }
 
             /* DETAIL DIBUKA DALAM IFRAME POPUP */
@@ -1883,29 +1893,7 @@
                     });
             }
 
-            function initializePaginationEvents() {
-                elements.previous.addEventListener("click", () => {
-                    if (currentPage > 1) {
-                        currentPage--;
-                        renderTable();
-                    }
-                });
-
-                elements.next.addEventListener("click", () => {
-                    const totalPages = Math.max(
-                        1,
-                        Math.ceil(
-                            getFilteredProposals().length /
-                            Number(elements.pageSize.value)
-                        )
-                    );
-
-                    if (currentPage < totalPages) {
-                        currentPage++;
-                        renderTable();
-                    }
-                });
-            }
+            function initializePaginationEvents() {}
 
             function showToast(message, type = "success") {
                 clearTimeout(toastTimer);

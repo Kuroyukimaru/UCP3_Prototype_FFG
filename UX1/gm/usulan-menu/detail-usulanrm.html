@@ -393,7 +393,7 @@
             min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: 11px;
+            gap: 6px;
         }
 
         .edit-name,
@@ -410,20 +410,44 @@
         }
 
         .edit-name {
-            min-height: 48px;
-            max-height: 100px;
-            font-size: 39px;
-            line-height: 1.2;
+            height: 46px;
+            min-height: 46px;
+            max-height: 96px;
+            font-size: 36px;
+            line-height: 1.22;
             resize: none;
             overflow-y: auto;
             overflow-wrap: anywhere;
             word-break: break-word;
+            margin: 0;
         }
 
         .edit-price {
-            height: 42px;
-            margin-bottom: 2px;
-            font-size: 25px;
+            height: 38px;
+            margin-bottom: 4px;
+            font-size: 24px;
+        }
+
+        .status-lock-notice {
+            display: none;
+            margin: 0 26px 14px;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background: var(--success-bg);
+            border: 1px solid var(--success);
+            color: #166534;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .status-lock-notice.show {
+            display: block;
+        }
+
+        .status-lock-notice.rejected {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #991B1B;
         }
 
         .edit-name:focus,
@@ -842,16 +866,18 @@
             </div>
         </div>
 
-        <footer class="popup-footer">
-            <button class="action-btn secondary" onclick="openEdit()">
+        <div class="status-lock-notice" id="detailLockNotice" role="status"></div>
+
+        <footer class="popup-footer" id="detailFooter">
+            <button class="action-btn secondary" id="btnEditProposal" onclick="openEdit()">
                 Ubah Usulan
             </button>
 
-            <button class="action-btn danger" onclick="openReject()">
+            <button class="action-btn danger" id="btnRejectProposal" onclick="openReject()">
                 Tolak Usulan
             </button>
 
-            <button class="action-btn primary" onclick="openApprove()">
+            <button class="action-btn primary" id="btnApproveProposal" onclick="openApprove()">
                 Setuju dan launch
             </button>
         </footer>
@@ -912,7 +938,7 @@
                         id="editName"
                         class="edit-name"
                         placeholder="Nama Menu"
-                        rows="2"
+                        rows="1"
                         maxlength="40"
                         autocomplete="off"></textarea>
 
@@ -1163,14 +1189,12 @@
             showPopup("editPopup");
         }
 
-        /* FORMAT RUPIAH */
+        /* FORMAT RUPIAH (SELALU PAKAI TITIK RIBUAN) */
 
         function formatRupiah(value) {
-            const angka = Number(
-                String(value ?? "").replace(/\D/g, "")
-            );
-
-            return "Rp " + angka.toLocaleString("id-ID");
+            const rawDigits = String(value ?? "").replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+            if (!rawDigits) return "Rp 0";
+            return "Rp " + rawDigits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
 
         /* AMBIL ANGKA DARI FORMAT RUPIAH */
@@ -1266,6 +1290,37 @@
                 "detailPhotoPlaceholder",
                 item.foto || ""
             );
+
+            const isApproved = item.status === "Disetujui";
+            const isRejected = item.status === "Ditolak";
+            const lockNotice = document.getElementById("detailLockNotice");
+            const btnEdit = document.getElementById("btnEditProposal");
+            const btnReject = document.getElementById("btnRejectProposal");
+            const btnApprove = document.getElementById("btnApproveProposal");
+            const footer = document.getElementById("detailFooter");
+
+            if (isApproved) {
+                btnEdit.style.display = "none";
+                btnReject.style.display = "none";
+                btnApprove.style.display = "none";
+                footer.style.display = "none";
+                lockNotice.className = "status-lock-notice show";
+                lockNotice.textContent = "Usulan ini sudah disetujui dan diluncurkan sehingga tidak dapat diubah, disetujui ulang, atau ditolak.";
+            } else if (isRejected) {
+                btnEdit.style.display = "none";
+                btnReject.style.display = "none";
+                btnApprove.style.display = "none";
+                footer.style.display = "none";
+                lockNotice.className = "status-lock-notice rejected show";
+                lockNotice.textContent = "Usulan ini sudah ditolak sehingga tidak dapat diubah, disetujui, atau ditolak ulang.";
+            } else {
+                btnEdit.style.display = "";
+                btnReject.style.display = "";
+                btnApprove.style.display = "";
+                footer.style.display = "";
+                lockNotice.className = "status-lock-notice";
+                lockNotice.textContent = "";
+            }
         }
 
         /* LOAD DATA BERDASARKAN ID */
@@ -1296,6 +1351,10 @@
 
         function openEdit() {
             if (!currentProposal) return;
+            if (currentProposal.status === "Disetujui" || currentProposal.status === "Ditolak") {
+                alert(`Usulan yang sudah ${currentProposal.status.toLowerCase()} tidak dapat diubah.`);
+                return;
+            }
 
             editNameInput.value = currentProposal.nama || "";
 
@@ -1348,12 +1407,20 @@
         }
 
         function resizeNameInput() {
-            editNameInput.style.height = "auto";
+            if (!editNameInput.value.trim()) {
+                editNameInput.style.height = "46px";
+                return;
+            }
+            editNameInput.style.height = "46px";
             editNameInput.style.height =
-                Math.min(editNameInput.scrollHeight, 100) + "px";
+                Math.min(Math.max(editNameInput.scrollHeight, 46), 96) + "px";
         }
 
         editNameInput.addEventListener("input", function() {
+            if (window.EatzValidators && window.EatzValidators.hasDigits(this.value)) {
+                this.value = this.value.replace(/\d+/g, "");
+            }
+
             const words = this.value.trim().split(/\s+/).filter(Boolean);
 
             if (words.length > 5) {
@@ -1368,18 +1435,15 @@
             resizeNameInput();
         });
 
-        /* FORMAT HARGA SAAT DIKETIK */
+        /* FORMAT HARGA SAAT DIKETIK (TITIK RIBUAN, MAX 500.000) */
 
         editPriceInput.addEventListener("input", function() {
-            let angka = parseRupiah(this.value);
-
-            if (angka > 100000) {
-                angka = 100000;
+            const digits = this.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+            if (!digits) {
+                this.value = "";
+                return;
             }
-
-            this.value = angka > 0
-                ? formatRupiah(angka)
-                : "";
+            this.value = "Rp " + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         });
 
         /* KLIK FOTO UNTUK MEMILIH FOTO BARU */
@@ -1449,20 +1513,26 @@
                 return false;
             }
 
+            if (/\d/.test(nama)) {
+                alert("Nama menu tidak boleh mengandung angka.");
+                editNameInput.focus();
+                return false;
+            }
+
             if (nama.length > 40 || jumlahKata > 5) {
                 alert("Nama menu maksimal 5 kata dan 40 karakter.");
                 editNameInput.focus();
                 return false;
             }
 
-            if (!Number.isFinite(harga) || harga <= 0) {
-                alert("Harga menu harus lebih dari Rp0.");
+            if (!Number.isFinite(harga) || harga < 5000) {
+                alert("Harga menu minimal Rp 5.000.");
                 editPriceInput.focus();
                 return false;
             }
 
-            if (harga > 100000) {
-                alert("Harga menu maksimal Rp100.000.");
+            if (harga > 500000) {
+                alert("Harga menu maksimal Rp 500.000.");
                 editPriceInput.focus();
                 return false;
             }
@@ -1488,6 +1558,10 @@
 
         function persistProposal(status) {
             if (!currentProposal) return false;
+            if (currentProposal.status === "Disetujui" || currentProposal.status === "Ditolak") {
+                alert(`Usulan yang sudah ${currentProposal.status.toLowerCase()} tidak dapat diproses lagi.`);
+                return false;
+            }
 
             const proposals = getProposals();
 
@@ -1549,6 +1623,10 @@
 
         function openApprove() {
             if (!currentProposal) return;
+            if (currentProposal.status === "Disetujui" || currentProposal.status === "Ditolak") {
+                alert(`Usulan yang sudah ${currentProposal.status.toLowerCase()} tidak dapat diproses lagi.`);
+                return;
+            }
 
             document.getElementById("approveName").textContent =
                 currentProposal.nama || "-";
@@ -1578,6 +1656,10 @@
 
         function openReject() {
             if (!currentProposal) return;
+            if (currentProposal.status === "Disetujui" || currentProposal.status === "Ditolak") {
+                alert(`Usulan yang sudah ${currentProposal.status.toLowerCase()} tidak dapat diproses lagi.`);
+                return;
+            }
 
             document.getElementById("rejectName").textContent =
                 currentProposal.nama || "-";

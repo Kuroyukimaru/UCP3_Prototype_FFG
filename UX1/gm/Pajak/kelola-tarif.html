@@ -527,61 +527,72 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 15px;
-            min-height: 61px;
-            padding: 12px 19px;
+            min-height: 66px;
+            padding: 14px 22px;
             border-top: 1px solid var(--border);
             border-radius: 0 0 17px 17px;
-            background: var(--background);
+            background: #FFFFFF;
             z-index: 10;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .table-info {
             color: var(--muted);
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .pagination {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .rows-dropdown {
             position: relative;
             display: flex;
             align-items: center;
-            gap: 10px;
-            height: 38px;
+            gap: 12px;
+            height: 40px;
             z-index: 50;
         }
 
         .rows-label {
-            color: var(--text);
-            font-size: 12px;
-            font-weight: 500;
+            color: #6B655F;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .rows-trigger {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 13px;
-            min-width: 55px;
-            height: 36px;
-            padding: 0 10px;
-            border: 1px solid rgba(255,255,255,.8);
-            border-radius: 10px;
-            background: var(--background);
-            color: var(--text);
-            font-size: 12px;
-            font-weight: 600;
-            box-shadow: var(--neu-raised);
+            gap: 22px;
+            min-width: 78px;
+            height: 40px;
+            padding: 0 14px;
+            border: 1px solid #E5DFD9;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(25, 24, 23, .05);
             transition: .2s ease;
         }
 
         .rows-trigger:hover,
         .rows-dropdown.open .rows-trigger {
+            border-color: rgba(233,101,43,.45);
             background: var(--accent);
             color: var(--primary);
         }
@@ -589,8 +600,8 @@
         .rows-arrow {
             width: 8px;
             height: 8px;
-            border-right: 1.6px solid var(--primary);
-            border-bottom: 1.6px solid var(--primary);
+            border-right: 1.8px solid var(--primary);
+            border-bottom: 1.8px solid var(--primary);
             transform: rotate(45deg) translateY(-2px);
             transition: .2s ease;
         }
@@ -604,13 +615,12 @@
             position: absolute;
             right: 0;
             bottom: calc(100% + 10px);
-            width: 100%;
-            min-width: 65px;
+            width: 86px;
             padding: 7px;
-            border: 1px solid rgba(255,255,255,.8);
+            border: 1px solid #E5DFD9;
             border-radius: 13px;
-            background: var(--background);
-            box-shadow: 7px 7px 17px rgba(163,155,148,.20), -7px -7px 17px #fff;
+            background: #FFFFFF;
+            box-shadow: 7px 7px 17px rgba(163,155,148,.22), -5px -5px 14px #fff;
             z-index: 100;
         }
 
@@ -623,14 +633,14 @@
             display: flex;
             align-items: center;
             width: 100%;
-            height: 39px;
+            height: 36px;
             padding: 0 11px;
             border: none;
             border-radius: 9px;
             background: transparent;
             color: var(--text);
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             text-align: left;
             transition: .18s ease;
         }
@@ -642,44 +652,47 @@
         }
 
         .rows-option.active {
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .page-number,
         .page-arrow {
             display: grid;
-            width: 33px;
-            height: 33px;
+            width: 36px;
+            height: 36px;
             place-items: center;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            background: var(--background);
-            color: var(--text);
-            box-shadow: var(--neu-raised);
-            font-size: 12px;
-            transition: .2s ease;
+            border: 1px solid #EBE5DF;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--secondary);
+            box-shadow: 0 3px 8px rgba(25, 24, 23, .06);
+            font-size: 13px;
+            font-weight: 700;
+            transition: .18s ease;
         }
 
         .page-arrow {
-            color: var(--primary);
-            font-size: 19px;
+            color: #6B655F;
+            font-size: 17px;
         }
 
         .page-number.active {
-            border-color: rgba(233,101,43,.3);
-            background: var(--accent);
-            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #FFFFFF;
             font-weight: 800;
+            box-shadow: 0 4px 10px rgba(233, 101, 43, .28);
         }
 
         .page-arrow:hover:not(:disabled),
-        .page-number:hover {
+        .page-number:hover:not(.active) {
             background: var(--accent);
             color: var(--primary);
+            border-color: rgba(233, 101, 43, .3);
         }
 
         .page-arrow:disabled {
-            opacity: .35;
+            opacity: .4;
             cursor: not-allowed;
         }
 
@@ -1138,13 +1151,9 @@
                 </div>
 
                 <div class="table-footer">
-                    <div class="table-info" id="tableInfo">
-                        Menampilkan 0 data
-                    </div>
-
-                    <div class="pagination">
+                    <div class="footer-left">
                         <div class="rows-dropdown" id="rowsDropdown">
-                            <span class="rows-label">Baris:</span>
+                            <span class="rows-label">Baris Per Halaman</span>
 
                             <select id="rowsPerPage" aria-label="Jumlah data per halaman">
                                 <option value="5" selected>5</option>
@@ -1168,14 +1177,12 @@
                             </div>
                         </div>
 
-                        <button class="page-arrow" id="previousPage"
-                                title="Halaman sebelumnya" disabled>‹</button>
-
-                        <button class="page-number active" id="currentPage">1</button>
-
-                        <button class="page-arrow" id="nextPage"
-                                title="Halaman berikutnya">›</button>
+                        <div class="table-info" id="tableInfo">
+                            Menampilkan 0 data
+                        </div>
                     </div>
+
+                    <div class="pagination" id="paginationContainer" aria-label="Navigasi halaman"></div>
                 </div>
             </div>
         </section>
@@ -1329,11 +1336,26 @@
         const STORAGE_KEY = "eatz_tariffs";
 
         const defaultTariffs = [
-            { id: 1, region: "Yogyakarta", business: "Dine-in", tax: 5, service: 7 },
-            { id: 2, region: "Sumatra Barat", business: "Express", tax: 5, service: null },
+            { id: 1, region: "DI Yogyakarta", business: "Dine-in", tax: 5, service: 7 },
+            { id: 2, region: "Sumatera Barat", business: "Express", tax: 5, service: null },
             { id: 3, region: "Jawa Barat", business: "Express", tax: 5, service: null },
-            { id: 4, region: "Yogyakarta", business: "Drink Stall", tax: 5, service: null },
-            { id: 5, region: "Jawa Barat", business: "Snack Stall", tax: 5, service: null }
+            { id: 4, region: "DI Yogyakarta", business: "Drink Stall", tax: 5, service: null },
+            { id: 5, region: "Jawa Barat", business: "Snack Stall", tax: 5, service: null },
+            { id: 6, region: "DKI Jakarta", business: "Dine-in", tax: 10, service: 7 },
+            { id: 7, region: "DKI Jakarta", business: "Coffee Shop", tax: 10, service: 5 },
+            { id: 8, region: "Jawa Tengah", business: "Dine-in", tax: 5, service: 6 },
+            { id: 9, region: "Jawa Timur", business: "Coffee Shop", tax: 10, service: 5 },
+            { id: 10, region: "Bali", business: "Dine-in", tax: 10, service: 8 },
+            { id: 11, region: "Banten", business: "Express", tax: 5, service: null },
+            { id: 12, region: "Aceh", business: "Coffee Shop", tax: 5, service: 5 },
+            { id: 13, region: "Sulawesi Selatan", business: "Dine-in", tax: 10, service: 6 },
+            { id: 14, region: "Sumatera Utara", business: "Coffee Shop", tax: 8, service: 5 },
+            { id: 15, region: "Kalimantan Timur", business: "Express", tax: 5, service: null },
+            { id: 16, region: "Lampung", business: "Snack Stall", tax: 5, service: null },
+            { id: 17, region: "Sumatera Selatan", business: "Drink Stall", tax: 5, service: null },
+            { id: 18, region: "Bangka Belitung", business: "Snack Stall", tax: 5, service: null },
+            { id: 19, region: "Kepulauan Riau", business: "Drink Stall", tax: 5, service: null },
+            { id: 20, region: "Kalimantan Selatan", business: "Dine-in", tax: 8, service: 5 }
         ];
 
         function loadTariffs() {
@@ -1342,11 +1364,22 @@
 
                 if (saved === null) {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultTariffs));
+                    localStorage.setItem("eatz_tariffs_seed_v2", "1");
                     return [...defaultTariffs];
                 }
 
                 const parsed = JSON.parse(saved);
-                return Array.isArray(parsed) ? parsed : [...defaultTariffs];
+                const list = Array.isArray(parsed) ? parsed : [...defaultTariffs];
+                if (!localStorage.getItem("eatz_tariffs_seed_v2")) {
+                    defaultTariffs.forEach(seed => {
+                        if (!list.some(t => Number(t.id) === Number(seed.id))) {
+                            list.push(seed);
+                        }
+                    });
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                    localStorage.setItem("eatz_tariffs_seed_v2", "1");
+                }
+                return list;
             } catch (error) {
                 console.error("Gagal membaca data tarif:", error);
                 return [...defaultTariffs];
@@ -1355,6 +1388,7 @@
 
         let tariffs = loadTariffs();
         let currentPage = 1;
+        let pageWindowStart = 1;
         let editingId = null;
         let deletingId = null;
         let toastTimer = null;
@@ -1376,9 +1410,7 @@
         const formTax = document.getElementById("formTax");
         const formService = document.getElementById("formService");
 
-        const previousPageBtn = document.getElementById("previousPage");
-        const nextPageBtn = document.getElementById("nextPage");
-        const currentPageBtn = document.getElementById("currentPage");
+        const paginationContainer = document.getElementById("paginationContainer");
 
 
         /* CUSTOM DROPDOWN FILTER */
@@ -1626,7 +1658,9 @@
                     !selectedBusiness || item.business === selectedBusiness;
 
                 const matchRegion =
-                    !selectedRegion || item.region === selectedRegion;
+                    !selectedRegion || (window.EatzMasterData
+                        ? window.EatzMasterData.regionsMatch(item.region, selectedRegion)
+                        : item.region === selectedRegion);
 
                 return matchBusiness && matchRegion;
             });
@@ -1711,9 +1745,69 @@
             document.getElementById("tableInfo").textContent =
                 `Menampilkan ${first} sampai ${last} dari ${filtered.length} data`;
 
-            currentPageBtn.textContent = currentPage;
-            previousPageBtn.disabled = currentPage <= 1;
-            nextPageBtn.disabled = currentPage >= totalPages;
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            if (!paginationContainer) return;
+            paginationContainer.innerHTML = "";
+
+            const MAX_PAGE_BOXES = 5;
+            if (totalPages <= MAX_PAGE_BOXES) {
+                pageWindowStart = 1;
+            } else {
+                const maxStart = totalPages - MAX_PAGE_BOXES + 1;
+                if (pageWindowStart > maxStart) pageWindowStart = maxStart;
+                if (pageWindowStart < 1) pageWindowStart = 1;
+                if (currentPage < pageWindowStart) {
+                    pageWindowStart = currentPage;
+                } else if (currentPage > pageWindowStart + MAX_PAGE_BOXES - 1) {
+                    pageWindowStart = currentPage - MAX_PAGE_BOXES + 1;
+                }
+            }
+
+            const windowEnd = Math.min(totalPages, pageWindowStart + MAX_PAGE_BOXES - 1);
+
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "page-arrow";
+            prevBtn.textContent = "‹";
+            prevBtn.title = "Halaman sebelumnya";
+            prevBtn.disabled = currentPage <= 1;
+            prevBtn.addEventListener("click", () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderTable();
+                }
+            });
+            paginationContainer.appendChild(prevBtn);
+
+            for (let p = pageWindowStart; p <= windowEnd; p++) {
+                const numBtn = document.createElement("button");
+                numBtn.type = "button";
+                numBtn.className = "page-number" + (p === currentPage ? " active" : "");
+                numBtn.textContent = String(p);
+                numBtn.setAttribute("aria-label", `Halaman ${p}`);
+                numBtn.addEventListener("click", () => {
+                    currentPage = p;
+                    renderTable();
+                });
+                paginationContainer.appendChild(numBtn);
+            }
+
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "page-arrow";
+            nextBtn.textContent = "›";
+            nextBtn.title = "Halaman berikutnya";
+            nextBtn.disabled = currentPage >= totalPages;
+            nextBtn.addEventListener("click", () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderTable();
+                }
+            });
+            paginationContainer.appendChild(nextBtn);
         }
 
 
@@ -1943,32 +2037,7 @@ tableBody.addEventListener("click", event => {
         });
 
 
-        /* PAGINATION */
-
-        previousPageBtn.addEventListener("click", () => {
-            if (currentPage > 1) {
-                currentPage--;
-                renderTable();
-            }
-        });
-
-        nextPageBtn.addEventListener("click", () => {
-            const totalPages = Math.max(
-                1,
-                Math.ceil(
-                    getFilteredTariffs().length /
-                    Number(rowsPerPage.value)
-                )
-            );
-
-            if (currentPage < totalPages) {
-                currentPage++;
-                renderTable();
-            }
-        });
-
-
-        /* EVENT MODAL */
+        /* MODAL & EVENT */
 
         document.getElementById("cancelModalBtn").addEventListener(
             "click",
