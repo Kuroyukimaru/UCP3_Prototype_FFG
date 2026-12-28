@@ -194,7 +194,7 @@
             color: var(--danger);
         }
 
-        .menu-form-group input:not([type="file"]),
+        .menu-form-group input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
         .menu-form-group select,
         .menu-form-group textarea {
             display: block;
@@ -213,7 +213,7 @@
             transition: .2s ease;
         }
 
-        .menu-form-group input:not([type="file"]),
+        .menu-form-group input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
         .menu-form-group select {
             height: 46px;
             padding: 0 14px;
@@ -437,6 +437,95 @@
             color: var(--primary);
         }
 
+        /* CHECKBOX MULTI-SELECT CAKUPAN MENU */
+
+        .scope-box {
+            border: 1px solid rgba(255,255,255,.78);
+            border-radius: 14px;
+            padding: 12px 14px;
+            background: var(--background);
+            box-shadow:
+                inset 3px 3px 7px rgba(163,155,148,.16),
+                inset -3px -3px 7px rgba(255,255,255,.92);
+        }
+
+        .scope-box-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .scope-select-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 750;
+            color: var(--secondary);
+        }
+
+        .scope-select-all input,
+        .scope-cb-item input {
+            width: 16px !important;
+            height: 16px !important;
+            min-width: 16px;
+            padding: 0 !important;
+            box-shadow: none !important;
+            border-radius: 4px !important;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex: 0 0 16px;
+        }
+
+        .scope-badge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .scope-cb-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 10px;
+            max-height: 195px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 4px;
+        }
+
+        .scope-cb-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 9px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.65);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+            font-weight: 650;
+            color: var(--text);
+            cursor: pointer;
+            transition: .15s ease;
+        }
+
+        .scope-cb-item:hover {
+            border-color: rgba(233,101,43,.45);
+            background: var(--accent);
+        }
+
+        .menu-form-group input.is-invalid {
+            border-color: var(--danger) !important;
+        }
+
         /* POPUP */
 
         .popup-overlay {
@@ -547,6 +636,12 @@
 
         .popup-card.success .popup-actions button:hover {
             background: #15803D;
+        }
+
+        .popup-card.error .popup-icon {
+            border-color: var(--danger);
+            background: #FEE2E2;
+            color: var(--danger);
         }
 
         /* TOAST */
@@ -687,38 +782,46 @@
 
                         <div class="menu-form-grid">
 
-                            <div class="menu-form-group">
-                                <label for="menuBusiness">
+                            <div class="menu-form-group" id="businessCheckboxGroup">
+                                <label>
                                     Jenis Bentuk Usaha
                                     <span class="required">*</span>
                                 </label>
-
-                                <select id="menuBusiness"
-                                        name="menuBusiness"
-                                        required>
-                                    <option value="">Pilih Bentuk Usaha</option>
-                                    <option value="Dine-in">Dine-in</option>
-                                    <option value="Coffee Shop">Coffee Shop</option>
-                                    <option value="Express">Express</option>
-                                    <option value="Snack Stall">Snack Stall</option>
-                                    <option value="Drink Stall">Drink Stall</option>
-                                </select>
+                                <div class="scope-box">
+                                    <div class="scope-box-head">
+                                        <label class="scope-select-all">
+                                            <input type="checkbox" id="selectAllBusiness" data-select-all="business">
+                                            <span>Pilih Semua Bentuk Usaha</span>
+                                        </label>
+                                        <span class="scope-badge" id="businessCountBadge">0 dipilih</span>
+                                    </div>
+                                    <div class="scope-cb-grid" id="businessCheckboxGrid">
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Dine-in"><span>Dine-in</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Coffee Shop"><span>Coffee Shop</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Express"><span>Express</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Snack Stall"><span>Snack Stall</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Drink Stall"><span>Drink Stall</span></label>
+                                    </div>
+                                </div>
+                                <small>Dapat memilih lebih dari satu atau seluruh jenis bentuk usaha.</small>
                             </div>
 
-                            <div class="menu-form-group">
-                                <label for="menuRegion">
+                            <div class="menu-form-group" id="regionCheckboxGroup">
+                                <label>
                                     Region
                                     <span class="required">*</span>
                                 </label>
-
-                                <select id="menuRegion"
-                                        name="menuRegion"
-                                        required>
-                                    <option value="">Pilih Region</option>
-                                    <option value="Yogyakarta">Yogyakarta</option>
-                                    <option value="Jawa Barat">Jawa Barat</option>
-                                    <option value="Sumatra Barat">Sumatra Barat</option>
-                                </select>
+                                <div class="scope-box">
+                                    <div class="scope-box-head">
+                                        <label class="scope-select-all">
+                                            <input type="checkbox" id="selectAllRegion" data-select-all="region">
+                                            <span>Pilih Semua Region</span>
+                                        </label>
+                                        <span class="scope-badge" id="regionCountBadge">0 dipilih</span>
+                                    </div>
+                                    <div class="scope-cb-grid" id="regionCheckboxGrid"></div>
+                                </div>
+                                <small>Daftar region mengikuti data Regional pada General Manager.</small>
                             </div>
 
                         </div>
@@ -779,13 +882,13 @@
                                             placeholder="23.000"
                                             inputmode="numeric"
                                             autocomplete="off"
-                                            maxlength="6"
+                                            maxlength="7"
                                             required
                                         >
                                     </div>
 
                                     <small>
-                                        Masukkan harga Rp1–Rp50.000.
+                                        Masukkan harga Rp1–Rp500.000.
                                     </small>
                                 </div>
 
@@ -825,6 +928,11 @@
                                             required
                                             disabled>
                                         <option value="">Pilih Kategori</option>
+                                        <option value="Makanan">Makanan</option>
+                                        <option value="Minuman">Minuman</option>
+                                        <option value="Kopi">Kopi</option>
+                                        <option value="Snack">Snack</option>
+                                        <option value="Minuman Instan">Minuman Instan</option>
                                     </select>
 
                                     <small>
@@ -940,528 +1048,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../../js/eatz_and_chillz.js" defer></script>
-
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    const form = document.getElementById('menuForm');
-    const business = document.getElementById('menuBusiness');
-    const region = document.getElementById('menuRegion');
-    const name = document.getElementById('menuName');
-    const priceInput = document.getElementById('menuPrice');
-    const description = document.getElementById('menuDescription');
-    const counter = document.getElementById('descriptionCounter');
-    const category = document.getElementById('menuCategory');
-    const imageInput = document.getElementById('menuImage');
-    const uploadBox = document.getElementById('uploadBox');
-    const imagePreview = document.getElementById('imagePreview');
-    const popupOverlay = document.getElementById('popupOverlay');
-
-    const MAX_PRICE = 50000;
-    const MIN_PRICE = 1;
-    const MAX_DESCRIPTION = 300;
-    const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
-
-    const allowedImageTypes = [
-        'image/jpeg',
-        'image/png'
-    ];
-
-    const categoryRules = {
-        'Dine-in': [
-            'Makanan',
-            'Minuman',
-            'Kopi',
-            'Snack',
-            'Minuman Instan'
-        ],
-        'Coffee Shop': [
-            'Makanan',
-            'Minuman',
-            'Kopi',
-            'Snack',
-            'Minuman Instan'
-        ],
-        'Express': [
-            'Makanan',
-            'Minuman',
-            'Kopi',
-            'Snack',
-            'Minuman Instan'
-        ],
-        'Snack Stall': [
-            'Snack'
-        ],
-        'Drink Stall': [
-            'Minuman Instan'
-        ]
-    };
-
-    if (
-        !form ||
-        !business ||
-        !region ||
-        !name ||
-        !priceInput ||
-        !description ||
-        !counter ||
-        !category ||
-        !imageInput ||
-        !uploadBox ||
-        !imagePreview ||
-        !popupOverlay
-    ) {
-        console.error('Elemen form Tambah Menu tidak ditemukan.');
-        return;
-    }
-
-    /* FORMAT HARGA */
-
-    function getDigits(value) {
-        return String(value || '').replace(/\D/g, '');
-    }
-
-    function formatPrice(value) {
-        const digits = getDigits(value);
-
-        if (!digits) {
-            return '';
-        }
-
-        return Number(digits).toLocaleString('id-ID');
-    }
-
-    function validatePrice() {
-        const digits = getDigits(priceInput.value);
-        const price = Number(digits);
-
-        if (!digits || price < MIN_PRICE || price > MAX_PRICE) {
-            priceInput.setCustomValidity(
-                'Harga harus antara Rp1 sampai Rp50.000.'
-            );
-
-            return false;
-        }
-
-        priceInput.setCustomValidity('');
-        return true;
-    }
-
-    priceInput.addEventListener('input', function () {
-        this.value = formatPrice(this.value);
-        this.setCustomValidity('');
-    });
-
-    priceInput.addEventListener('blur', function () {
-        validatePrice();
-    });
-
-    priceInput.addEventListener('focus', function () {
-        this.setCustomValidity('');
-    });
-
-    /* KATEGORI BERDASARKAN BENTUK USAHA */
-
-    function updateCategories() {
-        const selectedBusiness = business.value;
-        const allowedCategories = categoryRules[selectedBusiness] || [];
-
-        category.innerHTML = '';
-
-        const defaultOption = document.createElement('option');
-        defaultOption.value = '';
-        defaultOption.textContent = 'Pilih Kategori';
-
-        category.appendChild(defaultOption);
-
-        allowedCategories.forEach(function (item) {
-            const option = document.createElement('option');
-
-            option.value = item;
-            option.textContent = item;
-
-            category.appendChild(option);
-        });
-
-        category.disabled = !selectedBusiness;
-        category.value = '';
-    }
-
-    business.addEventListener('change', function () {
-        updateCategories();
-    });
-
-    /* COUNTER DESKRIPSI */
-
-    function updateCounter() {
-        if (description.value.length > MAX_DESCRIPTION) {
-            description.value = description.value.substring(
-                0,
-                MAX_DESCRIPTION
-            );
-        }
-
-        counter.textContent =
-            description.value.length + '/' + MAX_DESCRIPTION;
-
-        description.setCustomValidity('');
-    }
-
-    description.addEventListener('input', updateCounter);
-
-    /* POPUP */
-
-    function showPopup(success, title, message, buttonText, callback) {
-        const popupCard = popupOverlay.querySelector('.popup-card');
-        const popupIcon = document.getElementById('popupIcon');
-        const popupTitle = document.getElementById('popupTitle');
-        const popupMessage = document.getElementById('popupMessage');
-        const popupActions = document.getElementById('popupActions');
-
-        if (
-            !popupCard ||
-            !popupIcon ||
-            !popupTitle ||
-            !popupMessage ||
-            !popupActions
-        ) {
-            console.error('Elemen popup tidak ditemukan.');
-            return;
-        }
-
-        popupCard.classList.toggle('success', success);
-
-        popupIcon.textContent = success ? '✓' : '!';
-        popupTitle.textContent = title;
-        popupMessage.textContent = message;
-
-        popupActions.innerHTML = '';
-
-        const button = document.createElement('button');
-
-        button.type = 'button';
-        button.textContent = buttonText;
-
-        button.addEventListener('click', function () {
-            closePopup();
-
-            if (typeof callback === 'function') {
-                callback();
-            }
-        });
-
-        popupActions.appendChild(button);
-
-        popupOverlay.classList.add('show');
-        popupOverlay.setAttribute('aria-hidden', 'false');
-
-        button.focus();
-    }
-
-    function closePopup() {
-        popupOverlay.classList.remove('show');
-        popupOverlay.setAttribute('aria-hidden', 'true');
-    }
-
-    popupOverlay.addEventListener('click', function (event) {
-        if (event.target === popupOverlay) {
-            closePopup();
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (
-            event.key === 'Escape' &&
-            popupOverlay.classList.contains('show')
-        ) {
-            closePopup();
-        }
-    });
-
-    /* UPLOAD DAN PREVIEW FOTO */
-
-    function resetImage() {
-        imageInput.value = '';
-        imagePreview.src = '';
-        imagePreview.hidden = true;
-        uploadBox.classList.remove('has-image');
-    }
-
-    function validateImage(file) {
-        if (!file) {
-            showPopup(
-                false,
-                'Foto Belum Dipilih',
-                'Silakan pilih foto menu terlebih dahulu.',
-                'Mengerti'
-            );
-
-            return false;
-        }
-
-        if (!allowedImageTypes.includes(file.type)) {
-            showPopup(
-                false,
-                'Format Foto Tidak Sesuai',
-                'Format foto harus JPG, JPEG, atau PNG.',
-                'Mengerti'
-            );
-
-            resetImage();
-            return false;
-        }
-
-        if (file.size > MAX_IMAGE_SIZE) {
-            showPopup(
-                false,
-                'Ukuran Foto Terlalu Besar',
-                'Ukuran foto maksimal 2 MB.',
-                'Mengerti'
-            );
-
-            resetImage();
-            return false;
-        }
-
-        return true;
-    }
-
-    imageInput.addEventListener('change', function () {
-        const file = this.files[0];
-
-        imagePreview.src = '';
-        imagePreview.hidden = true;
-        uploadBox.classList.remove('has-image');
-
-        if (!file) {
-            return;
-        }
-
-        if (!validateImage(file)) {
-            return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function (event) {
-            imagePreview.src = event.target.result;
-            imagePreview.hidden = false;
-            uploadBox.classList.add('has-image');
-        };
-
-        reader.onerror = function () {
-            showPopup(
-                false,
-                'Foto Tidak Dapat Dibaca',
-                'Silakan pilih foto lain.',
-                'Mengerti'
-            );
-
-            resetImage();
-        };
-
-        reader.readAsDataURL(file);
-    });
-
-    /* VALIDASI FORM */
-
-    form.addEventListener('submit', function (event) {
-        event.preventDefault();
-
-        const digits = getDigits(priceInput.value);
-        const price = Number(digits);
-        const selectedBusiness = business.value;
-        const allowedCategories = categoryRules[selectedBusiness] || [];
-
-        /* VALIDASI DATA WAJIB */
-
-        if (
-            !selectedBusiness ||
-            !region.value ||
-            !name.value.trim() ||
-            !category.value ||
-            !description.value.trim() ||
-            !imageInput.files.length
-        ) {
-            showPopup(
-                false,
-                'Data Belum Lengkap',
-                'Silakan lengkapi seluruh kolom yang wajib diisi.',
-                'Mengerti'
-            );
-
-            return;
-        }
-
-        /* VALIDASI NAMA MENU */
-
-        if (name.value.trim().length > 100) {
-            showPopup(
-                false,
-                'Nama Menu Terlalu Panjang',
-                'Nama menu maksimal 100 karakter.',
-                'Mengerti'
-            );
-
-            name.focus();
-            return;
-        }
-
-        /* VALIDASI KATEGORI */
-
-        if (!allowedCategories.includes(category.value)) {
-            showPopup(
-                false,
-                'Kategori Tidak Sesuai',
-                'Kategori tidak sesuai dengan bentuk usaha yang dipilih.',
-                'Mengerti'
-            );
-
-            return;
-        }
-
-        /* VALIDASI HARGA */
-
-        if (!digits || price < MIN_PRICE || price > MAX_PRICE) {
-            priceInput.setCustomValidity(
-                'Harga harus antara Rp1 sampai Rp50.000.'
-            );
-
-            priceInput.reportValidity();
-            return;
-        }
-
-        priceInput.setCustomValidity('');
-
-        /* VALIDASI DESKRIPSI */
-
-        if (description.value.length > MAX_DESCRIPTION) {
-            description.setCustomValidity(
-                'Deskripsi maksimal 300 karakter.'
-            );
-
-            description.reportValidity();
-            return;
-        }
-
-        description.setCustomValidity('');
-
-        /* VALIDASI FOTO */
-
-        const image = imageInput.files[0];
-
-        if (!validateImage(image)) {
-            return;
-        }
-
-        /*
-         * Data telah lolos validasi frontend.
-         * Penyimpanan ke database belum dilakukan karena
-         * endpoint backend belum ditentukan.
-         */
-
-        showPopup(
-            true,
-            'Menu Berhasil Ditambahkan',
-            'Data menu berhasil melewati validasi.',
-            'Selesai',
-            function () {
-                // Aksi setelah popup ditutup dapat ditambahkan di sini.
-            }
-        );
-    });
-
-    /* INISIALISASI */
-
-    updateCategories();
-    updateCounter();
-
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-    fetch("../../component/sidebar-GM.html")
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Sidebar gagal dimuat.");
-            }
-
-            return response.text();
-        })
-        .then(html => {
-            const container = document.getElementById("sidebar-container");
-
-            if (!container) {
-                throw new Error("Container sidebar tidak ditemukan.");
-            }
-
-            container.innerHTML = html;
-
-            const sidebar = container.querySelector(".sidebar");
-
-            if (!sidebar) {
-                console.error("Elemen sidebar tidak ditemukan.");
-                return;
-            }
-
-            const currentPath = window.location.pathname.toLowerCase();
-
-            // MENENTUKAN MENU AKTIF
-            sidebar.querySelectorAll(".nav-link, .nav-subitem").forEach(link => {
-                const href = link.getAttribute("href");
-
-                if (!href || href === "#") return;
-
-                const targetPath = new URL(href, window.location.href)
-                    .pathname
-                    .toLowerCase();
-
-                if (currentPath === targetPath) {
-                    link.classList.add("active");
-
-                    const parentGroup = link.closest(".nav-group");
-
-                    if (parentGroup) {
-                        parentGroup.open = true;
-                    }
-                }
-            });
-
-            // DROPDOWN MENU OTOMATIS TERBUKA
-            const menuGroup = sidebar.querySelector("#menuNavigation");
-
-            const menuPages = [
-                "/ux1/gm/kelola-menu.html",
-                "/ux1/gm/tambah-menu.html",
-                "/ux1/gm/ubah-menu.html",
-                "/ux1/gm/usulan-menu/kelola-usulangm.html"
-            ];
-
-            if (
-                menuGroup &&
-                menuPages.some(path => currentPath.endsWith(path))
-            ) {
-                menuGroup.open = true;
-            }
-
-            // LOGOUT
-            const logoutButton = sidebar.querySelector("#logoutButton");
-
-            if (logoutButton) {
-                logoutButton.addEventListener("click", function () {
-                    const confirmed = confirm("Apakah kamu yakin ingin logout?");
-
-                    if (confirmed) {
-                        window.location.href = "../../index.html";
-                    }
-                });
-            }
-        })
-        .catch(error => {
-            console.error("Gagal memuat sidebar:", error);
-        });
-});
-</script>
 
 </body>
 </html>

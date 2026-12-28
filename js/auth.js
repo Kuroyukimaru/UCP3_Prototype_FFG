@@ -270,6 +270,223 @@
         watchSidebar();
     });
 
+    const BASE_GM_REGIONS = [
+        { id: 1, name: 'DI Yogyakarta', manager: 'Regina Rana Nabila', branch: 10 },
+        { id: 2, name: 'Jawa Barat', manager: 'Putri Aulia Syafira Arif', branch: 5 },
+        { id: 3, name: 'Sumatera Barat', manager: 'Faradila Fasya', branch: 3 },
+        { id: 4, name: 'DKI Jakarta', manager: 'Nadia Putri', branch: 8 },
+        { id: 5, name: 'Jawa Tengah', manager: 'Alya Rahma', branch: 4 },
+        { id: 6, name: 'Jawa Timur', manager: 'Dinda Maharani', branch: 6 },
+        { id: 7, name: 'Sulawesi Selatan', manager: 'Salsabila Putri', branch: 3 },
+        { id: 8, name: 'Sumatera Utara', manager: 'Nabila Azzahra', branch: 4 },
+        { id: 9, name: 'Kalimantan Timur', manager: 'Rizka Amelia', branch: 2 },
+        { id: 10, name: 'Bali', manager: 'Intan Permata', branch: 5 },
+        { id: 11, name: 'Aceh', manager: 'Siti Nurhaliza', branch: 2 },
+        { id: 12, name: 'Sumatera Selatan', manager: 'Aulia Rahmawati', branch: 3 },
+        { id: 13, name: 'Sulawesi Utara', manager: '-', branch: 2 },
+        { id: 14, name: 'Kalimantan Selatan', manager: '-', branch: 3 },
+        { id: 15, name: 'Riau', manager: '-', branch: 2 },
+        { id: 16, name: 'Lampung', manager: 'Anisa Putri', branch: 4 },
+        { id: 17, name: 'Kalimantan Barat', manager: 'Nisa Amalia', branch: 2 },
+        { id: 18, name: 'Banten', manager: 'Maya Safitri', branch: 3 },
+        { id: 19, name: 'Bengkulu', manager: '-', branch: 2 },
+        { id: 20, name: 'Bangka Belitung', manager: '-', branch: 4 },
+        { id: 21, name: 'Kepulauan Riau', manager: '-', branch: 2 }
+    ];
+
+    const REGION_ALIAS_MAP = {
+        'yogyakarta': 'di yogyakarta',
+        'di yogyakarta': 'di yogyakarta',
+        'jakarta': 'dki jakarta',
+        'dki jakarta': 'dki jakarta',
+        'sumatra barat': 'sumatera barat',
+        'sumatera barat': 'sumatera barat',
+        'sumatra utara': 'sumatera utara',
+        'sumatera utara': 'sumatera utara',
+        'sumatra selatan': 'sumatera selatan',
+        'sumatera selatan': 'sumatera selatan'
+    };
+
+    const SEEDED_NICS = [
+        '3310200102030123', '3404011234567890', '3404021234567891', '3404031234567892',
+        '3404041234567893', '3404051234567894', '3404061234567895', '3404071234567896',
+        '3404081234567897', '3404091234567898', '3404101234567899', '3404111234567890',
+        '3404121234567891', '3404131234567892', '3404141234567893', '3404151234567894',
+        '3404151234567898', '3404161234567899', '3404171234567800'
+    ];
+
+    function canonicalRegionKey(name) {
+        const clean = String(name || '').trim().toLowerCase();
+        return REGION_ALIAS_MAP[clean] || clean;
+    }
+
+    function regionsMatch(a, b) {
+        if (!a || !b) return false;
+        return canonicalRegionKey(a) === canonicalRegionKey(b);
+    }
+
+    function getSavedRegions() {
+        try {
+            const raw = JSON.parse(localStorage.getItem('eatzRegions') || '[]');
+            return Array.isArray(raw) ? raw.filter(r => r && r.name) : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function getSavedAssignments() {
+        try {
+            const raw = JSON.parse(localStorage.getItem('eatzAssignments') || '[]');
+            return Array.isArray(raw) ? raw : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function getAllRegions() {
+        const saved = getSavedRegions();
+        const assignments = getSavedAssignments();
+        const merged = [];
+        const seen = new Set();
+
+        saved.forEach((item, idx) => {
+            const key = canonicalRegionKey(item.name);
+            if (!key || seen.has(key)) return;
+            seen.add(key);
+            const branchCount = typeof item.branchCount === 'number'
+                ? item.branchCount
+                : Array.isArray(item.branches) ? item.branches.length : 0;
+            merged.push({
+                id: Number(item.id) || (1000 + idx),
+                name: String(item.name).trim(),
+                manager: item.manager || '-',
+                branch: branchCount,
+                branchesList: Array.isArray(item.branches) ? item.branches : [],
+                isNew: true
+            });
+        });
+
+        BASE_GM_REGIONS.forEach(item => {
+            const key = canonicalRegionKey(item.name);
+            if (seen.has(key)) return;
+            seen.add(key);
+            merged.push({ ...item, isNew: false });
+        });
+
+        merged.forEach(reg => {
+            const assignHit = assignments.find(a =>
+                (a.regionName && regionsMatch(a.regionName, reg.name)) ||
+                (a.regionId && Number(a.regionId) === Number(reg.id))
+            );
+            if (assignHit && assignHit.rmName) {
+                reg.manager = assignHit.rmName;
+            }
+            reg.status = (reg.manager && String(reg.manager).trim() !== '' && String(reg.manager).trim() !== '-')
+                ? 'Ditugaskan'
+                : 'Belum Ditugaskan';
+        });
+
+        return merged;
+    }
+
+    function getAllRegionNames() {
+        return getAllRegions().map(r => r.name);
+    }
+
+    function populateRegionSelect(selectEl, defaultLabel) {
+        if (!selectEl) return;
+        const currentVal = selectEl.value;
+        const regions = getAllRegionNames();
+        selectEl.innerHTML = '';
+        if (defaultLabel !== null && defaultLabel !== undefined) {
+            const def = document.createElement('option');
+            def.value = defaultLabel === 'Semua Region' && selectEl.id === 'regionSelect' ? 'Semua Region' : '';
+            def.textContent = defaultLabel;
+            selectEl.appendChild(def);
+        }
+        regions.forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            selectEl.appendChild(opt);
+        });
+        if (currentVal && Array.from(selectEl.options).some(o => o.value === currentVal)) {
+            selectEl.value = currentVal;
+        }
+    }
+
+    function getAllRegisteredNiks(extraList = []) {
+        const nikSet = new Set(SEEDED_NICS);
+        for (let seed = 1; seed <= 20; seed++) {
+            const genNik = `34040${String((seed * 7319) % 900000 + 100000)}${String(seed).padStart(5, '0')}`.slice(0, 16);
+            nikSet.add(genNik);
+        }
+        try {
+            const rms = JSON.parse(localStorage.getItem('eatz_rm_data') || '[]');
+            if (Array.isArray(rms)) rms.forEach(r => r?.nik && nikSet.add(String(r.nik).trim()));
+        } catch {}
+        try {
+            const staff = JSON.parse(localStorage.getItem('eatz_staff') || '[]');
+            if (Array.isArray(staff)) staff.forEach(s => s?.nik && nikSet.add(String(s.nik).trim()));
+        } catch {}
+        if (Array.isArray(extraList)) {
+            extraList.forEach(n => n && nikSet.add(String(n).trim()));
+        }
+        return nikSet;
+    }
+
+    const EatzValidators = {
+        hasDigits(val) {
+            return /\d/.test(String(val || ''));
+        },
+        validateName(val, label = 'Nama') {
+            const clean = String(val || '').trim();
+            if (!clean) return `${label} wajib diisi.`;
+            if (/\d/.test(clean)) return `${label} tidak boleh mengandung angka!`;
+            return '';
+        },
+        validatePhone(val) {
+            const raw = String(val || '').trim();
+            if (!raw) return 'Nomor telepon wajib diisi.';
+            if (/[^\d]/.test(raw)) return 'Nomor telepon hanya boleh berisi angka.';
+            if (!raw.startsWith('08')) return 'Nomor telepon harus diawali dengan 08.';
+            if (raw.length < 11 || raw.length > 13) return 'Nomor telepon minimal 11 digit dan maksimal 13 digit.';
+            return '';
+        },
+        validateNik(val, extraNiks = []) {
+            const raw = String(val || '').trim();
+            if (!raw) return 'NIK wajib diisi.';
+            if (!/^\d+$/.test(raw)) return 'NIK tidak boleh berisi huruf atau karakter selain angka!';
+            if (raw.length !== 16) return 'NIK harus berjumlah tepat 16 digit angka!';
+            if (getAllRegisteredNiks(extraNiks).has(raw)) {
+                return 'NIK sudah terdaftar pada akun lain! Gunakan NIK yang berbeda.';
+            }
+            return '';
+        },
+        validatePrice(val, max = 500000, min = 1) {
+            const digits = String(val || '').replace(/\D/g, '');
+            const num = Number(digits);
+            if (!digits || !Number.isFinite(num) || num < min || num > max) {
+                return `Harga harus antara Rp ${min.toLocaleString('id-ID')} sampai Rp ${max.toLocaleString('id-ID')}.`;
+            }
+            return '';
+        }
+    };
+
+    window.EatzMasterData = {
+        BASE_GM_REGIONS,
+        canonicalRegionKey,
+        regionsMatch,
+        getSavedRegions,
+        getSavedAssignments,
+        getAllRegions,
+        getAllRegionNames,
+        populateRegionSelect,
+        getAllRegisteredNiks
+    };
+
+    window.EatzValidators = EatzValidators;
+
     window.EatzAuth = {
         SESSION_KEY,
         DEMO_ACCOUNTS,

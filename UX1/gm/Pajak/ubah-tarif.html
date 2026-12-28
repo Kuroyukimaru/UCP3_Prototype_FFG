@@ -1189,6 +1189,13 @@
         const regionTrigger = document.getElementById("regionTrigger");
         const regionSelected = document.getElementById("regionSelected");
         const regionMenu = document.getElementById("regionMenu");
+
+        if (regionMenu && window.EatzMasterData) {
+            const regs = window.EatzMasterData.getAllRegionNames();
+            regionMenu.innerHTML = `<button type="button" class="custom-select-option placeholder-option" data-value="">Pilih Region</button>` +
+                regs.map(name => `<button type="button" class="custom-select-option" data-value="${name}">${name}</button>`).join("");
+        }
+
         const regionOptions = regionMenu.querySelectorAll(".custom-select-option");
 
         function closeRegionDropdown() {

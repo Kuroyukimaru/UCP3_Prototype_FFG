@@ -602,7 +602,7 @@
                         </svg>
                     </div>
                     <span class="account-divider" aria-hidden="true"></span>
-                    <span data-auth-name>Regional Manager</span>
+                    <span>FFG Team's</span>
                 </div>
             </header>
 
@@ -687,7 +687,7 @@
                                         autocomplete="off"
                                         required>
                                 </div>
-                                <small class="field-hint">Masukkan angka saja. Pemisah ribuan ditambahkan otomatis.</small>
+                                <small class="field-hint">Masukkan angka saja (Rp 1.000 – Rp 500.000). Pemisah ribuan ditambahkan otomatis.</small>
                                 <span class="field-error" id="errorPrice"></span>
                             </div>
 
@@ -750,7 +750,7 @@
             const STORAGE_KEY = "eatz_usulan_menu";
             const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
             const MIN_PRICE = 1000;
-            const MAX_PRICE = 1000000;
+            const MAX_PRICE = 500000;
             const ALLOWED_TYPES = ["image/png", "image/jpeg"];
             const session = window.EatzAuth.getSession() || {
                 name: "Regina Rana Nabila",
@@ -841,7 +841,13 @@
             bindCounter(descInput, descCounter);
             bindCounter(noteInput, noteCounter);
 
-            nameInput.addEventListener("input", () => setFieldError("groupName", "errorName", ""));
+            nameInput.addEventListener("input", () => {
+                if (window.EatzValidators && window.EatzValidators.hasDigits(nameInput.value)) {
+                    setFieldError("groupName", "errorName", "Nama menu tidak boleh mengandung angka!");
+                } else {
+                    setFieldError("groupName", "errorName", "");
+                }
+            });
             descInput.addEventListener("input", () => setFieldError("groupDesc", "errorDesc", ""));
             noteInput.addEventListener("input", () => setFieldError("groupNote", "errorNote", ""));
 
@@ -920,6 +926,10 @@
                     setFieldError("groupName", "errorName", "Nama menu wajib diisi.");
                     errors.push("Nama menu wajib diisi.");
                     firstFocusTarget = firstFocusTarget || nameInput;
+                } else if (window.EatzValidators && window.EatzValidators.hasDigits(nama)) {
+                    setFieldError("groupName", "errorName", "Nama menu tidak boleh mengandung angka!");
+                    errors.push("Nama menu tidak boleh mengandung angka!");
+                    firstFocusTarget = firstFocusTarget || nameInput;
                 } else if (nama.length < 3) {
                     setFieldError("groupName", "errorName", "Nama menu minimal 3 karakter.");
                     errors.push("Nama menu minimal 3 karakter.");
@@ -931,7 +941,7 @@
                 }
 
                 if (!hargaDigits || harga < MIN_PRICE || harga > MAX_PRICE) {
-                    const priceMsg = "Harga harus antara Rp 1.000 sampai Rp 1.000.000.";
+                    const priceMsg = "Harga harus antara Rp 1.000 sampai Rp 500.000.";
                     setFieldError("groupPrice", "errorPrice", priceMsg);
                     errors.push(priceMsg);
                     firstFocusTarget = firstFocusTarget || priceInput;

@@ -193,7 +193,7 @@
 
         /* INPUT */
 
-        .menu-form-group input:not([type="file"]),
+        .menu-form-group input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
         .menu-form-group textarea {
             display: block;
             width: 100%;
@@ -211,7 +211,7 @@
             transition: .2s ease;
         }
 
-        .menu-form-group input:not([type="file"]) {
+        .menu-form-group input:not([type="file"]):not([type="checkbox"]):not([type="radio"]) {
             height: 46px;
             padding: 0 14px;
         }
@@ -581,6 +581,95 @@
             color: var(--primary);
         }
 
+        /* CHECKBOX MULTI-SELECT CAKUPAN MENU */
+
+        .scope-box {
+            border: 1px solid rgba(255,255,255,.78);
+            border-radius: 14px;
+            padding: 12px 14px;
+            background: var(--background);
+            box-shadow:
+                inset 3px 3px 7px rgba(163,155,148,.16),
+                inset -3px -3px 7px rgba(255,255,255,.92);
+        }
+
+        .scope-box-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .scope-select-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 750;
+            color: var(--secondary);
+        }
+
+        .scope-select-all input,
+        .scope-cb-item input {
+            width: 16px !important;
+            height: 16px !important;
+            min-width: 16px;
+            padding: 0 !important;
+            box-shadow: none !important;
+            border-radius: 4px !important;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex: 0 0 16px;
+        }
+
+        .scope-badge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .scope-cb-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 10px;
+            max-height: 195px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 4px;
+        }
+
+        .scope-cb-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 9px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.65);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+            font-weight: 650;
+            color: var(--text);
+            cursor: pointer;
+            transition: .15s ease;
+        }
+
+        .scope-cb-item:hover {
+            border-color: rgba(233,101,43,.45);
+            background: var(--accent);
+        }
+
+        .menu-form-group input.is-invalid {
+            border-color: var(--danger) !important;
+        }
+
         /* POPUP */
 
         .popup-overlay {
@@ -689,6 +778,12 @@
 
         .popup-card.success .popup-actions button:hover {
             background: #15803D;
+        }
+
+        .popup-card.error .popup-icon {
+            border-color: var(--danger);
+            background: #FEE2E2;
+            color: var(--danger);
         }
 
         /* RESPONSIVE */
@@ -826,34 +921,46 @@
 
                         <div class="menu-form-grid">
 
-                            <div class="menu-form-group">
-                                <label for="menuBusiness">
+                            <div class="menu-form-group" id="businessCheckboxGroup">
+                                <label>
                                     Jenis Bentuk Usaha
                                     <span class="required">*</span>
                                 </label>
-
-                                <select id="menuBusiness" name="menuBusiness" required>
-                                    <option value="">Pilih Bentuk Usaha</option>
-                                    <option value="Dine-in">Dine-in</option>
-                                    <option value="Coffee Shop">Coffee Shop</option>
-                                    <option value="Express">Express</option>
-                                    <option value="Snack Stall">Snack Stall</option>
-                                    <option value="Drink Stall">Drink Stall</option>
-                                </select>
+                                <div class="scope-box">
+                                    <div class="scope-box-head">
+                                        <label class="scope-select-all">
+                                            <input type="checkbox" id="selectAllBusiness" data-select-all="business">
+                                            <span>Pilih Semua Bentuk Usaha</span>
+                                        </label>
+                                        <span class="scope-badge" id="businessCountBadge">0 dipilih</span>
+                                    </div>
+                                    <div class="scope-cb-grid" id="businessCheckboxGrid">
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Dine-in"><span>Dine-in</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Coffee Shop"><span>Coffee Shop</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Express"><span>Express</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Snack Stall"><span>Snack Stall</span></label>
+                                        <label class="scope-cb-item"><input type="checkbox" name="menuBusinessCb" value="Drink Stall"><span>Drink Stall</span></label>
+                                    </div>
+                                </div>
+                                <small>Dapat memilih lebih dari satu atau seluruh jenis bentuk usaha.</small>
                             </div>
 
-                            <div class="menu-form-group">
-                                <label for="menuRegion">
+                            <div class="menu-form-group" id="regionCheckboxGroup">
+                                <label>
                                     Region
                                     <span class="required">*</span>
                                 </label>
-
-                                <select id="menuRegion" name="menuRegion" required>
-                                    <option value="">Pilih Region</option>
-                                    <option value="Yogyakarta">Yogyakarta</option>
-                                    <option value="Jawa Barat">Jawa Barat</option>
-                                    <option value="Sumatra Barat">Sumatra Barat</option>
-                                </select>
+                                <div class="scope-box">
+                                    <div class="scope-box-head">
+                                        <label class="scope-select-all">
+                                            <input type="checkbox" id="selectAllRegion" data-select-all="region">
+                                            <span>Pilih Semua Region</span>
+                                        </label>
+                                        <span class="scope-badge" id="regionCountBadge">0 dipilih</span>
+                                    </div>
+                                    <div class="scope-cb-grid" id="regionCheckboxGrid"></div>
+                                </div>
+                                <small>Daftar region mengikuti data Regional pada General Manager.</small>
                             </div>
 
                         </div>
@@ -914,13 +1021,13 @@
                                             placeholder="23.000"
                                             inputmode="numeric"
                                             autocomplete="off"
-                                            maxlength="6"
+                                            maxlength="7"
                                             required
                                         >
                                     </div>
 
                                     <small>
-                                        Masukkan harga Rp1–Rp50.000.
+                                        Masukkan harga Rp1–Rp500.000.
                                     </small>
                                 </div>
 
@@ -1062,814 +1169,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../../js/eatz_and_chillz.js" defer></script>
-
-
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    /* SIDEBAR */
-
-    fetch('../../component/sidebar-GM.html')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Sidebar gagal dimuat.');
-            }
-
-            return response.text();
-        })
-        .then(html => {
-
-            const container = document.getElementById('sidebar-container');
-
-            if (!container) return;
-
-            container.innerHTML = html;
-
-            const sidebar = container.querySelector('.sidebar');
-
-            if (!sidebar) return;
-
-            const currentPath = window.location.pathname.toLowerCase();
-
-            sidebar.querySelectorAll('.nav-link, .nav-subitem').forEach(link => {
-
-                const href = link.getAttribute('href');
-
-                if (!href || href === '#') return;
-
-                const targetPath = new URL(
-                    href,
-                    window.location.href
-                ).pathname.toLowerCase();
-
-                if (currentPath === targetPath) {
-
-                    link.classList.add('active');
-
-                    const parentGroup = link.closest('.nav-group');
-
-                    if (parentGroup) {
-                        parentGroup.open = true;
-                    }
-                }
-            });
-
-            const menuGroup = sidebar.querySelector('#menuNavigation');
-
-            const menuPages = [
-                '/ux1/gm/kelola-menu.html',
-                '/ux1/gm/tambah-menu.html',
-                '/ux1/gm/ubah-menu.html',
-                '/ux1/gm/usulan-menu/kelola-usulangm.html'
-            ];
-
-            if (
-                menuGroup &&
-                menuPages.some(path => currentPath.endsWith(path))
-            ) {
-                menuGroup.open = true;
-            }
-
-            const logoutButton = sidebar.querySelector('#logoutButton');
-
-            if (logoutButton) {
-                logoutButton.addEventListener('click', function () {
-
-                    if (confirm('Apakah kamu yakin ingin logout?')) {
-                        window.location.href = '../../index.html';
-                    }
-
-                });
-            }
-
-        })
-        .catch(error => {
-            console.error('Gagal memuat sidebar:', error);
-        });
-
-
-    /* ELEMENT FORM */
-
-    const form = document.getElementById('menuForm');
-    const business = document.getElementById('menuBusiness');
-    const region = document.getElementById('menuRegion');
-    const name = document.getElementById('menuName');
-    const priceInput = document.getElementById('menuPrice');
-    const description = document.getElementById('menuDescription');
-    const counter = document.getElementById('descriptionCounter');
-    const category = document.getElementById('menuCategory');
-    const imageInput = document.getElementById('menuImage');
-    const uploadBox = document.getElementById('uploadBox');
-    const imagePreview = document.getElementById('imagePreview');
-    const popupOverlay = document.getElementById('popupOverlay');
-
-    const MAX_PRICE = 50000;
-    const MIN_PRICE = 1;
-    const MAX_DESCRIPTION = 300;
-    const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
-
-    const allowedImageTypes = [
-        'image/jpeg',
-        'image/png'
-    ];
-
-    const categoryRules = {
-        'Dine-in': [
-            'Makanan',
-            'Minuman',
-            'Kopi',
-            'Snack',
-            'Minuman Instan'
-        ],
-        'Coffee Shop': [
-            'Makanan',
-            'Minuman',
-            'Kopi',
-            'Snack',
-            'Minuman Instan'
-        ],
-        'Express': [
-            'Makanan',
-            'Minuman',
-            'Kopi',
-            'Snack',
-            'Minuman Instan'
-        ],
-        'Snack Stall': [
-            'Snack'
-        ],
-        'Drink Stall': [
-            'Minuman Instan'
-        ]
-    };
-
-    if (
-        !form ||
-        !business ||
-        !region ||
-        !name ||
-        !priceInput ||
-        !description ||
-        !counter ||
-        !category ||
-        !imageInput ||
-        !uploadBox ||
-        !imagePreview ||
-        !popupOverlay
-    ) {
-        console.error('Elemen form Ubah Menu tidak ditemukan.');
-        return;
-    }
-
-
-    /* CUSTOM SELECT */
-
-    const customSelectInstances = new Map();
-
-    function initializeCustomSelect(select) {
-
-        if (customSelectInstances.has(select)) {
-            customSelectInstances.get(select).refresh();
-            return;
-        }
-
-        select.classList.add('custom-select-native');
-
-        const wrapper = document.createElement('div');
-        wrapper.className = 'custom-select';
-
-        const trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'custom-select-trigger';
-        trigger.setAttribute('aria-haspopup', 'listbox');
-        trigger.setAttribute('aria-expanded', 'false');
-
-        const valueText = document.createElement('span');
-
-        const arrow = document.createElement('span');
-        arrow.className = 'custom-select-arrow';
-
-        trigger.append(valueText, arrow);
-
-        const menu = document.createElement('div');
-        menu.className = 'custom-select-menu';
-        menu.setAttribute('role', 'listbox');
-
-        wrapper.append(trigger, menu);
-        select.insertAdjacentElement('afterend', wrapper);
-
-        function close() {
-            wrapper.classList.remove('open');
-            trigger.setAttribute('aria-expanded', 'false');
-        }
-
-        function open() {
-
-            if (trigger.disabled) return;
-
-            document.querySelectorAll('.custom-select.open').forEach(function (item) {
-
-                if (item !== wrapper) {
-
-                    item.classList.remove('open');
-
-                    const otherTrigger = item.querySelector(
-                        '.custom-select-trigger'
-                    );
-
-                    if (otherTrigger) {
-                        otherTrigger.setAttribute('aria-expanded', 'false');
-                    }
-                }
-
-            });
-
-            wrapper.classList.add('open');
-            trigger.setAttribute('aria-expanded', 'true');
-        }
-
-        function sync() {
-
-            const selected = select.options[select.selectedIndex];
-
-            valueText.textContent = selected
-                ? selected.textContent
-                : 'Pilih pilihan';
-
-            trigger.disabled = select.disabled;
-
-            menu.querySelectorAll('.custom-select-option').forEach(function (item) {
-
-                const isSelected = item.dataset.value === select.value;
-
-                item.classList.toggle('selected', isSelected);
-                item.setAttribute('aria-selected', String(isSelected));
-
-            });
-
-            if (select.disabled) {
-                close();
-            }
-        }
-
-        function refresh() {
-
-            const previousValue = select.value;
-
-            menu.innerHTML = '';
-
-            Array.from(select.options).forEach(function (option) {
-
-                const item = document.createElement('button');
-
-                item.type = 'button';
-                item.className = 'custom-select-option';
-                item.textContent = option.textContent;
-                item.dataset.value = option.value;
-                item.disabled = option.disabled;
-                item.setAttribute('role', 'option');
-
-                item.addEventListener('click', function () {
-
-                    if (option.disabled || select.disabled) return;
-
-                    select.value = option.value;
-
-                    select.dispatchEvent(
-                        new Event('change', { bubbles: true })
-                    );
-
-                    sync();
-                    close();
-                    trigger.focus();
-
-                });
-
-                menu.appendChild(item);
-
-            });
-
-            const valueExists = Array.from(select.options).some(function (option) {
-                return option.value === previousValue;
-            });
-
-            select.value = valueExists ? previousValue : '';
-
-            sync();
-        }
-
-        trigger.addEventListener('click', function () {
-
-            if (wrapper.classList.contains('open')) {
-                close();
-            } else {
-                open();
-            }
-
-        });
-
-        trigger.addEventListener('keydown', function (event) {
-
-            if (event.key === 'Escape') {
-                close();
-                return;
-            }
-
-            if (
-                event.key === 'Enter' ||
-                event.key === ' ' ||
-                event.key === 'ArrowDown'
-            ) {
-
-                event.preventDefault();
-                open();
-
-                const firstOption = menu.querySelector(
-                    '.custom-select-option:not(:disabled)'
-                );
-
-                if (firstOption) {
-                    firstOption.focus();
-                }
-            }
-
-        });
-
-        menu.addEventListener('keydown', function (event) {
-
-            const items = Array.from(
-                menu.querySelectorAll('.custom-select-option:not(:disabled)')
-            );
-
-            const currentIndex = items.indexOf(document.activeElement);
-
-            if (event.key === 'Escape') {
-                close();
-                trigger.focus();
-            }
-
-            if (event.key === 'ArrowDown') {
-
-                event.preventDefault();
-
-                const next = items[
-                    Math.min(currentIndex + 1, items.length - 1)
-                ];
-
-                if (next) next.focus();
-            }
-
-            if (event.key === 'ArrowUp') {
-
-                event.preventDefault();
-
-                const previous = items[
-                    Math.max(currentIndex - 1, 0)
-                ];
-
-                if (previous) previous.focus();
-            }
-
-        });
-
-        select.addEventListener('change', sync);
-
-        const observer = new MutationObserver(refresh);
-
-        observer.observe(select, {
-            childList: true,
-            subtree: true
-        });
-
-        customSelectInstances.set(select, {
-            refresh,
-            sync,
-            close
-        });
-
-        refresh();
-    }
-
-    document.querySelectorAll(
-        '#menuBusiness, #menuRegion, #menuCategory'
-    ).forEach(initializeCustomSelect);
-
-    document.addEventListener('click', function (event) {
-
-        document.querySelectorAll('.custom-select.open').forEach(function (wrapper) {
-
-            if (!wrapper.contains(event.target)) {
-
-                wrapper.classList.remove('open');
-
-                const trigger = wrapper.querySelector(
-                    '.custom-select-trigger'
-                );
-
-                if (trigger) {
-                    trigger.setAttribute('aria-expanded', 'false');
-                }
-            }
-
-        });
-
-    });
-
-
-    /* CATEGORY */
-
-    function updateCategories(selectedCategory) {
-
-        const allowedCategories = categoryRules[business.value] || [];
-
-        category.innerHTML = '';
-
-        const defaultOption = document.createElement('option');
-
-        defaultOption.value = '';
-        defaultOption.textContent = 'Pilih Kategori';
-
-        category.appendChild(defaultOption);
-
-        allowedCategories.forEach(function (item) {
-
-            const option = document.createElement('option');
-
-            option.value = item;
-            option.textContent = item;
-
-            category.appendChild(option);
-
-        });
-
-        category.disabled = !business.value;
-
-        if (allowedCategories.includes(selectedCategory)) {
-            category.value = selectedCategory;
-        } else {
-            category.value = '';
-        }
-
-        const instance = customSelectInstances.get(category);
-
-        if (instance) {
-            instance.refresh();
-        }
-    }
-
-    business.addEventListener('change', function () {
-        updateCategories('');
-        business.setCustomValidity('');
-    });
-
-    category.addEventListener('change', function () {
-        category.setCustomValidity('');
-    });
-
-
-    /* PRICE */
-
-    function getDigits(value) {
-        return String(value || '').replace(/\D/g, '');
-    }
-
-    function formatPrice(value) {
-
-        const digits = getDigits(value);
-
-        if (!digits) return '';
-
-        return Number(digits).toLocaleString('id-ID');
-    }
-
-    function validatePrice() {
-
-        const digits = getDigits(priceInput.value);
-        const price = Number(digits);
-
-        if (!digits || price < MIN_PRICE || price > MAX_PRICE) {
-
-            priceInput.setCustomValidity(
-                'Harga harus antara Rp1 sampai Rp50.000.'
-            );
-
-            return false;
-        }
-
-        priceInput.setCustomValidity('');
-
-        return true;
-    }
-
-    priceInput.addEventListener('input', function () {
-        this.value = formatPrice(this.value);
-        this.setCustomValidity('');
-    });
-
-    priceInput.addEventListener('blur', validatePrice);
-
-    priceInput.addEventListener('focus', function () {
-        this.setCustomValidity('');
-    });
-
-
-    /* DESCRIPTION */
-
-    function updateCounter() {
-
-        if (description.value.length > MAX_DESCRIPTION) {
-            description.value = description.value.substring(
-                0,
-                MAX_DESCRIPTION
-            );
-        }
-
-        counter.textContent =
-            description.value.length + '/' + MAX_DESCRIPTION;
-
-        description.setCustomValidity('');
-    }
-
-    description.addEventListener('input', updateCounter);
-
-
-    /* POPUP */
-
-    function showPopup(success, title, message, buttonText, callback) {
-
-        const popupCard = popupOverlay.querySelector('.popup-card');
-        const popupIcon = document.getElementById('popupIcon');
-        const popupTitle = document.getElementById('popupTitle');
-        const popupMessage = document.getElementById('popupMessage');
-        const popupActions = document.getElementById('popupActions');
-
-        if (
-            !popupCard ||
-            !popupIcon ||
-            !popupTitle ||
-            !popupMessage ||
-            !popupActions
-        ) {
-            console.error('Elemen popup tidak ditemukan.');
-            return;
-        }
-
-        popupCard.classList.toggle('success', success);
-
-        popupIcon.textContent = success ? '✓' : '!';
-        popupTitle.textContent = title;
-        popupMessage.textContent = message;
-
-        popupActions.innerHTML = '';
-
-        const button = document.createElement('button');
-
-        button.type = 'button';
-        button.textContent = buttonText;
-
-        button.addEventListener('click', function () {
-
-            closePopup();
-
-            if (typeof callback === 'function') {
-                callback();
-            }
-
-        });
-
-        popupActions.appendChild(button);
-
-        popupOverlay.classList.add('show');
-        popupOverlay.setAttribute('aria-hidden', 'false');
-
-        button.focus();
-    }
-
-    function closePopup() {
-        popupOverlay.classList.remove('show');
-        popupOverlay.setAttribute('aria-hidden', 'true');
-    }
-
-    popupOverlay.addEventListener('click', function (event) {
-
-        if (event.target === popupOverlay) {
-            closePopup();
-        }
-
-    });
-
-    document.addEventListener('keydown', function (event) {
-
-        if (
-            event.key === 'Escape' &&
-            popupOverlay.classList.contains('show')
-        ) {
-            closePopup();
-        }
-
-    });
-
-
-    /* IMAGE PREVIEW */
-
-    function resetImagePreview() {
-
-        imagePreview.src = '';
-        imagePreview.hidden = true;
-
-        uploadBox.classList.remove('has-image');
-    }
-
-    function validateImage(file) {
-
-        if (!file) return false;
-
-        if (!allowedImageTypes.includes(file.type)) {
-
-            showPopup(
-                false,
-                'Format Foto Tidak Sesuai',
-                'Format foto harus JPG, JPEG, atau PNG.',
-                'Mengerti'
-            );
-
-            return false;
-        }
-
-        if (file.size > MAX_IMAGE_SIZE) {
-
-            showPopup(
-                false,
-                'Ukuran Foto Terlalu Besar',
-                'Ukuran foto maksimal 2 MB.',
-                'Mengerti'
-            );
-
-            return false;
-        }
-
-        return true;
-    }
-
-    imageInput.addEventListener('change', function () {
-
-        const file = this.files[0];
-
-        if (!file) return;
-
-        resetImagePreview();
-
-        if (!validateImage(file)) {
-            this.value = '';
-            return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function (event) {
-
-            imagePreview.src = event.target.result;
-            imagePreview.hidden = false;
-
-            uploadBox.classList.add('has-image');
-
-        };
-
-        reader.onerror = function () {
-
-            showPopup(
-                false,
-                'Foto Tidak Dapat Dibaca',
-                'Silakan pilih foto lain.',
-                'Mengerti'
-            );
-
-            imageInput.value = '';
-            resetImagePreview();
-
-        };
-
-        reader.readAsDataURL(file);
-
-    });
-
-
-    /* FORM VALIDATION */
-
-    form.addEventListener('submit', function (event) {
-
-        event.preventDefault();
-
-        const digits = getDigits(priceInput.value);
-        const price = Number(digits);
-
-        const allowedCategories = categoryRules[business.value] || [];
-
-        if (
-            !business.value ||
-            !region.value ||
-            !name.value.trim() ||
-            !category.value ||
-            !priceInput.value.trim() ||
-            !description.value.trim()
-        ) {
-
-            showPopup(
-                false,
-                'Data Belum Lengkap',
-                'Silakan lengkapi seluruh kolom yang wajib diisi.',
-                'Mengerti'
-            );
-
-            return;
-        }
-
-        if (name.value.trim().length > 100) {
-
-            showPopup(
-                false,
-                'Nama Menu Terlalu Panjang',
-                'Nama menu maksimal 100 karakter.',
-                'Mengerti'
-            );
-
-            name.focus();
-
-            return;
-        }
-
-        if (!allowedCategories.includes(category.value)) {
-
-            showPopup(
-                false,
-                'Kategori Tidak Sesuai',
-                'Kategori tidak sesuai dengan bentuk usaha yang dipilih.',
-                'Mengerti'
-            );
-
-            return;
-        }
-
-        if (!digits || price < MIN_PRICE || price > MAX_PRICE) {
-
-            priceInput.setCustomValidity(
-                'Harga harus antara Rp1 sampai Rp50.000.'
-            );
-
-            priceInput.reportValidity();
-
-            return;
-        }
-
-        priceInput.setCustomValidity('');
-
-        if (description.value.length > MAX_DESCRIPTION) {
-
-            description.setCustomValidity(
-                'Deskripsi maksimal 300 karakter.'
-            );
-
-            description.reportValidity();
-
-            return;
-        }
-
-        description.setCustomValidity('');
-
-        /*
-         * Foto bersifat opsional saat Ubah Menu.
-         * Jika pengguna memilih foto baru, foto tersebut divalidasi.
-         * Jika tidak memilih foto baru, foto lama tetap digunakan.
-         */
-
-        const image = imageInput.files[0];
-
-        if (image && !validateImage(image)) {
-            imageInput.value = '';
-            resetImagePreview();
-            return;
-        }
-
-        showPopup(
-            true,
-            'Perubahan Berhasil Divalidasi',
-            'Informasi menu berhasil melewati validasi.',
-            'Selesai'
-        );
-
-    });
-
-
-    /* INITIALIZATION */
-
-    updateCategories(category.value);
-    updateCounter();
-
-});
-</script>
-
-
 
 </body>
 </html>

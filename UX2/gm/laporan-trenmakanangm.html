@@ -1485,7 +1485,7 @@
         const kw = state.search.trim().toLowerCase();
         const computed = FOOD_SEEDS
             .filter(f => (state.business === "Semua Bentuk" || f.business === state.business))
-            .filter(f => (state.region === "Semua Region" || f.region === state.region))
+            .filter(f => (state.region === "Semua Region" || (window.EatzMasterData ? window.EatzMasterData.regionsMatch(f.region, state.region) : f.region === state.region)))
             .filter(f => !kw || f.name.toLowerCase().includes(kw))
             .map(f => ({
                 ...f,
@@ -1773,6 +1773,15 @@
             window.EatzAuth.initSidebar();
         })
         .catch(err => console.error("Sidebar GM gagal dimuat:", err));
+
+    if (window.EatzMasterData) {
+        window.EatzMasterData.getSavedRegions().forEach(sr => {
+            if (sr?.name && !REGIONS.some(r => window.EatzMasterData.regionsMatch(r, sr.name))) {
+                REGIONS.push(sr.name);
+            }
+        });
+        window.EatzMasterData.populateRegionSelect(document.getElementById("regionSelect"), "Semua Region");
+    }
 
     updatePeriodDisplay();
     renderFoods();

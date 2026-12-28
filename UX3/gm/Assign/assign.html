@@ -151,7 +151,181 @@
         }
 
         .page-title {
-            margin-bottom: 35px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .page-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .page-breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .page-breadcrumb strong {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 14px;
+            border: 1.5px solid var(--secondary);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .svg-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-sm {
+            width: 14px;
+            height: 14px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-lg {
+            width: 34px;
+            height: 34px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .rm-preview-card {
+            margin-top: 22px;
+            padding: 20px 24px;
+            border: 1.5px solid var(--secondary);
+            border-radius: 11px;
+            background: var(--surface);
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            display: none;
+        }
+
+        .rm-preview-card.show {
+            display: block;
+        }
+
+        .rm-preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .rm-preview-header h4 {
+            color: var(--secondary);
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .rm-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px 18px;
+            font-size: 13px;
+        }
+
+        .rm-preview-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .rm-preview-item strong {
+            color: var(--secondary);
+            font-weight: 850;
+        }
+
+        .inline-alert {
+            display: none;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-radius: 9px;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .inline-alert.show {
+            display: block;
+        }
+
+        .success-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .success-btn {
+            height: 44px;
+            padding: 0 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 850;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .success-btn.secondary {
+            border: 1.5px solid var(--secondary);
+            background: var(--panel);
+            color: var(--secondary);
+        }
+
+        .success-btn.primary {
+            border: 1.5px solid var(--primary);
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .success-btn.primary:hover {
+            background: #d5541d;
+            border-color: #d5541d;
         }
 
         .page-title h2 {
@@ -650,9 +824,16 @@
             transform: translateY(-2px);
         }
 
-        .action-button.primary:hover {
+        .action-button.primary {
+            background: var(--primary);
             border-color: var(--primary);
-            color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .action-button.primary:hover {
+            background: #d5541d;
+            border-color: #d5541d;
+            color: #FFFFFF;
         }
 
         /* DETAIL MODAL */
@@ -1010,23 +1191,39 @@
             </div>
 
             <div class="profile">
-                <div class="profile-icon">
-                    <i class="fa-regular fa-circle-user"></i>
+                <div class="profile-icon" aria-hidden="true">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </div>
 
                 <span class="profile-divider"></span>
-                <span>FFG Team’s</span>
+                <span>FFG Team's</span>
             </div>
 
         </header>
 
         <section class="page-content">
 
+            <div class="page-breadcrumb" aria-label="Breadcrumb">
+                <span>RM &amp; Regional</span>
+                <span>&rsaquo;</span>
+                <span>Assign</span>
+                <span>&rsaquo;</span>
+                <strong>Penugasan Regional</strong>
+            </div>
+
             <!-- PAGE TITLE -->
             <div class="page-title">
-                <h2>Penugasan Regional Manager ke Region</h2>
-                <p>Tugaskan satu Regional Manager ke Region</p>
+                <div>
+                    <h2>Penugasan Regional Manager ke Region</h2>
+                    <p>Tugaskan satu Regional Manager ke Region</p>
+                </div>
+                <a href="../RM/daftar-rm.html" class="back-link">
+                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Kembali</span>
+                </a>
             </div>
+
+            <div class="inline-alert" id="assignInlineAlert" role="alert"></div>
 
             <!-- STEPPER -->
             <div class="stepper">
@@ -1060,7 +1257,7 @@
                     <h3 class="panel-title">Pilih Region</h3>
 
                     <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
 
                         <input
                             type="text"
@@ -1078,7 +1275,7 @@
                                     <th class="region-select-col">Pilih</th>
                                     <th class="region-name-col">Nama Region</th>
                                     <th class="region-count-col center">Jumlah Cabang</th>
-                                    <th class="region-action-col center"> </th>
+                                    <th class="region-action-col center">Aksi</th>
                                 </tr>
                             </thead>
 
@@ -1146,7 +1343,7 @@
                     <h3 class="panel-title">Pilih Regional Manager</h3>
 
                     <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
 
                         <input
                             type="text"
@@ -1195,6 +1392,21 @@
 
                     </div>
 
+                </div>
+
+                <!-- DETAIL REGIONAL MANAGER TERPILIH -->
+                <div class="rm-preview-card" id="selectedRMPreview">
+                    <div class="rm-preview-header">
+                        <h4>Detail Regional Manager Terpilih</h4>
+                    </div>
+                    <div class="rm-preview-grid">
+                        <div class="rm-preview-item"><span>Nama Lengkap</span><strong id="previewRMName">-</strong></div>
+                        <div class="rm-preview-item"><span>NIK</span><strong id="previewRMNik">-</strong></div>
+                        <div class="rm-preview-item"><span>Nomor Telepon</span><strong id="previewRMPhone">-</strong></div>
+                        <div class="rm-preview-item"><span>Jenis Kelamin</span><strong id="previewRMGender">-</strong></div>
+                        <div class="rm-preview-item"><span>Alamat</span><strong id="previewRMAddress">-</strong></div>
+                        <div class="rm-preview-item"><span>Status Assignment</span><strong id="previewRMStatus">-</strong></div>
+                    </div>
                 </div>
 
                 <div class="form-actions">
@@ -1246,7 +1458,7 @@
                             <div class="profile-detail-layout">
 
                                 <div class="profile-photo-large" id="confirmationPhoto">
-                                    <i class="fa-solid fa-user"></i>
+                                    <svg class="svg-icon-lg" style="width:64px;height:64px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
                                 </div>
 
                                 <div class="profile-information">
@@ -1458,7 +1670,7 @@
             </button>
 
             <div class="success-icon">
-                <i class="fa-solid fa-check"></i>
+                <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </div>
 
             <h3>Assignment Berhasil</h3>
@@ -1466,6 +1678,11 @@
             <p id="successMessage">
                 Regional Manager berhasil ditugaskan ke region.
             </p>
+
+            <div class="success-actions">
+                <button type="button" class="success-btn secondary" id="assignAgainBtn">Assign lagi</button>
+                <button type="button" class="success-btn primary" id="viewAssignmentBtn">Lihat detail assignment</button>
+            </div>
 
         </div>
 
@@ -1684,11 +1901,55 @@
 
         }
 
+        function getAllRegionsList() {
+            if (window.EatzMasterData && typeof window.EatzMasterData.getAllRegions === "function") {
+                return window.EatzMasterData.getAllRegions().map(r => ({
+                    id: r.id,
+                    name: r.name,
+                    branches: Number(r.branch || 0)
+                }));
+            }
+            return regionData;
+        }
+
+        function getAllRMList() {
+            let saved = [];
+            try {
+                const raw = JSON.parse(localStorage.getItem("eatz_rm_data") || "[]");
+                if (Array.isArray(raw)) saved = raw;
+            } catch {}
+            const merged = [];
+            const seen = new Set();
+            saved.forEach((item, idx) => {
+                if (!item || !item.name) return;
+                const key = item.name.trim().toLowerCase();
+                if (seen.has(key)) return;
+                seen.add(key);
+                merged.push({
+                    id: Number(item.id) || (1000 + idx),
+                    name: item.name,
+                    nik: item.nik || "-",
+                    gender: item.gender || "-",
+                    phone: item.phone || "-",
+                    address: item.address || "-",
+                    photo: item.photo || "",
+                    assignedRegion: item.region && item.region !== "-" ? item.region : ""
+                });
+            });
+            rmData.forEach(item => {
+                const key = item.name.trim().toLowerCase();
+                if (seen.has(key)) return;
+                seen.add(key);
+                merged.push(item);
+            });
+            return merged;
+        }
+
         /* REGION TABLE */
 
         function getFilteredRegions() {
 
-            return regionData.filter(region =>
+            return getAllRegionsList().filter(region =>
                 region.name.toLowerCase().includes(regionKeyword)
             );
 
@@ -1758,7 +2019,7 @@
                             data-id="${region.id}"
                             title="Lihat detail region">
 
-                            <i class="fa-solid fa-eye"></i>
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
 
                         </button>
                     </td>
@@ -1798,7 +2059,7 @@
 
                 const id = Number(event.target.value);
 
-                selectedRegion = regionData.find(
+                selectedRegion = getAllRegionsList().find(
                     region => region.id === id
                 );
 
@@ -1815,7 +2076,7 @@
 
                 if (!button) return;
 
-                const region = regionData.find(
+                const region = getAllRegionsList().find(
                     item => item.id === Number(button.dataset.id)
                 );
 
@@ -1867,7 +2128,7 @@
 
         function getFilteredRMs() {
 
-            return rmData.filter(rm =>
+            return getAllRMList().filter(rm =>
                 rm.name.toLowerCase().includes(rmKeyword)
             );
 
@@ -1944,7 +2205,7 @@
                             ${
                                 rm.photo
                                     ? `<img src="${escapeHTML(rm.photo)}" alt="Foto ${escapeHTML(rm.name)}">`
-                                    : '<i class="fa-solid fa-circle-user"></i>'
+                                    : '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>'
                             }
                         </span>
                     </td>
@@ -1962,7 +2223,7 @@
                             data-id="${rm.id}"
                             title="Lihat detail RM">
 
-                            <i class="fa-solid fa-eye"></i>
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
 
                         </button>
                     </td>
@@ -1994,6 +2255,25 @@
 
         /* PILIH RM */
 
+        function renderSelectedRMPreview() {
+            const card = document.getElementById("selectedRMPreview");
+            if (!card) return;
+            if (!selectedRM) {
+                card.classList.remove("show");
+                return;
+            }
+            const assignment = getAssignedRegion(selectedRM.id);
+            document.getElementById("previewRMName").textContent = selectedRM.name;
+            document.getElementById("previewRMNik").textContent = selectedRM.nik;
+            document.getElementById("previewRMPhone").textContent = selectedRM.phone;
+            document.getElementById("previewRMGender").textContent = selectedRM.gender;
+            document.getElementById("previewRMAddress").textContent = selectedRM.address;
+            document.getElementById("previewRMStatus").textContent = assignment
+                ? `Ditugaskan ke ${assignment.regionName}`
+                : "Belum ditugaskan";
+            card.classList.add("show");
+        }
+
         document.getElementById("rmTableBody").addEventListener(
             "change",
             event => {
@@ -2002,9 +2282,12 @@
 
                 const id = Number(event.target.value);
 
-                selectedRM = rmData.find(
+                selectedRM = getAllRMList().find(
                     rm => rm.id === id
                 );
+
+                clearAssignError();
+                renderSelectedRMPreview();
 
             }
         );
@@ -2019,7 +2302,7 @@
 
                 if (!button) return;
 
-                const rm = rmData.find(
+                const rm = getAllRMList().find(
                     item => item.id === Number(button.dataset.id)
                 );
 
@@ -2078,7 +2361,7 @@
             }
         );
 
-        /* PAGINATION */
+        /* PAGINATION (MAX 5 SEQUENTIAL WINDOWS) */
 
         function renderPagination(containerId, currentPage, totalPages, callback) {
 
@@ -2090,7 +2373,7 @@
 
             previous.type = "button";
             previous.className = "page-button";
-            previous.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            previous.innerHTML = '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
             previous.disabled = currentPage <= 1;
 
             previous.addEventListener("click", () => {
@@ -2099,19 +2382,34 @@
 
             container.appendChild(previous);
 
-            const current = document.createElement("button");
+            if (totalPages > 0) {
+                const maxVisible = 5;
+                let startPage = Math.max(1, currentPage - 2);
+                let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+                if (endPage - startPage + 1 < maxVisible) {
+                    startPage = Math.max(1, endPage - maxVisible + 1);
+                }
 
-            current.type = "button";
-            current.className = "page-button active";
-            current.textContent = currentPage;
+                for (let p = startPage; p <= endPage; p++) {
+                    const pageBtn = document.createElement("button");
 
-            container.appendChild(current);
+                    pageBtn.type = "button";
+                    pageBtn.className = `page-button${p === currentPage ? " active" : ""}`;
+                    pageBtn.textContent = p;
+
+                    pageBtn.addEventListener("click", () => {
+                        callback(p);
+                    });
+
+                    container.appendChild(pageBtn);
+                }
+            }
 
             const next = document.createElement("button");
 
             next.type = "button";
             next.className = "page-button";
-            next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            next.innerHTML = '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
             next.disabled = currentPage >= totalPages;
 
             next.addEventListener("click", () => {
@@ -2122,15 +2420,31 @@
 
         }
 
+        function showAssignError(msg) {
+            const box = document.getElementById("assignInlineAlert");
+            if (!box) return;
+            box.textContent = msg;
+            box.classList.add("show");
+        }
+
+        function clearAssignError() {
+            const box = document.getElementById("assignInlineAlert");
+            if (!box) return;
+            box.textContent = "";
+            box.classList.remove("show");
+        }
+
         /* STEP 1 KE STEP 2 */
 
         document.getElementById("nextToRM").addEventListener(
             "click",
             () => {
 
+                clearAssignError();
+
                 if (!selectedRegion) {
 
-                    alert("Silakan pilih region terlebih dahulu.");
+                    showAssignError("Silakan pilih region terlebih dahulu.");
                     return;
 
                 }
@@ -2140,6 +2454,7 @@
                 rmPage = 1;
 
                 document.getElementById("rmSearch").value = "";
+                renderSelectedRMPreview();
 
                 document.getElementById("selectedRegionName").textContent =
                     selectedRegion.name;
@@ -2156,6 +2471,7 @@
         document.getElementById("backToRegion").addEventListener(
             "click",
             () => {
+                clearAssignError();
                 showStep(1);
             }
         );
@@ -2166,9 +2482,11 @@
             "click",
             () => {
 
+                clearAssignError();
+
                 if (!selectedRM) {
 
-                    alert("Silakan pilih Regional Manager terlebih dahulu.");
+                    showAssignError("Silakan pilih Regional Manager terlebih dahulu.");
                     return;
 
                 }
@@ -2180,7 +2498,7 @@
                     assignment.regionId !== selectedRegion.id
                 ) {
 
-                    alert("Regional Manager tersebut sudah ditugaskan ke region lain.");
+                    showAssignError("Regional Manager tersebut sudah ditugaskan ke region lain.");
                     return;
 
                 }
@@ -2227,7 +2545,7 @@
 
             photo.innerHTML = selectedRM.photo
                 ? `<img src="${escapeHTML(selectedRM.photo)}" alt="Foto ${escapeHTML(selectedRM.name)}">`
-                : '<i class="fa-solid fa-user"></i>';
+                : '<svg class="svg-icon-lg" style="width:64px;height:64px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>';
 
         }
 
@@ -2248,7 +2566,7 @@
 
                 if (!selectedRegion || !selectedRM) {
 
-                    alert("Data penugasan belum lengkap.");
+                    showAssignError("Data penugasan belum lengkap.");
                     return;
 
                 }
@@ -2268,7 +2586,7 @@
                     existingRegionAssignment.rmId !== selectedRM.id
                 ) {
 
-                    alert("Region ini sudah memiliki Regional Manager.");
+                    showAssignError("Region ini sudah memiliki Regional Manager.");
                     return;
 
                 }
@@ -2278,7 +2596,7 @@
                     existingRMAssignment.regionId !== selectedRegion.id
                 ) {
 
-                    alert("Regional Manager ini sudah ditugaskan ke region lain.");
+                    showAssignError("Regional Manager ini sudah ditugaskan ke region lain.");
                     return;
 
                 }
@@ -2349,6 +2667,26 @@
 
             });
 
+        });
+
+        document.getElementById("assignAgainBtn").addEventListener("click", () => {
+            closeModal("successModal");
+            selectedRegion = null;
+            selectedRM = null;
+            regionKeyword = "";
+            rmKeyword = "";
+            regionPage = 1;
+            rmPage = 1;
+            document.getElementById("regionSearch").value = "";
+            document.getElementById("rmSearch").value = "";
+            renderSelectedRMPreview();
+            renderRegionTable();
+            showStep(1);
+        });
+
+        document.getElementById("viewAssignmentBtn").addEventListener("click", () => {
+            closeModal("successModal");
+            window.location.href = "../Region/daftar-region.html";
         });
 
         document.getElementById("closeSuccess").addEventListener(

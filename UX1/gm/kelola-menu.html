@@ -1351,6 +1351,28 @@ svg {
     color: var(--danger);
 }
 
+.multi-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.multi-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.multi-tag.region {
+    background: #EFEBE6;
+    color: var(--secondary);
+}
+
 .form-row {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));

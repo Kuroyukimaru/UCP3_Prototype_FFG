@@ -642,13 +642,13 @@
         
 <header class="page-header">
     <div class="page-heading">
-        <h1>REGIONAL MANAGER</h1>
+        <h1>Regional Manager</h1>
         <p>General Manager</p>
     </div>
 
     <div class="profile">
         <div class="profile-icon">
-            <i class="fa-regular fa-circle-user"></i>
+            <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="9" r="3"/><path d="M5.8 18.3c1.2-2.4 3.3-3.6 6.2-3.6s5 1.2 6.2 3.6"/></svg>
         </div>
         <span class="profile-divider"></span>
         <span>FFG Team's</span>
@@ -657,6 +657,15 @@
 
 
         <section class="page-content">
+
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--muted);font-size:12.5px;font-weight:700;">
+                <a href="daftar-rm.html" style="color:var(--primary);text-decoration:none;">RM &amp; Regional</a>
+                <span>›</span>
+                <span>Tambah Regional Manager</span>
+            </div>
+            <div style="margin-bottom:10px;">
+                <a href="daftar-rm.html" style="display:inline-flex;align-items:center;gap:6px;color:var(--secondary);font-size:13px;font-weight:700;text-decoration:none;">← Kembali</a>
+            </div>
 
             <h2 class="content-title">Tambah Regional Manager</h2>
 
@@ -669,7 +678,7 @@
                         <label class="photo-upload" id="photoUpload" for="photoInput">
 
                             <div class="photo-placeholder">
-                                <i class="fa-solid fa-image"></i>
+                                <svg viewBox="0 0 24 24" style="width:42px;height:42px;stroke:currentColor;stroke-width:1.6;fill:none;"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-4 4-2-2-7 7"/></svg>
                                 <span>Upload Foto</span>
                             </div>
 
@@ -679,7 +688,12 @@
 
                         <input type="file" id="photoInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
 
-                        <p class="photo-hint">Klik foto untuk mengunggah atau mengganti foto. Format JPG/PNG maksimal 2 MB.</p>
+                        <p class="photo-hint">Format JPG/PNG, Maks 2 MB.</p>
+
+                        <div id="photoEditActions" style="display:none;gap:8px;margin-top:8px;">
+                            <button type="button" id="changePhotoBtn" style="flex:1;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--background);color:var(--secondary);font-size:12px;font-weight:700;cursor:pointer;">Ganti Foto</button>
+                            <button type="button" id="removePhotoBtn" style="flex:1;height:34px;border:1px solid rgba(216,61,61,.3);border-radius:8px;background:#FFF5F5;color:#D83D3D;font-size:12px;font-weight:700;cursor:pointer;">Hapus</button>
+                        </div>
 
                         <span class="field-error" id="photoError">Foto wajib diunggah.</span>
 
@@ -689,20 +703,21 @@
 
                         <div class="form-group">
                             <label class="form-label" for="rmName">Nama Regional Manager<span class="required">*</span></label>
-                            <input type="text" id="rmName" class="form-input" placeholder="Jhon Doe" maxlength="100" autocomplete="name">
+                            <input type="text" id="rmName" class="form-input" placeholder="Masukkan Nama" maxlength="100" autocomplete="name">
                             <span class="field-error" id="nameError">Nama wajib diisi.</span>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="rmNIK">NIK<span class="required">*</span></label>
-                            <input type="text" id="rmNIK" class="form-input" placeholder="xxxxxxxxxxxxxxxx" inputmode="numeric" maxlength="16" autocomplete="off">
+                            <input type="text" id="rmNIK" class="form-input" placeholder="Masukkan 16 digit NIK" inputmode="numeric" maxlength="16" autocomplete="off">
+                            <div style="text-align:right;font-size:11px;color:var(--muted);font-weight:700;"><span id="nikCount">0</span>/16</div>
                             <span class="field-error" id="nikError">NIK harus terdiri dari 16 digit angka.</span>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="rmPhone">Nomor Telepon<span class="required">*</span></label>
-                            <input type="tel" id="rmPhone" class="form-input" placeholder="08xxxxxxxxxx" inputmode="numeric" maxlength="15" autocomplete="tel">
-                            <span class="field-error" id="phoneError">Nomor telepon wajib diisi.</span>
+                            <input type="tel" id="rmPhone" class="form-input" placeholder="08xxxxxxxxxx (11-13 digit)" inputmode="numeric" maxlength="13" autocomplete="tel">
+                            <span class="field-error" id="phoneError">Nomor telepon harus diawali 08 dan terdiri dari 11–13 digit angka.</span>
                         </div>
 
                         <div class="form-group">
@@ -754,7 +769,7 @@
             <button type="button" class="modal-close" id="closeModal" aria-label="Tutup">×</button>
 
             <div class="modal-icon" id="modalIcon">
-                <i class="fa-solid fa-check"></i>
+                <svg class="svg-icon-lg" style="width:32px;height:32px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </div>
 
             <h2 class="modal-title" id="modalTitle">Regional Manager Berhasil Dibuat</h2>
@@ -842,20 +857,57 @@
                 photoDataURL = result.target.result;
                 photoPreview.src = photoDataURL;
                 photoUpload.classList.add("has-image");
+                document.getElementById("photoEditActions").style.display = "flex";
                 clearFieldError("photoError", photoUpload);
             };
 
             reader.readAsDataURL(file);
         });
 
-        /* INPUT NIK */
-        document.getElementById("rmNIK").addEventListener("input", event => {
-            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 16);
+        document.getElementById("changePhotoBtn").addEventListener("click", () => photoInput.click());
+        document.getElementById("removePhotoBtn").addEventListener("click", () => {
+            selectedPhoto = null;
+            photoDataURL = "";
+            photoInput.value = "";
+            photoPreview.src = "";
+            photoUpload.classList.remove("has-image");
+            document.getElementById("photoEditActions").style.display = "none";
         });
 
-        /* INPUT NOMOR TELEPON */
+        /* INPUT NAMA */
+        document.getElementById("rmName").addEventListener("input", event => {
+            const errMsg = window.EatzValidators.validateName(event.target.value, "Nama Regional Manager");
+            if (window.EatzValidators.hasDigits(event.target.value)) {
+                document.getElementById("nameError").textContent = errMsg;
+                showFieldError("nameError", event.target);
+            } else {
+                clearFieldError("nameError", event.target);
+            }
+        });
+
+        /* INPUT NIK */
+        document.getElementById("rmNIK").addEventListener("input", event => {
+            const hadLetters = /[^\d]/.test(event.target.value);
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 16);
+            document.getElementById("nikCount").textContent = String(event.target.value.length);
+            if (hadLetters) {
+                document.getElementById("nikError").textContent = "NIK tidak boleh berisi huruf atau karakter selain angka!";
+                showFieldError("nikError", event.target);
+            } else {
+                clearFieldError("nikError", event.target);
+            }
+        });
+
+        /* INPUT NOMOR TELEPON (WAJIB DIAWALI 08, 11-13 DIGIT) */
         document.getElementById("rmPhone").addEventListener("input", event => {
-            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 15);
+            const hadNonDigit = /[^\d]/.test(event.target.value);
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 13);
+            if (hadNonDigit) {
+                document.getElementById("phoneError").textContent = "Nomor telepon hanya boleh berisi angka.";
+                showFieldError("phoneError", event.target);
+            } else {
+                clearFieldError("phoneError", event.target);
+            }
         });
 
         /* GENDER */
@@ -912,19 +964,23 @@
                 isValid = false;
             }
 
-            if (!name.value.trim()) {
+            const nameErr = window.EatzValidators.validateName(name.value, "Nama Regional Manager");
+            if (nameErr) {
+                document.getElementById("nameError").textContent = nameErr;
                 showFieldError("nameError", name);
                 isValid = false;
             }
 
-            if (!/^\d{16}$/.test(nik.value.trim())) {
-                document.getElementById("nikError").textContent = "NIK harus terdiri dari 16 digit angka.";
+            const nikErr = window.EatzValidators.validateNik(nik.value);
+            if (nikErr) {
+                document.getElementById("nikError").textContent = nikErr;
                 showFieldError("nikError", nik);
                 isValid = false;
             }
 
-            if (!/^08\d{8,13}$/.test(phone.value.trim())) {
-                document.getElementById("phoneError").textContent = "Nomor telepon harus diawali 08 dan berisi 10–15 digit.";
+            const phoneErr = window.EatzValidators.validatePhone(phone.value);
+            if (phoneErr) {
+                document.getElementById("phoneError").textContent = phoneErr;
                 showFieldError("phoneError", phone);
                 isValid = false;
             }
@@ -955,10 +1011,10 @@
             modalCard.className = `result-modal ${type}`;
 
             if (type === "success") {
-                modalIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                modalIcon.innerHTML = '<svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:currentColor;stroke-width:2.5;fill:none;"><path d="m5 13 4 4L19 7"/></svg>';
                 modalAction = "back";
             } else {
-                modalIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                modalIcon.innerHTML = '<svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:currentColor;stroke-width:2.5;fill:none;"><path d="M18 6 6 18M6 6l12 12"/></svg>';
                 modalAction = "close";
             }
 

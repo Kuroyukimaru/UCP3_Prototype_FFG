@@ -1457,6 +1457,11 @@
             return updateSelected;
         }
 
+        if (window.EatzMasterData) {
+            window.EatzMasterData.populateRegionSelect(regionFilter, "Semua Region");
+            window.EatzMasterData.populateRegionSelect(formRegion, "Pilih Region");
+        }
+
         const businessDropdown = initializeCustomDropdown(
             document.querySelector('[data-select="businessFilter"]')
         );

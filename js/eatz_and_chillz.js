@@ -40,8 +40,53 @@
        STORAGE
     ===================================================== */
 
+    const BUSINESS_TYPES = [
+        'Dine-in',
+        'Coffee Shop',
+        'Express',
+        'Snack Stall',
+        'Drink Stall'
+    ];
+
+    const CATEGORY_RULES = {
+        'Dine-in': ['Makanan', 'Minuman', 'Kopi', 'Snack', 'Minuman Instan'],
+        'Coffee Shop': ['Makanan', 'Minuman', 'Kopi', 'Snack', 'Minuman Instan'],
+        'Express': ['Makanan', 'Minuman', 'Kopi', 'Snack', 'Minuman Instan'],
+        'Snack Stall': ['Snack'],
+        'Drink Stall': ['Minuman Instan']
+    };
+
+    const MAX_MENU_PRICE = 500000;
+
+    function splitMultiField(rawArr, rawStr) {
+        if (Array.isArray(rawArr) && rawArr.length) {
+            return rawArr.map(v => String(v || '').trim()).filter(Boolean);
+        }
+        return String(rawStr || '')
+            .split(',')
+            .map(v => v.trim())
+            .filter(Boolean);
+    }
+
+    function normalizeMenuRecord(menu) {
+        const businesses = splitMultiField(menu.businesses, menu.business);
+        const regions = splitMultiField(menu.regions, menu.region);
+        return {
+            id: Number(menu.id),
+            name: String(menu.name || ''),
+            category: String(menu.category || ''),
+            businesses,
+            business: businesses.join(', '),
+            regions,
+            region: regions.join(', '),
+            price: Number(menu.price) || 0,
+            description: String(menu.description || ''),
+            image: typeof menu.image === 'string' ? menu.image : ''
+        };
+    }
+
     function cloneDefaults() {
-        return DEFAULT_MENUS.map(menu => ({ ...menu }));
+        return DEFAULT_MENUS.map(menu => normalizeMenuRecord(menu));
     }
 
     function loadMenus() {
@@ -60,16 +105,7 @@
                     menu.id !== undefined &&
                     typeof menu.name === 'string'
                 )
-                .map(menu => ({
-                    id: Number(menu.id),
-                    name: String(menu.name || ''),
-                    category: String(menu.category || ''),
-                    business: String(menu.business || ''),
-                    region: String(menu.region || ''),
-                    price: Number(menu.price) || 0,
-                    description: String(menu.description || ''),
-                    image: typeof menu.image === 'string' ? menu.image : ''
-                }));
+                .map(menu => normalizeMenuRecord(menu));
         } catch (error) {
             console.error('Gagal membaca data menu:', error);
             return cloneDefaults();
@@ -360,8 +396,10 @@
         return state.menus.filter(menu => {
             const matchesSearch = menu.name.toLowerCase().includes(search);
             const matchesCategory = !category || menu.category === category;
-            const matchesBusiness = !business || menu.business === business;
-            const matchesRegion = !region || menu.region === region;
+            const matchesBusiness = !business || (menu.businesses || []).includes(business);
+            const matchesRegion = !region || (menu.regions || []).some(r =>
+                window.EatzMasterData ? window.EatzMasterData.regionsMatch(r, region) : r === region
+            );
 
             return (
                 matchesSearch &&
@@ -448,8 +486,12 @@
                         </span>
                     </td>
 
-                    <td>${escapeHTML(menu.business)}</td>
-                    <td>${escapeHTML(menu.region)}</td>
+                    <td>
+                        <div class="multi-tags">${(menu.businesses || []).map(b => `<span class="multi-tag">${escapeHTML(b)}</span>`).join('')}</div>
+                    </td>
+                    <td>
+                        <div class="multi-tags">${(menu.regions || []).map(r => `<span class="multi-tag region">${escapeHTML(r)}</span>`).join('')}</div>
+                    </td>
                     <td class="price">${money(menu.price)}</td>
 
                     <td>
@@ -574,6 +616,10 @@
 
         if (!tbody) return;
 
+        if (window.EatzMasterData) {
+            window.EatzMasterData.populateRegionSelect(document.getElementById('filterRegion'), 'Semua Region');
+        }
+
         renderTable();
 
         [
@@ -621,39 +667,66 @@
        FORM VALIDATION
     ===================================================== */
 
+    function getCheckedValues(groupId) {
+        const box = document.getElementById(groupId);
+        if (!box) return [];
+        return Array.from(box.querySelectorAll('input[type="checkbox"]:checked:not([data-select-all])'))
+            .map(cb => cb.value)
+            .filter(Boolean);
+    }
+
+    function setCheckedValues(groupId, values, selectAllId) {
+        const box = document.getElementById(groupId);
+        if (!box) return;
+        const set = new Set((values || []).map(v => String(v).trim()));
+        const boxes = Array.from(box.querySelectorAll('input[type="checkbox"]:not([data-select-all])'));
+        boxes.forEach(cb => {
+            cb.checked = set.has(cb.value) ||
+                (window.EatzMasterData && Array.from(set).some(s => window.EatzMasterData.regionsMatch(s, cb.value)));
+        });
+        const allCb = selectAllId ? document.getElementById(selectAllId) : null;
+        if (allCb) {
+            allCb.checked = boxes.length > 0 && boxes.every(cb => cb.checked);
+        }
+    }
+
+    function getAllowedCategoriesForBusinesses(businesses) {
+        if (!businesses || businesses.length === 0) return [];
+        const allowed = new Set();
+        businesses.forEach(b => {
+            (CATEGORY_RULES[b] || []).forEach(c => allowed.add(c));
+        });
+        return ['Makanan', 'Minuman', 'Kopi', 'Snack', 'Minuman Instan'].filter(c => allowed.has(c));
+    }
+
     function validateMenu(data) {
         if (!data.name) {
             return 'Nama menu wajib diisi.';
         }
 
-        if (!data.business) {
-            return 'Bentuk usaha wajib dipilih.';
+        if (window.EatzValidators && window.EatzValidators.hasDigits(data.name)) {
+            return 'Nama menu tidak boleh mengandung angka!';
+        }
+
+        if (!data.businesses || data.businesses.length === 0) {
+            return 'Pilih minimal satu Jenis Bentuk Usaha.';
+        }
+
+        if (!data.regions || data.regions.length === 0) {
+            return 'Pilih minimal satu Region.';
         }
 
         if (!data.category) {
             return 'Kategori menu wajib dipilih.';
         }
 
-        if (!data.region) {
-            return 'Region wajib dipilih.';
+        const allowedCats = getAllowedCategoriesForBusinesses(data.businesses);
+        if (!allowedCats.includes(data.category)) {
+            return 'Kategori tidak sesuai dengan bentuk usaha yang dipilih.';
         }
 
-        if (!Number.isFinite(data.price) || data.price <= 0) {
-            return 'Harga menu harus lebih dari nol.';
-        }
-
-        if (
-            data.business === 'Snack Stall' &&
-            data.category !== 'Snack'
-        ) {
-            return 'Snack Stall hanya dapat menggunakan kategori Snack.';
-        }
-
-        if (
-            data.business === 'Drink Stall' &&
-            data.category !== 'Minuman Instan'
-        ) {
-            return 'Drink Stall hanya dapat menggunakan kategori Minuman Instan.';
+        if (!Number.isFinite(data.price) || data.price <= 0 || data.price > MAX_MENU_PRICE) {
+            return `Harga menu harus antara Rp 1 sampai Rp ${MAX_MENU_PRICE.toLocaleString('id-ID')}.`;
         }
 
         return null;
@@ -662,11 +735,23 @@
     function getFormData() {
         const priceValue = document.getElementById('menuPrice')?.value || '';
         const cleanPrice = priceValue.replace(/\D/g, '');
+        const businessSelect = document.getElementById('menuBusiness');
+        const regionSelect = document.getElementById('menuRegion');
+
+        const businesses = document.getElementById('businessCheckboxGrid')
+            ? getCheckedValues('businessCheckboxGrid')
+            : (businessSelect?.value ? [businessSelect.value] : []);
+
+        const regions = document.getElementById('regionCheckboxGrid')
+            ? getCheckedValues('regionCheckboxGrid')
+            : (regionSelect?.value ? [regionSelect.value] : []);
 
         return {
             name: document.getElementById('menuName')?.value.trim() || '',
-            business: document.getElementById('menuBusiness')?.value || '',
-            region: document.getElementById('menuRegion')?.value || '',
+            businesses,
+            business: businesses.join(', '),
+            regions,
+            region: regions.join(', '),
             category: document.getElementById('menuCategory')?.value || '',
             price: Number(cleanPrice),
             description: document.getElementById('menuDescription')?.value.trim() || '',
@@ -716,9 +801,18 @@
             if (element) element.value = value ?? '';
         });
 
+        if (document.getElementById('businessCheckboxGrid')) {
+            setCheckedValues('businessCheckboxGrid', menu.businesses || splitMultiField(null, menu.business), 'selectAllBusiness');
+            updateScopeCounter('businessCheckboxGrid', 'businessCountBadge');
+        }
+        if (document.getElementById('regionCheckboxGrid')) {
+            setCheckedValues('regionCheckboxGrid', menu.regions || splitMultiField(null, menu.region), 'selectAllRegion');
+            updateScopeCounter('regionCheckboxGrid', 'regionCountBadge');
+        }
+
         state.uploadedImage = menu.image || '';
 
-        updateCategoryOptions();
+        updateCategoryOptions(menu.category);
         setImagePreview(state.uploadedImage);
         updateDescriptionCounter();
     }
@@ -736,16 +830,59 @@
         counter.textContent = `${description.value.length}/${maxLength}`;
     }
 
-    /* =====================================================
-       SUBMIT MENU
-    ===================================================== */
+    function updateScopeCounter(gridId, badgeId) {
+        const badge = document.getElementById(badgeId);
+        if (!badge) return;
+        const count = getCheckedValues(gridId).length;
+        badge.textContent = `${count} dipilih`;
+    }
+
+    function renderCheckboxScopes() {
+        const regionGrid = document.getElementById('regionCheckboxGrid');
+        if (regionGrid && window.EatzMasterData) {
+            const regions = window.EatzMasterData.getAllRegionNames();
+            regionGrid.innerHTML = regions.map(name => `
+                <label class="scope-cb-item">
+                    <input type="checkbox" name="menuRegionCb" value="${escapeHTML(name)}">
+                    <span>${escapeHTML(name)}</span>
+                </label>
+            `).join('');
+        }
+
+        const bindGroup = (gridId, selectAllId, badgeId, onChange) => {
+            const grid = document.getElementById(gridId);
+            const allCb = document.getElementById(selectAllId);
+            if (!grid) return;
+
+            const syncAll = () => {
+                const cbs = Array.from(grid.querySelectorAll('input[type="checkbox"]'));
+                if (allCb) allCb.checked = cbs.length > 0 && cbs.every(c => c.checked);
+                updateScopeCounter(gridId, badgeId);
+                if (onChange) onChange();
+            };
+
+            grid.addEventListener('change', syncAll);
+            if (allCb && allCb.dataset.menuBound !== 'true') {
+                allCb.dataset.menuBound = 'true';
+                allCb.addEventListener('change', () => {
+                    grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                        cb.checked = allCb.checked;
+                    });
+                    syncAll();
+                });
+            }
+            syncAll();
+        };
+
+        bindGroup('businessCheckboxGrid', 'selectAllBusiness', 'businessCountBadge', () => updateCategoryOptions());
+        bindGroup('regionCheckboxGrid', 'selectAllRegion', 'regionCountBadge');
+    }
 
     function submitMenu(event) {
         event.preventDefault();
 
         const form = document.getElementById('menuForm');
-
-        if (!form || !form.reportValidity()) return;
+        if (!form) return;
 
         const data = getFormData();
         const editId = Number(form.dataset.editId || 0);
@@ -755,6 +892,11 @@
 
         if (validation) {
             showPopup('error', 'Data Menu Belum Valid', validation);
+            return;
+        }
+
+        if (!data.description) {
+            showPopup('error', 'Data Menu Belum Valid', 'Deskripsi menu wajib diisi.');
             return;
         }
 
@@ -813,18 +955,47 @@
         );
     }
 
-    /* =====================================================
-       FORM INITIALIZATION
-    ===================================================== */
-
     function initFormPage() {
         const form = document.getElementById('menuForm');
 
         if (!form) return;
 
+        renderCheckboxScopes();
+
         if (form.dataset.menuBound !== 'true') {
             form.dataset.menuBound = 'true';
             form.addEventListener('submit', submitMenu);
+        }
+
+        const menuNameInput = document.getElementById('menuName');
+        if (menuNameInput && menuNameInput.dataset.menuBound !== 'true') {
+            menuNameInput.dataset.menuBound = 'true';
+            menuNameInput.addEventListener('input', () => {
+                if (window.EatzValidators && window.EatzValidators.hasDigits(menuNameInput.value)) {
+                    menuNameInput.setCustomValidity('Nama menu tidak boleh mengandung angka!');
+                    menuNameInput.classList.add('is-invalid');
+                } else {
+                    menuNameInput.setCustomValidity('');
+                    menuNameInput.classList.remove('is-invalid');
+                }
+            });
+        }
+
+        const menuPriceInput = document.getElementById('menuPrice');
+        if (menuPriceInput && menuPriceInput.dataset.menuBound !== 'true') {
+            menuPriceInput.dataset.menuBound = 'true';
+            menuPriceInput.addEventListener('input', () => {
+                const digits = menuPriceInput.value.replace(/\D/g, '');
+                menuPriceInput.value = digits ? Number(digits).toLocaleString('id-ID') : '';
+                const num = Number(digits);
+                if (digits && (num < 1 || num > MAX_MENU_PRICE)) {
+                    menuPriceInput.setCustomValidity(`Harga harus antara Rp 1 sampai Rp ${MAX_MENU_PRICE.toLocaleString('id-ID')}.`);
+                    menuPriceInput.classList.add('is-invalid');
+                } else {
+                    menuPriceInput.setCustomValidity('');
+                    menuPriceInput.classList.remove('is-invalid');
+                }
+            });
         }
 
         const imageInput = document.getElementById('menuImage');
@@ -934,21 +1105,29 @@
         updateDescriptionCounter();
     }
 
-    function updateCategoryOptions() {
+    function updateCategoryOptions(preferredCategory) {
         const business = document.getElementById('menuBusiness');
         const category = document.getElementById('menuCategory');
 
-        if (!business || !category) return;
+        if (!category) return;
+
+        const selectedBusinesses = document.getElementById('businessCheckboxGrid')
+            ? getCheckedValues('businessCheckboxGrid')
+            : (business?.value ? [business.value] : []);
+
+        const allowedCategories = getAllowedCategoriesForBusinesses(selectedBusinesses);
+        const currentVal = preferredCategory !== undefined ? preferredCategory : category.value;
+
+        category.disabled = selectedBusinesses.length === 0;
 
         [...category.options].forEach(option => {
             if (!option.value) return;
-
-            option.disabled =
-                (business.value === 'Snack Stall' && option.value !== 'Snack') ||
-                (business.value === 'Drink Stall' && option.value !== 'Minuman Instan');
+            option.disabled = !allowedCategories.includes(option.value);
         });
 
-        if (category.selectedOptions[0]?.disabled) {
+        if (currentVal && allowedCategories.includes(currentVal)) {
+            category.value = currentVal;
+        } else if (category.selectedOptions[0]?.disabled || selectedBusinesses.length === 0) {
             category.value = '';
         }
 

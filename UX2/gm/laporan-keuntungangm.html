@@ -1986,6 +1986,23 @@
 
     const BRANCH_SEEDS = [];
     (() => {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getSavedRegions === "function") {
+            const savedRegs = window.EatzMasterData.getSavedRegions();
+            savedRegs.forEach(sr => {
+                if (!sr || !sr.name) return;
+                const exists = REGION_SEEDS.some(r => window.EatzMasterData.regionsMatch(r.name, sr.name));
+                if (!exists) {
+                    const customBranches = Array.isArray(sr.branches) ? sr.branches : [];
+                    const count = Math.max(1, Number(sr.branchCount || customBranches.length || 2));
+                    const weight = Number((0.28 + hashSeed(`reg-weight|${sr.name}`) * 0.24).toFixed(2));
+                    REGION_SEEDS.push({ name: sr.name, branches: count, weight });
+                    if (customBranches.length > 0) {
+                        BRANCH_AREA_NAMES[sr.name] = customBranches.map(b => b.replace(/^Eatz\s*(?:and|&)\s*Chillz\s*/i, "").trim() || b);
+                    }
+                }
+            });
+        }
+
         let branchIdx = 0;
         REGION_SEEDS.forEach((reg) => {
             const areas = BRANCH_AREA_NAMES[reg.name] || [];

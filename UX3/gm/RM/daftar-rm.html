@@ -158,10 +158,100 @@
         }
 
         .content-title {
-            margin-bottom: 34px;
+            margin-bottom: 10px;
             color: var(--secondary);
             font-size: 23px;
             font-weight: 850;
+        }
+
+        .page-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .page-breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .page-breadcrumb strong {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .detail-section {
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid rgba(25, 24, 23, .08);
+            box-shadow: inset 2px 2px 5px rgba(213, 208, 203, .55),
+                        inset -2px -2px 5px rgba(255, 255, 255, .75);
+        }
+
+        .detail-section-title {
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 850;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .detail-kv-grid {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            gap: 7px 10px;
+            font-size: 12px;
+            align-items: start;
+        }
+
+        .detail-kv-label {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .detail-kv-value {
+            color: var(--secondary);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-pill.active {
+            background: #E4F4EA;
+            color: #1F7A3E;
+        }
+
+        .status-pill.idle {
+            background: #F4EFEA;
+            color: #6B655F;
+        }
+
+        .status-pill.baru {
+            background: #FFF2E9;
+            color: var(--primary);
+            border: 1px solid rgba(233, 101, 43, .3);
+            margin-left: 6px;
         }
 
         /* TOOLBAR */
@@ -649,14 +739,16 @@
 
         /* DETAIL MODAL */
 
+        /* RIGHT SIDE DRAWER (DETAIL RM) */
+
         .modal-backdrop {
             position: fixed;
             inset: 0;
             z-index: 3000;
             display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            align-items: stretch;
+            justify-content: flex-end;
+            padding: 0;
             background: rgba(25, 24, 23, .45);
             backdrop-filter: blur(4px);
         }
@@ -666,14 +758,40 @@
         }
 
         .modal-card {
-            width: min(460px, 100%);
-            max-height: 85vh;
+            width: min(440px, 100vw);
+            height: 100vh;
+            max-height: 100vh;
             overflow-y: auto;
-            padding: 23px;
-            border-radius: 14px;
+            padding: 26px 24px 32px;
+            border-radius: 20px 0 0 20px;
             background: var(--background);
-            box-shadow: 9px 9px 20px rgba(0, 0, 0, .16),
-                        -5px -5px 15px rgba(255, 255, 255, .65);
+            box-shadow: -8px 0 28px rgba(0, 0, 0, .2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .svg-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-sm {
+            width: 14px;
+            height: 14px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-lg {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
 
         .modal-header {
@@ -868,13 +986,13 @@
         <header class="page-header">
 
             <div class="page-heading">
-                <h1>REGIONAL MANAGER</h1>
+                <h1>Regional Manager</h1>
                 <p>General Manager</p>
             </div>
 
             <div class="profile">
-                <div class="profile-icon">
-                    <i class="fa-regular fa-circle-user"></i>
+                <div class="profile-icon" aria-hidden="true">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </div>
 
                 <span class="profile-divider"></span>
@@ -887,6 +1005,12 @@
         <!-- PAGE CONTENT -->
         <section class="page-content">
 
+            <div class="page-breadcrumb" aria-label="Breadcrumb">
+                <span>RM &amp; Regional</span>
+                <span>&rsaquo;</span>
+                <strong>Regional Manager</strong>
+            </div>
+
             <h2 class="content-title">Daftar Regional Manager</h2>
 
             <!-- TOOLBAR -->
@@ -894,7 +1018,7 @@
 
                 <!-- SEARCH -->
                 <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
 
                     <input
                         type="text"
@@ -912,7 +1036,7 @@
                         id="assignmentFilterButton">
 
                         <span class="filter-left">
-                            <i class="fa-solid fa-user-gear"></i>
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
                             <span id="assignmentFilterLabel">Assignment</span>
                         </span>
 
@@ -953,7 +1077,7 @@
                     class="refresh-button"
                     id="refreshButton"
                     title="Refresh data">
-                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                 </button>
 
                 <!-- REGIONAL MANAGER -->
@@ -961,7 +1085,7 @@
                     type="button"
                     class="add-button"
                     id="addRMButton">
-                    <i class="fa-solid fa-square-plus"></i>
+                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
                     <span>Regional Manager</span>
                 </button>
 
@@ -979,7 +1103,7 @@
                                 <th class="col-number">
                                     <button type="button" class="sort-button" id="sortNumber">
                                         No
-                                        <i class="fa-solid fa-sort"></i>
+                                        <span id="sortIconWrap"><svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
                                     </button>
                                 </th>
 
@@ -1047,52 +1171,72 @@
 
     </main>
 
-    <!-- DETAIL RM MODAL -->
-    <div class="modal-backdrop" id="detailModal">
+    <!-- DETAIL RM SIDE DRAWER -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
 
         <div class="modal-card">
 
             <div class="modal-header">
-                <h2>Detail Regional Manager</h2>
+                <h2 id="drawerTitle">Detail Regional Manager</h2>
 
                 <button
                     type="button"
                     class="modal-close"
-                    id="closeDetail">
+                    id="closeDetail"
+                    aria-label="Tutup detail">
                     ×
                 </button>
             </div>
 
-            <div class="detail-profile">
-
-                <div class="photo-circle">
-                    <i class="fa-solid fa-circle-user"></i>
+            <div class="detail-section">
+                <div class="detail-section-title">Foto Profil</div>
+                <div class="detail-profile" style="margin-bottom:0;">
+                    <div class="photo-circle" id="detailPhotoBox">
+                        <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+                    </div>
+                    <div>
+                        <h3 id="detailName">Nama RM</h3>
+                        <p id="detailAssignment" style="margin-top:4px;">Assignment</p>
+                    </div>
                 </div>
-
-                <div>
-                    <h3 id="detailName">Nama RM</h3>
-                    <p id="detailAssignment">Assignment</p>
-                </div>
-
             </div>
 
-            <div class="detail-list">
-
-                <div class="detail-item">
-                    <span>Nama Regional Manager</span>
-                    <strong id="detailFullName">-</strong>
+            <div class="detail-section">
+                <div class="detail-section-title">Informasi Identitas</div>
+                <div class="detail-kv-grid">
+                    <span class="detail-kv-label">Nama Lengkap</span>
+                    <span class="detail-kv-value" id="detailFullName">-</span>
+                    <span class="detail-kv-label">NIK</span>
+                    <span class="detail-kv-value" id="detailNik">-</span>
+                    <span class="detail-kv-label">Jenis Kelamin</span>
+                    <span class="detail-kv-value" id="detailGender">-</span>
                 </div>
+            </div>
 
-                <div class="detail-item">
-                    <span>Assignment</span>
-                    <strong id="detailStatus">-</strong>
+            <div class="detail-section">
+                <div class="detail-section-title">Kontak</div>
+                <div class="detail-kv-grid">
+                    <span class="detail-kv-label">Nomor Telepon</span>
+                    <span class="detail-kv-value" id="detailPhone">-</span>
                 </div>
+            </div>
 
-                <div class="detail-item">
-                    <span>Region</span>
-                    <strong id="detailRegion">-</strong>
+            <div class="detail-section">
+                <div class="detail-section-title">Alamat</div>
+                <div class="detail-kv-grid">
+                    <span class="detail-kv-label">Alamat Lengkap</span>
+                    <span class="detail-kv-value" id="detailAddress">-</span>
                 </div>
+            </div>
 
+            <div class="detail-section" style="margin-bottom:0;">
+                <div class="detail-section-title">Penugasan</div>
+                <div class="detail-kv-grid">
+                    <span class="detail-kv-label">Status</span>
+                    <span class="detail-kv-value" id="detailStatus">-</span>
+                    <span class="detail-kv-label">Region</span>
+                    <span class="detail-kv-value" id="detailRegion">-</span>
+                </div>
             </div>
 
         </div>
@@ -1289,13 +1433,98 @@
 
 
         /* =========================================
+           SYNC STORAGE (TAMBAH RM & ASSIGN)
+        ========================================= */
+
+        const baseRmData = rmData.map(item => ({ ...item }));
+
+        function formatPhone08(raw) {
+            const digits = String(raw || "").replace(/\D/g, "");
+            if (!digits) return "081234567890";
+            if (digits.startsWith("62")) return "0" + digits.slice(2);
+            if (digits.startsWith("08")) return digits;
+            if (digits.startsWith("8")) return "0" + digits;
+            return "08" + digits;
+        }
+
+        function getAllRMData() {
+            let savedRMs = [];
+            let savedAssignments = [];
+            try {
+                const rawRMs = JSON.parse(localStorage.getItem("eatz_rm_data") || "[]");
+                if (Array.isArray(rawRMs)) savedRMs = rawRMs;
+            } catch (e) {}
+            try {
+                const rawAssign = JSON.parse(localStorage.getItem("eatzAssignments") || "[]");
+                if (Array.isArray(rawAssign)) savedAssignments = rawAssign;
+            } catch (e) {}
+
+            const merged = [];
+            const seenNames = new Set();
+
+            savedRMs.forEach((item, idx) => {
+                if (!item || !item.name) return;
+                const key = item.name.trim().toLowerCase();
+                if (seenNames.has(key)) return;
+                seenNames.add(key);
+                merged.push({
+                    id: Number(item.id) || (1000 + idx),
+                    name: item.name,
+                    assignment: item.assignment || "Belum ditugaskan",
+                    region: item.region || "-",
+                    nik: item.nik || "",
+                    gender: item.gender || "",
+                    phone: item.phone || "",
+                    address: item.address || "",
+                    photo: item.photo || "",
+                    isNew: true
+                });
+            });
+
+            baseRmData.forEach(item => {
+                const key = item.name.trim().toLowerCase();
+                if (seenNames.has(key)) return;
+                seenNames.add(key);
+                merged.push({ ...item, isNew: false });
+            });
+
+            merged.forEach(rm => {
+                const assignHit = savedAssignments.find(a =>
+                    (a.rmId && Number(a.rmId) === Number(rm.id)) ||
+                    (a.rmName && a.rmName.trim().toLowerCase() === rm.name.trim().toLowerCase())
+                );
+                if (assignHit && assignHit.regionName) {
+                    rm.assignment = "Aktif";
+                    rm.region = assignHit.regionName;
+                }
+            });
+
+            return merged;
+        }
+
+        function getRmDetails(rm) {
+            const seed = Math.abs(Number(rm.id) || 1);
+            const fallbackNik = `34040${String((seed * 7319) % 900000 + 100000)}${String(seed).padStart(5, "0")}`;
+            const fallbackPhone = `0812${String((seed * 8431) % 90000000 + 10000000)}`;
+            const fallbackGender = rm.gender || (seed % 2 === 0 ? "Laki-laki" : "Perempuan");
+            const fallbackCity = rm.region && rm.region !== "-" ? rm.region : "DI Yogyakarta";
+            const fallbackAddr = rm.address || `Jl. Merdeka No. ${10 + (seed % 85)}, ${fallbackCity}`;
+            return {
+                nik: rm.nik || fallbackNik.slice(0, 16),
+                gender: fallbackGender,
+                phone: rm.phone ? formatPhone08(rm.phone) : fallbackPhone,
+                address: fallbackAddr
+            };
+        }
+
+        /* =========================================
            FILTER DATA
         ========================================= */
 
         function getFilteredRM() {
             const keyword = searchKeyword.toLowerCase();
 
-            return rmData.filter(rm => {
+            return getAllRMData().filter(rm => {
 
                 const matchesSearch =
                     rm.name.toLowerCase().includes(keyword) ||
@@ -1318,6 +1547,7 @@
             let filteredData = getFilteredRM();
 
             filteredData.sort((a, b) => {
+                if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
                 return sortAscending
                     ? a.id - b.id
                     : b.id - a.id;
@@ -1361,6 +1591,10 @@
 
             visibleData.forEach((rm, index) => {
                 const row = document.createElement("tr");
+                const isActive = rm.assignment === "Aktif";
+                const photoHtml = rm.photo
+                    ? `<img src="${rm.photo}" alt="${rm.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+                    : `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>`;
 
                 row.innerHTML = `
                     <td class="col-number">
@@ -1368,17 +1602,18 @@
                     </td>
 
                     <td class="col-photo">
-                        <span class="photo-circle">
-                            <i class="fa-solid fa-circle-user"></i>
+                        <span class="photo-circle" style="overflow:hidden;">
+                            ${photoHtml}
                         </span>
                     </td>
 
                     <td class="col-name">
-                        ${rm.name}
+                        <span>${rm.name}</span>
+                        ${rm.isNew ? '<span class="status-pill baru">Baru</span>' : ""}
                     </td>
 
                     <td class="col-assignment">
-                        ${rm.assignment}
+                        <span class="status-pill ${isActive ? "active" : "idle"}">${rm.assignment}</span>
                     </td>
 
                     <td class="col-region">
@@ -1392,7 +1627,7 @@
                             data-id="${rm.id}"
                             title="Lihat detail">
 
-                            <i class="fa-solid fa-eye"></i>
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
 
                         </button>
                     </td>
@@ -1412,7 +1647,7 @@
 
 
         /* =========================================
-           PAGINATION
+           PAGINATION (MAX 5 SEQUENTIAL WINDOWS)
         ========================================= */
 
         function renderPagination(totalPages) {
@@ -1422,7 +1657,7 @@
 
             previousButton.type = "button";
             previousButton.className = "page-button";
-            previousButton.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            previousButton.innerHTML = '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
             previousButton.disabled = currentPage <= 1;
 
             previousButton.addEventListener("click", () => {
@@ -1435,20 +1670,31 @@
             pagination.appendChild(previousButton);
 
             if (totalPages > 0) {
-                const pageButton = document.createElement("button");
+                const maxVisible = 5;
+                let startPage = Math.max(1, currentPage - 2);
+                let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+                if (endPage - startPage + 1 < maxVisible) {
+                    startPage = Math.max(1, endPage - maxVisible + 1);
+                }
 
-                pageButton.type = "button";
-                pageButton.className = "page-button active";
-                pageButton.textContent = currentPage;
-
-                pagination.appendChild(pageButton);
+                for (let p = startPage; p <= endPage; p++) {
+                    const pageButton = document.createElement("button");
+                    pageButton.type = "button";
+                    pageButton.className = `page-button${p === currentPage ? " active" : ""}`;
+                    pageButton.textContent = p;
+                    pageButton.addEventListener("click", () => {
+                        currentPage = p;
+                        renderTable();
+                    });
+                    pagination.appendChild(pageButton);
+                }
             }
 
             const nextButton = document.createElement("button");
 
             nextButton.type = "button";
             nextButton.className = "page-button";
-            nextButton.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            nextButton.innerHTML = '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
             nextButton.disabled = currentPage >= totalPages;
 
             nextButton.addEventListener("click", () => {
@@ -1581,10 +1827,12 @@
         document.getElementById("sortNumber").addEventListener("click", () => {
             sortAscending = !sortAscending;
 
-            document.querySelector("#sortNumber i").className =
-                sortAscending
-                    ? "fa-solid fa-sort-up"
-                    : "fa-solid fa-sort-down";
+            const sortIconWrap = document.getElementById("sortIconWrap");
+            if (sortIconWrap) {
+                sortIconWrap.innerHTML = sortAscending
+                    ? '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>'
+                    : '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/></svg>';
+            }
 
             currentPage = 1;
             renderTable();
@@ -1631,16 +1879,30 @@
         ========================================= */
 
         function showRMDetail(id) {
-            const rm = rmData.find(item => item.id === Number(id));
+            const rm = getAllRMData().find(item => item.id === Number(id));
 
             if (!rm) {
                 return;
             }
 
+            const details = getRmDetails(rm);
+            const photoBox = document.getElementById("detailPhotoBox");
+            if (photoBox) {
+                photoBox.style.overflow = "hidden";
+                photoBox.innerHTML = rm.photo
+                    ? `<img src="${rm.photo}" alt="${rm.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+                    : `<svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>`;
+            }
+
             document.getElementById("detailName").textContent = rm.name;
-            document.getElementById("detailAssignment").textContent = rm.assignment;
+            const badgeHtml = `<span class="status-pill ${rm.assignment === "Aktif" ? "active" : "idle"}">${rm.assignment}</span>`;
+            document.getElementById("detailAssignment").innerHTML = badgeHtml;
 
             document.getElementById("detailFullName").textContent = rm.name;
+            document.getElementById("detailNik").textContent = details.nik;
+            document.getElementById("detailGender").textContent = details.gender;
+            document.getElementById("detailPhone").textContent = details.phone;
+            document.getElementById("detailAddress").textContent = details.address;
             document.getElementById("detailStatus").textContent = rm.assignment;
             document.getElementById("detailRegion").textContent = rm.region;
 

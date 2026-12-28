@@ -1685,7 +1685,9 @@
                         manager.includes(keyword);
 
                     const matchRegion =
-                        !region || item.region === region;
+                        !region || (window.EatzMasterData
+                            ? window.EatzMasterData.regionsMatch(item.region, region)
+                            : item.region === region);
 
                     const matchStatus =
                         !status || item.status === status;
@@ -1918,6 +1920,10 @@
 
             function initializePage() {
                 loadSidebar();
+
+                if (window.EatzMasterData) {
+                    window.EatzMasterData.populateRegionSelect(elements.region, "Semua Region");
+                }
 
                 initializeFilterDropdowns();
                 initializeRowsDropdown();

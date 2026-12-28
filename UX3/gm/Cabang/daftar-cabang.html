@@ -910,7 +910,7 @@
             <header class="page-header">
 
                 <div class="page-heading">
-                    <h1>CABANG</h1>
+                    <h1>Cabang</h1>
                     <p>General Manager</p>
                 </div>
 
@@ -929,6 +929,11 @@
 
             <!-- CONTENT -->
             <div class="page-content">
+
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--muted);font-size:13px;font-weight:700;">
+                    <span>›</span>
+                    <span>Cabang</span>
+                </div>
 
                 <h2 class="content-title">Daftar Cabang</h2>
 
@@ -1210,18 +1215,22 @@
             if (Array.isArray(extraBranches)) {
                 extraBranches.forEach(item => {
                     if (item && !branchData.some(b => Number(b.id) === Number(item.id))) {
-                        branchData.unshift({
+                        const rawAddr = String(item.address || "");
+                        const cleanAddr = (!rawAddr || rawAddr.startsWith("Cabang Region ")) ? `Jl. Utama Region ${item.region || "Yogyakarta"}` : rawAddr;
+                        const cleanDate = (!item.date || /^\d{4}$/.test(String(item.date).trim())) ? "15 Oktober 2026" : item.date;
+                        branchData.push({
                             id: Number(item.id),
                             name: item.name || "Cabang Baru",
-                            address: item.address || "-",
+                            address: cleanAddr,
                             business: item.business || "Dine-in",
                             region: item.region || "Yogyakarta",
-                            date: item.date || "Baru dibuka",
-                            isNew: item.isNew !== false
+                            date: cleanDate,
+                            isNew: item.isNew === true
                         });
                     }
                 });
             }
+            branchData.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
         } catch (err) {
             console.error("Gagal memuat cabang tambahan:", err);
         }
@@ -1304,7 +1313,7 @@
 
                 const matchesRegion =
                     selectedRegion === "Semua Region" ||
-                    branch.region === selectedRegion;
+                    (window.EatzMasterData ? window.EatzMasterData.regionsMatch(branch.region, selectedRegion) : branch.region === selectedRegion);
 
                 const matchesSearch =
                     branch.name.toLowerCase().includes(keyword) ||
@@ -1405,8 +1414,19 @@
            PAGINATION
         ================================= */
 
+        let pageWindowStart = 1;
+
         function renderPagination(totalPages) {
             pagination.innerHTML = "";
+
+            if (totalPages <= 5) {
+                pageWindowStart = 1;
+            } else {
+                const maxStart = totalPages - 4;
+                if (currentPage < pageWindowStart) pageWindowStart = currentPage;
+                if (currentPage >= pageWindowStart + 5) pageWindowStart = currentPage - 4;
+                pageWindowStart = Math.max(1, Math.min(maxStart, pageWindowStart));
+            }
 
             const previousButton = document.createElement("button");
             previousButton.type = "button";
@@ -1424,7 +1444,8 @@
 
             pagination.appendChild(previousButton);
 
-            for (let page = 1; page <= totalPages; page++) {
+            const endPage = Math.min(totalPages, pageWindowStart + 4);
+            for (let page = pageWindowStart; page <= endPage; page++) {
                 const pageButton = document.createElement("button");
 
                 pageButton.type = "button";
@@ -1563,24 +1584,34 @@
         });
 
         /* ================================
-           FILTER REGION
+           FILTER REGION (DYNAMIC FROM GM REGIONAL)
         ================================= */
 
-        document.querySelectorAll("[data-region]").forEach(option => {
-            option.addEventListener("click", () => {
-                selectedRegion = option.dataset.region;
+        function populateCabangRegionDropdown() {
+            const dropdown = document.getElementById("regionDropdown");
+            if (!dropdown || !window.EatzMasterData) return;
+            const regions = window.EatzMasterData.getAllRegionNames();
+            dropdown.innerHTML = `<button class="filter-option active" data-region="Semua Region">Semua Region<span class="check-mark">✓</span></button>` +
+                regions.map(name => `<button class="filter-option" data-region="${name}">${name}</button>`).join("");
+        }
 
-                updateFilter(
-                    "[data-region]",
-                    selectedRegion,
-                    "regionFilterLabel",
-                    "region"
-                );
+        populateCabangRegionDropdown();
 
-                currentPage = 1;
-                closeAllDropdowns();
-                renderTable();
-            });
+        document.getElementById("regionDropdown").addEventListener("click", event => {
+            const option = event.target.closest("[data-region]");
+            if (!option) return;
+            selectedRegion = option.dataset.region;
+
+            updateFilter(
+                "[data-region]",
+                selectedRegion,
+                "regionFilterLabel",
+                "region"
+            );
+
+            currentPage = 1;
+            closeAllDropdowns();
+            renderTable();
         });
 
         /* ================================

@@ -1077,8 +1077,8 @@
 
                                     <div>
                                         <label class="field-label" for="bmPhone">Nomor Telepon <span class="req">*</span></label>
-                                        <input type="text" id="bmPhone" class="neu-input" placeholder="08xxxxxxxxxx" inputmode="numeric" required>
-                                        <div class="field-error" id="errBmPhone">Nomor telepon minimal 10 digit angka !</div>
+                                        <input type="text" id="bmPhone" class="neu-input" placeholder="08xxxxxxxxxx" maxlength="13" inputmode="numeric" required>
+                                        <div class="field-error" id="errBmPhone">Nomor telepon harus diawali 08 dan terdiri dari 11–13 digit angka !</div>
                                     </div>
 
                                     <div>
@@ -1147,8 +1147,8 @@
 
                                     <div>
                                         <label class="field-label" for="stPhone">Nomor Telepon <span class="req">*</span></label>
-                                        <input type="text" id="stPhone" class="neu-input" placeholder="08xxxxxxxxxx" inputmode="numeric" required>
-                                        <div class="field-error" id="errStPhone">Nomor telepon minimal 10 digit angka !</div>
+                                        <input type="text" id="stPhone" class="neu-input" placeholder="08xxxxxxxxxx" maxlength="13" inputmode="numeric" required>
+                                        <div class="field-error" id="errStPhone">Nomor telepon harus diawali 08 dan terdiri dari 11–13 digit angka !</div>
                                     </div>
 
                                     <div>
@@ -1570,21 +1570,49 @@
     setupPhotoPicker("bmPhotoBox", "bmPhotoInput", "errBmPhoto", "bmPhotoData");
     setupPhotoPicker("stPhotoBox", "stPhotoInput", "errStPhoto", "stPhotoData");
 
-    document.getElementById("bmNik").addEventListener("input", e => {
-        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16);
-        document.getElementById("bmNikCount").textContent = String(e.target.value.length);
-    });
-    document.getElementById("bmPhone").addEventListener("input", e => {
-        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 14);
-    });
+    function bindPersonLiveInputs(nameId, errNameId, nikId, countId, errNikId, phoneId, errPhoneId, label) {
+        document.getElementById(nameId).addEventListener("input", e => {
+            const errEl = document.getElementById(errNameId);
+            if (window.EatzValidators.hasDigits(e.target.value)) {
+                errEl.textContent = window.EatzValidators.validateName(e.target.value, label);
+                errEl.classList.add("show");
+                e.target.classList.add("invalid");
+            } else {
+                errEl.classList.remove("show");
+                e.target.classList.remove("invalid");
+            }
+        });
+        document.getElementById(nikId).addEventListener("input", e => {
+            const hadNonDigit = /[^\d]/.test(e.target.value);
+            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16);
+            document.getElementById(countId).textContent = String(e.target.value.length);
+            const errEl = document.getElementById(errNikId);
+            if (hadNonDigit) {
+                errEl.textContent = "NIK tidak boleh berisi huruf atau karakter selain angka !";
+                errEl.classList.add("show");
+                e.target.classList.add("invalid");
+            } else {
+                errEl.classList.remove("show");
+                e.target.classList.remove("invalid");
+            }
+        });
+        document.getElementById(phoneId).addEventListener("input", e => {
+            const hadNonDigit = /[^\d]/.test(e.target.value);
+            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 13);
+            const errEl = document.getElementById(errPhoneId);
+            if (hadNonDigit) {
+                errEl.textContent = "Nomor telepon hanya boleh berisi angka !";
+                errEl.classList.add("show");
+                e.target.classList.add("invalid");
+            } else {
+                errEl.classList.remove("show");
+                e.target.classList.remove("invalid");
+            }
+        });
+    }
 
-    document.getElementById("stNik").addEventListener("input", e => {
-        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16);
-        document.getElementById("stNikCount").textContent = String(e.target.value.length);
-    });
-    document.getElementById("stPhone").addEventListener("input", e => {
-        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 14);
-    });
+    bindPersonLiveInputs("bmName", "errBmName", "bmNik", "bmNikCount", "errBmNik", "bmPhone", "errBmPhone", "Nama Branch Manager");
+    bindPersonLiveInputs("stName", "errStName", "stNik", "stNikCount", "errStNik", "stPhone", "errStPhone", "Nama Staff");
 
     document.getElementById("btnGoAddBm").addEventListener("click", () => {
         document.getElementById("bmForm").reset();
@@ -1676,25 +1704,26 @@
         const address = document.getElementById("bmAddress").value.trim();
 
         const list = loadStaff();
-        const dupNik = list.some(s => String(s.nik) === nik);
-        const nikOk = /^\d{16}$/.test(nik) && !dupNik;
-        const phoneOk = /^\d{10,14}$/.test(phone);
+        const extraNiks = list.map(s => s.nik);
+        const nameErr = window.EatzValidators.validateName(name, "Nama Branch Manager");
+        const nikErr = window.EatzValidators.validateNik(nik, extraNiks);
+        const phoneErr = window.EatzValidators.validatePhone(phone);
 
         let valid = true;
-        document.getElementById("bmName").classList.toggle("invalid", !name);
-        document.getElementById("errBmName").classList.toggle("show", !name);
-        if (!name) valid = false;
+        document.getElementById("bmName").classList.toggle("invalid", Boolean(nameErr));
+        document.getElementById("errBmName").textContent = nameErr || "Nama Branch Manager wajib diisi !";
+        document.getElementById("errBmName").classList.toggle("show", Boolean(nameErr));
+        if (nameErr) valid = false;
 
-        document.getElementById("bmNik").classList.toggle("invalid", !nikOk);
-        document.getElementById("errBmNik").textContent = dupNik
-            ? "NIK sudah terdaftar pada sistem !"
-            : "NIK harus tepat 16 digit angka !";
-        document.getElementById("errBmNik").classList.toggle("show", !nikOk);
-        if (!nikOk) valid = false;
+        document.getElementById("bmNik").classList.toggle("invalid", Boolean(nikErr));
+        document.getElementById("errBmNik").textContent = nikErr || "";
+        document.getElementById("errBmNik").classList.toggle("show", Boolean(nikErr));
+        if (nikErr) valid = false;
 
-        document.getElementById("bmPhone").classList.toggle("invalid", !phoneOk);
-        document.getElementById("errBmPhone").classList.toggle("show", !phoneOk);
-        if (!phoneOk) valid = false;
+        document.getElementById("bmPhone").classList.toggle("invalid", Boolean(phoneErr));
+        document.getElementById("errBmPhone").textContent = phoneErr || "";
+        document.getElementById("errBmPhone").classList.toggle("show", Boolean(phoneErr));
+        if (phoneErr) valid = false;
 
         document.getElementById("bmAddress").classList.toggle("invalid", !address);
         document.getElementById("errBmAddress").classList.toggle("show", !address);
@@ -1736,25 +1765,26 @@
         const role = document.getElementById("stRole").value.trim();
 
         const list = loadStaff();
-        const dupNik = list.some(s => String(s.nik) === nik);
-        const nikOk = /^\d{16}$/.test(nik) && !dupNik;
-        const phoneOk = /^\d{10,14}$/.test(phone);
+        const extraNiks = list.map(s => s.nik);
+        const nameErr = window.EatzValidators.validateName(name, "Nama Staff");
+        const nikErr = window.EatzValidators.validateNik(nik, extraNiks);
+        const phoneErr = window.EatzValidators.validatePhone(phone);
 
         let valid = true;
-        document.getElementById("stName").classList.toggle("invalid", !name);
-        document.getElementById("errStName").classList.toggle("show", !name);
-        if (!name) valid = false;
+        document.getElementById("stName").classList.toggle("invalid", Boolean(nameErr));
+        document.getElementById("errStName").textContent = nameErr || "Nama Staff wajib diisi !";
+        document.getElementById("errStName").classList.toggle("show", Boolean(nameErr));
+        if (nameErr) valid = false;
 
-        document.getElementById("stNik").classList.toggle("invalid", !nikOk);
-        document.getElementById("errStNik").textContent = dupNik
-            ? "NIK sudah terdaftar pada sistem !"
-            : "NIK harus tepat 16 digit angka !";
-        document.getElementById("errStNik").classList.toggle("show", !nikOk);
-        if (!nikOk) valid = false;
+        document.getElementById("stNik").classList.toggle("invalid", Boolean(nikErr));
+        document.getElementById("errStNik").textContent = nikErr || "";
+        document.getElementById("errStNik").classList.toggle("show", Boolean(nikErr));
+        if (nikErr) valid = false;
 
-        document.getElementById("stPhone").classList.toggle("invalid", !phoneOk);
-        document.getElementById("errStPhone").classList.toggle("show", !phoneOk);
-        if (!phoneOk) valid = false;
+        document.getElementById("stPhone").classList.toggle("invalid", Boolean(phoneErr));
+        document.getElementById("errStPhone").textContent = phoneErr || "";
+        document.getElementById("errStPhone").classList.toggle("show", Boolean(phoneErr));
+        if (phoneErr) valid = false;
 
         document.getElementById("stAddress").classList.toggle("invalid", !address);
         document.getElementById("errStAddress").classList.toggle("show", !address);

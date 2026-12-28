@@ -151,7 +151,82 @@
         }
 
         .page-title {
-            margin-bottom: 55px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .page-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .page-breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .page-breadcrumb strong {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 14px;
+            border: 1.5px solid var(--secondary);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .svg-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-sm {
+            width: 14px;
+            height: 14px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-lg {
+            width: 30px;
+            height: 30px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
 
         .page-title h2 {
@@ -172,13 +247,14 @@
         /* FORM LAYOUT */
 
         .form-layout {
-            display: grid;
-            grid-template-columns: minmax(245px, .75fr) minmax(0, 1.05fr);
-            align-items: start;
-            gap: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            max-width: 920px;
         }
 
         .panel {
+            width: 100%;
             min-width: 0;
             border: 1.5px solid var(--secondary);
             border-radius: 11px;
@@ -314,10 +390,161 @@
             transform: translateY(-2px);
         }
 
+        .branch-toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .switch-toggle {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #D3CEC7;
+            border-radius: 999px;
+            transition: .2s;
+        }
+
+        .switch-slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+        }
+
+        .switch-toggle input:checked + .switch-slider {
+            background: var(--primary);
+        }
+
+        .switch-toggle input:checked + .switch-slider::before {
+            transform: translateX(20px);
+        }
+
+        .selected-preview-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .selected-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #FFF2E9;
+            border: 1px solid rgba(233, 101, 43, .35);
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .selected-chip button {
+            border: 0;
+            background: transparent;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* RIGHT SLIDE-OVER DRAWER (PILIH CABANG) */
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 2400;
+            display: none;
+            justify-content: flex-end;
+            background: rgba(25, 24, 23, .42);
+            backdrop-filter: blur(4px);
+        }
+
+        .drawer-backdrop.show {
+            display: flex;
+        }
+
+        .branch-drawer {
+            width: min(760px, 100vw);
+            height: 100vh;
+            background: var(--background);
+            border-radius: 20px 0 0 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 28px rgba(0, 0, 0, .2);
+            overflow: hidden;
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .drawer-header h3 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .drawer-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid var(--line);
+        }
+
+        .action-button.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .action-button.primary:hover {
+            background: #d5541d;
+            border-color: #d5541d;
+            color: #FFFFFF;
+        }
+
         /* TAMPILAN TABEL */
 
         #branchSelection {
-            display: none;
+            display: block;
         }
 
         .branch-toolbar {
@@ -584,8 +811,9 @@
         }
 
         .action-button.primary:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            background: #d5541d;
+            border-color: #d5541d;
+            color: #FFFFFF;
         }
 
         /* MODAL */
@@ -897,12 +1125,12 @@
             </div>
 
             <div class="profile">
-                <div class="profile-icon">
-                    <i class="fa-regular fa-circle-user"></i>
+                <div class="profile-icon" aria-hidden="true">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </div>
 
                 <span class="profile-divider"></span>
-                <span>FFG Team’s</span>
+                <span>FFG Team's</span>
             </div>
 
         </header>
@@ -910,9 +1138,23 @@
         <!-- CONTENT -->
         <section class="page-content">
 
+            <div class="page-breadcrumb" aria-label="Breadcrumb">
+                <span>RM &amp; Regional</span>
+                <span>&rsaquo;</span>
+                <a href="daftar-region.html">Regional</a>
+                <span>&rsaquo;</span>
+                <strong>Tambah Region</strong>
+            </div>
+
             <div class="page-title">
-                <h2>Tambah Region</h2>
-                <p>Buat Region, Pemindahan cabang bersifat Optional</p>
+                <div>
+                    <h2>Tambah Region</h2>
+                    <p>Buat Region, Pemindahan cabang bersifat Optional</p>
+                </div>
+                <a href="daftar-region.html" class="back-link">
+                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Kembali</span>
+                </a>
             </div>
 
             <form id="regionForm" novalidate>
@@ -948,19 +1190,31 @@
                     <!-- PEMINDAHAN CABANG -->
                     <section class="panel branch-panel">
 
-                        <!-- TAMPILAN AWAL -->
+                        <!-- TAMPILAN AWAL & RINGKASAN PILIHAN -->
                         <div id="branchInitial">
 
                             <div class="branch-panel-header">
-                                <h3 class="panel-title">Pemindahan Cabang</h3>
-                                <span class="optional-badge">Optional</span>
+                                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                                    <h3 class="panel-title">Pemindahan Cabang</h3>
+                                    <span class="optional-badge">Optional</span>
+                                </div>
+                                <div class="branch-toggle-row">
+                                    <span style="font-size:12px;font-weight:750;color:var(--muted);">Aktifkan Pemindahan</span>
+                                    <label class="switch-toggle" aria-label="Aktifkan pemindahan cabang">
+                                        <input type="checkbox" id="toggleBranchTransfer">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
                             </div>
 
-                            <div class="branch-initial-content">
+                            <div class="branch-initial-content" style="min-height:84px;">
 
-                                <p>
-                                    Pilih Cabang Lama yang akan dipindahkan
-                                </p>
+                                <div>
+                                    <p id="branchTransferHint">
+                                        Aktifkan toggle atau pilih cabang lama yang akan dipindahkan ke region baru ini.
+                                    </p>
+                                    <div class="selected-preview-list" id="selectedPreviewList"></div>
+                                </div>
 
                                 <button
                                     type="button"
@@ -970,116 +1224,6 @@
                                     Pilih Cabang
 
                                 </button>
-
-                            </div>
-
-                        </div>
-
-                        <!-- TAMPILAN TABEL PEMILIHAN CABANG -->
-                        <div id="branchSelection">
-
-                            <div class="branch-panel-header">
-
-                                <h3 class="panel-title">Pemindahan Cabang</h3>
-
-                                <span class="optional-badge" id="selectedBranchCount">
-                                    0 cabang dipilih
-                                </span>
-
-                            </div>
-
-                            <!-- SEARCH DAN FILTER -->
-                            <div class="branch-toolbar">
-
-                                <div class="search-box">
-                                    <i class="fa-solid fa-magnifying-glass"></i>
-
-                                    <input
-                                        type="text"
-                                        id="branchSearch"
-                                        placeholder="Cari cabang (nama dan alamat)"
-                                        autocomplete="off">
-                                </div>
-
-                                <select id="businessFilter" class="filter-select">
-                                    <option value="">Bentuk Cabang</option>
-                                    <option value="Dine - in">Dine - in</option>
-                                    <option value="Coffee Shop">Coffee Shop</option>
-                                    <option value="Express">Express</option>
-                                    <option value="Snack Stall">Snack Stall</option>
-                                    <option value="Drink Stall">Drink Stall</option>
-                                </select>
-
-                                <select id="regionFilter" class="filter-select">
-                                    <option value="">Region</option>
-                                    <option value="Yogyakarta">Yogyakarta</option>
-                                    <option value="Jawa Barat">Jawa Barat</option>
-                                    <option value="Sumatra Barat">Sumatra Barat</option>
-                                    <option value="Jakarta">Jakarta</option>
-                                </select>
-
-                                <button
-                                    type="button"
-                                    class="reset-filter"
-                                    id="resetBranchFilter"
-                                    title="Reset filter">
-
-                                    <i class="fa-solid fa-arrows-rotate"></i>
-
-                                </button>
-
-                            </div>
-
-                            <!-- TABEL CABANG -->
-                            <div class="branch-table-wrapper">
-
-                                <table class="branch-table">
-
-                                    <thead>
-                                        <tr>
-
-                                            <th class="check-column">
-                                                <input
-                                                    type="checkbox"
-                                                    id="selectAllBranches"
-                                                    aria-label="Pilih semua cabang">
-                                            </th>
-
-                                            <th class="name-column">Nama Cabang</th>
-                                            <th class="address-column">Alamat</th>
-                                            <th class="type-column">Bentuk</th>
-                                            <th class="region-column">Region Saat ini</th>
-                                            <th class="action-column">Aksi</th>
-
-                                        </tr>
-                                    </thead>
-
-                                    <tbody id="branchTableBody"></tbody>
-
-                                </table>
-
-                            </div>
-
-                            <!-- FOOTER TABEL -->
-                            <div class="branch-footer">
-
-                                <span class="table-info" id="branchTableInfo">
-                                    Menampilkan data cabang
-                                </span>
-
-                                <div class="pagination-area">
-
-                                    <select id="branchRows" class="rows-select">
-                                        <option value="5">5</option>
-                                        <option value="10">10</option>
-                                        <option value="25">25</option>
-                                        <option value="50">50</option>
-                                        <option value="100">100</option>
-                                    </select>
-
-                                    <div id="branchPagination" class="pagination"></div>
-
-                                </div>
 
                             </div>
 
@@ -1116,6 +1260,123 @@
         </section>
 
     </main>
+
+    <!-- SLIDE-OVER DRAWER: PILIH CABANG UNTUK DIPINDAHKAN -->
+    <div class="drawer-backdrop" id="branchDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="branchDrawerTitle">
+        <div class="branch-drawer">
+            <div class="drawer-header">
+                <div>
+                    <h3 id="branchDrawerTitle">Pilih Cabang untuk Dipindahkan</h3>
+                    <span class="optional-badge" id="selectedBranchCount" style="margin-top:6px;display:inline-block;">
+                        0 cabang dipilih
+                    </span>
+                </div>
+                <button type="button" class="modal-close" id="closeBranchDrawer" aria-label="Tutup drawer">&times;</button>
+            </div>
+
+            <div class="drawer-body" id="branchSelection">
+                <!-- SEARCH DAN FILTER -->
+                <div class="branch-toolbar">
+
+                    <div class="search-box">
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+
+                        <input
+                            type="text"
+                            id="branchSearch"
+                            placeholder="Cari cabang (nama dan alamat)"
+                            autocomplete="off">
+                    </div>
+
+                    <select id="businessFilter" class="filter-select">
+                        <option value="">Bentuk Cabang</option>
+                        <option value="Dine - in">Dine - in</option>
+                        <option value="Coffee Shop">Coffee Shop</option>
+                        <option value="Express">Express</option>
+                        <option value="Snack Stall">Snack Stall</option>
+                        <option value="Drink Stall">Drink Stall</option>
+                    </select>
+
+                    <select id="regionFilter" class="filter-select">
+                        <option value="">Region</option>
+                        <option value="Yogyakarta">Yogyakarta</option>
+                        <option value="Jawa Barat">Jawa Barat</option>
+                        <option value="Sumatra Barat">Sumatra Barat</option>
+                        <option value="Jakarta">Jakarta</option>
+                    </select>
+
+                    <button
+                        type="button"
+                        class="reset-filter"
+                        id="resetBranchFilter"
+                        title="Reset filter">
+
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+
+                    </button>
+
+                </div>
+
+                <!-- TABEL CABANG -->
+                <div class="branch-table-wrapper">
+
+                    <table class="branch-table">
+
+                        <thead>
+                            <tr>
+
+                                <th class="check-column">
+                                    <input
+                                        type="checkbox"
+                                        id="selectAllBranches"
+                                        aria-label="Pilih semua cabang">
+                                </th>
+
+                                <th class="name-column">Nama Cabang</th>
+                                <th class="address-column">Alamat</th>
+                                <th class="type-column">Bentuk</th>
+                                <th class="region-column">Region Saat ini</th>
+                                <th class="action-column">Aksi</th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody id="branchTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- FOOTER TABEL -->
+                <div class="branch-footer">
+
+                    <span class="table-info" id="branchTableInfo">
+                        Menampilkan data cabang
+                    </span>
+
+                    <div class="pagination-area">
+
+                        <select id="branchRows" class="rows-select">
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+
+                        <div id="branchPagination" class="pagination"></div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="drawer-footer">
+                <button type="button" class="action-button" id="cancelBranchDrawer" style="height:42px;width:110px;font-size:13px;">Tutup</button>
+                <button type="button" class="action-button primary" id="applyBranchDrawer" style="height:42px;width:170px;font-size:13px;">Terapkan Pilihan</button>
+            </div>
+        </div>
+    </div>
 
     <!-- DETAIL CABANG -->
     <div class="modal-backdrop" id="branchDetailModal">
@@ -1182,7 +1443,7 @@
             </button>
 
             <div class="result-icon" id="resultIcon">
-                <i class="fa-solid fa-check"></i>
+                <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </div>
 
             <h3 id="resultTitle">Region Berhasil Dibuat</h3>
@@ -1408,19 +1669,79 @@
 
         /* BUKA TABEL PEMILIHAN CABANG */
 
+        const toggleBranchTransfer = document.getElementById("toggleBranchTransfer");
+        const branchDrawerBackdrop = document.getElementById("branchDrawerBackdrop");
+
+        function openBranchDrawer() {
+            if (toggleBranchTransfer) toggleBranchTransfer.checked = true;
+            branchPage = 1;
+            renderBranchTable();
+            branchDrawerBackdrop.classList.add("show");
+        }
+
+        function closeBranchDrawer() {
+            branchDrawerBackdrop.classList.remove("show");
+            renderSelectedPreview();
+        }
+
+        function renderSelectedPreview() {
+            const listEl = document.getElementById("selectedPreviewList");
+            if (!listEl) return;
+            listEl.innerHTML = "";
+            if (selectedBranchIds.length === 0) {
+                if (toggleBranchTransfer && !toggleBranchTransfer.checked) {
+                    document.getElementById("branchTransferHint").textContent =
+                        "Aktifkan toggle atau pilih cabang lama yang akan dipindahkan ke region baru ini.";
+                } else {
+                    document.getElementById("branchTransferHint").textContent =
+                        "Pemindahan cabang aktif. Belum ada cabang yang dipilih.";
+                }
+                return;
+            }
+            document.getElementById("branchTransferHint").textContent =
+                `${selectedBranchIds.length} cabang dipilih untuk dipindahkan ke region baru:`;
+            selectedBranchIds.forEach(id => {
+                const branch = branchData.find(b => b.id === id);
+                if (!branch) return;
+                const chip = document.createElement("span");
+                chip.className = "selected-chip";
+                chip.innerHTML = `${escapeHTML(branch.name)} <button type="button" data-remove-id="${branch.id}" aria-label="Hapus ${escapeHTML(branch.name)}">&times;</button>`;
+                listEl.appendChild(chip);
+            });
+        }
+
+        document.getElementById("selectedPreviewList").addEventListener("click", e => {
+            const btn = e.target.closest("[data-remove-id]");
+            if (!btn) return;
+            const id = Number(btn.dataset.removeId);
+            selectedBranchIds = selectedBranchIds.filter(item => item !== id);
+            updateSelectedBranchCount();
+            renderSelectedPreview();
+        });
+
+        if (toggleBranchTransfer) {
+            toggleBranchTransfer.addEventListener("change", () => {
+                if (toggleBranchTransfer.checked) {
+                    openBranchDrawer();
+                } else {
+                    selectedBranchIds = [];
+                    updateSelectedBranchCount();
+                    renderSelectedPreview();
+                }
+            });
+        }
+
         document.getElementById("openBranchSelection").addEventListener(
             "click",
-            () => {
-
-                branchInitial.style.display = "none";
-                branchSelection.style.display = "block";
-
-                branchPage = 1;
-
-                renderBranchTable();
-
-            }
+            openBranchDrawer
         );
+
+        document.getElementById("closeBranchDrawer").addEventListener("click", closeBranchDrawer);
+        document.getElementById("cancelBranchDrawer").addEventListener("click", closeBranchDrawer);
+        document.getElementById("applyBranchDrawer").addEventListener("click", closeBranchDrawer);
+        branchDrawerBackdrop.addEventListener("click", e => {
+            if (e.target === branchDrawerBackdrop) closeBranchDrawer();
+        });
 
         /* ESCAPE HTML */
 
@@ -1573,7 +1894,7 @@
                             title="Lihat detail cabang"
                             aria-label="Lihat detail cabang">
 
-                            <i class="fa-solid fa-eye"></i>
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
 
                         </button>
                     </td>
@@ -1665,7 +1986,7 @@
             }
         );
 
-        /* PAGINATION */
+        /* PAGINATION (MAX 5 SEQUENTIAL WINDOWS) */
 
         function renderBranchPagination(totalPages) {
 
@@ -1677,7 +1998,7 @@
 
             previous.type = "button";
             previous.className = "page-button";
-            previous.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            previous.innerHTML = '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
             previous.disabled = branchPage <= 1;
             previous.setAttribute("aria-label", "Halaman sebelumnya");
 
@@ -1692,20 +2013,36 @@
 
             container.appendChild(previous);
 
-            const current = document.createElement("button");
+            if (totalPages > 0) {
+                const maxVisible = 5;
+                let startPage = Math.max(1, branchPage - 2);
+                let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+                if (endPage - startPage + 1 < maxVisible) {
+                    startPage = Math.max(1, endPage - maxVisible + 1);
+                }
 
-            current.type = "button";
-            current.className = "page-button active";
-            current.textContent = branchPage;
-            current.setAttribute("aria-current", "page");
+                for (let p = startPage; p <= endPage; p++) {
+                    const pageButton = document.createElement("button");
 
-            container.appendChild(current);
+                    pageButton.type = "button";
+                    pageButton.className = `page-button${p === branchPage ? " active" : ""}`;
+                    pageButton.textContent = p;
+                    if (p === branchPage) pageButton.setAttribute("aria-current", "page");
+
+                    pageButton.addEventListener("click", () => {
+                        branchPage = p;
+                        renderBranchTable();
+                    });
+
+                    container.appendChild(pageButton);
+                }
+            }
 
             const next = document.createElement("button");
 
             next.type = "button";
             next.className = "page-button";
-            next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            next.innerHTML = '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
             next.disabled = branchPage >= totalPages;
             next.setAttribute("aria-label", "Halaman berikutnya");
 
@@ -1883,14 +2220,14 @@
 
             if (type === "success") {
 
-                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                icon.innerHTML = '<svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
                 action.style.display = "block";
                 action.textContent = "Assign Regional Manager";
 
             } else {
 
-                icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                icon.innerHTML = '<svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 
                 action.style.display = "block";
                 action.textContent = "Coba Lagi";
@@ -1903,29 +2240,32 @@
 
         /* VALIDASI NAMA REGION */
 
+        document.getElementById("regionName").addEventListener("input", event => {
+            const input = event.target;
+            const error = document.getElementById("regionError");
+            if (window.EatzValidators && window.EatzValidators.hasDigits(input.value)) {
+                input.classList.add("invalid");
+                error.textContent = "Nama region tidak boleh mengandung angka!";
+                error.classList.add("show");
+            } else {
+                input.classList.remove("invalid");
+                error.classList.remove("show");
+            }
+        });
+
         function validateRegionName(name) {
-
-            const existingRegions = [
-                "yogyakarta",
-                "jawa barat",
-                "sumatra barat",
-                "jakarta"
-            ];
-
+            const clean = String(name || "").trim();
+            if (window.EatzMasterData) {
+                return !window.EatzMasterData.getAllRegionNames().some(r =>
+                    window.EatzMasterData.regionsMatch(r, clean)
+                );
+            }
             const savedRegions = JSON.parse(
                 localStorage.getItem("eatzRegions") || "[]"
             );
-
-            const duplicateExisting = existingRegions.includes(
-                name.toLowerCase()
+            return !savedRegions.some(region =>
+                region.name.toLowerCase() === clean.toLowerCase()
             );
-
-            const duplicateSaved = savedRegions.some(region =>
-                region.name.toLowerCase() === name.toLowerCase()
-            );
-
-            return !duplicateExisting && !duplicateSaved;
-
         }
 
         /* SIMPAN REGION */
@@ -1940,18 +2280,21 @@
                 const error = document.getElementById("regionError");
 
                 const name = input.value.trim();
+                const nameErr = window.EatzValidators
+                    ? window.EatzValidators.validateName(name, "Nama region")
+                    : (!name ? "Nama region wajib diisi." : "");
 
-                if (!name) {
+                if (nameErr) {
 
                     input.classList.add("invalid");
 
-                    error.textContent = "Nama region wajib diisi.";
+                    error.textContent = nameErr;
                     error.classList.add("show");
 
                     showResult(
                         "error",
                         "Region Tidak Berhasil Dibuat",
-                        "Nama region belum diisi. Silakan lengkapi data terlebih dahulu!"
+                        nameErr
                     );
 
                     return;
@@ -1988,6 +2331,7 @@
                 const newRegion = {
                     name: createdRegionName,
                     branches: selectedNames,
+                    branchCount: selectedNames.length,
                     createdAt: new Date().toISOString()
                 };
 
@@ -2029,7 +2373,7 @@
 
                 }
 
-                window.location.href = "../RM/daftar-rm.html";
+                window.location.href = "../Assign/assign.html";
 
             }
         );
@@ -2069,6 +2413,9 @@
         async function initializePage() {
 
             await loadSidebar();
+            if (window.EatzMasterData) {
+                window.EatzMasterData.populateRegionSelect(document.getElementById("regionFilter"), "Region");
+            }
 
         }
 

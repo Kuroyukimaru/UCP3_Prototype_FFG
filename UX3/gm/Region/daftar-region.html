@@ -159,10 +159,93 @@
         }
 
         .content-title {
-            margin-bottom: 55px;
+            margin-bottom: 10px;
             color: var(--secondary);
             font-size: 28px;
             font-weight: 850;
+        }
+
+        .page-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 26px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-breadcrumb strong {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .svg-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-sm {
+            width: 14px;
+            height: 14px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .status-filter-select {
+            height: 53px;
+            padding: 0 14px;
+            border: 1.5px solid var(--secondary);
+            border-radius: 11px;
+            background: #EEEAE5;
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+            cursor: pointer;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-pill.assigned {
+            background: #E4F4EA;
+            color: #1F7A3E;
+        }
+
+        .status-pill.unassigned {
+            background: #FFF2E9;
+            color: var(--primary);
+            border: 1px solid rgba(233, 101, 43, .28);
+        }
+
+        .status-pill.baru {
+            background: #FFF2E9;
+            color: var(--primary);
+            border: 1px solid rgba(233, 101, 43, .3);
+            margin-left: 8px;
+            padding: 3px 9px;
+            font-size: 11px;
         }
 
         /* TOOLBAR */
@@ -301,25 +384,30 @@
         }
 
         .col-number {
-            width: 12%;
+            width: 9%;
             text-align: center !important;
         }
 
         .col-region {
-            width: 25%;
+            width: 24%;
         }
 
         .col-manager {
-            width: 33%;
+            width: 25%;
         }
 
         .col-branch {
-            width: 18%;
+            width: 12%;
+            text-align: center !important;
+        }
+
+        .col-status {
+            width: 19%;
             text-align: center !important;
         }
 
         .col-action {
-            width: 12%;
+            width: 11%;
             text-align: center !important;
         }
 
@@ -691,13 +779,13 @@
         <header class="page-header">
 
             <div class="page-heading">
-                <h1>REGIONAL</h1>
+                <h1>Regional</h1>
                 <p>General Manager</p>
             </div>
 
             <div class="profile">
-                <div class="profile-icon">
-                    <i class="fa-regular fa-circle-user"></i>
+                <div class="profile-icon" aria-hidden="true">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </div>
 
                 <span class="profile-divider"></span>
@@ -710,13 +798,19 @@
         <!-- PAGE CONTENT -->
         <section class="page-content">
 
+            <div class="page-breadcrumb" aria-label="Breadcrumb">
+                <span>RM &amp; Regional</span>
+                <span>&rsaquo;</span>
+                <strong>Regional</strong>
+            </div>
+
             <h2 class="content-title">Daftar Region</h2>
 
             <!-- TOOLBAR -->
             <section class="toolbar">
 
                 <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
 
                     <input
                         type="text"
@@ -725,15 +819,23 @@
                         autocomplete="off">
                 </div>
 
-                <button
-                    type="button"
-                    class="add-button"
-                    id="addRegionButton">
+                <div class="toolbar-right">
+                    <select id="statusFilter" class="status-filter-select" aria-label="Filter Status Region">
+                        <option value="all">Semua Status</option>
+                        <option value="Ditugaskan">Ditugaskan</option>
+                        <option value="Belum Ditugaskan">Belum Ditugaskan</option>
+                    </select>
 
-                    <i class="fa-solid fa-square-plus"></i>
-                    <span>Region</span>
+                    <button
+                        type="button"
+                        class="add-button"
+                        id="addRegionButton">
 
-                </button>
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                        <span>Region</span>
+
+                    </button>
+                </div>
 
             </section>
 
@@ -754,7 +856,7 @@
                                         id="sortNumber">
 
                                         No
-                                        <i class="fa-solid fa-sort"></i>
+                                        <span id="sortIconWrap"><svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
 
                                     </button>
                                 </th>
@@ -769,6 +871,10 @@
 
                                 <th class="col-branch">
                                     Cabang
+                                </th>
+
+                                <th class="col-status">
+                                    Status
                                 </th>
 
                                 <th class="col-action">
@@ -801,7 +907,7 @@
                                 aria-expanded="false">
 
                                 <span id="rowsSelected">5</span>
-                                <i class="fa-solid fa-chevron-down"></i>
+                                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
 
                             </button>
 
@@ -863,6 +969,11 @@
                 <div class="detail-item">
                     <span>Jumlah Cabang</span>
                     <strong id="detailBranch">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Status Penugasan</span>
+                    <strong id="detailStatus">-</strong>
                 </div>
 
             </div>
@@ -965,19 +1076,19 @@
             {
                 id: 15,
                 name: "Sulawesi Utara",
-                manager: "Citra Lestari",
+                manager: "-",
                 branch: 2
             },
             {
                 id: 16,
                 name: "Kalimantan Selatan",
-                manager: "Dewi Anggraini",
+                manager: "-",
                 branch: 3
             },
             {
                 id: 17,
                 name: "Riau",
-                manager: "Maya Safitri",
+                manager: "-",
                 branch: 2
             },
             {
@@ -989,7 +1100,7 @@
             {
                 id: 19,
                 name: "Maluku",
-                manager: "Rani Oktavia",
+                manager: "-",
                 branch: 1
             },
             {
@@ -1009,9 +1120,25 @@
         const pagination = document.getElementById("pagination");
 
         let searchKeyword = "";
+        let statusFilter = "all";
         let currentPage = 1;
         let rowsPerPage = 5;
         let sortAscending = true;
+
+        const baseRegionData = regionData.map(item => ({ ...item }));
+
+        function getRegionStatus(manager) {
+            return manager && String(manager).trim() !== "" && String(manager).trim() !== "-"
+                ? "Ditugaskan"
+                : "Belum Ditugaskan";
+        }
+
+        function getAllRegionData() {
+            if (window.EatzMasterData && typeof window.EatzMasterData.getAllRegions === "function") {
+                return window.EatzMasterData.getAllRegions();
+            }
+            return baseRegionData.map(r => ({ ...r, status: getRegionStatus(r.manager) }));
+        }
 
 
         /* =========================================
@@ -1064,11 +1191,13 @@
         function getFilteredRegion() {
             const keyword = searchKeyword.toLowerCase();
 
-            return regionData.filter(region => {
-                return (
+            return getAllRegionData().filter(region => {
+                const matchesSearch =
                     region.name.toLowerCase().includes(keyword) ||
-                    region.manager.toLowerCase().includes(keyword)
-                );
+                    region.manager.toLowerCase().includes(keyword);
+                const matchesStatus =
+                    statusFilter === "all" || region.status === statusFilter;
+                return matchesSearch && matchesStatus;
             });
         }
 
@@ -1081,6 +1210,7 @@
             let filteredData = getFilteredRegion();
 
             filteredData.sort((a, b) => {
+                if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
                 return sortAscending
                     ? a.id - b.id
                     : b.id - a.id;
@@ -1109,7 +1239,7 @@
             if (visibleData.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="5" class="empty-row">
+                        <td colspan="6" class="empty-row">
                             Data Region tidak ditemukan.
                         </td>
                     </tr>
@@ -1124,6 +1254,7 @@
 
             visibleData.forEach((region, index) => {
                 const row = document.createElement("tr");
+                const isAssigned = region.status === "Ditugaskan";
 
                 row.innerHTML = `
                     <td class="col-number">
@@ -1131,7 +1262,8 @@
                     </td>
 
                     <td class="col-region">
-                        ${escapeHTML(region.name)}
+                        <span>${escapeHTML(region.name)}</span>
+                        ${region.isNew ? '<span class="status-pill baru">Baru</span>' : ""}
                     </td>
 
                     <td class="col-manager">
@@ -1142,6 +1274,10 @@
                         ${region.branch}
                     </td>
 
+                    <td class="col-status">
+                        <span class="status-pill ${isAssigned ? "assigned" : "unassigned"}">${region.status}</span>
+                    </td>
+
                     <td class="col-action">
                         <button
                             type="button"
@@ -1149,7 +1285,7 @@
                             data-id="${region.id}"
                             title="Lihat detail">
 
-                            <i class="fa-solid fa-eye"></i>
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
 
                         </button>
                     </td>
@@ -1199,7 +1335,7 @@
             previousButton.type = "button";
             previousButton.className = "page-button";
             previousButton.innerHTML =
-                '<i class="fa-solid fa-chevron-left"></i>';
+                '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
             previousButton.disabled = currentPage <= 1;
 
             previousButton.addEventListener("click", () => {
@@ -1212,13 +1348,27 @@
             pagination.appendChild(previousButton);
 
             if (totalPages > 0) {
-                const pageButton = document.createElement("button");
+                const maxVisible = 5;
+                let startPage = Math.max(1, currentPage - 2);
+                let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+                if (endPage - startPage + 1 < maxVisible) {
+                    startPage = Math.max(1, endPage - maxVisible + 1);
+                }
 
-                pageButton.type = "button";
-                pageButton.className = "page-button active";
-                pageButton.textContent = currentPage;
+                for (let p = startPage; p <= endPage; p++) {
+                    const pageButton = document.createElement("button");
 
-                pagination.appendChild(pageButton);
+                    pageButton.type = "button";
+                    pageButton.className = `page-button${p === currentPage ? " active" : ""}`;
+                    pageButton.textContent = p;
+
+                    pageButton.addEventListener("click", () => {
+                        currentPage = p;
+                        renderTable();
+                    });
+
+                    pagination.appendChild(pageButton);
+                }
             }
 
             const nextButton = document.createElement("button");
@@ -1226,7 +1376,7 @@
             nextButton.type = "button";
             nextButton.className = "page-button";
             nextButton.innerHTML =
-                '<i class="fa-solid fa-chevron-right"></i>';
+                '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
             nextButton.disabled = currentPage >= totalPages;
 
             nextButton.addEventListener("click", () => {
@@ -1241,13 +1391,22 @@
 
 
         /* =========================================
-           SEARCH
+           SEARCH & FILTER STATUS
         ========================================= */
 
         document.getElementById("searchRegion").addEventListener(
             "input",
             event => {
                 searchKeyword = event.target.value.trim();
+                currentPage = 1;
+                renderTable();
+            }
+        );
+
+        document.getElementById("statusFilter").addEventListener(
+            "change",
+            event => {
+                statusFilter = event.target.value;
                 currentPage = 1;
                 renderTable();
             }
@@ -1261,10 +1420,12 @@
         document.getElementById("sortNumber").addEventListener("click", () => {
             sortAscending = !sortAscending;
 
-            document.querySelector("#sortNumber i").className =
-                sortAscending
-                    ? "fa-solid fa-sort-up"
-                    : "fa-solid fa-sort-down";
+            const sortIconWrap = document.getElementById("sortIconWrap");
+            if (sortIconWrap) {
+                sortIconWrap.innerHTML = sortAscending
+                    ? '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>'
+                    : '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/></svg>';
+            }
 
             currentPage = 1;
             renderTable();
@@ -1311,7 +1472,7 @@
         ========================================= */
 
         function showRegionDetail(id) {
-            const region = regionData.find(
+            const region = getAllRegionData().find(
                 item => item.id === Number(id)
             );
 
@@ -1327,6 +1488,9 @@
 
             document.getElementById("detailBranch").textContent =
                 `${region.branch} Cabang`;
+
+            document.getElementById("detailStatus").textContent =
+                region.status;
 
             document.getElementById("detailModal").classList.add("show");
         }
