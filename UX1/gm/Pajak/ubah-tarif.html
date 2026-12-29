@@ -842,8 +842,10 @@
         <section class="content">
 
             <div class="page-heading">
-                <h1>Ubah Service Fee & Pajak</h1>
-                <p>Perbarui nominal tarif berdasarkan region dan bentuk usaha</p>
+                <div>
+                    <h1>Ubah Service Fee & Pajak</h1>
+                    <p>Perbarui nominal tarif berdasarkan region dan bentuk usaha</p>
+                </div>
             </div>
 
             <form id="tariffForm" class="tariff-card">
@@ -1176,10 +1178,20 @@
             }
         }
 
-        /* AMBIL ID TARIF DARI URL */
+        /* AMBIL ID TARIF DARI URL (DENGAN FALLBACK STORAGE UNTUK CLEAN URL) */
 
         const urlParams = new URLSearchParams(window.location.search);
-        const editingId = Number(urlParams.get("id"));
+        const rawTariffId = urlParams.get("id")
+            || (() => {
+                try {
+                    return sessionStorage.getItem("eatz_edit_tariff_id")
+                        || localStorage.getItem("eatz_edit_tariff_id")
+                        || "";
+                } catch {
+                    return "";
+                }
+            })();
+        const editingId = Number(rawTariffId);
 
         let currentTariff = null;
 
@@ -1204,14 +1216,22 @@
         }
 
         function setRegion(value) {
-            regionInput.value = value;
-            regionSelected.textContent = value || "Pilih Region";
-            regionTrigger.classList.toggle("has-value", Boolean(value));
+            const master = window.EatzMasterData;
+            const matchedOption = Array.from(regionOptions).find(option =>
+                master && typeof master.regionsMatch === "function"
+                    ? master.regionsMatch(option.dataset.value, value)
+                    : option.dataset.value === value
+            );
+            const resolvedValue = matchedOption ? matchedOption.dataset.value : value;
+
+            regionInput.value = resolvedValue;
+            regionSelected.textContent = resolvedValue || "Pilih Region";
+            regionTrigger.classList.toggle("has-value", Boolean(resolvedValue));
 
             regionOptions.forEach(option => {
                 option.classList.toggle(
                     "selected",
-                    option.dataset.value === value && Boolean(value)
+                    Boolean(resolvedValue) && option.dataset.value === resolvedValue
                 );
             });
         }
@@ -1324,7 +1344,7 @@
         /* LOAD DATA TARIF */
 
         function loadTariff() {
-            if (!urlParams.has("id") || !Number.isFinite(editingId)) {
+            if (!rawTariffId || !Number.isFinite(editingId) || editingId <= 0) {
                 showError("ID tarif tidak ditemukan. Silakan pilih tarif dari Daftar Tarif.");
                 return false;
             }

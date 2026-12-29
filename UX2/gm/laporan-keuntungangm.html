@@ -877,12 +877,14 @@
             justify-content: space-between;
             gap: 12px;
             margin-bottom: 12px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
 
         .search-box {
-            width: min(48%, 380px);
-            min-width: 220px;
+            flex: 1 1 260px;
+            width: auto;
+            max-width: 380px;
+            min-width: 200px;
             height: 42px;
             display: flex;
             align-items: center;
@@ -891,6 +893,26 @@
             border-radius: 10px;
             background: var(--surface);
             box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .region-toolbar > .eatz-select-wrap,
+        .region-toolbar > .sort-select {
+            width: 225px !important;
+            min-width: 215px;
+            flex: 0 0 225px;
+        }
+
+        @media (max-width: 640px) {
+            .region-toolbar {
+                flex-wrap: wrap;
+            }
+            .search-box,
+            .region-toolbar > .eatz-select-wrap,
+            .region-toolbar > .sort-select {
+                max-width: none;
+                width: 100% !important;
+                flex: 1 1 100%;
+            }
         }
 
         .search-box svg {
@@ -1649,11 +1671,8 @@
                 <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu">
                     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
-                <button type="button" class="back-report-btn" id="backToNationalBtn" aria-label="Kembali ke Laporan Nasional" title="Kembali ke Laporan Nasional">
-                    <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
                 <div class="report-heading">
-                    <h1 id="reportPageTitle">Laporan Keuntungan Nasional</h1>
+                    <div class="navbar-title">Laporan</div>
                     <p id="reportPageRole">General Manager</p>
                 </div>
             </div>
@@ -1672,6 +1691,18 @@
         </header>
 
         <div class="report-content">
+            <div class="page-heading">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <button type="button" class="back-report-btn" id="backToNationalBtn" aria-label="Kembali ke Laporan Nasional" title="Kembali ke Laporan Nasional">
+                        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <div>
+                        <h1 id="reportPageTitle">Laporan Keuntungan Nasional</h1>
+                        <p class="subtitle">Pantau tren keuntungan nasional dan performa seluruh region berdasarkan periode.</p>
+                    </div>
+                </div>
+            </div>
+
             <!-- RINGKASAN NASIONAL / REGION -->
             <section class="summary-grid" id="summaryGrid">
                 <div class="summary-card">
@@ -1936,7 +1967,7 @@
         { name: "Banten", branches: 3, weight: 0.44 },
         { name: "Bengkulu", branches: 2, weight: 0.26 },
         { name: "DKI Jakarta", branches: 3, weight: 1.48 },
-        { name: "DI Yogyakarta", branches: 3, weight: 1.36 },
+        { name: "Yogyakarta", branches: 30, weight: 1.36 },
         { name: "Jawa Barat", branches: 4, weight: 1.02 },
         { name: "Jawa Tengah", branches: 3, weight: 0.80 },
         { name: "Jawa Timur", branches: 3, weight: 0.94 },
@@ -1967,7 +1998,7 @@
         "Banten": ["Serang", "Tangerang Selatan", "Cilegon"],
         "Bengkulu": ["Bengkulu Tengah", "Curup"],
         "DKI Jakarta": ["Jakarta Selatan", "Jakarta Pusat", "Jakarta Barat"],
-        "DI Yogyakarta": ["Malioboro", "Sleman", "Bantul"],
+        "Yogyakarta": ["Malioboro", "Sleman", "Bantul"],
         "Jawa Barat": ["Dago Bandung", "Braga Bandung", "Bekasi", "Bogor"],
         "Jawa Tengah": ["Semarang", "Solo", "Purwokerto"],
         "Jawa Timur": ["Surabaya Pusat", "Malang", "Sidoarjo"],
@@ -2005,6 +2036,29 @@
 
         let branchIdx = 0;
         REGION_SEEDS.forEach((reg) => {
+            const masterRegBranches = (window.EatzMasterData && typeof window.EatzMasterData.getBranchesForRegion === "function")
+                ? window.EatzMasterData.getBranchesForRegion(reg.name)
+                : [];
+            const useMasterBranches = reg.name === "Yogyakarta" && masterRegBranches.length > 0;
+            if (useMasterBranches) {
+                reg.branches = masterRegBranches.length;
+                const rawRelWeights = masterRegBranches.map(b => 0.86 + hashSeed(`branch-weight|${reg.name}|${b.name}`) * 0.28);
+                const relSum = rawRelWeights.reduce((s, w) => s + w, 0) || 1;
+                masterRegBranches.forEach((mb, i) => {
+                    branchIdx++;
+                    const relShare = rawRelWeights[i] / relSum;
+                    BRANCH_SEEDS.push({
+                        id: branchIdx,
+                        name: mb.name,
+                        region: reg.name,
+                        business: mb.business || BUSINESS_LIST[(branchIdx - 1) % BUSINESS_LIST.length].name,
+                        relShare,
+                        weight: Number((reg.weight * relShare).toFixed(4))
+                    });
+                });
+                return;
+            }
+
             const areas = BRANCH_AREA_NAMES[reg.name] || [];
             const rawRelWeights = [];
             for (let i = 0; i < reg.branches; i++) {

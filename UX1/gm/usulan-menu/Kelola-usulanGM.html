@@ -785,12 +785,12 @@
 
         .detail-frame {
             display: block;
-            width: min(1145px, 100%);
-            height: min(850px, 92vh);
+            width: min(980px, 100%);
+            height: min(740px, 92vh);
             border: none;
-            border-radius: 12px;
+            border-radius: 18px;
             background: transparent;
-            box-shadow: 0 18px 55px rgba(0, 0, 0, .2);
+            box-shadow: none;
         }
 
         .toast {
@@ -959,11 +959,13 @@
             <section class="content">
 
                 <div class="page-heading">
-                    <h1>Usulan Menu Khusus Dari RM</h1>
-                    <p class="subtitle">
-                        Tinjau informasi menu khusus dari Region Manager dan lakukan
-                        perubahan jika diperlukan.
-                    </p>
+                    <div>
+                        <h1>Usulan Menu Khusus Dari RM</h1>
+                        <p class="subtitle">
+                            Tinjau informasi menu khusus dari Region Manager dan lakukan
+                            perubahan jika diperlukan.
+                        </p>
+                    </div>
                 </div>
 
                 <div class="stats">
@@ -1778,6 +1780,11 @@
                     showToast("Data usulan tidak ditemukan.", "error");
                     return;
                 }
+
+                try {
+                    sessionStorage.setItem("eatz_detail_usulan_id", String(item.id));
+                    localStorage.setItem("eatz_detail_usulan_id", String(item.id));
+                } catch {}
 
                 elements.detailFrame.src =
                     `detail-usulanrm.html?id=${encodeURIComponent(item.id)}`;

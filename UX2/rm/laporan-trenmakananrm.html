@@ -756,7 +756,7 @@
             min-height: 98px;
             padding: 14px 20px;
             display: grid;
-            grid-template-columns: 88px minmax(0, 1fr) minmax(130px, 180px) 32px;
+            grid-template-columns: 88px minmax(0, 1fr) minmax(130px, 180px);
             align-items: center;
             gap: 18px;
             border-bottom: 1px solid var(--line);
@@ -764,7 +764,7 @@
         }
 
         .food-row.selectable {
-            grid-template-columns: 28px 88px minmax(0, 1fr) minmax(130px, 180px) 32px;
+            grid-template-columns: 28px 88px minmax(0, 1fr) minmax(130px, 180px);
         }
 
         .food-row:last-child { border-bottom: 0; }
@@ -813,10 +813,6 @@
 
         .food-sales { color: var(--secondary); font-size: 15px; font-weight: 800; text-align: center; white-space: nowrap; }
         .food-sales small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 600; }
-
-        .food-status-icon { display: flex; align-items: center; justify-content: center; color: var(--success); }
-        .food-status-icon.not-sold { color: var(--danger); }
-        .food-status-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
         .empty-list {
             min-height: 240px;
@@ -942,7 +938,6 @@
             .filter-panel { grid-template-columns: 1fr; }
             .food-row, .food-row.selectable { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; }
             .food-image { width: 58px; height: 52px; }
-            .food-status-icon { display: none; }
             .period-popover { left: 12px; width: calc(100% - 24px); }
             .year-months-grid, .compare-dual .year-months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -960,7 +955,7 @@
                     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
                 <div class="page-heading">
-                    <h1 id="pageHeaderTitle">Tren Makanan</h1>
+                    <div class="navbar-title">Laporan</div>
                     <span class="page-subtitle">Regional Manager · <span data-auth-region>Yogyakarta</span></span>
                 </div>
             </div>
@@ -979,6 +974,13 @@
         </header>
 
         <div class="page-content">
+            <div class="page-heading">
+                <div>
+                    <h1 id="pageHeaderTitle">Tren Makanan</h1>
+                    <p class="subtitle">Analisis menu terlaris, kurang laris, dan tidak terjual pada region dan cabang yang Anda kelola.</p>
+                </div>
+            </div>
+
             <!-- PILIH PERIODE -->
             <section class="panel period-panel" id="periodPanel">
                 <h2 class="panel-title">Pilih Periode</h2>
@@ -1231,6 +1233,12 @@
     }
 
     function loadRegionBranches() {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getBranchesForRegion === "function") {
+            const shared = window.EatzMasterData.getBranchesForRegion(regionName);
+            if (shared.length) {
+                return shared.map(b => ({ ...b, business: normalizeBizName(b.business) }));
+            }
+        }
         let list = [];
         try {
             const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
@@ -1323,11 +1331,17 @@
     });
 
     function getRegionFoods() {
-        return BASE_FOOD_CATALOG.map((f, idx) => {
-            const matching = foodBranches.filter(b => b.business === f.business);
+        const source = (window.EatzMasterData && typeof window.EatzMasterData.getFoodTrendMenus === "function")
+            ? window.EatzMasterData.getFoodTrendMenus(regionName)
+            : BASE_FOOD_CATALOG;
+        return source.map((f, idx) => {
+            const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
+            const matching = foodBranches.filter(b => bizList.includes(b.business));
             const assignedBranch = matching.length ? matching[idx % matching.length] : foodBranches[idx % Math.max(1, foodBranches.length)];
             return {
                 ...f,
+                businesses: bizList,
+                business: bizList[0],
                 branch: assignedBranch ? assignedBranch.name : `Cabang ${regionName}`
             };
         });
@@ -1976,10 +1990,12 @@
         }
         section.classList.add("show");
 
-        const foods = getRegionFoods().filter(f =>
-            (state.business === "Semua Bentuk" || f.business === state.business) &&
-            (state.branch === "Semua Cabang" || f.branch === state.branch)
-        );
+        const foods = getRegionFoods().filter(f => {
+            const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
+            const matchBiz = state.business === "Semua Bentuk" || bizList.includes(state.business);
+            const matchBranch = state.branch === "Semua Cabang" || f.branch === state.branch;
+            return matchBiz && matchBranch;
+        });
         const pool = foods.length ? foods : getRegionFoods();
 
         const sel1 = document.getElementById("compareMenuOne");
@@ -2066,13 +2082,28 @@
 
         const kw = state.search.trim().toLowerCase();
         const computed = getRegionFoods()
-            .filter(f => state.business === "Semua Bentuk" || f.business === state.business)
-            .filter(f => state.branch === "Semua Cabang" || f.branch === state.branch)
+            .filter(f => {
+                const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
+                return state.business === "Semua Bentuk" || bizList.includes(state.business);
+            })
+            .filter(f => {
+                if (state.branch === "Semua Cabang") return true;
+                if (f.branch === state.branch) return true;
+                const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
+                return selectedBranchObj ? bizList.includes(selectedBranchObj.business) : false;
+            })
             .filter(f => !kw || f.name.toLowerCase().includes(kw))
-            .map(f => ({
-                ...f,
-                sales: computeFoodSeries(f, state.branch, state.start, state.end).totalSold
-            }));
+            .map(f => {
+                const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
+                const displayBiz = (state.business !== "Semua Bentuk" && bizList.includes(state.business))
+                    ? state.business
+                    : (selectedBranchObj && bizList.includes(selectedBranchObj.business) ? selectedBranchObj.business : bizList[0]);
+                return {
+                    ...f,
+                    displayBusiness: displayBiz,
+                    sales: computeFoodSeries(f, state.branch, state.start, state.end).totalSold
+                };
+            });
 
         const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales);
         const zero = computed.filter(f => f.sales === 0).sort((a, b) => a.name.localeCompare(b.name));
@@ -2182,9 +2213,6 @@
             const checkBox = state.selectingCompare
                 ? `<input type="checkbox" class="food-check" data-food-id="${food.id}" ${checked} aria-label="Pilih ${food.name}">`
                 : "";
-            const statusIcon = food.sales > 0
-                ? `<div class="food-status-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3L16.5 9"/></svg></div>`
-                : `<div class="food-status-icon not-sold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg></div>`;
 
             return `
                 <div class="food-row ${state.selectingCompare ? "selectable" : ""}">
@@ -2195,7 +2223,7 @@
                     <div>
                         <div class="food-name">${food.name}</div>
                         <div class="food-meta">
-                            <span class="food-badge">${food.business}</span>
+                            <span class="food-badge">${food.displayBusiness || food.business}</span>
                             <span class="food-branch">${state.branch === "Semua Cabang" ? `${food.branch} · ${regionName}` : state.branch}</span>
                         </div>
                     </div>
@@ -2203,7 +2231,6 @@
                         ${food.sales.toLocaleString("id-ID")} Terjual
                         <small>Jumlah pembelian</small>
                     </div>
-                    ${statusIcon}
                 </div>
             `;
         }).join("");

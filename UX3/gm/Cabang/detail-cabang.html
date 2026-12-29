@@ -819,6 +819,28 @@
             }
         ];
 
+        if (window.EatzMasterData && typeof window.EatzMasterData.getAllBranches === "function") {
+            const masterBranches = window.EatzMasterData.getAllBranches();
+            if (Array.isArray(masterBranches) && masterBranches.length) {
+                branchData.length = 0;
+                masterBranches.forEach(item => {
+                    branchData.push({
+                        id: Number(item.id),
+                        name: item.name || "Cabang Baru",
+                        address: item.address || "-",
+                        business: item.business || "Dine-in",
+                        region: item.region || "Yogyakarta",
+                        location: item.region || "-",
+                        date: item.date || "15 Oktober 2026",
+                        status: item.isNew ? "Cabang Baru" : "Terdaftar",
+                        contact: item.contact || "Belum tersedia",
+                        bm: item.bm || "Belum ditentukan",
+                        rm: item.rm || "Regional Manager",
+                        isNew: Boolean(item.isNew)
+                    });
+                });
+            }
+        }
         try {
             const extraBranches = JSON.parse(localStorage.getItem("eatz_branches") || "[]");
             if (Array.isArray(extraBranches)) {

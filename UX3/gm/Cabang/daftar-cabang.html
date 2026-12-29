@@ -538,8 +538,36 @@
         }
 
         .col-no {
-            width: 55px;
+            width: 72px;
             text-align: center !important;
+        }
+
+        .sort-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: var(--secondary);
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            transition: color 0.18s ease;
+        }
+
+        .sort-button:hover {
+            color: var(--primary);
+        }
+
+        .sort-button svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            display: block;
         }
 
         .col-name {
@@ -939,7 +967,12 @@
                     <strong>Daftar Cabang</strong>
                 </nav>
 
-                <h2 class="content-title">Daftar Cabang</h2>
+                <div class="page-heading">
+                    <div>
+                        <h2 class="content-title">Daftar Cabang</h2>
+                        <p class="subtitle">Kelola seluruh daftar cabang Eatz &amp; Chillz beserta bentuk usaha dan region.</p>
+                    </div>
+                </div>
 
                 <!-- SEARCH & FILTER -->
                 <section class="toolbar">
@@ -1057,7 +1090,12 @@
 
                             <thead>
                                 <tr>
-                                    <th class="col-no">No</th>
+                                    <th class="col-no">
+                                        <button type="button" class="sort-button" id="sortNumber" title="Urutkan cabang terbaru atau terlama" aria-label="Urutkan cabang terbaru atau terlama">
+                                            No
+                                            <span id="sortIconWrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+                                        </button>
+                                    </th>
                                     <th class="col-name">Nama Cabang</th>
                                     <th class="col-address">Alamat</th>
                                     <th class="col-business">Bentuk</th>
@@ -1214,6 +1252,13 @@
             }
         ];
 
+        if (window.EatzMasterData && typeof window.EatzMasterData.getAllBranches === "function") {
+            const masterBranches = window.EatzMasterData.getAllBranches();
+            if (Array.isArray(masterBranches) && masterBranches.length) {
+                branchData.length = 0;
+                masterBranches.forEach(item => branchData.push({ ...item }));
+            }
+        }
         try {
             const extraBranches = JSON.parse(localStorage.getItem("eatz_branches") || "[]");
             if (Array.isArray(extraBranches)) {
@@ -1254,8 +1299,47 @@
         let selectedBusiness = "Semua Bentuk";
         let selectedRegion = "Semua Region";
         let searchKeyword = "";
+        let sortNewestFirst = true;
         let currentPage = 1;
         let rowsPerPage = 5;
+
+        const INDONESIAN_MONTHS = {
+            januari: 0, jan: 0,
+            februari: 1, feb: 1,
+            maret: 2, mar: 2,
+            april: 3, apr: 3,
+            mei: 4,
+            juni: 5, jun: 5,
+            juli: 6, jul: 6,
+            agustus: 7, agu: 7, agt: 7, aug: 7,
+            september: 8, sep: 8, sept: 8,
+            oktober: 9, okt: 9, oct: 9,
+            november: 10, nov: 10,
+            desember: 11, des: 11, dec: 11
+        };
+
+        function parseIndonesianDate(value) {
+            const text = String(value || "").trim().toLowerCase();
+            const match = text.match(/^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/);
+            if (match) {
+                const day = Number(match[1]);
+                const month = INDONESIAN_MONTHS[match[2]];
+                const year = Number(match[3]);
+                if (month !== undefined && Number.isFinite(day) && Number.isFinite(year)) {
+                    return new Date(year, month, day).getTime();
+                }
+            }
+            const parsed = Date.parse(text);
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        function updateSortIcon() {
+            const sortIconWrap = document.getElementById("sortIconWrap");
+            if (!sortIconWrap) return;
+            sortIconWrap.innerHTML = sortNewestFirst
+                ? '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>'
+                : '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/></svg>';
+        }
 
         /* ================================
            LOAD SIDEBAR
@@ -1307,13 +1391,19 @@
            FILTER DATA
         ================================= */
 
+        function normalizeBranchBusiness(val) {
+            const low = String(val || "").trim().toLowerCase();
+            if (low.includes("dine")) return "dine-in";
+            return low;
+        }
+
         function getFilteredBranches() {
             const keyword = searchKeyword.toLowerCase();
 
-            return branchData.filter(branch => {
+            const list = branchData.filter(branch => {
                 const matchesBusiness =
                     selectedBusiness === "Semua Bentuk" ||
-                    branch.business === selectedBusiness;
+                    normalizeBranchBusiness(branch.business) === normalizeBranchBusiness(selectedBusiness);
 
                 const matchesRegion =
                     selectedRegion === "Semua Region" ||
@@ -1324,6 +1414,18 @@
                     branch.address.toLowerCase().includes(keyword);
 
                 return matchesBusiness && matchesRegion && matchesSearch;
+            });
+
+            return list.slice().sort((a, b) => {
+                const timeDiff = parseIndonesianDate(b.date) - parseIndonesianDate(a.date);
+                if (timeDiff !== 0) return sortNewestFirst ? timeDiff : -timeDiff;
+
+                const newDiff = Number(Boolean(b.isNew)) - Number(Boolean(a.isNew));
+                if (newDiff !== 0) return sortNewestFirst ? newDiff : -newDiff;
+
+                return sortNewestFirst
+                    ? Number(a.id) - Number(b.id)
+                    : Number(b.id) - Number(a.id);
             });
         }
 
@@ -1618,6 +1720,13 @@
             renderTable();
         });
 
+        document.getElementById("sortNumber").addEventListener("click", () => {
+            sortNewestFirst = !sortNewestFirst;
+            updateSortIcon();
+            currentPage = 1;
+            renderTable();
+        });
+
         /* ================================
            RESET FILTER
         ================================= */
@@ -1626,7 +1735,9 @@
             selectedBusiness = "Semua Bentuk";
             selectedRegion = "Semua Region";
             searchKeyword = "";
+            sortNewestFirst = true;
             currentPage = 1;
+            updateSortIcon();
 
             document.getElementById("branchSearch").value = "";
 

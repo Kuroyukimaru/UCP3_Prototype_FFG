@@ -73,7 +73,7 @@
     function normalizeMenuRecord(menu) {
         const businesses = splitMultiField(menu.businesses, menu.business);
         const regions = splitMultiField(menu.regions, menu.region);
-        return {
+        const rec = {
             id: Number(menu.id),
             name: String(menu.name || ''),
             category: String(menu.category || ''),
@@ -85,6 +85,10 @@
             description: String(menu.description || ''),
             image: typeof menu.image === 'string' ? menu.image : ''
         };
+        if (typeof menu.baseDaily === 'number' && Number.isFinite(menu.baseDaily)) {
+            rec.baseDaily = menu.baseDaily;
+        }
+        return rec;
     }
 
     function cloneDefaults() {
@@ -92,6 +96,9 @@
     }
 
     function loadMenus() {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getAllMenus === 'function') {
+            return window.EatzMasterData.getAllMenus().map(normalizeMenuRecord);
+        }
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
 
@@ -116,6 +123,11 @@
 
     function saveMenus() {
         try {
+            if (window.EatzMasterData && typeof window.EatzMasterData.saveAllMenus === 'function') {
+                const ok = window.EatzMasterData.saveAllMenus(state.menus);
+                if (!ok) throw new Error('Quota or storage error');
+                return true;
+            }
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state.menus));
             return true;
         } catch (error) {
@@ -345,69 +357,56 @@
     }
 
     function initSidebarNavigation() {
-        const currentPath = window.location.pathname;
+        const container = document.getElementById('sidebar-container');
+        if (!container) return;
 
-        const links = document.querySelectorAll(
-            '#sidebar-container a.nav-link, #sidebar-container a.nav-subitem'
-        );
+        container.querySelectorAll('.nav-submenu').forEach(sub => {
+            sub.hidden = false;
+            sub.removeAttribute('hidden');
+        });
 
+        if (window.EatzAuth && typeof window.EatzAuth.initSidebar === 'function') {
+            window.EatzAuth.initSidebar(container);
+            return;
+        }
+
+        const normalizePath = (p) => String(p || '').replace(/\\/g, '/').replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
+        const currentPath = normalizePath(window.location.pathname);
+        const effectivePath = (currentPath.endsWith('/ux1/gm/tambah-menu') || currentPath.endsWith('/ux1/gm/ubah-menu'))
+            ? currentPath.replace(/\/ux1\/gm\/(tambah-menu|ubah-menu)$/, '/ux1/gm/kelola-menu')
+            : currentPath;
+
+        const links = container.querySelectorAll('a.nav-link, a.nav-subitem');
         links.forEach(link => {
             const href = link.getAttribute('href');
-
             if (!href || href === '#') return;
-
             let target;
-
             try {
                 target = new URL(href, window.location.origin);
-            } catch (error) {
+            } catch {
                 return;
             }
-
-            const active = target.pathname === currentPath;
-
+            const targetPath = normalizePath(target.pathname);
+            const isDashboardDuplicate =
+                link.dataset.page === 'Dashboard' &&
+                Array.from(links).some(other =>
+                    other !== link &&
+                    other.getAttribute('href') &&
+                    normalizePath(new URL(other.getAttribute('href'), window.location.origin).pathname) === effectivePath
+                );
+            const active = !isDashboardDuplicate && targetPath === effectivePath;
             link.classList.toggle('active', active);
-
             if (!active) return;
 
             const group = link.closest('.nav-group');
-
-            if (!group) return;
-
-            const parent = group.querySelector('.nav-parent');
-            const submenu = group.querySelector('.nav-submenu');
-
-            if (parent && submenu) {
-                parent.classList.add('active');
-                parent.setAttribute('aria-expanded', 'true');
-                submenu.hidden = false;
-                submenu.classList.add('open');
+            if (group) {
+                group.open = true;
+                const parent = group.querySelector(':scope > summary, .nav-parent');
+                if (parent) {
+                    parent.classList.add('active');
+                    parent.setAttribute('aria-expanded', 'true');
+                }
             }
-        });
-
-        document.querySelectorAll(
-            '#sidebar-container .nav-group'
-        ).forEach(group => {
-            const parent = group.querySelector('.nav-parent');
-            const submenu = group.querySelector('.nav-submenu');
-
-            if (!parent || !submenu) return;
-
-            if (parent.dataset.menuBound === 'true') return;
-
-            parent.dataset.menuBound = 'true';
-
-            parent.addEventListener('click', event => {
-                event.preventDefault();
-
-                const opening = submenu.hidden;
-
-                submenu.hidden = !opening;
-                submenu.classList.toggle('open', opening);
-
-                parent.classList.toggle('active', opening);
-                parent.setAttribute('aria-expanded', String(opening));
-            });
         });
     }
 

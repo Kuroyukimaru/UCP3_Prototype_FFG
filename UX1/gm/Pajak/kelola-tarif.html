@@ -1336,10 +1336,10 @@
         const STORAGE_KEY = "eatz_tariffs";
 
         const defaultTariffs = [
-            { id: 1, region: "DI Yogyakarta", business: "Dine-in", tax: 5, service: 7 },
+            { id: 1, region: "Yogyakarta", business: "Dine-in", tax: 5, service: 7 },
             { id: 2, region: "Sumatera Barat", business: "Express", tax: 5, service: null },
             { id: 3, region: "Jawa Barat", business: "Express", tax: 5, service: null },
-            { id: 4, region: "DI Yogyakarta", business: "Drink Stall", tax: 5, service: null },
+            { id: 4, region: "Yogyakarta", business: "Drink Stall", tax: 5, service: null },
             { id: 5, region: "Jawa Barat", business: "Snack Stall", tax: 5, service: null },
             { id: 6, region: "DKI Jakarta", business: "Dine-in", tax: 10, service: 7 },
             { id: 7, region: "DKI Jakarta", business: "Coffee Shop", tax: 10, service: 5 },
@@ -1986,6 +1986,10 @@ tableBody.addEventListener("click", event => {
     const action = button.dataset.action;
 
     if (action === "edit") {
+        try {
+            sessionStorage.setItem("eatz_edit_tariff_id", String(id));
+            localStorage.setItem("eatz_edit_tariff_id", String(id));
+        } catch {}
         window.location.href = `ubah-tarif.html?id=${id}`;
         return;
     }

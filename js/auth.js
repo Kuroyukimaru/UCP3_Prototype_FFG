@@ -174,6 +174,17 @@
         });
     }
 
+    const NESTED_SIDEBAR_PARENTS = [
+        { child: '/ux1/gm/tambah-menu', parent: '/ux1/gm/kelola-menu' },
+        { child: '/ux1/gm/ubah-menu', parent: '/ux1/gm/kelola-menu' },
+        { child: '/ux1/gm/pajak/tambah-tarif', parent: '/ux1/gm/pajak/kelola-tarif' },
+        { child: '/ux1/gm/pajak/ubah-tarif', parent: '/ux1/gm/pajak/kelola-tarif' },
+        { child: '/ux1/rm/usulan-menu/tambah-usulan', parent: '/ux1/rm/usulan-menu/usulan-menu' },
+        { child: '/ux3/gm/cabang/detail-cabang', parent: '/ux3/gm/cabang/daftar-cabang' },
+        { child: '/ux3/gm/rm/tambah-rm', parent: '/ux3/gm/rm/daftar-rm' },
+        { child: '/ux3/gm/region/tambah-region', parent: '/ux3/gm/region/daftar-region' }
+    ];
+
     function initSidebar(container) {
         const root = container || document.getElementById('sidebar-container');
         if (!root) return;
@@ -182,9 +193,18 @@
 
         applySessionUI(getSession());
 
-        const normalizePath = (p) => String(p || '').replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
+        const normalizePath = (p) => String(p || '').replace(/\\/g, '/').replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
         const currentPath = normalizePath(window.location.pathname);
+        const nestedMatch = NESTED_SIDEBAR_PARENTS.find(item => currentPath.endsWith(item.child));
+        const effectivePath = nestedMatch
+            ? currentPath.slice(0, currentPath.length - nestedMatch.child.length) + nestedMatch.parent
+            : currentPath;
         const links = sidebar.querySelectorAll('.nav-link, .nav-subitem');
+
+        sidebar.querySelectorAll('.nav-submenu').forEach(sub => {
+            sub.hidden = false;
+            sub.removeAttribute('hidden');
+        });
 
         links.forEach(link => {
             const rawHref = link.getAttribute('href');
@@ -202,22 +222,32 @@
                 Array.from(links).some(other =>
                     other !== link &&
                     other.getAttribute('href') &&
-                    normalizePath(new URL(other.getAttribute('href'), resolvedHref).pathname) === currentPath
+                    normalizePath(new URL(other.getAttribute('href'), resolvedHref).pathname) === effectivePath
                 );
 
             const isNestedUsulanRm =
                 link.dataset.page === 'Usulan Menu' &&
                 currentPath.includes('/ux1/rm/usulan-menu/');
 
-            const isActive = !isDashboardDuplicate && (currentPath === targetPath || isNestedUsulanRm);
+            const isActive = !isDashboardDuplicate && (effectivePath === targetPath || isNestedUsulanRm);
             link.classList.toggle('active', isActive);
             if (isActive) {
                 const parentGroup = link.closest('.nav-group');
                 if (parentGroup) {
                     parentGroup.open = true;
                     const summary = parentGroup.querySelector(':scope > summary');
-                    if (summary) summary.classList.add('active');
+                    if (summary) {
+                        summary.classList.add('active');
+                        summary.setAttribute('aria-expanded', 'true');
+                    }
                 }
+            }
+        });
+
+        sidebar.querySelectorAll('.nav-group').forEach(group => {
+            const summary = group.querySelector(':scope > summary');
+            if (summary) {
+                summary.setAttribute('aria-expanded', String(Boolean(group.open)));
             }
         });
 
@@ -225,6 +255,10 @@
             sidebar.dataset.authToggleBound = 'true';
             sidebar.querySelectorAll('.nav-group').forEach(group => {
                 group.addEventListener('toggle', () => {
+                    const summary = group.querySelector(':scope > summary');
+                    if (summary) {
+                        summary.setAttribute('aria-expanded', String(Boolean(group.open)));
+                    }
                     if (!group.open) return;
                     sidebar.querySelectorAll('.nav-group').forEach(other => {
                         if (other !== group) other.open = false;
@@ -271,7 +305,7 @@
     });
 
     const BASE_GM_REGIONS = [
-        { id: 1, name: 'DI Yogyakarta', manager: 'Regina Rana Nabila', branch: 10, businesses: ['Dine-in', 'Coffee Shop', 'Express', 'Snack Stall', 'Drink Stall'] },
+        { id: 1, name: 'Yogyakarta', manager: 'Regina Rana Nabila', branch: 30, businesses: ['Dine-in', 'Coffee Shop', 'Express', 'Snack Stall', 'Drink Stall'] },
         { id: 2, name: 'Jawa Barat', manager: 'Putri Aulia Syafira Arif', branch: 5, businesses: ['Dine-in', 'Coffee Shop', 'Express', 'Drink Stall'] },
         { id: 3, name: 'Sumatera Barat', manager: 'Faradila Fasya', branch: 3, businesses: ['Dine-in', 'Express', 'Snack Stall'] },
         { id: 4, name: 'DKI Jakarta', manager: 'Nadia Putri', branch: 8, businesses: ['Dine-in', 'Coffee Shop', 'Express', 'Snack Stall'] },
@@ -295,8 +329,8 @@
     ];
 
     const REGION_ALIAS_MAP = {
-        'yogyakarta': 'di yogyakarta',
-        'di yogyakarta': 'di yogyakarta',
+        'yogyakarta': 'yogyakarta',
+        'di yogyakarta': 'yogyakarta',
         'jakarta': 'dki jakarta',
         'dki jakarta': 'dki jakarta',
         'sumatra barat': 'sumatera barat',
@@ -400,6 +434,10 @@
             if (assignHit && assignHit.rmName) {
                 reg.manager = assignHit.rmName;
             }
+            if (regionsMatch(reg.name, 'Yogyakarta')) {
+                const yogyaLiveCount = readRawBranchesList().filter(b => regionsMatch(b.region, reg.name)).length;
+                if (yogyaLiveCount > 0) reg.branch = yogyaLiveCount;
+            }
             reg.status = (reg.manager && String(reg.manager).trim() !== '' && String(reg.manager).trim() !== '-')
                 ? 'Ditugaskan'
                 : 'Belum Ditugaskan';
@@ -442,6 +480,353 @@
         if (currentVal && Array.from(selectEl.options).some(o => o.value === currentVal)) {
             selectEl.value = currentVal;
         }
+    }
+
+    const MENU_STORAGE_KEY = 'eatz_chillz_menus';
+    const MENU_SEED_MARKER = 'eatz_menus_master_50_v2';
+    const BRANCH_STORAGE_KEY = 'eatz_branches';
+    const BRANCH_SEED_MARKER = 'eatz_branches_master_30yg_v1';
+
+    const BASE_MENUS = [
+        // 10 menu dasar + 48 makanan tambahan = 50 menu Makanan + 10 Minuman/Kopi/Snack
+        { id: 1, name: 'Kopi Susu Gula Aren', category: 'Kopi', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta'], price: 28000, description: 'Kopi susu creamy dengan perpaduan espresso dan gula aren.' },
+        { id: 2, name: 'Cheese Coin Cake', category: 'Makanan', businesses: ['Dine-in', 'Coffee Shop'], regions: ['Jawa Barat', 'DI Yogyakarta'], price: 22000, description: 'Cheese Coin Cake hangat dengan lelehan keju gurih manis.', baseDaily: 21 },
+        { id: 3, name: 'Es Teh Manis', category: 'Minuman', businesses: ['Dine-in'], regions: ['Sumatera Barat'], price: 18000, description: 'Es teh manis yang segar.' },
+        { id: 4, name: 'Milk Tea & Boba', category: 'Minuman', businesses: ['Express'], regions: ['Jawa Barat'], price: 25000, description: 'Milk tea dengan tambahan boba.' },
+        { id: 5, name: 'Jas Jus Strawberry', category: 'Minuman Instan', businesses: ['Drink Stall'], regions: ['DI Yogyakarta'], price: 20000, description: 'Minuman instan rasa strawberry.' },
+        { id: 6, name: 'Kentang Goreng', category: 'Snack', businesses: ['Snack Stall'], regions: ['DI Yogyakarta'], price: 16000, description: 'Kentang goreng renyah.' },
+        { id: 7, name: 'Cappuccino', category: 'Kopi', businesses: ['Coffee Shop'], regions: ['Jawa Barat'], price: 24000, description: 'Kopi cappuccino dengan foam susu.' },
+        { id: 8, name: 'Ayam Bakar Madu', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['Sumatera Barat', 'DI Yogyakarta', 'DKI Jakarta'], price: 35000, description: 'Ayam bakar empuk dengan olesan madu dan sambal khas.', baseDaily: 26 },
+        { id: 9, name: 'Lemon Tea', category: 'Minuman', businesses: ['Drink Stall'], regions: ['DI Yogyakarta'], price: 17000, description: 'Teh lemon segar.' },
+        { id: 10, name: 'Roti Bakar Cokelat', category: 'Snack', businesses: ['Express'], regions: ['Jawa Barat'], price: 19000, description: 'Roti bakar dengan cokelat.' },
+        { id: 11, name: 'Nasi Goreng Spesial', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['DI Yogyakarta', 'DKI Jakarta', 'Jawa Barat'], price: 32000, description: 'Nasi goreng rempah dengan telur, ayam suwir, dan acar.', baseDaily: 29 },
+        { id: 12, name: 'Mie Goreng Jawa', category: 'Makanan', businesses: ['Dine-in'], regions: ['DI Yogyakarta', 'Jawa Tengah'], price: 28000, description: 'Mie goreng bumbu kemiri kecap manis dengan sayuran segar.', baseDaily: 24 },
+        { id: 13, name: 'Sate Ayam Sambal Kacang', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'DI Yogyakarta', 'Jawa Timur'], price: 34000, description: 'Sate ayam panggang dengan bumbu kacang gurih.', baseDaily: 27 },
+        { id: 14, name: 'Chicken Katsu Curry', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['Jawa Barat', 'DI Yogyakarta', 'DKI Jakarta'], price: 36000, description: 'Chicken katsu renyah disiram saus kari Jepang hangat.', baseDaily: 25 },
+        { id: 15, name: 'Beef Teriyaki Bowl', category: 'Makanan', businesses: ['Express'], regions: ['DKI Jakarta', 'DI Yogyakarta', 'Banten'], price: 38000, description: 'Irisan daging sapi saus teriyaki di atas nasi hangat.', baseDaily: 22 },
+        { id: 16, name: 'Croissant Butter Savory', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta', 'Jawa Barat', 'Bali'], price: 26000, description: 'Croissant mentega renyah dengan isian keju smoked herb.', baseDaily: 20 },
+        { id: 17, name: 'Nasi Ayam Geprek Sambal Matah', category: 'Makanan', businesses: ['Express'], regions: ['Jawa Barat', 'DI Yogyakarta', 'Bali'], price: 27000, description: 'Ayam goreng tepung renyah dengan sambal matah segar.', baseDaily: 21 },
+        { id: 18, name: 'Spaghetti Carbonara', category: 'Makanan', businesses: ['Dine-in', 'Coffee Shop'], regions: ['Bali', 'DKI Jakarta', 'DI Yogyakarta'], price: 39000, description: 'Pasta spaghetti saus krim keju dan smoked beef.', baseDaily: 19 },
+        { id: 19, name: 'Nasi Goreng Seafood', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'Sulawesi Selatan'], price: 35000, description: 'Nasi goreng dengan udang, cumi, dan bumbu bawang.', baseDaily: 18 },
+        { id: 20, name: 'Sandwich Smoked Beef', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Barat', 'DI Yogyakarta'], price: 29000, description: 'Roti panggang isi daging asap, selada, dan saus mustard.', baseDaily: 17 },
+        { id: 21, name: 'Bento Chicken Teriyaki', category: 'Makanan', businesses: ['Express'], regions: ['Banten', 'DKI Jakarta', 'DI Yogyakarta'], price: 33000, description: 'Paket bento ayam teriyaki lengkap dengan salad kol.', baseDaily: 16 },
+        { id: 22, name: 'Soto Betawi Kuah Susu', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'Banten'], price: 37000, description: 'Soto daging khas Betawi berkuah santan susu gurih.', baseDaily: 15 },
+        { id: 23, name: 'Pasta Aglio Olio Tuna', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Bali', 'DKI Jakarta'], price: 36000, description: 'Spaghetti tumis bawang putih, cabai kering, dan tuna.', baseDaily: 14 },
+        { id: 24, name: 'Nasi Kulit Crispy', category: 'Makanan', businesses: ['Express'], regions: ['DI Yogyakarta', 'Jawa Tengah'], price: 25000, description: 'Nasi hangat dengan kulit ayam goreng renyah dan sambal.', baseDaily: 13 },
+        { id: 25, name: 'Iga Bakar Madu', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Tengah', 'DI Yogyakarta'], price: 54000, description: 'Iga sapi empuk bakar madu dengan kuah kaldu gurih.', baseDaily: 12 },
+        { id: 26, name: 'Chicken Quesadilla', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DKI Jakarta', 'Bali'], price: 34000, description: 'Tortilla panggang isi ayam panggang dan keju mozzarella.', baseDaily: 11 },
+        { id: 27, name: 'Rice Bowl Dori Sambal Dabu', category: 'Makanan', businesses: ['Express'], regions: ['Sulawesi Utara', 'DI Yogyakarta'], price: 31000, description: 'Ikan dori crispy di atas nasi dengan sambal dabu segar.', baseDaily: 10 },
+        { id: 28, name: 'Bakmi Ayam Jamur', category: 'Makanan', businesses: ['Dine-in'], regions: ['Aceh', 'DI Yogyakarta', 'Sumatera Utara'], price: 27000, description: 'Bakmi kenyal topping ayam kecap jamur dan pangsit.', baseDaily: 9 },
+        { id: 29, name: 'Tuna Melt Toast', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Tengah', 'DI Yogyakarta'], price: 28000, description: 'Roti panggang isi tuna creamy dan keju leleh.', baseDaily: 8 },
+        { id: 30, name: 'Nasi Uduk Komplit', category: 'Makanan', businesses: ['Dine-in'], regions: ['Banten', 'DKI Jakarta'], price: 26000, description: 'Nasi uduk harum santan dengan ayam goreng dan sambal.', baseDaily: 5 },
+        { id: 31, name: 'Ayam Crispy Sambal Ijo', category: 'Makanan', businesses: ['Express'], regions: ['Sumatera Barat', 'Riau'], price: 25000, description: 'Ayam goreng renyah dengan sambal hijau khas Minang.', baseDaily: 4 },
+        { id: 32, name: 'Lasagna Panggang', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Timur', 'DI Yogyakarta'], price: 42000, description: 'Lapisan pasta saus daging bolognese dan bechamel.', baseDaily: 3 },
+        { id: 33, name: 'Nasi Bakar Cakalang', category: 'Makanan', businesses: ['Dine-in'], regions: ['Sulawesi Selatan', 'Sulawesi Utara'], price: 29000, description: 'Nasi berbumbu dibakar daun pisang isi ikan cakalang.', baseDaily: 3 },
+        { id: 34, name: 'Spicy Chicken Wings Rice', category: 'Makanan', businesses: ['Express'], regions: ['Lampung', 'Sumatera Selatan'], price: 28000, description: 'Sayap ayam saus pedas manis disajikan bersama nasi.', baseDaily: 2 },
+        { id: 35, name: 'Quiche Lorraine Mini', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Kalimantan Timur', 'DI Yogyakarta'], price: 27000, description: 'Pai gurih isi telur panggang, keju, dan daging asap.', baseDaily: 2 },
+        { id: 36, name: 'Mie Aceh Daging', category: 'Makanan', businesses: ['Dine-in'], regions: ['Aceh', 'Sumatera Utara'], price: 34000, description: 'Mie tebal rempah kari khas Aceh dengan potongan daging.', baseDaily: 2 },
+        { id: 37, name: 'Chicken Wrap Herb', category: 'Makanan', businesses: ['Express'], regions: ['Kepulauan Riau', 'DI Yogyakarta'], price: 26000, description: 'Tortilla wrap ayam panggang bumbu herbal dan sayuran.', baseDaily: 1 },
+        { id: 38, name: 'Nasi Goreng Kampung', category: 'Makanan', businesses: ['Express'], regions: ['Banten', 'DI Yogyakarta'], price: 24000, description: 'Nasi goreng terasi pedas gurih bergaya rumahan.', baseDaily: 0 },
+        { id: 39, name: 'Ayam Penyet Kremes', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'DI Yogyakarta'], price: 29000, description: 'Ayam penyet sambal terasi dengan kremesan renyah.', baseDaily: 0 },
+        { id: 40, name: 'Rendang Sapi Spesial', category: 'Makanan', businesses: ['Dine-in'], regions: ['Sumatera Barat', 'DI Yogyakarta'], price: 45000, description: 'Daging sapi dimasak perlahan dengan santan dan rempah.', baseDaily: 0 },
+        { id: 41, name: 'Rawon Daging Empuk', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'Kalimantan Barat'], price: 40000, description: 'Sup daging kluwek hitam khas Jawa Timur dengan tauge.', baseDaily: 0 },
+        { id: 42, name: 'Sop Buntut Kuah Rempah', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'DI Yogyakarta'], price: 58000, description: 'Sop buntut sapi berkuah bening pala dan cengkeh.', baseDaily: 0 },
+        { id: 43, name: 'Focaccia Rosemary Cheese', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Bali', 'DI Yogyakarta'], price: 30000, description: 'Roti focaccia lembut dengan rosemary dan keju panggang.', baseDaily: 0 },
+        { id: 44, name: 'Pempek Kapal Selam Bakar', category: 'Makanan', businesses: ['Express'], regions: ['Sumatera Selatan', 'Lampung'], price: 28000, description: 'Pempek isi telur disajikan dengan cuko asam pedas.', baseDaily: 0 },
+        { id: 45, name: 'Lontong Sayur Medan', category: 'Makanan', businesses: ['Dine-in'], regions: ['Sumatera Utara', 'Riau'], price: 24000, description: 'Lontong kuah santan tauco Medan dengan telur balado.', baseDaily: 1 },
+        { id: 46, name: 'Soto Banjar Komplit', category: 'Makanan', businesses: ['Dine-in'], regions: ['Kalimantan Selatan', 'Kalimantan Timur'], price: 31000, description: 'Soto ayam rempah kayu manis lengkap dengan perkedel.', baseDaily: 6 },
+        { id: 47, name: 'Panini Ayam Pesto', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta', 'Jawa Barat'], price: 33000, description: 'Panini panggang isi ayam basil pesto dan tomat.', baseDaily: 7 },
+        { id: 48, name: 'Nasi Tempong Ayam', category: 'Makanan', businesses: ['Dine-in'], regions: ['Bengkulu', 'Jawa Timur'], price: 29000, description: 'Nasi lalapan hangat dengan ayam goreng dan sambal ranti.', baseDaily: 4 },
+        { id: 49, name: 'Mie Koba Spesial', category: 'Makanan', businesses: ['Dine-in'], regions: ['Bangka Belitung', 'Sumatera Selatan'], price: 27000, description: 'Mie kuah kaldu ikan tenggiri khas Bangka dengan jeruk.', baseDaily: 3 },
+        { id: 50, name: 'Nasi Campur Bali', category: 'Makanan', businesses: ['Dine-in'], regions: ['Bali', 'DI Yogyakarta'], price: 36000, description: 'Nasi putih dengan sate lilit, ayam suwir, dan lawar.', baseDaily: 15 },
+        { id: 51, name: 'Steak Ayam Crispy BBQ', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['DKI Jakarta', 'Jawa Barat', 'DI Yogyakarta'], price: 34000, description: 'Dada ayam goreng renyah dengan saus BBQ dan kentang.', baseDaily: 14 },
+        { id: 52, name: 'Rice Bowl Sapi Lada Hitam', category: 'Makanan', businesses: ['Express'], regions: ['DKI Jakarta', 'DI Yogyakarta', 'Kalimantan Barat'], price: 37000, description: 'Nasi mangkuk daging sapi tumis saus lada hitam.', baseDaily: 12 },
+        { id: 53, name: 'Croissant Egg & Cheese', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta', 'DKI Jakarta', 'Banten'], price: 29000, description: 'Croissant hangat isi telur orak-arik lembut dan cheddar.', baseDaily: 11 },
+        { id: 54, name: 'Mie Ayam Pangsit Rebus', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Tengah', 'DI Yogyakarta'], price: 25000, description: 'Mie ayam manis gurih lengkap dengan pangsit rebus.', baseDaily: 10 },
+        { id: 55, name: 'Nasi Liwet Teri Pete', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Barat', 'DKI Jakarta'], price: 32000, description: 'Nasi liwet gurih taburan teri medan dengan ayam suwir.', baseDaily: 9 },
+        { id: 56, name: 'Dori Sambal Matah Bowl', category: 'Makanan', businesses: ['Express'], regions: ['Bali', 'Jawa Timur', 'DI Yogyakarta'], price: 31000, description: 'Fillet dori crispy dengan sambal matah kecombrang.', baseDaily: 8 },
+        { id: 57, name: 'Mac & Cheese Panggang', category: 'Makanan', businesses: ['Coffee Shop', 'Dine-in'], regions: ['DKI Jakarta', 'Jawa Barat', 'DI Yogyakarta'], price: 35000, description: 'Makaroni panggang saus tiga keju dengan remah roti.', baseDaily: 6 },
+        { id: 58, name: 'Bebek Goreng Sambal Hitam', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'DKI Jakarta', 'DI Yogyakarta'], price: 44000, description: 'Bebek goreng empuk disajikan dengan bumbu hitam Madura.', baseDaily: 13 }
+    ];
+
+    const BASE_BRANCHES = [
+        { id: 1, name: 'Eatz and Chillz Bantul', address: 'Jl. Bantul No. 10, Bantul, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'bantul@eatzchillz.com', bm: 'Andi Wijaya', rm: 'Regina Rana Nabila', date: '15 Oktober 2026', isNew: true },
+        { id: 2, name: 'Eatz and Chillz Taman Siswa', address: 'Jl. Taman Siswa No. 12, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'tamansiswa@eatzchillz.com', bm: 'Rina Marlina', rm: 'Regina Rana Nabila', date: '15 Oktober 2026', isNew: true },
+        { id: 3, name: 'Eatz and Chillz Sleman', address: 'Jl. Jombor No. 5, Sleman, Yogyakarta', business: 'Coffee Shop', region: 'Yogyakarta', contact: 'sleman@eatzchillz.com', bm: 'Budi Hartono', rm: 'Regina Rana Nabila', date: '15 Oktober 2026', isNew: true },
+        { id: 4, name: 'Eatz and Chillz Taman Tirto', address: 'Jl. Tirto No. 6, Kasihan, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: 'tamantirto@eatzchillz.com', bm: 'Rama Putra', rm: 'Regina Rana Nabila', date: '10 Februari 2026', isNew: false },
+        { id: 5, name: 'Eatz and Chillz Godean', address: 'Jl. Godean KM 6, Sleman, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: 'godean@eatzchillz.com', bm: 'Dian Kusuma', rm: 'Regina Rana Nabila', date: '9 Januari 2026', isNew: false },
+        { id: 101, name: 'Eatz and Chillz Malioboro', address: 'Jl. Malioboro No. 45, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'malioboro@eatzchillz.com', bm: 'Fajar Hidayat', rm: 'Regina Rana Nabila', date: '12 Maret 2026', isNew: false },
+        { id: 102, name: 'Eatz and Chillz Gejayan', address: 'Jl. Affandi No. 18, Sleman, Yogyakarta', business: 'Coffee Shop', region: 'Yogyakarta', contact: 'gejayan@eatzchillz.com', bm: 'Tari Maharani', rm: 'Regina Rana Nabila', date: '22 Maret 2026', isNew: false },
+        { id: 103, name: 'Eatz and Chillz Seturan', address: 'Jl. Seturan Raya No. 88, Yogyakarta', business: 'Snack Stall', region: 'Yogyakarta', contact: 'seturan@eatzchillz.com', bm: 'Bagus Permana', rm: 'Regina Rana Nabila', date: '4 April 2026', isNew: false },
+        { id: 104, name: 'Eatz and Chillz Kaliurang', address: 'Jl. Kaliurang KM 9, Sleman, Yogyakarta', business: 'Coffee Shop', region: 'Yogyakarta', contact: 'kaliurang@eatzchillz.com', bm: 'Sinta Lestari', rm: 'Regina Rana Nabila', date: '18 Mei 2026', isNew: false },
+        { id: 105, name: 'Eatz and Chillz Kotagede', address: 'Jl. Kemasan No. 23, Yogyakarta', business: 'Drink Stall', region: 'Yogyakarta', contact: 'kotagede@eatzchillz.com', bm: 'Gilang Ramadhan', rm: 'Regina Rana Nabila', date: '2 Juni 2026', isNew: false },
+        { id: 106, name: 'Eatz and Chillz Maguwo', address: 'Jl. Raya Tajem No. 14, Sleman, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: 'maguwo@eatzchillz.com', bm: 'Nadia Putri', rm: 'Regina Rana Nabila', date: '19 Juli 2026', isNew: false },
+        { id: 107, name: 'Eatz and Chillz Condongcatur', address: 'Jl. Ring Road Utara No. 7, Yogyakarta', business: 'Snack Stall', region: 'Yogyakarta', contact: 'condongcatur@eatzchillz.com', bm: 'Reza Mahendra', rm: 'Regina Rana Nabila', date: '8 Agustus 2026', isNew: false },
+        { id: 108, name: 'Eatz and Chillz Palagan', address: 'Jl. Palagan Tentara Pelajar KM 8, Sleman, Yogyakarta', business: 'Coffee Shop', region: 'Yogyakarta', contact: 'palagan@eatzchillz.com', bm: 'Nabila Nasution', rm: 'Regina Rana Nabila', date: '11 Agustus 2026', isNew: false },
+        { id: 109, name: 'Eatz and Chillz Wates', address: 'Jl. Wates KM 12, Kulon Progo, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'wates@eatzchillz.com', bm: 'Azizah Aurelia', rm: 'Regina Rana Nabila', date: '14 Agustus 2026', isNew: false },
+        { id: 110, name: 'Eatz and Chillz Wonosari', address: 'Jl. Baron No. 21, Gunungkidul, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'wonosari@eatzchillz.com', bm: 'Lulu Lutfiah', rm: 'Regina Rana Nabila', date: '19 Agustus 2026', isNew: false },
+        { id: 111, name: 'Eatz and Chillz Kalasan', address: 'Jl. Solo KM 13, Kalasan, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: 'kalasan@eatzchillz.com', bm: 'Rizky Pratama', rm: 'Regina Rana Nabila', date: '22 Agustus 2026', isNew: false },
+        { id: 112, name: 'Eatz and Chillz Pakem', address: 'Jl. Kaliurang KM 17, Pakem, Yogyakarta', business: 'Coffee Shop', region: 'Yogyakarta', contact: 'pakem@eatzchillz.com', bm: 'Deni Kurniawan', rm: 'Regina Rana Nabila', date: '25 Agustus 2026', isNew: false },
+        { id: 113, name: 'Eatz and Chillz Imogiri', address: 'Jl. Imogiri Timur KM 11, Bantul, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'imogiri@eatzchillz.com', bm: 'Hana Kartika', rm: 'Regina Rana Nabila', date: '29 Agustus 2026', isNew: false },
+        { id: 114, name: 'Eatz and Chillz Prambanan', address: 'Jl. Raya Jogja–Solo No. 55, Prambanan, Yogyakarta', business: 'Snack Stall', region: 'Yogyakarta', contact: 'prambanan@eatzchillz.com', bm: 'Yoga Prakoso', rm: 'Regina Rana Nabila', date: '2 September 2026', isNew: false },
+        { id: 115, name: 'Eatz and Chillz Pogung', address: 'Jl. Kaliurang KM 5,5, Sleman, Yogyakarta', business: 'Coffee Shop', region: 'Yogyakarta', contact: 'pogung@eatzchillz.com', bm: 'Maya Putri', rm: 'Regina Rana Nabila', date: '5 September 2026', isNew: false },
+        { id: 116, name: 'Eatz and Chillz Demangan', address: 'Jl. Gejayan No. 31, Depok, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: 'demangan@eatzchillz.com', bm: 'Aldi Wijaya', rm: 'Regina Rana Nabila', date: '8 September 2026', isNew: false },
+        { id: 117, name: 'Eatz and Chillz Kotabaru', address: 'Jl. Suroto No. 16, Kotabaru, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'kotabaru@eatzchillz.com', bm: 'Citra Dewi', rm: 'Regina Rana Nabila', date: '11 September 2026', isNew: false },
+        { id: 118, name: 'Eatz and Chillz Baciro', address: 'Jl. Melati Wetan No. 9, Baciro, Yogyakarta', business: 'Coffee Shop', region: 'Yogyakarta', contact: 'baciro@eatzchillz.com', bm: 'Bintang Pratama', rm: 'Regina Rana Nabila', date: '14 September 2026', isNew: false },
+        { id: 119, name: 'Eatz and Chillz Janti', address: 'Jl. Laksda Adisucipto KM 6, Depok, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: 'janti@eatzchillz.com', bm: 'Vina Permata', rm: 'Regina Rana Nabila', date: '17 September 2026', isNew: false },
+        { id: 120, name: 'Eatz and Chillz Kasihan', address: 'Jl. Brawijaya No. 40, Kasihan, Yogyakarta', business: 'Drink Stall', region: 'Yogyakarta', contact: 'kasihan@eatzchillz.com', bm: 'Ilham Saputra', rm: 'Regina Rana Nabila', date: '20 September 2026', isNew: false },
+        { id: 121, name: 'Eatz and Chillz Sedayu', address: 'Jl. Wates KM 9, Sedayu, Yogyakarta', business: 'Snack Stall', region: 'Yogyakarta', contact: 'sedayu@eatzchillz.com', bm: 'Raka Mahesa', rm: 'Regina Rana Nabila', date: '23 September 2026', isNew: false },
+        { id: 122, name: 'Eatz and Chillz Berbah', address: 'Jl. Raya Berbah No. 14, Sleman, Yogyakarta', business: 'Express', region: 'Yogyakarta', contact: 'berbah@eatzchillz.com', bm: 'Nadia Safira', rm: 'Regina Rana Nabila', date: '26 September 2026', isNew: false },
+        { id: 123, name: 'Eatz and Chillz Minggir', address: 'Jl. Kebonagung KM 12, Minggir, Yogyakarta', business: 'Drink Stall', region: 'Yogyakarta', contact: 'minggir@eatzchillz.com', bm: 'Farhan Hakim', rm: 'Regina Rana Nabila', date: '29 September 2026', isNew: false },
+        { id: 124, name: 'Eatz and Chillz Seyegan', address: 'Jl. Godean–Seyegan No. 18, Sleman, Yogyakarta', business: 'Snack Stall', region: 'Yogyakarta', contact: 'seyegan@eatzchillz.com', bm: 'Tasya Amalia', rm: 'Regina Rana Nabila', date: '3 Oktober 2026', isNew: false },
+        { id: 125, name: 'Eatz and Chillz Cangkringan', address: 'Jl. Cangkringan KM 14, Sleman, Yogyakarta', business: 'Dine-in', region: 'Yogyakarta', contact: 'cangkringan@eatzchillz.com', bm: 'Bagas Kurnia', rm: 'Regina Rana Nabila', date: '7 Oktober 2026', isNew: false },
+        { id: 6, name: 'Eatz and Chillz Jakarta Selatan', address: 'Jl. Fatmawati No. 20, Jakarta Selatan', business: 'Coffee Shop', region: 'Jakarta', contact: 'jaksel@eatzchillz.com', bm: 'Bima Pratama', rm: 'Nadia Putri', date: '12 Maret 2026', isNew: false },
+        { id: 10, name: 'Eatz and Chillz Depok', address: 'Jl. Margonda Raya No. 25, Jakarta', business: 'Express', region: 'Jakarta', contact: 'depok@eatzchillz.com', bm: 'Kevin Wijaya', rm: 'Nadia Putri', date: '21 Juli 2026', isNew: false },
+        { id: 7, name: 'Eatz and Chillz Dago', address: 'Jl. Dago No. 15, Bandung', business: 'Snack Stall', region: 'Jawa Barat', contact: 'dago@eatzchillz.com', bm: 'Larasati Putri', rm: 'Putri Aulia Syafira Arif', date: '20 April 2026', isNew: false },
+        { id: 8, name: 'Eatz and Chillz Surabaya', address: 'Jl. Darmo No. 8, Surabaya', business: 'Drink Stall', region: 'Jawa Timur', contact: 'surabaya@eatzchillz.com', bm: 'Hendrik Santoso', rm: 'Dinda Maharani', date: '5 Mei 2026', isNew: false },
+        { id: 11, name: 'Eatz and Chillz Padang', address: 'Jl. Sudirman No. 45, Padang', business: 'Coffee Shop', region: 'Sumatera Barat', contact: 'padang@eatzchillz.com', bm: 'Rizky Maulana', rm: 'Faradila Fasya', date: '11 Mei 2026', isNew: false },
+        { id: 12, name: 'Eatz and Chillz Seminyak', address: 'Jl. Kayu Aya No. 19, Denpasar, Bali', business: 'Dine-in', region: 'Bali', contact: 'seminyak@eatzchillz.com', bm: 'Made Arya', rm: 'Intan Permata', date: '25 Mei 2026', isNew: false },
+        { id: 13, name: 'Eatz and Chillz Semarang', address: 'Jl. Pandanaran No. 30, Semarang', business: 'Dine-in', region: 'Jawa Tengah', contact: 'semarang@eatzchillz.com', bm: 'Arif Wibowo', rm: 'Alya Rahma', date: '14 Juni 2026', isNew: false },
+        { id: 14, name: 'Eatz and Chillz Makassar', address: 'Jl. Pettarani No. 17, Makassar', business: 'Express', region: 'Sulawesi Selatan', contact: 'makassar@eatzchillz.com', bm: 'Syahrul Gunawan', rm: 'Salsabila Putri', date: '30 Juni 2026', isNew: false }
+    ];
+
+    function normalizeMenuRecordShared(menu) {
+        const splitVals = (rawArr, rawStr) => {
+            if (Array.isArray(rawArr) && rawArr.length) return rawArr.map(v => String(v || '').trim()).filter(Boolean);
+            return String(rawStr || '').split(',').map(v => v.trim()).filter(Boolean);
+        };
+        const businesses = splitVals(menu.businesses, menu.business);
+        const regions = splitVals(menu.regions, menu.region).map(r => regionsMatch(r, 'Yogyakarta') ? 'Yogyakarta' : r);
+        const rec = {
+            id: Number(menu.id),
+            name: String(menu.name || ''),
+            category: String(menu.category || ''),
+            businesses,
+            business: businesses.join(', '),
+            regions,
+            region: regions.join(', '),
+            price: Number(menu.price) || 0,
+            description: String(menu.description || ''),
+            image: typeof menu.image === 'string' ? menu.image : ''
+        };
+        if (typeof menu.baseDaily === 'number' && Number.isFinite(menu.baseDaily)) {
+            rec.baseDaily = menu.baseDaily;
+        }
+        return rec;
+    }
+
+    function deterministicMenuBaseDaily(id, name) {
+        const str = `${id}|${name}`;
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return 7 + ((h >>> 0) % 18);
+    }
+
+    function getAllMenus() {
+        let list = null;
+        try {
+            const raw = localStorage.getItem(MENU_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) list = parsed.filter(m => m && m.id !== undefined && typeof m.name === 'string');
+            }
+        } catch {}
+
+        if (!list) {
+            const seeded = BASE_MENUS.map(normalizeMenuRecordShared);
+            try {
+                localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(seeded));
+                localStorage.setItem(MENU_SEED_MARKER, '1');
+            } catch {}
+            return seeded;
+        }
+
+        if (!localStorage.getItem(MENU_SEED_MARKER)) {
+            const byId = new Map(list.map(m => [Number(m.id), m]));
+            BASE_MENUS.forEach(seed => {
+                if (!byId.has(Number(seed.id))) {
+                    list.push(seed);
+                } else {
+                    const cur = byId.get(Number(seed.id));
+                    if (typeof cur.baseDaily !== 'number' && typeof seed.baseDaily === 'number') {
+                        cur.baseDaily = seed.baseDaily;
+                    }
+                    if (Number(seed.id) === 2 || Number(seed.id) === 8) {
+                        // Pastikan menu bawaan id 2 & 8 tetap selaras cakupan multi-region
+                        if (!cur.regions && seed.regions) cur.regions = seed.regions;
+                        if (!cur.businesses && seed.businesses) cur.businesses = seed.businesses;
+                    }
+                }
+            });
+            const normalized = list.map(normalizeMenuRecordShared);
+            try {
+                localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(normalized));
+                localStorage.setItem(MENU_SEED_MARKER, '1');
+            } catch {}
+            return normalized;
+        }
+
+        return list.map(normalizeMenuRecordShared);
+    }
+
+    function saveAllMenus(menus) {
+        try {
+            const normalized = (Array.isArray(menus) ? menus : []).map(normalizeMenuRecordShared);
+            localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(normalized));
+            localStorage.setItem(MENU_SEED_MARKER, '1');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    function getFoodTrendMenus(regionFilter = null) {
+        const all = getAllMenus();
+        const foodOnly = all
+            .filter(m => String(m.category || '').trim().toLowerCase() === 'makanan')
+            .map(m => {
+                const validBiz = (m.businesses || []).filter(b => b !== 'Snack Stall' && b !== 'Drink Stall');
+                if (!validBiz.length) return null;
+                const regs = (m.regions && m.regions.length) ? m.regions : ['DI Yogyakarta'];
+                const baseDaily = (typeof m.baseDaily === 'number' && Number.isFinite(m.baseDaily))
+                    ? m.baseDaily
+                    : deterministicMenuBaseDaily(m.id, m.name);
+                return {
+                    id: m.id,
+                    name: m.name,
+                    category: m.category,
+                    businesses: validBiz,
+                    business: validBiz[0],
+                    regions: regs,
+                    region: regs[0],
+                    price: Number(m.price) || 25000,
+                    description: m.description || '',
+                    baseDaily
+                };
+            })
+            .filter(Boolean);
+
+        if (!regionFilter || regionFilter === 'Semua Region') return foodOnly;
+        return foodOnly.filter(f => f.regions.some(r => regionsMatch(r, regionFilter)));
+    }
+
+    function addMenuFromProposal(proposal) {
+        if (!proposal || !proposal.nama) return false;
+        const menus = getAllMenus();
+        const cleanName = String(proposal.nama).trim();
+        if (menus.some(m => m.name.trim().toLowerCase() === cleanName.toLowerCase())) {
+            return true;
+        }
+        const nextId = menus.reduce((mx, m) => Math.max(mx, Number(m.id) || 0), 0) + 1;
+        const regName = String(proposal.region || 'DI Yogyakarta').trim();
+        const matchedReg = getAllRegionNames().find(r => regionsMatch(r, regName)) || regName;
+        menus.unshift(normalizeMenuRecordShared({
+            id: nextId,
+            name: cleanName,
+            category: 'Makanan',
+            businesses: ['Dine-in'],
+            regions: [matchedReg],
+            price: Number(proposal.harga) || 25000,
+            description: String(proposal.deskripsi || `Menu usulan khusus region ${matchedReg}.`),
+            image: typeof proposal.foto === 'string' ? proposal.foto : '',
+            baseDaily: deterministicMenuBaseDaily(nextId, cleanName)
+        }));
+        return saveAllMenus(menus);
+    }
+
+    function normalizeBranchRecord(b) {
+        const rawBiz = String(b.business || 'Dine-in').trim();
+        const biz = /dine/i.test(rawBiz) ? 'Dine-in'
+            : /coffee/i.test(rawBiz) ? 'Coffee Shop'
+            : /express/i.test(rawBiz) ? 'Express'
+            : /snack/i.test(rawBiz) ? 'Snack Stall'
+            : /drink/i.test(rawBiz) ? 'Drink Stall'
+            : rawBiz;
+        return {
+            id: Number(b.id),
+            name: String(b.name || 'Cabang Baru'),
+            address: String(b.address || '-'),
+            business: biz,
+            region: String(b.region || 'Yogyakarta'),
+            contact: String(b.contact || '-'),
+            bm: String(b.bm || '-'),
+            rm: String(b.rm || 'Regional Manager'),
+            date: String(b.date || '15 Oktober 2026'),
+            isNew: Boolean(b.isNew)
+        };
+    }
+
+    function readRawBranchesList() {
+        let list = null;
+        try {
+            const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) list = parsed.filter(b => b && b.id !== undefined && b.name);
+            }
+        } catch {}
+
+        if (!list) {
+            list = BASE_BRANCHES.map(normalizeBranchRecord);
+            try {
+                localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
+                localStorage.setItem(BRANCH_SEED_MARKER, '1');
+            } catch {}
+        } else if (!localStorage.getItem(BRANCH_SEED_MARKER)) {
+            BASE_BRANCHES.forEach(seed => {
+                if (!list.some(b => Number(b.id) === Number(seed.id))) {
+                    list.push(seed);
+                }
+            });
+            list = list.map(normalizeBranchRecord);
+            try {
+                localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
+                localStorage.setItem(BRANCH_SEED_MARKER, '1');
+            } catch {}
+        } else {
+            list = list.map(normalizeBranchRecord);
+        }
+        return list;
+    }
+
+    function getAllBranches() {
+        const list = readRawBranchesList();
+
+        // Sinkronkan nama BM dari eatz_staff dan RM dari assignment region terbaru
+        try {
+            const staff = JSON.parse(localStorage.getItem('eatz_staff') || '[]');
+            const regs = getAllRegions();
+            list.forEach(branch => {
+                if (Array.isArray(staff)) {
+                    const bmMatch = staff.find(s => s && s.role === 'Branch Manager' && Number(s.branchId) === Number(branch.id));
+                    if (bmMatch && bmMatch.name) branch.bm = bmMatch.name;
+                }
+                const regMatch = regs.find(r => regionsMatch(r.name, branch.region));
+                if (regMatch && regMatch.manager && regMatch.manager !== '-') {
+                    branch.rm = regMatch.manager;
+                }
+            });
+        } catch {}
+
+        return list;
+    }
+
+    function saveAllBranches(list) {
+        try {
+            const normalized = (Array.isArray(list) ? list : []).map(normalizeBranchRecord);
+            localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(normalized));
+            localStorage.setItem(BRANCH_SEED_MARKER, '1');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    function getBranchesForRegion(regionName) {
+        return getAllBranches().filter(b => regionsMatch(b.region, regionName));
     }
 
     function getAllRegisteredNiks(extraList = []) {
@@ -935,10 +1320,12 @@
                 text-align: left !important;
             }
             header.page-header .page-heading h1,
+            header.page-header .page-heading .navbar-title,
             header.topbar .topbar-heading h1,
             header.topbar .topbar-title h2,
             header.topbar .breadcrumb .breadcrumb-title,
-            header.report-header .report-heading h1 {
+            header.report-header .report-heading h1,
+            header.report-header .report-heading .navbar-title {
                 margin: 0 !important;
                 padding: 0 !important;
                 color: #302C28 !important;
@@ -1245,13 +1632,33 @@
                 line-height: 1.4 !important;
                 margin: 0 0 8px 0 !important;
             }
-            /* CONSISTENT PAGE MAIN TITLE WRAPPERS (24px BELOW) */
+            /* CONSISTENT PAGE MAIN TITLE WRAPPERS (LEFT-ALIGNED, 24px BELOW) */
             main .content > .page-heading,
             main .content > .menu-form-page > .menu-form-heading,
+            main .report-content > .page-heading,
+            main .page-content > .page-heading,
             main .page-content > .page-title,
+            main .page-container > .page-heading,
             main .page-container .section-heading,
             main .page-container .section-top-row {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 16px !important;
+                min-height: 0 !important;
+                padding: 0 !important;
                 margin: 0 0 24px 0 !important;
+                text-align: left !important;
+                transform: none !important;
+            }
+            main .content > .page-heading > div,
+            main .report-content > .page-heading > div,
+            main .page-content > .page-heading > div,
+            main .page-container > .page-heading > div,
+            main .page-container .section-heading > div,
+            main .page-container .section-top-row > div {
+                text-align: left !important;
             }
             /* CONSISTENT STANDALONE PAGE TITLES (32px, 24px BELOW) */
             main .page-content > h2.content-title,
@@ -1266,9 +1673,13 @@
             /* CONSISTENT WRAPPED PAGE TITLES (32px, 0 MARGIN; WRAPPER HANDLES 24px) */
             main .content .page-heading h1,
             main .content .menu-form-heading h1,
+            main .report-content > .page-heading h1,
+            main .page-content > .page-heading h1,
+            main .page-content > .page-heading h2,
             main .page-content > .page-title h2,
             main .page-content .branch-heading h2,
             main .page-content .branch-title h2,
+            main .page-container > .page-heading h2,
             main .page-container .section-heading h2,
             main .page-container .section-top-row h2 {
                 font-size: 32px !important;
@@ -1282,8 +1693,15 @@
             main .content .page-heading .subtitle,
             main .content .page-heading p,
             main .content .menu-form-heading p,
+            main .report-content > .page-heading .subtitle,
+            main .page-content > .page-heading .subtitle,
             main .page-content > .page-title p,
-            main .page-content .branch-subtitle {
+            main .page-content > .subtitle,
+            main .page-content .branch-subtitle,
+            main .page-container > .page-heading .subtitle,
+            main .page-container .section-heading .subtitle,
+            main .page-container .section-top-row .subtitle,
+            main .page-container > .subtitle {
                 margin: 8px 0 0 0 !important;
                 font-size: 14px !important;
                 line-height: 1.5 !important;
@@ -1955,12 +2373,45 @@
         }
     }
 
+    function resizeOneAutoTextarea(el) {
+        if (!el || el.offsetParent === null) return;
+        const base = Number(el.dataset.eatzBaseHeight) || Math.max(Math.round(parseFloat(getComputedStyle(el).minHeight) || el.offsetHeight || 46), 36);
+        el.dataset.eatzBaseHeight = String(base);
+        el.style.height = base + 'px';
+        if (!el.value.trim()) {
+            el.style.overflowY = 'hidden';
+            return;
+        }
+        const maxH = 260;
+        const next = Math.min(Math.max(el.scrollHeight, base), maxH);
+        el.style.height = next + 'px';
+        el.style.overflowY = el.scrollHeight > maxH ? 'auto' : 'hidden';
+    }
+
+    function initAutoResizeTextareas() {
+        document.querySelectorAll('textarea').forEach(el => {
+            if (el.id === 'editName' || el.id === 'editDescription' || el.id === 'editNote') return;
+            if (el.dataset.eatzAutoResizeBound === 'true') {
+                resizeOneAutoTextarea(el);
+                return;
+            }
+            el.dataset.eatzAutoResizeBound = 'true';
+            el.style.resize = 'none';
+            resizeOneAutoTextarea(el);
+            el.addEventListener('input', () => resizeOneAutoTextarea(el));
+        });
+    }
+
     if (typeof document !== 'undefined') {
+        if (document.head) {
+            try { injectUnifiedTypographyStyles(); } catch {}
+        }
         const bootEatzUI = () => {
             try { initUnifiedChrome(); } catch {}
             setTimeout(() => {
                 try { initUnifiedPagination(); } catch {}
                 try { initNeumorphicSelects(); } catch {}
+                try { initAutoResizeTextareas(); } catch {}
             }, 0);
         };
         if (document.readyState === 'loading') {
@@ -1979,6 +2430,8 @@
 
     window.EatzMasterData = {
         BASE_GM_REGIONS,
+        BASE_MENUS,
+        BASE_BRANCHES,
         canonicalRegionKey,
         regionsMatch,
         getSavedRegions,
@@ -1987,6 +2440,13 @@
         getAllRegionNames,
         getRegionNamesForBusinesses,
         populateRegionSelect,
+        getAllMenus,
+        saveAllMenus,
+        getFoodTrendMenus,
+        addMenuFromProposal,
+        getAllBranches,
+        saveAllBranches,
+        getBranchesForRegion,
         getAllRegisteredNiks
     };
 

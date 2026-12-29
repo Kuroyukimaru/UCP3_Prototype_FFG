@@ -830,14 +830,15 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             margin-bottom: 12px;
         }
 
         .search-box {
-            flex: 0 1 380px;
-            width: 100%;
-            min-width: 220px;
+            flex: 1 1 260px;
+            width: auto;
+            max-width: 380px;
+            min-width: 200px;
             height: 42px;
             display: flex;
             align-items: center;
@@ -846,6 +847,26 @@
             border-radius: 10px;
             background: var(--surface);
             box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .branch-toolbar > .eatz-select-wrap,
+        .branch-toolbar > .sort-select {
+            width: 225px !important;
+            min-width: 215px;
+            flex: 0 0 225px;
+        }
+
+        @media (max-width: 640px) {
+            .branch-toolbar {
+                flex-wrap: wrap;
+            }
+            .search-box,
+            .branch-toolbar > .eatz-select-wrap,
+            .branch-toolbar > .sort-select {
+                max-width: none;
+                width: 100% !important;
+                flex: 1 1 100%;
+            }
         }
 
         .search-box svg {
@@ -1512,7 +1533,7 @@
                     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
                 <div class="report-heading">
-                    <h1 id="pageHeaderTitle">Laporan Keuntungan Region</h1>
+                    <div class="navbar-title">Laporan</div>
                     <p>Regional Manager</p>
                 </div>
             </div>
@@ -1531,6 +1552,13 @@
         </header>
 
         <div class="report-content">
+            <div class="page-heading">
+                <div>
+                    <h1 id="pageHeaderTitle">Laporan Keuntungan Region</h1>
+                    <p class="subtitle">Pantau tren keuntungan dan performa seluruh cabang pada region yang Anda kelola.</p>
+                </div>
+            </div>
+
             <!-- 2 SUMMARY CARDS -->
             <section class="summary-grid">
                 <div class="summary-card">
@@ -1881,6 +1909,17 @@
     }
 
     function loadRegionBranches() {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getBranchesForRegion === "function") {
+            const shared = window.EatzMasterData.getBranchesForRegion(regionName);
+            if (shared.length) {
+                const seedProfitById = new Map([...EXTRA_YOGYA_BRANCH_SEEDS, ...OTHER_REGION_SEEDS].map(s => [Number(s.id), s.baseProfit]));
+                return shared.map((b, idx) => ({
+                    ...b,
+                    business: normalizeBizName(b.business),
+                    baseProfit: seedProfitById.get(Number(b.id)) || Number(b.baseProfit) || (1.0 + (idx % 5) * 0.25)
+                }));
+            }
+        }
         let list = [];
         try {
             const raw = localStorage.getItem(BRANCH_STORAGE_KEY);

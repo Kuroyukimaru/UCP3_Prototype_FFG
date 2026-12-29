@@ -954,7 +954,7 @@
                     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
                 <div class="page-heading">
-                    <h1>Tren Makanan</h1>
+                    <div class="navbar-title">Laporan</div>
                     <span class="page-subtitle">General Manager</span>
                 </div>
             </div>
@@ -973,6 +973,13 @@
         </header>
 
         <div class="page-content">
+            <div class="page-heading">
+                <div>
+                    <h1>Tren Makanan Nasional</h1>
+                    <p class="subtitle">Analisis menu terlaris, kurang laris, dan tidak terjual secara nasional berdasarkan periode.</p>
+                </div>
+            </div>
+
             <!-- PILIH PERIODE -->
             <section class="panel period-panel" id="periodPanel">
                 <h2 class="panel-title">Pilih Periode</h2>
@@ -1477,20 +1484,41 @@
     /* =========================================
        DATA FILTERING & PAGINATION (MAX 5 NO DOTS)
     ========================================= */
+    function getLiveFoodSeeds() {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getFoodTrendMenus === "function") {
+            return window.EatzMasterData.getFoodTrendMenus();
+        }
+        return FOOD_SEEDS;
+    }
+
     function getFilteredFoods() {
         if (EMPTY_BUSINESS_TYPES.includes(state.business)) {
             return { emptyBusiness: true, list: [] };
         }
 
         const kw = state.search.trim().toLowerCase();
-        const computed = FOOD_SEEDS
-            .filter(f => (state.business === "Semua Bentuk" || f.business === state.business))
-            .filter(f => (state.region === "Semua Region" || (window.EatzMasterData ? window.EatzMasterData.regionsMatch(f.region, state.region) : f.region === state.region)))
+        const computed = getLiveFoodSeeds()
+            .filter(f => {
+                const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
+                return state.business === "Semua Bentuk" || bizList.includes(state.business);
+            })
+            .filter(f => {
+                const regList = Array.isArray(f.regions) && f.regions.length ? f.regions : [f.region];
+                return state.region === "Semua Region" || regList.some(r => window.EatzMasterData ? window.EatzMasterData.regionsMatch(r, state.region) : r === state.region);
+            })
             .filter(f => !kw || f.name.toLowerCase().includes(kw))
-            .map(f => ({
-                ...f,
-                sales: computeFoodSalesForPeriod(f, state.start, state.end)
-            }));
+            .map(f => {
+                const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
+                const regList = Array.isArray(f.regions) && f.regions.length ? f.regions : [f.region];
+                const displayBiz = (state.business !== "Semua Bentuk" && bizList.includes(state.business)) ? state.business : bizList[0];
+                const displayReg = (state.region !== "Semua Region" && regList.find(r => window.EatzMasterData ? window.EatzMasterData.regionsMatch(r, state.region) : r === state.region)) || regList[0];
+                return {
+                    ...f,
+                    displayBusiness: displayBiz,
+                    displayRegion: regList.length > 1 && state.region === "Semua Region" ? `${displayReg} (+${regList.length - 1})` : displayReg,
+                    sales: computeFoodSalesForPeriod(f, state.start, state.end)
+                };
+            });
 
         const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales);
         const zero = computed.filter(f => f.sales === 0).sort((a, b) => a.name.localeCompare(b.name));
@@ -1624,8 +1652,8 @@
                     <div>
                         <div class="food-name">${food.name}</div>
                         <div class="food-meta">
-                            <span class="food-badge">${food.business}</span>
-                            <span class="food-region">${food.region}</span>
+                            <span class="food-badge">${food.displayBusiness || food.business}</span>
+                            <span class="food-region">${food.displayRegion || food.region}</span>
                         </div>
                     </div>
                     <div class="food-sales">

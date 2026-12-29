@@ -461,12 +461,12 @@
 
         .data-table thead th {
             padding: 14px 16px;
-            background: #EFEBE6;
+            background: var(--accent);
             color: var(--secondary);
             font-size: 12.5px;
             font-weight: 800;
             text-align: left;
-            border-bottom: 1px solid var(--line);
+            border-bottom: 1px solid rgba(233, 101, 43, .16);
             white-space: nowrap;
         }
 
@@ -696,8 +696,8 @@
 
         .form-card-head {
             padding: 13px 20px;
-            background: #EFEBE6;
-            border-bottom: 1px solid var(--line);
+            background: var(--accent);
+            border-bottom: 1px solid rgba(233, 101, 43, .16);
             color: var(--secondary);
             font-size: 15px;
             font-weight: 800;
@@ -821,11 +821,11 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 5px 10px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: #FFFFFF;
-            color: var(--muted);
+            padding: 6px 12px;
+            border: 1px solid rgba(233, 101, 43, .22);
+            border-radius: 10px;
+            background: var(--accent);
+            color: var(--text);
             font-size: 11px;
             font-weight: 600;
             text-align: left;
@@ -845,8 +845,10 @@
         .bm-center-wrap .neu-input {
             width: 100%;
             max-width: 460px;
-            background: #F4F0EB;
-            font-weight: 600;
+            background: var(--background);
+            border: 1px solid rgba(233, 101, 43, .20);
+            color: var(--secondary);
+            font-weight: 700;
             text-align: center;
         }
 
@@ -860,6 +862,20 @@
 
         .bm-btn-row .btn {
             min-width: 140px;
+        }
+
+        .bm-btn-row .btn svg {
+            stroke: var(--primary);
+        }
+
+        #openNewBmBtn {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: rgba(233, 101, 43, .25);
+        }
+
+        #openNewBmBtn:hover {
+            background: #FFE5D4;
         }
 
         .info-banner {
@@ -1110,9 +1126,9 @@
         }
 
         .photo-upload-box {
-            border: 1px dashed #B9AFA7;
+            border: 1.5px dashed rgba(233, 101, 43, .45);
             border-radius: 14px;
-            background: #EFECE8;
+            background: var(--background);
             height: 175px;
             display: flex;
             flex-direction: column;
@@ -1140,7 +1156,7 @@
         .photo-upload-box svg {
             width: 44px;
             height: 44px;
-            stroke: var(--secondary);
+            stroke: var(--primary);
             stroke-width: 1.8;
             fill: none;
         }
@@ -1293,7 +1309,10 @@
             <!-- VIEW 1: DAFTAR CABANG -->
             <section class="view-section active" id="viewList">
                 <div class="section-heading">
-                    <h2>Daftar Cabang</h2>
+                    <div>
+                        <h2>Daftar Cabang</h2>
+                        <p class="subtitle">Kelola daftar cabang beserta branch manager pada region yang Anda kelola.</p>
+                    </div>
                 </div>
 
                 <div class="toolbar">
@@ -1804,39 +1823,15 @@
     };
 
     function loadBranches() {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getAllBranches === "function") {
+            return window.EatzMasterData.getAllBranches();
+        }
         try {
             const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
             let list = raw ? JSON.parse(raw) : [];
             if (!Array.isArray(list) || !list.length) {
                 list = [...DEFAULT_BRANCHES];
                 localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
-            } else {
-                let updated = false;
-                DEFAULT_BRANCHES.forEach(def => {
-                    const existing = list.find(b => Number(b.id) === Number(def.id));
-                    if (!existing) {
-                        list.push(def);
-                        updated = true;
-                    } else {
-                        if (!existing.address || existing.address.startsWith("Cabang Region ")) {
-                            existing.address = def.address;
-                            updated = true;
-                        }
-                        if (!existing.contact || existing.contact === "0812-0000-0000") {
-                            existing.contact = def.contact;
-                            updated = true;
-                        }
-                        if (!existing.date || /^\d{4}$/.test(String(existing.date).trim())) {
-                            existing.date = def.date;
-                            updated = true;
-                        }
-                        if (def.isNew && existing.isNew === undefined) {
-                            existing.isNew = true;
-                            updated = true;
-                        }
-                    }
-                });
-                if (updated) localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
             }
             return list;
         } catch {
@@ -1845,6 +1840,10 @@
     }
 
     function saveBranches(list) {
+        if (window.EatzMasterData && typeof window.EatzMasterData.saveAllBranches === "function") {
+            window.EatzMasterData.saveAllBranches(list);
+            return;
+        }
         localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
     }
 
