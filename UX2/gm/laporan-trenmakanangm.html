@@ -1081,19 +1081,19 @@
     ========================================= */
     const REGIONS = [
         "Aceh", "Bali", "Bangka Belitung", "Banten", "Bengkulu",
-        "DI Yogyakarta", "DKI Jakarta", "Jawa Barat", "Jawa Tengah", "Jawa Timur",
+        "Yogyakarta", "DKI Jakarta", "Jawa Barat", "Jawa Tengah", "Jawa Timur",
         "Kalimantan Barat", "Kalimantan Selatan", "Kalimantan Timur", "Kepulauan Riau", "Lampung",
         "Sulawesi Selatan", "Sulawesi Utara", "Sumatera Barat", "Sumatera Selatan", "Sumatera Utara"
     ];
 
     const FOOD_SEEDS = [
-        { id: 1, name: "Nasi Goreng Spesial", business: "Dine-in", region: "DI Yogyakarta", baseDaily: 29, price: 32000 },
-        { id: 2, name: "Ayam Bakar Madu", business: "Dine-in", region: "DI Yogyakarta", baseDaily: 26, price: 35000 },
-        { id: 3, name: "Mie Goreng Jawa", business: "Dine-in", region: "DI Yogyakarta", baseDaily: 24, price: 28000 },
+        { id: 1, name: "Nasi Goreng Spesial", business: "Dine-in", region: "Yogyakarta", baseDaily: 29, price: 32000 },
+        { id: 2, name: "Ayam Bakar Madu", business: "Dine-in", region: "Yogyakarta", baseDaily: 26, price: 35000 },
+        { id: 3, name: "Mie Goreng Jawa", business: "Dine-in", region: "Yogyakarta", baseDaily: 24, price: 28000 },
         { id: 4, name: "Sate Ayam Sambal Kacang", business: "Dine-in", region: "DKI Jakarta", baseDaily: 27, price: 34000 },
         { id: 5, name: "Chicken Katsu Curry", business: "Dine-in", region: "Jawa Barat", baseDaily: 25, price: 36000 },
         { id: 6, name: "Beef Teriyaki Bowl", business: "Express", region: "DKI Jakarta", baseDaily: 22, price: 38000 },
-        { id: 7, name: "Croissant Butter Savory", business: "Coffee Shop", region: "DI Yogyakarta", baseDaily: 20, price: 26000 },
+        { id: 7, name: "Croissant Butter Savory", business: "Coffee Shop", region: "Yogyakarta", baseDaily: 20, price: 26000 },
         { id: 8, name: "Nasi Ayam Geprek Sambal Matah", business: "Express", region: "Jawa Barat", baseDaily: 21, price: 27000 },
         { id: 9, name: "Spaghetti Carbonara", business: "Dine-in", region: "Bali", baseDaily: 19, price: 39000 },
         { id: 10, name: "Nasi Goreng Seafood", business: "Dine-in", region: "Jawa Timur", baseDaily: 18, price: 35000 },
@@ -1101,7 +1101,7 @@
         { id: 12, name: "Bento Chicken Teriyaki", business: "Express", region: "Banten", baseDaily: 16, price: 33000 },
         { id: 13, name: "Soto Betawi Kuah Susu", business: "Dine-in", region: "DKI Jakarta", baseDaily: 15, price: 37000 },
         { id: 14, name: "Pasta Aglio Olio Tuna", business: "Coffee Shop", region: "Bali", baseDaily: 14, price: 36000 },
-        { id: 15, name: "Nasi Kulit Crispy", business: "Express", region: "DI Yogyakarta", baseDaily: 13, price: 25000 },
+        { id: 15, name: "Nasi Kulit Crispy", business: "Express", region: "Yogyakarta", baseDaily: 13, price: 25000 },
         { id: 16, name: "Iga Bakar Madu", business: "Dine-in", region: "Jawa Tengah", baseDaily: 12, price: 54000 },
         { id: 17, name: "Chicken Quesadilla", business: "Coffee Shop", region: "DKI Jakarta", baseDaily: 11, price: 34000 },
         { id: 18, name: "Rice Bowl Dori Sambal Dabu", business: "Express", region: "Sulawesi Utara", baseDaily: 10, price: 31000 },
@@ -1124,7 +1124,7 @@
         { id: 35, name: "Pempek Kapal Selam Bakar", business: "Express", region: "Sumatera Selatan", baseDaily: 0, price: 28000 },
         { id: 36, name: "Lontong Sayur Medan", business: "Dine-in", region: "Sumatera Utara", baseDaily: 1, price: 24000 },
         { id: 37, name: "Soto Banjar Komplit", business: "Dine-in", region: "Kalimantan Selatan", baseDaily: 6, price: 31000 },
-        { id: 38, name: "Panini Ayam Pesto", business: "Coffee Shop", region: "DI Yogyakarta", baseDaily: 7, price: 33000 },
+        { id: 38, name: "Panini Ayam Pesto", business: "Coffee Shop", region: "Yogyakarta", baseDaily: 7, price: 33000 },
         { id: 39, name: "Nasi Tempong Ayam", business: "Dine-in", region: "Bengkulu", baseDaily: 4, price: 29000 },
         { id: 40, name: "Mie Koba Spesial", business: "Dine-in", region: "Bangka Belitung", baseDaily: 3, price: 27000 }
     ];
@@ -1497,6 +1497,8 @@
         }
 
         const kw = state.search.trim().toLowerCase();
+        // Klasifikasi Laris / Kurang Laris / Tidak Terjual dihitung pada cakupan aktif SEBELUM pencarian nama,
+        // agar item Laris tidak pernah bocor masuk ke tab Kurang Laris saat user mencari nama menu.
         const computed = getLiveFoodSeeds()
             .filter(f => {
                 const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
@@ -1506,7 +1508,6 @@
                 const regList = Array.isArray(f.regions) && f.regions.length ? f.regions : [f.region];
                 return state.region === "Semua Region" || regList.some(r => window.EatzMasterData ? window.EatzMasterData.regionsMatch(r, state.region) : r === state.region);
             })
-            .filter(f => !kw || f.name.toLowerCase().includes(kw))
             .map(f => {
                 const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
                 const regList = Array.isArray(f.regions) && f.regions.length ? f.regions : [f.region];
@@ -1520,25 +1521,23 @@
                 };
             });
 
-        const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales);
+        const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales || a.name.localeCompare(b.name));
         const zero = computed.filter(f => f.sales === 0).sort((a, b) => a.name.localeCompare(b.name));
 
+        let bucket = [];
         if (state.status === "tidak") {
-            return { emptyBusiness: false, list: zero };
+            bucket = zero;
+        } else if (nonZero.length > 0) {
+            const splitIdx = nonZero.length === 1 ? 1 : Math.ceil(nonZero.length * 0.6);
+            if (state.status === "laris") {
+                bucket = nonZero.slice(0, splitIdx);
+            } else {
+                bucket = nonZero.slice(splitIdx).sort((a, b) => a.sales - b.sales || a.name.localeCompare(b.name));
+            }
         }
 
-        if (nonZero.length === 0) {
-            return { emptyBusiness: false, list: [] };
-        }
-
-        // Dynamic split by median so every period length populates Laris & Kurang Laris meaningfully
-        const splitIdx = Math.max(1, Math.ceil(nonZero.length * 0.6));
-        if (state.status === "laris") {
-            return { emptyBusiness: false, list: nonZero.slice(0, splitIdx) };
-        }
-        // Kurang Laris: remaining non-zero items sorted from lowest to highest
-        const lowList = nonZero.slice(splitIdx).sort((a, b) => a.sales - b.sales);
-        return { emptyBusiness: false, list: lowList.length ? lowList : [...nonZero].sort((a, b) => a.sales - b.sales) };
+        const list = kw ? bucket.filter(f => f.name.toLowerCase().includes(kw)) : bucket;
+        return { emptyBusiness: false, list };
     }
 
     function renderPagination(totalPages) {

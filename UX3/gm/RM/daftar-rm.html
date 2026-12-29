@@ -1525,7 +1525,7 @@
             const fallbackNik = `34040${String((seed * 7319) % 900000 + 100000)}${String(seed).padStart(5, "0")}`;
             const fallbackPhone = `0812${String((seed * 8431) % 90000000 + 10000000)}`;
             const fallbackGender = rm.gender || (seed % 2 === 0 ? "Laki-laki" : "Perempuan");
-            const fallbackCity = rm.region && rm.region !== "-" ? rm.region : "DI Yogyakarta";
+            const fallbackCity = rm.region && rm.region !== "-" ? rm.region : "Yogyakarta";
             const fallbackAddr = rm.address || `Jl. Merdeka No. ${10 + (seed % 85)}, ${fallbackCity}`;
             return {
                 nik: rm.nik || fallbackNik.slice(0, 16),

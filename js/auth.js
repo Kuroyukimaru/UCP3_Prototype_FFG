@@ -483,70 +483,70 @@
     }
 
     const MENU_STORAGE_KEY = 'eatz_chillz_menus';
-    const MENU_SEED_MARKER = 'eatz_menus_master_50_v2';
+    const MENU_SEED_MARKER = 'eatz_menus_master_50_v3';
     const BRANCH_STORAGE_KEY = 'eatz_branches';
     const BRANCH_SEED_MARKER = 'eatz_branches_master_30yg_v1';
 
     const BASE_MENUS = [
         // 10 menu dasar + 48 makanan tambahan = 50 menu Makanan + 10 Minuman/Kopi/Snack
-        { id: 1, name: 'Kopi Susu Gula Aren', category: 'Kopi', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta'], price: 28000, description: 'Kopi susu creamy dengan perpaduan espresso dan gula aren.' },
-        { id: 2, name: 'Cheese Coin Cake', category: 'Makanan', businesses: ['Dine-in', 'Coffee Shop'], regions: ['Jawa Barat', 'DI Yogyakarta'], price: 22000, description: 'Cheese Coin Cake hangat dengan lelehan keju gurih manis.', baseDaily: 21 },
+        { id: 1, name: 'Kopi Susu Gula Aren', category: 'Kopi', businesses: ['Coffee Shop'], regions: ['Yogyakarta'], price: 28000, description: 'Kopi susu creamy dengan perpaduan espresso dan gula aren.' },
+        { id: 2, name: 'Cheese Coin Cake', category: 'Makanan', businesses: ['Dine-in', 'Coffee Shop'], regions: ['Jawa Barat', 'Yogyakarta'], price: 22000, description: 'Cheese Coin Cake hangat dengan lelehan keju gurih manis.', baseDaily: 21 },
         { id: 3, name: 'Es Teh Manis', category: 'Minuman', businesses: ['Dine-in'], regions: ['Sumatera Barat'], price: 18000, description: 'Es teh manis yang segar.' },
         { id: 4, name: 'Milk Tea & Boba', category: 'Minuman', businesses: ['Express'], regions: ['Jawa Barat'], price: 25000, description: 'Milk tea dengan tambahan boba.' },
-        { id: 5, name: 'Jas Jus Strawberry', category: 'Minuman Instan', businesses: ['Drink Stall'], regions: ['DI Yogyakarta'], price: 20000, description: 'Minuman instan rasa strawberry.' },
-        { id: 6, name: 'Kentang Goreng', category: 'Snack', businesses: ['Snack Stall'], regions: ['DI Yogyakarta'], price: 16000, description: 'Kentang goreng renyah.' },
+        { id: 5, name: 'Jas Jus Strawberry', category: 'Minuman Instan', businesses: ['Drink Stall'], regions: ['Yogyakarta'], price: 20000, description: 'Minuman instan rasa strawberry.' },
+        { id: 6, name: 'Kentang Goreng', category: 'Snack', businesses: ['Snack Stall'], regions: ['Yogyakarta'], price: 16000, description: 'Kentang goreng renyah.' },
         { id: 7, name: 'Cappuccino', category: 'Kopi', businesses: ['Coffee Shop'], regions: ['Jawa Barat'], price: 24000, description: 'Kopi cappuccino dengan foam susu.' },
-        { id: 8, name: 'Ayam Bakar Madu', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['Sumatera Barat', 'DI Yogyakarta', 'DKI Jakarta'], price: 35000, description: 'Ayam bakar empuk dengan olesan madu dan sambal khas.', baseDaily: 26 },
-        { id: 9, name: 'Lemon Tea', category: 'Minuman', businesses: ['Drink Stall'], regions: ['DI Yogyakarta'], price: 17000, description: 'Teh lemon segar.' },
+        { id: 8, name: 'Ayam Bakar Madu', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['Sumatera Barat', 'Yogyakarta', 'DKI Jakarta'], price: 35000, description: 'Ayam bakar empuk dengan olesan madu dan sambal khas.', baseDaily: 26 },
+        { id: 9, name: 'Lemon Tea', category: 'Minuman', businesses: ['Drink Stall'], regions: ['Yogyakarta'], price: 17000, description: 'Teh lemon segar.' },
         { id: 10, name: 'Roti Bakar Cokelat', category: 'Snack', businesses: ['Express'], regions: ['Jawa Barat'], price: 19000, description: 'Roti bakar dengan cokelat.' },
-        { id: 11, name: 'Nasi Goreng Spesial', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['DI Yogyakarta', 'DKI Jakarta', 'Jawa Barat'], price: 32000, description: 'Nasi goreng rempah dengan telur, ayam suwir, dan acar.', baseDaily: 29 },
-        { id: 12, name: 'Mie Goreng Jawa', category: 'Makanan', businesses: ['Dine-in'], regions: ['DI Yogyakarta', 'Jawa Tengah'], price: 28000, description: 'Mie goreng bumbu kemiri kecap manis dengan sayuran segar.', baseDaily: 24 },
-        { id: 13, name: 'Sate Ayam Sambal Kacang', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'DI Yogyakarta', 'Jawa Timur'], price: 34000, description: 'Sate ayam panggang dengan bumbu kacang gurih.', baseDaily: 27 },
-        { id: 14, name: 'Chicken Katsu Curry', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['Jawa Barat', 'DI Yogyakarta', 'DKI Jakarta'], price: 36000, description: 'Chicken katsu renyah disiram saus kari Jepang hangat.', baseDaily: 25 },
-        { id: 15, name: 'Beef Teriyaki Bowl', category: 'Makanan', businesses: ['Express'], regions: ['DKI Jakarta', 'DI Yogyakarta', 'Banten'], price: 38000, description: 'Irisan daging sapi saus teriyaki di atas nasi hangat.', baseDaily: 22 },
-        { id: 16, name: 'Croissant Butter Savory', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta', 'Jawa Barat', 'Bali'], price: 26000, description: 'Croissant mentega renyah dengan isian keju smoked herb.', baseDaily: 20 },
-        { id: 17, name: 'Nasi Ayam Geprek Sambal Matah', category: 'Makanan', businesses: ['Express'], regions: ['Jawa Barat', 'DI Yogyakarta', 'Bali'], price: 27000, description: 'Ayam goreng tepung renyah dengan sambal matah segar.', baseDaily: 21 },
-        { id: 18, name: 'Spaghetti Carbonara', category: 'Makanan', businesses: ['Dine-in', 'Coffee Shop'], regions: ['Bali', 'DKI Jakarta', 'DI Yogyakarta'], price: 39000, description: 'Pasta spaghetti saus krim keju dan smoked beef.', baseDaily: 19 },
+        { id: 11, name: 'Nasi Goreng Spesial', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['Yogyakarta', 'DKI Jakarta', 'Jawa Barat'], price: 32000, description: 'Nasi goreng rempah dengan telur, ayam suwir, dan acar.', baseDaily: 29 },
+        { id: 12, name: 'Mie Goreng Jawa', category: 'Makanan', businesses: ['Dine-in'], regions: ['Yogyakarta', 'Jawa Tengah'], price: 28000, description: 'Mie goreng bumbu kemiri kecap manis dengan sayuran segar.', baseDaily: 24 },
+        { id: 13, name: 'Sate Ayam Sambal Kacang', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'Yogyakarta', 'Jawa Timur'], price: 34000, description: 'Sate ayam panggang dengan bumbu kacang gurih.', baseDaily: 27 },
+        { id: 14, name: 'Chicken Katsu Curry', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['Jawa Barat', 'Yogyakarta', 'DKI Jakarta'], price: 36000, description: 'Chicken katsu renyah disiram saus kari Jepang hangat.', baseDaily: 25 },
+        { id: 15, name: 'Beef Teriyaki Bowl', category: 'Makanan', businesses: ['Express'], regions: ['DKI Jakarta', 'Yogyakarta', 'Banten'], price: 38000, description: 'Irisan daging sapi saus teriyaki di atas nasi hangat.', baseDaily: 22 },
+        { id: 16, name: 'Croissant Butter Savory', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Yogyakarta', 'Jawa Barat', 'Bali'], price: 26000, description: 'Croissant mentega renyah dengan isian keju smoked herb.', baseDaily: 20 },
+        { id: 17, name: 'Nasi Ayam Geprek Sambal Matah', category: 'Makanan', businesses: ['Express'], regions: ['Jawa Barat', 'Yogyakarta', 'Bali'], price: 27000, description: 'Ayam goreng tepung renyah dengan sambal matah segar.', baseDaily: 21 },
+        { id: 18, name: 'Spaghetti Carbonara', category: 'Makanan', businesses: ['Dine-in', 'Coffee Shop'], regions: ['Bali', 'DKI Jakarta', 'Yogyakarta'], price: 39000, description: 'Pasta spaghetti saus krim keju dan smoked beef.', baseDaily: 19 },
         { id: 19, name: 'Nasi Goreng Seafood', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'Sulawesi Selatan'], price: 35000, description: 'Nasi goreng dengan udang, cumi, dan bumbu bawang.', baseDaily: 18 },
-        { id: 20, name: 'Sandwich Smoked Beef', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Barat', 'DI Yogyakarta'], price: 29000, description: 'Roti panggang isi daging asap, selada, dan saus mustard.', baseDaily: 17 },
-        { id: 21, name: 'Bento Chicken Teriyaki', category: 'Makanan', businesses: ['Express'], regions: ['Banten', 'DKI Jakarta', 'DI Yogyakarta'], price: 33000, description: 'Paket bento ayam teriyaki lengkap dengan salad kol.', baseDaily: 16 },
+        { id: 20, name: 'Sandwich Smoked Beef', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Barat', 'Yogyakarta'], price: 29000, description: 'Roti panggang isi daging asap, selada, dan saus mustard.', baseDaily: 17 },
+        { id: 21, name: 'Bento Chicken Teriyaki', category: 'Makanan', businesses: ['Express'], regions: ['Banten', 'DKI Jakarta', 'Yogyakarta'], price: 33000, description: 'Paket bento ayam teriyaki lengkap dengan salad kol.', baseDaily: 16 },
         { id: 22, name: 'Soto Betawi Kuah Susu', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'Banten'], price: 37000, description: 'Soto daging khas Betawi berkuah santan susu gurih.', baseDaily: 15 },
         { id: 23, name: 'Pasta Aglio Olio Tuna', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Bali', 'DKI Jakarta'], price: 36000, description: 'Spaghetti tumis bawang putih, cabai kering, dan tuna.', baseDaily: 14 },
-        { id: 24, name: 'Nasi Kulit Crispy', category: 'Makanan', businesses: ['Express'], regions: ['DI Yogyakarta', 'Jawa Tengah'], price: 25000, description: 'Nasi hangat dengan kulit ayam goreng renyah dan sambal.', baseDaily: 13 },
-        { id: 25, name: 'Iga Bakar Madu', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Tengah', 'DI Yogyakarta'], price: 54000, description: 'Iga sapi empuk bakar madu dengan kuah kaldu gurih.', baseDaily: 12 },
+        { id: 24, name: 'Nasi Kulit Crispy', category: 'Makanan', businesses: ['Express'], regions: ['Yogyakarta', 'Jawa Tengah'], price: 25000, description: 'Nasi hangat dengan kulit ayam goreng renyah dan sambal.', baseDaily: 13 },
+        { id: 25, name: 'Iga Bakar Madu', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Tengah', 'Yogyakarta'], price: 54000, description: 'Iga sapi empuk bakar madu dengan kuah kaldu gurih.', baseDaily: 12 },
         { id: 26, name: 'Chicken Quesadilla', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DKI Jakarta', 'Bali'], price: 34000, description: 'Tortilla panggang isi ayam panggang dan keju mozzarella.', baseDaily: 11 },
-        { id: 27, name: 'Rice Bowl Dori Sambal Dabu', category: 'Makanan', businesses: ['Express'], regions: ['Sulawesi Utara', 'DI Yogyakarta'], price: 31000, description: 'Ikan dori crispy di atas nasi dengan sambal dabu segar.', baseDaily: 10 },
-        { id: 28, name: 'Bakmi Ayam Jamur', category: 'Makanan', businesses: ['Dine-in'], regions: ['Aceh', 'DI Yogyakarta', 'Sumatera Utara'], price: 27000, description: 'Bakmi kenyal topping ayam kecap jamur dan pangsit.', baseDaily: 9 },
-        { id: 29, name: 'Tuna Melt Toast', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Tengah', 'DI Yogyakarta'], price: 28000, description: 'Roti panggang isi tuna creamy dan keju leleh.', baseDaily: 8 },
+        { id: 27, name: 'Rice Bowl Dori Sambal Dabu', category: 'Makanan', businesses: ['Express'], regions: ['Sulawesi Utara', 'Yogyakarta'], price: 31000, description: 'Ikan dori crispy di atas nasi dengan sambal dabu segar.', baseDaily: 10 },
+        { id: 28, name: 'Bakmi Ayam Jamur', category: 'Makanan', businesses: ['Dine-in'], regions: ['Aceh', 'Yogyakarta', 'Sumatera Utara'], price: 27000, description: 'Bakmi kenyal topping ayam kecap jamur dan pangsit.', baseDaily: 9 },
+        { id: 29, name: 'Tuna Melt Toast', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Tengah', 'Yogyakarta'], price: 28000, description: 'Roti panggang isi tuna creamy dan keju leleh.', baseDaily: 8 },
         { id: 30, name: 'Nasi Uduk Komplit', category: 'Makanan', businesses: ['Dine-in'], regions: ['Banten', 'DKI Jakarta'], price: 26000, description: 'Nasi uduk harum santan dengan ayam goreng dan sambal.', baseDaily: 5 },
         { id: 31, name: 'Ayam Crispy Sambal Ijo', category: 'Makanan', businesses: ['Express'], regions: ['Sumatera Barat', 'Riau'], price: 25000, description: 'Ayam goreng renyah dengan sambal hijau khas Minang.', baseDaily: 4 },
-        { id: 32, name: 'Lasagna Panggang', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Timur', 'DI Yogyakarta'], price: 42000, description: 'Lapisan pasta saus daging bolognese dan bechamel.', baseDaily: 3 },
+        { id: 32, name: 'Lasagna Panggang', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Jawa Timur', 'Yogyakarta'], price: 42000, description: 'Lapisan pasta saus daging bolognese dan bechamel.', baseDaily: 3 },
         { id: 33, name: 'Nasi Bakar Cakalang', category: 'Makanan', businesses: ['Dine-in'], regions: ['Sulawesi Selatan', 'Sulawesi Utara'], price: 29000, description: 'Nasi berbumbu dibakar daun pisang isi ikan cakalang.', baseDaily: 3 },
         { id: 34, name: 'Spicy Chicken Wings Rice', category: 'Makanan', businesses: ['Express'], regions: ['Lampung', 'Sumatera Selatan'], price: 28000, description: 'Sayap ayam saus pedas manis disajikan bersama nasi.', baseDaily: 2 },
-        { id: 35, name: 'Quiche Lorraine Mini', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Kalimantan Timur', 'DI Yogyakarta'], price: 27000, description: 'Pai gurih isi telur panggang, keju, dan daging asap.', baseDaily: 2 },
+        { id: 35, name: 'Quiche Lorraine Mini', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Kalimantan Timur', 'Yogyakarta'], price: 27000, description: 'Pai gurih isi telur panggang, keju, dan daging asap.', baseDaily: 2 },
         { id: 36, name: 'Mie Aceh Daging', category: 'Makanan', businesses: ['Dine-in'], regions: ['Aceh', 'Sumatera Utara'], price: 34000, description: 'Mie tebal rempah kari khas Aceh dengan potongan daging.', baseDaily: 2 },
-        { id: 37, name: 'Chicken Wrap Herb', category: 'Makanan', businesses: ['Express'], regions: ['Kepulauan Riau', 'DI Yogyakarta'], price: 26000, description: 'Tortilla wrap ayam panggang bumbu herbal dan sayuran.', baseDaily: 1 },
-        { id: 38, name: 'Nasi Goreng Kampung', category: 'Makanan', businesses: ['Express'], regions: ['Banten', 'DI Yogyakarta'], price: 24000, description: 'Nasi goreng terasi pedas gurih bergaya rumahan.', baseDaily: 0 },
-        { id: 39, name: 'Ayam Penyet Kremes', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'DI Yogyakarta'], price: 29000, description: 'Ayam penyet sambal terasi dengan kremesan renyah.', baseDaily: 0 },
-        { id: 40, name: 'Rendang Sapi Spesial', category: 'Makanan', businesses: ['Dine-in'], regions: ['Sumatera Barat', 'DI Yogyakarta'], price: 45000, description: 'Daging sapi dimasak perlahan dengan santan dan rempah.', baseDaily: 0 },
+        { id: 37, name: 'Chicken Wrap Herb', category: 'Makanan', businesses: ['Express'], regions: ['Kepulauan Riau', 'Yogyakarta'], price: 26000, description: 'Tortilla wrap ayam panggang bumbu herbal dan sayuran.', baseDaily: 1 },
+        { id: 38, name: 'Nasi Goreng Kampung', category: 'Makanan', businesses: ['Express'], regions: ['Banten', 'Yogyakarta'], price: 24000, description: 'Nasi goreng terasi pedas gurih bergaya rumahan.', baseDaily: 0 },
+        { id: 39, name: 'Ayam Penyet Kremes', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'Yogyakarta'], price: 29000, description: 'Ayam penyet sambal terasi dengan kremesan renyah.', baseDaily: 0 },
+        { id: 40, name: 'Rendang Sapi Spesial', category: 'Makanan', businesses: ['Dine-in'], regions: ['Sumatera Barat', 'Yogyakarta'], price: 45000, description: 'Daging sapi dimasak perlahan dengan santan dan rempah.', baseDaily: 0 },
         { id: 41, name: 'Rawon Daging Empuk', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'Kalimantan Barat'], price: 40000, description: 'Sup daging kluwek hitam khas Jawa Timur dengan tauge.', baseDaily: 0 },
-        { id: 42, name: 'Sop Buntut Kuah Rempah', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'DI Yogyakarta'], price: 58000, description: 'Sop buntut sapi berkuah bening pala dan cengkeh.', baseDaily: 0 },
-        { id: 43, name: 'Focaccia Rosemary Cheese', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Bali', 'DI Yogyakarta'], price: 30000, description: 'Roti focaccia lembut dengan rosemary dan keju panggang.', baseDaily: 0 },
+        { id: 42, name: 'Sop Buntut Kuah Rempah', category: 'Makanan', businesses: ['Dine-in'], regions: ['DKI Jakarta', 'Yogyakarta'], price: 58000, description: 'Sop buntut sapi berkuah bening pala dan cengkeh.', baseDaily: 0 },
+        { id: 43, name: 'Focaccia Rosemary Cheese', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Bali', 'Yogyakarta'], price: 30000, description: 'Roti focaccia lembut dengan rosemary dan keju panggang.', baseDaily: 0 },
         { id: 44, name: 'Pempek Kapal Selam Bakar', category: 'Makanan', businesses: ['Express'], regions: ['Sumatera Selatan', 'Lampung'], price: 28000, description: 'Pempek isi telur disajikan dengan cuko asam pedas.', baseDaily: 0 },
         { id: 45, name: 'Lontong Sayur Medan', category: 'Makanan', businesses: ['Dine-in'], regions: ['Sumatera Utara', 'Riau'], price: 24000, description: 'Lontong kuah santan tauco Medan dengan telur balado.', baseDaily: 1 },
         { id: 46, name: 'Soto Banjar Komplit', category: 'Makanan', businesses: ['Dine-in'], regions: ['Kalimantan Selatan', 'Kalimantan Timur'], price: 31000, description: 'Soto ayam rempah kayu manis lengkap dengan perkedel.', baseDaily: 6 },
-        { id: 47, name: 'Panini Ayam Pesto', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta', 'Jawa Barat'], price: 33000, description: 'Panini panggang isi ayam basil pesto dan tomat.', baseDaily: 7 },
+        { id: 47, name: 'Panini Ayam Pesto', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Yogyakarta', 'Jawa Barat'], price: 33000, description: 'Panini panggang isi ayam basil pesto dan tomat.', baseDaily: 7 },
         { id: 48, name: 'Nasi Tempong Ayam', category: 'Makanan', businesses: ['Dine-in'], regions: ['Bengkulu', 'Jawa Timur'], price: 29000, description: 'Nasi lalapan hangat dengan ayam goreng dan sambal ranti.', baseDaily: 4 },
         { id: 49, name: 'Mie Koba Spesial', category: 'Makanan', businesses: ['Dine-in'], regions: ['Bangka Belitung', 'Sumatera Selatan'], price: 27000, description: 'Mie kuah kaldu ikan tenggiri khas Bangka dengan jeruk.', baseDaily: 3 },
-        { id: 50, name: 'Nasi Campur Bali', category: 'Makanan', businesses: ['Dine-in'], regions: ['Bali', 'DI Yogyakarta'], price: 36000, description: 'Nasi putih dengan sate lilit, ayam suwir, dan lawar.', baseDaily: 15 },
-        { id: 51, name: 'Steak Ayam Crispy BBQ', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['DKI Jakarta', 'Jawa Barat', 'DI Yogyakarta'], price: 34000, description: 'Dada ayam goreng renyah dengan saus BBQ dan kentang.', baseDaily: 14 },
-        { id: 52, name: 'Rice Bowl Sapi Lada Hitam', category: 'Makanan', businesses: ['Express'], regions: ['DKI Jakarta', 'DI Yogyakarta', 'Kalimantan Barat'], price: 37000, description: 'Nasi mangkuk daging sapi tumis saus lada hitam.', baseDaily: 12 },
-        { id: 53, name: 'Croissant Egg & Cheese', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['DI Yogyakarta', 'DKI Jakarta', 'Banten'], price: 29000, description: 'Croissant hangat isi telur orak-arik lembut dan cheddar.', baseDaily: 11 },
-        { id: 54, name: 'Mie Ayam Pangsit Rebus', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Tengah', 'DI Yogyakarta'], price: 25000, description: 'Mie ayam manis gurih lengkap dengan pangsit rebus.', baseDaily: 10 },
+        { id: 50, name: 'Nasi Campur Bali', category: 'Makanan', businesses: ['Dine-in'], regions: ['Bali', 'Yogyakarta'], price: 36000, description: 'Nasi putih dengan sate lilit, ayam suwir, dan lawar.', baseDaily: 15 },
+        { id: 51, name: 'Steak Ayam Crispy BBQ', category: 'Makanan', businesses: ['Dine-in', 'Express'], regions: ['DKI Jakarta', 'Jawa Barat', 'Yogyakarta'], price: 34000, description: 'Dada ayam goreng renyah dengan saus BBQ dan kentang.', baseDaily: 14 },
+        { id: 52, name: 'Rice Bowl Sapi Lada Hitam', category: 'Makanan', businesses: ['Express'], regions: ['DKI Jakarta', 'Yogyakarta', 'Kalimantan Barat'], price: 37000, description: 'Nasi mangkuk daging sapi tumis saus lada hitam.', baseDaily: 12 },
+        { id: 53, name: 'Croissant Egg & Cheese', category: 'Makanan', businesses: ['Coffee Shop'], regions: ['Yogyakarta', 'DKI Jakarta', 'Banten'], price: 29000, description: 'Croissant hangat isi telur orak-arik lembut dan cheddar.', baseDaily: 11 },
+        { id: 54, name: 'Mie Ayam Pangsit Rebus', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Tengah', 'Yogyakarta'], price: 25000, description: 'Mie ayam manis gurih lengkap dengan pangsit rebus.', baseDaily: 10 },
         { id: 55, name: 'Nasi Liwet Teri Pete', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Barat', 'DKI Jakarta'], price: 32000, description: 'Nasi liwet gurih taburan teri medan dengan ayam suwir.', baseDaily: 9 },
-        { id: 56, name: 'Dori Sambal Matah Bowl', category: 'Makanan', businesses: ['Express'], regions: ['Bali', 'Jawa Timur', 'DI Yogyakarta'], price: 31000, description: 'Fillet dori crispy dengan sambal matah kecombrang.', baseDaily: 8 },
-        { id: 57, name: 'Mac & Cheese Panggang', category: 'Makanan', businesses: ['Coffee Shop', 'Dine-in'], regions: ['DKI Jakarta', 'Jawa Barat', 'DI Yogyakarta'], price: 35000, description: 'Makaroni panggang saus tiga keju dengan remah roti.', baseDaily: 6 },
-        { id: 58, name: 'Bebek Goreng Sambal Hitam', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'DKI Jakarta', 'DI Yogyakarta'], price: 44000, description: 'Bebek goreng empuk disajikan dengan bumbu hitam Madura.', baseDaily: 13 }
+        { id: 56, name: 'Dori Sambal Matah Bowl', category: 'Makanan', businesses: ['Express'], regions: ['Bali', 'Jawa Timur', 'Yogyakarta'], price: 31000, description: 'Fillet dori crispy dengan sambal matah kecombrang.', baseDaily: 8 },
+        { id: 57, name: 'Mac & Cheese Panggang', category: 'Makanan', businesses: ['Coffee Shop', 'Dine-in'], regions: ['DKI Jakarta', 'Jawa Barat', 'Yogyakarta'], price: 35000, description: 'Makaroni panggang saus tiga keju dengan remah roti.', baseDaily: 6 },
+        { id: 58, name: 'Bebek Goreng Sambal Hitam', category: 'Makanan', businesses: ['Dine-in'], regions: ['Jawa Timur', 'DKI Jakarta', 'Yogyakarta'], price: 44000, description: 'Bebek goreng empuk disajikan dengan bumbu hitam Madura.', baseDaily: 13 }
     ];
 
     const BASE_BRANCHES = [
@@ -690,7 +690,7 @@
             .map(m => {
                 const validBiz = (m.businesses || []).filter(b => b !== 'Snack Stall' && b !== 'Drink Stall');
                 if (!validBiz.length) return null;
-                const regs = (m.regions && m.regions.length) ? m.regions : ['DI Yogyakarta'];
+                const regs = (m.regions && m.regions.length) ? m.regions : ['Yogyakarta'];
                 const baseDaily = (typeof m.baseDaily === 'number' && Number.isFinite(m.baseDaily))
                     ? m.baseDaily
                     : deterministicMenuBaseDaily(m.id, m.name);
@@ -721,7 +721,7 @@
             return true;
         }
         const nextId = menus.reduce((mx, m) => Math.max(mx, Number(m.id) || 0), 0) + 1;
-        const regName = String(proposal.region || 'DI Yogyakarta').trim();
+        const regName = String(proposal.region || 'Yogyakarta').trim();
         const matchedReg = getAllRegionNames().find(r => regionsMatch(r, regName)) || regName;
         menus.unshift(normalizeMenuRecordShared({
             id: nextId,

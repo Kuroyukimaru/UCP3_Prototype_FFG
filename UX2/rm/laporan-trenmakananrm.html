@@ -2081,6 +2081,7 @@
         }
 
         const kw = state.search.trim().toLowerCase();
+        // Tentukan kategori Laris / Kurang Laris / Tidak Terjual sebelum filter pencarian teks
         const computed = getRegionFoods()
             .filter(f => {
                 const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
@@ -2092,7 +2093,6 @@
                 const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
                 return selectedBranchObj ? bizList.includes(selectedBranchObj.business) : false;
             })
-            .filter(f => !kw || f.name.toLowerCase().includes(kw))
             .map(f => {
                 const bizList = Array.isArray(f.businesses) && f.businesses.length ? f.businesses : [f.business];
                 const displayBiz = (state.business !== "Semua Bentuk" && bizList.includes(state.business))
@@ -2105,16 +2105,23 @@
                 };
             });
 
-        const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales);
+        const nonZero = computed.filter(f => f.sales > 0).sort((a, b) => b.sales - a.sales || a.name.localeCompare(b.name));
         const zero = computed.filter(f => f.sales === 0).sort((a, b) => a.name.localeCompare(b.name));
 
-        if (state.status === "tidak") return { emptyBusiness: false, list: zero };
-        if (nonZero.length === 0) return { emptyBusiness: false, list: [] };
+        let bucket = [];
+        if (state.status === "tidak") {
+            bucket = zero;
+        } else if (nonZero.length > 0) {
+            const splitIdx = nonZero.length === 1 ? 1 : Math.ceil(nonZero.length * 0.6);
+            if (state.status === "laris") {
+                bucket = nonZero.slice(0, splitIdx);
+            } else {
+                bucket = nonZero.slice(splitIdx).sort((a, b) => a.sales - b.sales || a.name.localeCompare(b.name));
+            }
+        }
 
-        const splitIdx = Math.max(1, Math.ceil(nonZero.length * 0.6));
-        if (state.status === "laris") return { emptyBusiness: false, list: nonZero.slice(0, splitIdx) };
-        const lowList = nonZero.slice(splitIdx).sort((a, b) => a.sales - b.sales);
-        return { emptyBusiness: false, list: lowList.length ? lowList : [...nonZero].sort((a, b) => a.sales - b.sales) };
+        const list = kw ? bucket.filter(f => f.name.toLowerCase().includes(kw)) : bucket;
+        return { emptyBusiness: false, list };
     }
 
     function renderPagination(totalPages) {

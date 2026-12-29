@@ -1370,14 +1370,24 @@
 
                 const parsed = JSON.parse(saved);
                 const list = Array.isArray(parsed) ? parsed : [...defaultTariffs];
+                let dirty = false;
+                list.forEach(item => {
+                    if (item && String(item.region || "").trim().toLowerCase() === "di yogyakarta") {
+                        item.region = "Yogyakarta";
+                        dirty = true;
+                    }
+                });
                 if (!localStorage.getItem("eatz_tariffs_seed_v2")) {
                     defaultTariffs.forEach(seed => {
                         if (!list.some(t => Number(t.id) === Number(seed.id))) {
                             list.push(seed);
                         }
                     });
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
                     localStorage.setItem("eatz_tariffs_seed_v2", "1");
+                    dirty = true;
+                }
+                if (dirty) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
                 }
                 return list;
             } catch (error) {
