@@ -745,6 +745,9 @@
             select.closest('.neo-select-wrap') ||
             select.closest('.filter-control') ||
             select.closest('.custom-filter') ||
+            select.closest('.rows-dropdown') ||
+            select.closest('.table-footer') ||
+            select.closest('.branch-footer') ||
             (select.id && document.querySelector(`[data-select="${select.id}"]`)) ||
             select.dataset.neoEnhanced === 'true' ||
             select.dataset.eatzEnhanced === 'true' ||
@@ -1202,7 +1205,172 @@
         document.head.appendChild(style);
     }
 
+    function injectUnifiedTypographyStyles() {
+        if (!document.getElementById('eatz-itim-font')) {
+            const link = document.createElement('link');
+            link.id = 'eatz-itim-font';
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Itim&display=swap';
+            document.head.appendChild(link);
+        }
+        if (document.getElementById('eatz-ui-typography-style')) return;
+        const style = document.createElement('style');
+        style.id = 'eatz-ui-typography-style';
+        style.textContent = `
+            html,
+            body,
+            button,
+            input,
+            select,
+            textarea,
+            h1, h2, h3, h4, h5, h6,
+            p, span, a, label, li, th, td, div, nav, aside, header, footer, strong, small, b, text, tspan {
+                font-family: 'Itim', "DM Sans", Arial, sans-serif !important;
+            }
+            body {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            /* CONSISTENT CONTENT CONTAINER PADDING (8PT GRID: 24px / 32px / 40px) */
+            main .content,
+            main .page-content,
+            main .page-container,
+            main .report-content {
+                padding: 24px 32px 40px !important;
+            }
+            /* CONSISTENT BREADCRUMB SPACING (12px, 8px BELOW) */
+            .page-breadcrumb,
+            .eatz-breadcrumb {
+                font-size: 12px !important;
+                line-height: 1.4 !important;
+                margin: 0 0 8px 0 !important;
+            }
+            /* CONSISTENT PAGE MAIN TITLE WRAPPERS (24px BELOW) */
+            main .content > .page-heading,
+            main .content > .menu-form-page > .menu-form-heading,
+            main .page-content > .page-title,
+            main .page-container .section-heading,
+            main .page-container .section-top-row {
+                margin: 0 0 24px 0 !important;
+            }
+            /* CONSISTENT STANDALONE PAGE TITLES (32px, 24px BELOW) */
+            main .page-content > h2.content-title,
+            main .page-container > h2.page-title {
+                font-size: 32px !important;
+                line-height: 1.25 !important;
+                font-weight: 700 !important;
+                letter-spacing: 0 !important;
+                color: #302C28 !important;
+                margin: 0 0 24px 0 !important;
+            }
+            /* CONSISTENT WRAPPED PAGE TITLES (32px, 0 MARGIN; WRAPPER HANDLES 24px) */
+            main .content .page-heading h1,
+            main .content .menu-form-heading h1,
+            main .page-content > .page-title h2,
+            main .page-content .branch-heading h2,
+            main .page-content .branch-title h2,
+            main .page-container .section-heading h2,
+            main .page-container .section-top-row h2 {
+                font-size: 32px !important;
+                line-height: 1.25 !important;
+                font-weight: 700 !important;
+                letter-spacing: 0 !important;
+                color: #302C28 !important;
+                margin: 0 !important;
+            }
+            /* CONSISTENT PAGE SUBTITLE (14px, 8px BELOW TITLE) */
+            main .content .page-heading .subtitle,
+            main .content .page-heading p,
+            main .content .menu-form-heading p,
+            main .page-content > .page-title p,
+            main .page-content .branch-subtitle {
+                margin: 8px 0 0 0 !important;
+                font-size: 14px !important;
+                line-height: 1.5 !important;
+                font-weight: 400 !important;
+                color: #77716B !important;
+            }
+            /* CONSISTENT SECTION / CARD / MODAL TITLES (20px & 16px) */
+            main .report-content .region-title,
+            main .report-content .branch-title,
+            main .page-content .food-title,
+            .menu-section-heading h2,
+            .modal-heading h2,
+            .modal-header h2,
+            .detail-modal-header h2,
+            .popup-title,
+            .menu-result-title {
+                font-size: 20px !important;
+                line-height: 1.3 !important;
+                font-weight: 700 !important;
+            }
+            .panel-title,
+            .form-card-head,
+            .info-card h3,
+            .detail-info-card h3,
+            .chart-title,
+            .ai-heading h4 {
+                font-size: 16px !important;
+                line-height: 1.4 !important;
+                font-weight: 700 !important;
+            }
+            /* CONSISTENT TABLE & FILTER CONTROL TYPOGRAPHY (14px BODY, 12px CAPTION/BADGES) */
+            .table-card .table-scroll thead th {
+                font-size: 14px !important;
+                line-height: 1.35 !important;
+            }
+            .table-card .table-scroll tbody td {
+                font-size: 14px !important;
+                line-height: 1.45 !important;
+            }
+            .stat-top {
+                font-size: 14px !important;
+            }
+            .stat-value {
+                font-size: 32px !important;
+                line-height: 1.1 !important;
+            }
+            .control,
+            .search-wrap .control,
+            .search-box input,
+            .neo-select-trigger,
+            .custom-dropdown-trigger,
+            .eatz-select-trigger,
+            .filter-button {
+                font-size: 14px !important;
+            }
+            .badge,
+            .status,
+            .multi-tag,
+            .multi-tag-more,
+            .table-info,
+            .rows-label,
+            .eatz-footer-info-mirror {
+                font-size: 12px !important;
+            }
+            @media (max-width: 768px) {
+                main .content,
+                main .page-content,
+                main .page-container,
+                main .report-content {
+                    padding: 16px 16px 32px !important;
+                }
+                main .page-content > h2.content-title,
+                main .page-container > h2.page-title,
+                main .content .page-heading h1,
+                main .content .menu-form-heading h1,
+                main .page-content > .page-title h2,
+                main .page-container .section-heading h2,
+                main .page-container .section-top-row h2 {
+                    font-size: 24px !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
     function initUnifiedChrome() {
+        injectUnifiedTypographyStyles();
         if (document.getElementById('loginForm')) return;
         if (!document.getElementById('sidebar-container') && !document.querySelector('.sidebar')) return;
         const header = document.querySelector('header.topbar, header.page-header, header.report-header');
@@ -1226,8 +1394,9 @@
         if (!contentRoot) return;
         if (contentRoot.querySelector('.page-breadcrumb, .eatz-breadcrumb')) return;
 
-        const pathLower = window.location.pathname.toLowerCase();
-        const entry = BREADCRUMB_MAP.find(item => pathLower.endsWith(item.match));
+        const normalizeRoute = (p) => String(p || '').replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
+        const pathNorm = normalizeRoute(window.location.pathname);
+        const entry = BREADCRUMB_MAP.find(item => pathNorm.endsWith(normalizeRoute(item.match)));
         if (!entry) return;
 
         const nav = document.createElement('nav');
@@ -1261,10 +1430,536 @@
         contentRoot.prepend(nav);
     }
 
+    function injectUnifiedPaginationStyles() {
+        if (document.getElementById('eatz-ui-pagination-style')) return;
+        const style = document.createElement('style');
+        style.id = 'eatz-ui-pagination-style';
+        style.textContent = `
+            .food-card,
+            .table-wrapper,
+            .branch-table-box {
+                overflow: visible !important;
+            }
+            .table-footer,
+            .branch-footer {
+                position: relative;
+                z-index: 25;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                flex-wrap: wrap !important;
+                gap: 15px !important;
+                width: 100% !important;
+                min-height: 62px !important;
+                padding: 16px 6px 4px !important;
+                margin-top: 8px !important;
+                border-top: 1px solid #EDE7E1 !important;
+                border-radius: 0 0 18px 18px !important;
+                background: transparent !important;
+                color: #85817D !important;
+                font-size: 12px !important;
+            }
+            .table-wrapper > .table-footer,
+            .food-card > .table-footer,
+            .branch-table-box > .table-footer,
+            .neu-card > .table-footer {
+                padding: 16px 20px !important;
+                margin-top: 0 !important;
+            }
+            .table-card .table-footer {
+                padding: 16px 4px 2px !important;
+                margin-top: 8px !important;
+            }
+            .table-footer .footer-left,
+            .table-footer .eatz-footer-left,
+            .branch-footer .footer-left,
+            .branch-footer .eatz-footer-left {
+                display: flex !important;
+                align-items: center !important;
+                gap: 16px !important;
+                flex-wrap: wrap !important;
+                min-width: 0;
+            }
+            .table-footer .table-info,
+            .branch-footer .table-info,
+            .table-footer .eatz-footer-info-mirror {
+                margin: 0 !important;
+                color: #85817D !important;
+                font-size: 12px !important;
+                font-weight: 600 !important;
+                white-space: nowrap;
+            }
+            .rows-dropdown,
+            .eatz-rows-dropdown,
+            .eatz-rows-group {
+                position: relative !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 12px !important;
+                height: 40px !important;
+                width: auto !important;
+                min-width: 0 !important;
+                z-index: 60;
+            }
+            .rows-dropdown .rows-label,
+            .eatz-rows-dropdown .rows-label,
+            .eatz-rows-group .rows-label {
+                color: #6B655F !important;
+                font-size: 13px !important;
+                font-weight: 700 !important;
+                white-space: nowrap !important;
+            }
+            .rows-dropdown > select,
+            .eatz-rows-dropdown > select {
+                position: absolute !important;
+                width: 1px !important;
+                min-width: 1px !important;
+                max-width: 1px !important;
+                height: 1px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                border: 0 !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+            .table-footer div.rows-select,
+            .branch-footer div.rows-select {
+                position: relative !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                width: auto !important;
+                min-width: 0 !important;
+                height: 40px !important;
+                padding: 0 !important;
+                border: 0 !important;
+                background: transparent !important;
+                z-index: 65;
+            }
+            .rows-dropdown .rows-trigger,
+            .rows-dropdown .rows-dropdown-trigger,
+            .eatz-rows-dropdown .rows-trigger,
+            .table-footer div.rows-select .rows-trigger,
+            .branch-footer div.rows-select .rows-trigger {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 22px !important;
+                min-width: 78px !important;
+                width: auto !important;
+                height: 40px !important;
+                padding: 0 14px !important;
+                border: 1px solid #E5DFD9 !important;
+                border-radius: 12px !important;
+                background: #FFFFFF !important;
+                color: #E9652B !important;
+                font-size: 13px !important;
+                font-weight: 800 !important;
+                box-shadow: 0 2px 6px rgba(25, 24, 23, .05) !important;
+                cursor: pointer !important;
+                transition: .2s ease !important;
+            }
+            .rows-dropdown .rows-trigger:hover,
+            .rows-dropdown.open .rows-trigger,
+            .rows-dropdown .rows-dropdown-trigger:hover,
+            .rows-dropdown.open .rows-dropdown-trigger,
+            .eatz-rows-dropdown .rows-trigger:hover,
+            .eatz-rows-dropdown.open .rows-trigger,
+            .table-footer div.rows-select .rows-trigger:hover,
+            .table-footer div.rows-select.open .rows-trigger,
+            .branch-footer div.rows-select .rows-trigger:hover,
+            .branch-footer div.rows-select.open .rows-trigger {
+                border-color: rgba(233, 101, 43, .45) !important;
+                background: #FFF2E9 !important;
+                color: #E9652B !important;
+            }
+            .rows-dropdown .rows-arrow,
+            .eatz-rows-dropdown .rows-arrow,
+            .table-footer div.rows-select .rows-arrow,
+            .branch-footer div.rows-select .rows-arrow {
+                display: inline-block !important;
+                width: 8px !important;
+                height: 8px !important;
+                border: 0 !important;
+                border-right: 1.8px solid #E9652B !important;
+                border-bottom: 1.8px solid #E9652B !important;
+                transform: rotate(45deg) translateY(-2px) !important;
+                transition: .2s ease !important;
+                flex-shrink: 0 !important;
+            }
+            .rows-dropdown.open .rows-arrow,
+            .eatz-rows-dropdown.open .rows-arrow,
+            .table-footer div.rows-select.open .rows-arrow,
+            .branch-footer div.rows-select.open .rows-arrow {
+                transform: rotate(225deg) translate(-2px, -2px) !important;
+            }
+            .rows-dropdown .rows-menu,
+            .rows-dropdown .rows-dropdown-menu,
+            .eatz-rows-dropdown .rows-menu,
+            .table-footer div.rows-select .rows-menu,
+            .branch-footer div.rows-select .rows-menu {
+                display: none;
+                position: absolute !important;
+                right: 0 !important;
+                left: auto !important;
+                bottom: calc(100% + 10px) !important;
+                top: auto !important;
+                width: 86px !important;
+                padding: 7px !important;
+                border: 1px solid #E5DFD9 !important;
+                border-radius: 13px !important;
+                background: #FFFFFF !important;
+                box-shadow: 7px 7px 17px rgba(163, 155, 148, .22), -5px -5px 14px #FFFFFF !important;
+                z-index: 950 !important;
+            }
+            .eatz-rows-dropdown.open-down .rows-menu {
+                bottom: auto !important;
+                top: calc(100% + 10px) !important;
+            }
+            .rows-dropdown.open .rows-menu,
+            .rows-dropdown.open .rows-dropdown-menu,
+            .eatz-rows-dropdown.open .rows-menu,
+            .table-footer div.rows-select.open .rows-menu,
+            .branch-footer div.rows-select.open .rows-menu {
+                display: block !important;
+            }
+            .rows-dropdown .rows-option,
+            .rows-dropdown .rows-dropdown-option,
+            .eatz-rows-dropdown .rows-option,
+            .table-footer div.rows-select .rows-option,
+            .branch-footer div.rows-select .rows-option {
+                display: flex !important;
+                align-items: center !important;
+                width: 100% !important;
+                height: 36px !important;
+                padding: 0 11px !important;
+                border: none !important;
+                border-radius: 9px !important;
+                background: transparent !important;
+                color: #302C28 !important;
+                font-size: 12px !important;
+                font-weight: 600 !important;
+                text-align: left !important;
+                cursor: pointer !important;
+                transition: .18s ease !important;
+            }
+            .rows-dropdown .rows-option:hover,
+            .rows-dropdown .rows-option.active,
+            .rows-dropdown .rows-dropdown-option:hover,
+            .rows-dropdown .rows-dropdown-option.active,
+            .eatz-rows-dropdown .rows-option:hover,
+            .eatz-rows-dropdown .rows-option.active,
+            .table-footer div.rows-select .rows-option:hover,
+            .table-footer div.rows-select .rows-option.active,
+            .branch-footer div.rows-select .rows-option:hover,
+            .branch-footer div.rows-select .rows-option.active {
+                background: #FFF2E9 !important;
+                color: #E9652B !important;
+            }
+            .rows-dropdown .rows-option.active,
+            .rows-dropdown .rows-dropdown-option.active,
+            .eatz-rows-dropdown .rows-option.active,
+            .table-footer div.rows-select .rows-option.active,
+            .branch-footer div.rows-select .rows-option.active {
+                font-weight: 800 !important;
+            }
+            .table-footer .pagination,
+            .table-footer .page-boxes,
+            .branch-footer .pagination {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+                gap: 8px !important;
+                margin-left: auto !important;
+                flex-wrap: wrap;
+            }
+            .table-footer .pagination > .page-boxes {
+                margin-left: 0 !important;
+            }
+            .table-footer .page-number,
+            .table-footer .page-arrow,
+            .table-footer .page-button,
+            .table-footer .page-box,
+            .branch-footer .page-button {
+                display: grid !important;
+                place-items: center !important;
+                width: 36px !important;
+                min-width: 36px !important;
+                height: 36px !important;
+                padding: 0 !important;
+                border: 1px solid #EBE5DF !important;
+                border-radius: 10px !important;
+                background: #FFFFFF !important;
+                color: #191817 !important;
+                box-shadow: 0 3px 8px rgba(25, 24, 23, .06) !important;
+                font-size: 13px !important;
+                font-weight: 700 !important;
+                line-height: 1 !important;
+                cursor: pointer !important;
+                transition: .18s ease !important;
+            }
+            .table-footer .page-arrow,
+            .table-footer .page-box.arrow,
+            .table-footer .eatz-page-arrow,
+            .branch-footer .eatz-page-arrow {
+                color: #6B655F !important;
+                font-size: 17px !important;
+            }
+            .table-footer .eatz-page-arrow svg,
+            .branch-footer .eatz-page-arrow svg {
+                width: 15px !important;
+                height: 15px !important;
+                stroke: currentColor !important;
+                stroke-width: 2 !important;
+                fill: none !important;
+            }
+            .table-footer .page-number:hover:not(.active):not(:disabled),
+            .table-footer .page-arrow:hover:not(:disabled),
+            .table-footer .page-button:hover:not(.active):not(:disabled),
+            .table-footer .page-box:hover:not(.active):not(:disabled),
+            .branch-footer .page-button:hover:not(.active):not(:disabled) {
+                background: #FFF2E9 !important;
+                color: #E9652B !important;
+                border-color: rgba(233, 101, 43, .3) !important;
+            }
+            .table-footer .page-number.active,
+            .table-footer .page-button.active,
+            .table-footer .page-box.active,
+            .branch-footer .page-button.active {
+                border-color: #E9652B !important;
+                background: #E9652B !important;
+                color: #FFFFFF !important;
+                font-size: 13px !important;
+                font-weight: 800 !important;
+                box-shadow: 0 4px 10px rgba(233, 101, 43, .28) !important;
+            }
+            .table-footer .page-arrow:disabled,
+            .table-footer .page-button:disabled,
+            .table-footer .page-box:disabled,
+            .table-footer .page-number:disabled,
+            .branch-footer .page-button:disabled {
+                opacity: .4 !important;
+                cursor: not-allowed !important;
+            }
+            @media (max-width: 768px) {
+                .table-footer,
+                .branch-footer {
+                    align-items: flex-start !important;
+                    flex-direction: column !important;
+                }
+                .table-footer .pagination,
+                .table-footer .page-boxes,
+                .branch-footer .pagination {
+                    width: 100% !important;
+                    margin-left: 0 !important;
+                    justify-content: flex-start !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function tagPaginationArrows(container) {
+        if (!container) return;
+        container.querySelectorAll('button').forEach(btn => {
+            if (btn.classList.contains('active')) return;
+            const txt = btn.textContent.trim();
+            if (btn.querySelector('svg') || /^[‹›«»<>]$/.test(txt)) {
+                btn.classList.add('eatz-page-arrow');
+            }
+        });
+    }
+
+    function createCustomRowsDropdownForSelect(select) {
+        const wrap = document.createElement('div');
+        wrap.className = 'rows-dropdown eatz-rows-dropdown';
+
+        const label = document.createElement('span');
+        label.className = 'rows-label';
+        label.textContent = 'Baris Per Halaman';
+
+        select.dataset.skipNeo = 'true';
+        select.parentNode.insertBefore(wrap, select);
+        wrap.append(label, select);
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'rows-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const selectedEl = document.createElement('span');
+        selectedEl.className = 'eatz-rows-selected';
+
+        const arrowEl = document.createElement('span');
+        arrowEl.className = 'rows-arrow';
+        arrowEl.setAttribute('aria-hidden', 'true');
+        trigger.append(selectedEl, arrowEl);
+
+        const menu = document.createElement('div');
+        menu.className = 'rows-menu';
+        menu.setAttribute('role', 'listbox');
+
+        wrap.append(trigger, menu);
+
+        const sync = () => {
+            const opts = Array.from(select.options);
+            const cur = select.value || opts[0]?.value || '5';
+            selectedEl.textContent = cur;
+            menu.innerHTML = '';
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rows-option' + (opt.value === cur ? ' active' : '');
+                btn.dataset.value = opt.value;
+                btn.textContent = opt.textContent.trim() || opt.value;
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    select.value = opt.value;
+                    select.dispatchEvent(new Event('change', { bubbles: true }));
+                    wrap.classList.remove('open', 'open-down');
+                    trigger.setAttribute('aria-expanded', 'false');
+                    sync();
+                });
+                menu.appendChild(btn);
+            });
+        };
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const opening = !wrap.classList.contains('open');
+            document.querySelectorAll('.eatz-rows-dropdown.open, .rows-dropdown.open, .rows-select.open').forEach(el => {
+                el.classList.remove('open', 'open-down');
+                el.querySelector('.rows-trigger, .rows-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+            });
+            if (opening) {
+                sync();
+                const rect = trigger.getBoundingClientRect();
+                if (rect.top < 220) wrap.classList.add('open-down');
+                wrap.classList.add('open');
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        select.addEventListener('change', sync);
+        new MutationObserver(sync).observe(select, { childList: true });
+        sync();
+        return wrap;
+    }
+
+    function initUnifiedPagination() {
+        if (document.getElementById('loginForm')) return;
+        const footers = document.querySelectorAll('.table-footer, .branch-footer');
+        if (!footers.length) return;
+
+        injectUnifiedPaginationStyles();
+
+        footers.forEach(footer => {
+            if (footer.dataset.eatzFooterHarmonized === 'true') return;
+            footer.dataset.eatzFooterHarmonized = 'true';
+
+            const pag = footer.querySelector(':scope > .pagination, :scope > .page-boxes')
+                || footer.querySelector('.pagination, .page-boxes');
+
+            if (pag) {
+                tagPaginationArrows(pag);
+                new MutationObserver(() => tagPaginationArrows(pag)).observe(pag, { childList: true, subtree: true });
+            }
+
+            let infoEl = footer.querySelector('.table-info, [id$="TableInfo"], #tableInfo');
+            if (!infoEl) {
+                const scope = footer.closest('section, .food-section, .table-section') || footer.parentElement?.parentElement;
+                const srcInfo = scope?.querySelector('#tableInfo, #foodInformation, .table-info');
+                if (srcInfo) {
+                    const mirror = document.createElement('span');
+                    mirror.className = 'table-info eatz-footer-info-mirror';
+                    const syncMirror = () => {
+                        mirror.textContent = srcInfo.textContent.trim();
+                    };
+                    syncMirror();
+                    new MutationObserver(syncMirror).observe(srcInfo, { childList: true, characterData: true, subtree: true });
+                    infoEl = mirror;
+                }
+            }
+
+            let rowsWidget = footer.querySelector('.rows-dropdown');
+            if (rowsWidget) {
+                const labelEl = rowsWidget.querySelector('.rows-label');
+                if (labelEl) labelEl.textContent = 'Baris Per Halaman';
+                const leftBox = footer.querySelector('.footer-left');
+                if (leftBox && infoEl && !leftBox.contains(infoEl)) {
+                    leftBox.appendChild(infoEl);
+                }
+                return;
+            }
+
+            const existingRowsSelect = footer.querySelector('#rowsSelect, .rows-select:not(select)');
+            if (existingRowsSelect) {
+                const trig = existingRowsSelect.querySelector('.rows-trigger');
+                if (trig) {
+                    const oldSvg = trig.querySelector('svg');
+                    if (oldSvg) {
+                        const arrow = document.createElement('span');
+                        arrow.className = 'rows-arrow';
+                        arrow.setAttribute('aria-hidden', 'true');
+                        oldSvg.replaceWith(arrow);
+                    }
+                }
+                const group = document.createElement('div');
+                group.className = 'rows-dropdown eatz-rows-group';
+                const lbl = document.createElement('span');
+                lbl.className = 'rows-label';
+                lbl.textContent = 'Baris Per Halaman';
+                group.append(lbl, existingRowsSelect);
+                rowsWidget = group;
+            } else {
+                const nativeSelect = footer.querySelector('select');
+                if (nativeSelect) {
+                    rowsWidget = createCustomRowsDropdownForSelect(nativeSelect);
+                }
+            }
+
+            const leftBox = document.createElement('div');
+            leftBox.className = 'footer-left eatz-footer-left';
+            if (rowsWidget) leftBox.appendChild(rowsWidget);
+            if (infoEl) leftBox.appendChild(infoEl);
+
+            const legacyContainers = Array.from(footer.children).filter(el => el !== pag && el !== leftBox);
+            footer.prepend(leftBox);
+            if (pag && pag.parentElement !== footer) {
+                footer.appendChild(pag);
+            }
+            legacyContainers.forEach(el => {
+                if (el !== pag && el !== leftBox) el.remove();
+            });
+        });
+
+        if (!document.body.dataset.eatzRowsGlobalBound) {
+            document.body.dataset.eatzRowsGlobalBound = 'true';
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.eatz-rows-dropdown')) {
+                    document.querySelectorAll('.eatz-rows-dropdown.open').forEach(el => {
+                        el.classList.remove('open', 'open-down');
+                        el.querySelector('.rows-trigger')?.setAttribute('aria-expanded', 'false');
+                    });
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.eatz-rows-dropdown.open').forEach(el => {
+                        el.classList.remove('open', 'open-down');
+                        el.querySelector('.rows-trigger')?.setAttribute('aria-expanded', 'false');
+                    });
+                }
+            });
+        }
+    }
+
     if (typeof document !== 'undefined') {
         const bootEatzUI = () => {
             try { initUnifiedChrome(); } catch {}
             setTimeout(() => {
+                try { initUnifiedPagination(); } catch {}
                 try { initNeumorphicSelects(); } catch {}
             }, 0);
         };
@@ -1278,6 +1973,7 @@
     window.EatzUI = {
         initNeumorphicSelects,
         initUnifiedChrome,
+        initUnifiedPagination,
         syncSelect: syncOneEatzSelect
     };
 

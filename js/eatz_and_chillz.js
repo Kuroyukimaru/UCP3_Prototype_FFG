@@ -469,7 +469,127 @@
        TABLE
     ===================================================== */
 
+    function renderCompactTags(items, variant, activeFilter = '') {
+        let list = Array.isArray(items) ? items.filter(Boolean) : [];
+        const isRegion = variant === 'region';
+        const cls = isRegion ? ' region' : '';
+
+        if (activeFilter && list.length > 1) {
+            const matchIdx = list.findIndex(item => isRegion && window.EatzMasterData
+                ? window.EatzMasterData.regionsMatch(item, activeFilter)
+                : String(item).trim().toLowerCase() === String(activeFilter).trim().toLowerCase());
+            if (matchIdx > 0) {
+                list = [list[matchIdx], ...list.slice(0, matchIdx), ...list.slice(matchIdx + 1)];
+            }
+        }
+
+        if (!list.length) {
+            return `<div class="multi-tags"><span class="multi-tag${cls}">-</span></div>`;
+        }
+
+        if (list.length === 1) {
+            return `<div class="multi-tags"><span class="multi-tag${cls} multi-tag-primary" title="${escapeHTML(list[0])}">${escapeHTML(list[0])}</span></div>`;
+        }
+
+        const remaining = list.length - 1;
+        const label = isRegion ? 'Region' : 'Bentuk Usaha';
+
+        return `
+            <div class="multi-tags">
+                <span class="multi-tag${cls} multi-tag-primary" title="${escapeHTML(list[0])}">${escapeHTML(list[0])}</span>
+                <button
+                    type="button"
+                    class="multi-tag-more${cls}"
+                    data-tag-popover="${escapeHTML(variant)}"
+                    data-tag-title="${escapeHTML(label)}"
+                    data-tag-items="${escapeHTML(JSON.stringify(list))}"
+                    title="${escapeHTML(list.join(', '))}"
+                    aria-expanded="false"
+                    aria-label="Lihat semua ${escapeHTML(label.toLowerCase())} (${list.length})">
+                    +${remaining}
+                </button>
+            </div>
+        `;
+    }
+
+    function getMultiTagPopover() {
+        let pop = document.getElementById('multiTagPopover');
+        if (!pop) {
+            pop = document.createElement('div');
+            pop.id = 'multiTagPopover';
+            pop.className = 'multi-popover';
+            pop.hidden = true;
+            pop.setAttribute('role', 'dialog');
+            pop.innerHTML = `
+                <div class="multi-popover-header">
+                    <span class="multi-popover-title"></span>
+                    <button type="button" class="multi-popover-close" aria-label="Tutup">×</button>
+                </div>
+                <div class="multi-popover-list"></div>
+            `;
+            document.body.appendChild(pop);
+
+            pop.querySelector('.multi-popover-close')?.addEventListener('click', closeMultiTagPopover);
+        }
+        return pop;
+    }
+
+    function closeMultiTagPopover() {
+        const pop = document.getElementById('multiTagPopover');
+        if (pop) pop.hidden = true;
+        document.querySelectorAll('.multi-tag-more[aria-expanded="true"]').forEach(btn => {
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    function openMultiTagPopover(triggerBtn) {
+        const pop = getMultiTagPopover();
+        const wasOpen = triggerBtn.getAttribute('aria-expanded') === 'true' && !pop.hidden;
+        closeMultiTagPopover();
+        if (wasOpen) return;
+
+        let items = [];
+        try {
+            items = JSON.parse(triggerBtn.dataset.tagItems || '[]');
+        } catch (e) {
+            items = [];
+        }
+        if (!items.length) return;
+
+        const isRegion = triggerBtn.dataset.tagPopover === 'region';
+        const title = triggerBtn.dataset.tagTitle || (isRegion ? 'Region' : 'Bentuk Usaha');
+        const cls = isRegion ? ' region' : '';
+
+        pop.querySelector('.multi-popover-title').textContent = `${title} (${items.length})`;
+        pop.querySelector('.multi-popover-list').innerHTML = items
+            .map(item => `<span class="multi-tag${cls}">${escapeHTML(item)}</span>`)
+            .join('');
+
+        pop.hidden = false;
+        triggerBtn.setAttribute('aria-expanded', 'true');
+
+        const rect = triggerBtn.getBoundingClientRect();
+        const popRect = pop.getBoundingClientRect();
+        const margin = 10;
+
+        let left = rect.left;
+        if (left + popRect.width > window.innerWidth - margin) {
+            left = Math.max(margin, window.innerWidth - popRect.width - margin);
+        }
+        left = Math.max(margin, left);
+
+        let top = rect.bottom + 8;
+        if (top + popRect.height > window.innerHeight - margin) {
+            const above = rect.top - popRect.height - 8;
+            if (above >= margin) top = above;
+        }
+
+        pop.style.left = `${left}px`;
+        pop.style.top = `${top}px`;
+    }
+
     function renderTable() {
+        closeMultiTagPopover();
         const tbody = document.getElementById('menuRows');
 
         if (!tbody) return;
@@ -480,6 +600,8 @@
         );
 
         const data = getFilteredMenus();
+        const activeBusiness = document.getElementById('filterBusiness')?.value || '';
+        const activeRegion = document.getElementById('filterRegion')?.value || '';
         const totalPages = Math.max(1, Math.ceil(data.length / pageSize));
 
         state.currentPage = Math.min(
@@ -518,10 +640,10 @@
                     </td>
 
                     <td>
-                        <div class="multi-tags">${(menu.businesses || []).map(b => `<span class="multi-tag">${escapeHTML(b)}</span>`).join('')}</div>
+                        ${renderCompactTags(menu.businesses, 'business', activeBusiness)}
                     </td>
                     <td>
-                        <div class="multi-tags">${(menu.regions || []).map(r => `<span class="multi-tag region">${escapeHTML(r)}</span>`).join('')}</div>
+                        ${renderCompactTags(menu.regions, 'region', activeRegion)}
                     </td>
                     <td class="price">${money(menu.price)}</td>
 
@@ -741,6 +863,13 @@
             tbody.dataset.menuBound = 'true';
 
             tbody.addEventListener('click', event => {
+                const tagMoreBtn = event.target.closest('[data-tag-popover]');
+                if (tagMoreBtn) {
+                    event.stopPropagation();
+                    openMultiTagPopover(tagMoreBtn);
+                    return;
+                }
+
                 const button = event.target.closest('[data-action]');
 
                 if (!button) return;
@@ -752,6 +881,25 @@
                 if (action === 'edit') goToEdit(id);
                 if (action === 'delete') confirmDelete(id);
             });
+        }
+
+        if (document.body.dataset.multiTagPopoverBound !== 'true') {
+            document.body.dataset.multiTagPopoverBound = 'true';
+
+            document.addEventListener('click', event => {
+                if (!event.target.closest('#multiTagPopover') && !event.target.closest('[data-tag-popover]')) {
+                    closeMultiTagPopover();
+                }
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    closeMultiTagPopover();
+                }
+            });
+
+            window.addEventListener('resize', closeMultiTagPopover);
+            document.querySelector('.table-scroll')?.addEventListener('scroll', closeMultiTagPopover);
         }
     }
 
@@ -1291,7 +1439,14 @@
             description.addEventListener('input', updateDescriptionCounter);
         }
 
-        const editId = new URLSearchParams(location.search).get('id');
+        const isEditPage = /ubah-menu/i.test(window.location.pathname);
+        let editId = new URLSearchParams(location.search).get('id');
+
+        if (!editId && isEditPage) {
+            try {
+                editId = sessionStorage.getItem('eatz_edit_menu_id') || localStorage.getItem('eatz_edit_menu_id') || '';
+            } catch {}
+        }
 
         if (editId) {
             const menu = getMenuById(editId);
@@ -1306,6 +1461,11 @@
 
                 return;
             }
+
+            try {
+                sessionStorage.setItem('eatz_edit_menu_id', String(menu.id));
+                localStorage.setItem('eatz_edit_menu_id', String(menu.id));
+            } catch {}
 
             form.dataset.editId = menu.id;
 
@@ -1399,9 +1559,15 @@ Deskripsi: ${menu.description || '-'}`
     ===================================================== */
 
     function goToEdit(id) {
-        if (!getMenuById(id)) return;
+        const menu = getMenuById(id);
+        if (!menu) return;
 
-        location.href = `ubah-menu.html?id=${encodeURIComponent(id)}`;
+        try {
+            sessionStorage.setItem('eatz_edit_menu_id', String(menu.id));
+            localStorage.setItem('eatz_edit_menu_id', String(menu.id));
+        } catch {}
+
+        location.href = `ubah-menu.html?id=${encodeURIComponent(menu.id)}`;
     }
 
     /* =====================================================
@@ -1505,6 +1671,11 @@ Deskripsi: ${menu.description || '-'}`
     ===================================================== */
 
     function backToList() {
+        try {
+            sessionStorage.removeItem('eatz_edit_menu_id');
+            localStorage.removeItem('eatz_edit_menu_id');
+        } catch {}
+
         const basePath = new URL('.', window.location.href);
 
         location.href = new URL('kelola-menu.html', basePath).href;
