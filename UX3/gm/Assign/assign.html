@@ -229,51 +229,164 @@
             flex-shrink: 0;
         }
 
-        .rm-preview-card {
-            margin-top: 22px;
-            padding: 20px 24px;
-            border: 1.5px solid var(--secondary);
-            border-radius: 11px;
-            background: var(--surface);
-            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
-            display: none;
-        }
+        /* STEP 2 SIDE-BY-SIDE LAYOUT & DETAIL CARD */
 
-        .rm-preview-card.show {
-            display: block;
-        }
-
-        .rm-preview-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-        }
-
-        .rm-preview-header h4 {
-            color: var(--secondary);
-            font-size: 17px;
-            font-weight: 900;
-        }
-
-        .rm-preview-grid {
+        .rm-step-layout {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 12px 18px;
-            font-size: 13px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+            align-items: stretch;
         }
 
-        .rm-preview-item span {
-            display: block;
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 2px;
+        .rm-step-layout.has-detail {
+            grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
         }
 
-        .rm-preview-item strong {
+        .rm-step-main {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rm-step-layout.has-detail .rm-panel {
+            flex: 1;
+        }
+
+        .rm-step-layout.has-detail .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .rm-step-layout.has-detail .table-footer {
+            flex-wrap: wrap;
+            padding: 10px 4px 0;
+        }
+
+        .rm-step-layout.has-detail .pagination-area {
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .rm-side-detail-card {
+            position: relative;
+            display: none;
+            flex-direction: column;
+            padding: 24px 22px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 5px 5px 14px rgba(163, 155, 148, .20),
+                        -5px -5px 14px var(--shadow-light);
+        }
+
+        .rm-side-detail-card.show {
+            display: flex;
+        }
+
+        .rm-detail-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
             color: var(--secondary);
-            font-weight: 850;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .rm-detail-close:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .rm-side-title {
+            margin-bottom: 18px;
+            padding-right: 34px;
+            color: var(--secondary);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .rm-side-top {
+            display: grid;
+            grid-template-columns: 78px minmax(0, 1fr);
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .rm-side-photo {
+            width: 78px;
+            height: 78px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: #EFECE9;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: var(--secondary);
+        }
+
+        .rm-side-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rm-side-top-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .rm-side-top-row {
+            display: grid;
+            grid-template-columns: 58px 10px minmax(0, 1fr);
+            gap: 4px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .rm-side-top-row .label {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .rm-side-top-row .val {
+            color: var(--secondary);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .rm-side-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rm-side-row {
+            display: grid;
+            grid-template-columns: 112px 10px minmax(0, 1fr);
+            gap: 4px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .rm-side-row .label {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .rm-side-row .val {
+            color: var(--secondary);
+            font-weight: 750;
+            overflow-wrap: anywhere;
         }
 
         .inline-alert {
@@ -989,6 +1102,10 @@
         /* RESPONSIVE */
 
         @media (max-width: 1100px) {
+            .rm-step-layout.has-detail {
+                grid-template-columns: 1fr;
+            }
+
             .page-content {
                 padding: 25px 20px 40px;
             }
@@ -1344,79 +1461,123 @@
             <!-- STEP 2: PILIH RM -->
             <section id="stepRM" style="display:none;">
 
-                <div class="selected-region-banner">
-                    Region : <strong id="selectedRegionName"></strong>
-                </div>
+                <div class="rm-step-layout" id="rmStepLayout">
 
-                <div class="content-panel rm-panel">
+                    <div class="rm-step-main">
 
-                    <h3 class="panel-title">Pilih Regional Manager</h3>
+                        <div class="selected-region-banner">
+                            Region : <strong id="selectedRegionName"></strong>
+                        </div>
 
-                    <div class="search-box">
-                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <div class="content-panel rm-panel">
 
-                        <input
-                            type="text"
-                            id="rmSearch"
-                            placeholder="Cari nama"
-                            autocomplete="off">
-                    </div>
+                            <h3 class="panel-title">Pilih Regional Manager</h3>
 
-                    <div class="table-wrapper">
+                            <div class="search-box">
+                                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
 
-                        <table class="data-table">
+                                <input
+                                    type="text"
+                                    id="rmSearch"
+                                    placeholder="Cari nama"
+                                    autocomplete="off">
+                            </div>
 
-                            <thead>
-                                <tr>
-                                    <th class="rm-select-col">Pilih</th>
-                                    <th class="rm-photo-col">Foto</th>
-                                    <th class="rm-name-col">Nama</th>
-                                    <th class="rm-status-col center">Assignment</th>
-                                    <th class="rm-action-col center">Aksi</th>
-                                </tr>
-                            </thead>
+                            <div class="table-wrapper">
 
-                            <tbody id="rmTableBody"></tbody>
+                                <table class="data-table">
 
-                        </table>
+                                    <thead>
+                                        <tr>
+                                            <th class="rm-select-col">Pilih</th>
+                                            <th class="rm-photo-col">Foto</th>
+                                            <th class="rm-name-col">Nama</th>
+                                            <th class="rm-status-col center">Assignment</th>
+                                            <th class="rm-action-col center">Aksi</th>
+                                        </tr>
+                                    </thead>
 
-                    </div>
+                                    <tbody id="rmTableBody"></tbody>
 
-                    <div class="table-footer">
+                                </table>
 
-                        <span class="table-info" id="rmTableInfo"></span>
+                            </div>
 
-                        <div class="pagination-area">
+                            <div class="table-footer">
 
-                            <select id="rmRows" class="rows-select">
-                                <option value="5">5</option>
-                                <option value="10">10</option>
-                                <option value="25">25</option>
-                                <option value="50">50</option>
-                                <option value="100">100</option>
-                            </select>
+                                <span class="table-info" id="rmTableInfo"></span>
 
-                            <div id="rmPagination" class="pagination"></div>
+                                <div class="pagination-area">
+
+                                    <select id="rmRows" class="rows-select">
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+
+                                    <div id="rmPagination" class="pagination"></div>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
+                    <!-- DETAIL REGIONAL MANAGER (SAMPING KANAN) -->
+                    <aside class="rm-side-detail-card" id="selectedRMPreview" aria-label="Detail Regional Manager">
+                        <button type="button" class="rm-detail-close" id="closeRMDetailCard" aria-label="Tutup detail">&times;</button>
+                        <h4 class="rm-side-title">Detail Regional Manager</h4>
 
-                <!-- DETAIL REGIONAL MANAGER TERPILIH -->
-                <div class="rm-preview-card" id="selectedRMPreview">
-                    <div class="rm-preview-header">
-                        <h4>Detail Regional Manager Terpilih</h4>
-                    </div>
-                    <div class="rm-preview-grid">
-                        <div class="rm-preview-item"><span>Nama Lengkap</span><strong id="previewRMName">-</strong></div>
-                        <div class="rm-preview-item"><span>NIK</span><strong id="previewRMNik">-</strong></div>
-                        <div class="rm-preview-item"><span>Nomor Telepon</span><strong id="previewRMPhone">-</strong></div>
-                        <div class="rm-preview-item"><span>Jenis Kelamin</span><strong id="previewRMGender">-</strong></div>
-                        <div class="rm-preview-item"><span>Alamat</span><strong id="previewRMAddress">-</strong></div>
-                        <div class="rm-preview-item"><span>Status Assignment</span><strong id="previewRMStatus">-</strong></div>
-                    </div>
+                        <div class="rm-side-top">
+                            <div class="rm-side-photo" id="previewRMPhoto">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <circle cx="8.5" cy="9.5" r="1.5"/>
+                                    <path d="m21 16-5-5-6 6-3-3-4 4"/>
+                                </svg>
+                            </div>
+                            <div class="rm-side-top-meta">
+                                <div class="rm-side-top-row">
+                                    <span class="label">Nama</span>
+                                    <span>:</span>
+                                    <span class="val" id="previewRMName">-</span>
+                                </div>
+                                <div class="rm-side-top-row">
+                                    <span class="label">Status</span>
+                                    <span>:</span>
+                                    <span class="val" id="previewRMStatus">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rm-side-rows">
+                            <div class="rm-side-row">
+                                <span class="label">NIK</span>
+                                <span>:</span>
+                                <span class="val" id="previewRMNik">-</span>
+                            </div>
+                            <div class="rm-side-row">
+                                <span class="label">Jenis Kelamin</span>
+                                <span>:</span>
+                                <span class="val" id="previewRMGender">-</span>
+                            </div>
+                            <div class="rm-side-row">
+                                <span class="label">Nomor Telepon</span>
+                                <span>:</span>
+                                <span class="val" id="previewRMPhone">-</span>
+                            </div>
+                            <div class="rm-side-row">
+                                <span class="label">Alamat</span>
+                                <span>:</span>
+                                <span class="val" id="previewRMAddress">-</span>
+                            </div>
+                        </div>
+                    </aside>
+
                 </div>
 
                 <div class="form-actions">
@@ -1702,63 +1863,82 @@
 
         /* DATA REGION */
 
-        const regionData = [
-            { id: 1, name: "Sumatra Utara", branches: 1 },
-            { id: 2, name: "Sumatra Selatan", branches: 0 },
-            { id: 3, name: "Riau", branches: 0 },
-            { id: 4, name: "Sumatra Barat", branches: 4 },
-            { id: 5, name: "Aceh", branches: 0 },
-            { id: 6, name: "Kepulauan Riau", branches: 0 },
-            { id: 7, name: "Jambi", branches: 0 },
-            { id: 8, name: "Bengkulu", branches: 0 },
-            { id: 9, name: "Lampung", branches: 0 },
-            { id: 10, name: "Bangka Belitung", branches: 0 },
-            { id: 11, name: "DKI Jakarta", branches: 3 },
-            { id: 12, name: "Jawa Barat", branches: 4 },
-            { id: 13, name: "Jawa Tengah", branches: 0 },
-            { id: 14, name: "Yogyakarta", branches: 30 },
-            { id: 15, name: "Jawa Timur", branches: 0 },
-            { id: 16, name: "Banten", branches: 0 },
-            { id: 17, name: "Bali", branches: 0 },
-            { id: 18, name: "Kalimantan Timur", branches: 0 },
-            { id: 19, name: "Sulawesi Selatan", branches: 0 },
-            { id: 20, name: "Papua", branches: 0 }
-        ];
+        const regionData = (window.EatzMasterData && Array.isArray(window.EatzMasterData.BASE_GM_REGIONS))
+            ? window.EatzMasterData.BASE_GM_REGIONS.map(r => ({
+                id: r.id,
+                name: r.name,
+                manager: r.manager || "-",
+                branches: Number(r.branch || 0)
+            }))
+            : [
+                { id: 1, name: "Yogyakarta", manager: "Regina Rana Nabila", branches: 30 },
+                { id: 2, name: "Jawa Barat", manager: "Putri Aulia Syafira Arif", branches: 5 },
+                { id: 3, name: "Sumatera Barat", manager: "Faradila Fasya", branches: 3 },
+                { id: 4, name: "DKI Jakarta", manager: "Nadia Putri", branches: 8 },
+                { id: 5, name: "Jawa Tengah", manager: "Alya Rahma", branches: 4 },
+                { id: 6, name: "Jawa Timur", manager: "Dinda Maharani", branches: 6 },
+                { id: 7, name: "Sulawesi Selatan", manager: "Salsabila Putri", branches: 3 },
+                { id: 8, name: "Sumatera Utara", manager: "Nabila Azzahra", branches: 4 },
+                { id: 9, name: "Kalimantan Timur", manager: "Rizka Amelia", branches: 2 },
+                { id: 10, name: "Bali", manager: "Intan Permata", branches: 5 },
+                { id: 11, name: "Aceh", manager: "Siti Nurhaliza", branches: 2 },
+                { id: 12, name: "Sumatera Selatan", manager: "Aulia Rahmawati", branches: 3 },
+                { id: 13, name: "Sulawesi Utara", manager: "-", branches: 2 },
+                { id: 14, name: "Kalimantan Selatan", manager: "-", branches: 3 },
+                { id: 15, name: "Riau", manager: "-", branches: 2 },
+                { id: 16, name: "Lampung", manager: "Anisa Putri", branches: 4 },
+                { id: 17, name: "Kalimantan Barat", manager: "Nisa Amalia", branches: 2 },
+                { id: 18, name: "Banten", manager: "Maya Safitri", branches: 3 },
+                { id: 19, name: "Bengkulu", manager: "-", branches: 2 },
+                { id: 20, name: "Bangka Belitung", manager: "-", branches: 4 },
+                { id: 21, name: "Kepulauan Riau", manager: "-", branches: 2 }
+            ];
 
         /* DATA REGIONAL MANAGER */
 
-        const rmData = [
-            {
-                id: 1,
-                name: "Julia Rahmah",
-                nik: "3310200102030123",
-                gender: "Perempuan",
-                phone: "082384402770",
-                address: "JL. Laksda Adi Sucipto KM. 6, Sleman, Yogyakarta",
-                photo: "",
-                assignedRegion: ""
-            },
-            {
-                id: 2,
-                name: "Nachma Olivia",
-                nik: "3310200102030124",
-                gender: "Perempuan",
-                phone: "082384402771",
-                address: "Jl. Kaliurang, Sleman, Yogyakarta",
-                photo: "",
-                assignedRegion: ""
-            },
-            {
-                id: 3,
-                name: "Aini Rama Salsabil",
-                nik: "3310200102030125",
-                gender: "Perempuan",
-                phone: "082384402772",
-                address: "Jl. Gejayan, Yogyakarta",
-                photo: "",
-                assignedRegion: ""
-            }
-        ];
+        const rmData = (window.EatzMasterData && Array.isArray(window.EatzMasterData.BASE_GM_RMS))
+            ? window.EatzMasterData.BASE_GM_RMS.map(r => ({
+                id: r.id,
+                name: r.name,
+                nik: r.nik || "-",
+                gender: r.gender || "-",
+                phone: r.phone || "-",
+                address: r.address || "-",
+                photo: r.photo || "",
+                assignedRegion: r.region && r.region !== "-" ? r.region : ""
+            }))
+            : [
+                {
+                    id: 1,
+                    name: "Nachma Olivia",
+                    nik: "3404011234567801",
+                    gender: "Perempuan",
+                    phone: "082384402771",
+                    address: "Jl. Kaliurang KM. 7, Sleman, Yogyakarta",
+                    photo: "",
+                    assignedRegion: ""
+                },
+                {
+                    id: 2,
+                    name: "Aini Rana Salsabil",
+                    nik: "3404011234567802",
+                    gender: "Perempuan",
+                    phone: "082384402772",
+                    address: "Jl. Affandi No. 24, Sleman, Yogyakarta",
+                    photo: "",
+                    assignedRegion: ""
+                },
+                {
+                    id: 3,
+                    name: "Julia Rahmah",
+                    nik: "3310200102030123",
+                    gender: "Perempuan",
+                    phone: "082384402770",
+                    address: "Jl. Laksda Adi Sucipto KM. 6, Sleman, Yogyakarta",
+                    photo: "",
+                    assignedRegion: ""
+                }
+            ];
 
         /* STATE */
 
@@ -1849,20 +2029,74 @@
 
         }
 
-        function getAssignedRM(regionId) {
-
-            return getAssignments().find(
-                assignment => assignment.regionId === regionId
-            );
-
+        function matchRegionNames(a, b) {
+            if (!a || !b) return false;
+            if (window.EatzMasterData && typeof window.EatzMasterData.regionsMatch === "function") {
+                return window.EatzMasterData.regionsMatch(a, b);
+            }
+            return String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
         }
 
-        function getAssignedRegion(rmId) {
+        function getAssignedRM(regionOrId) {
+            const region = typeof regionOrId === "object" && regionOrId !== null
+                ? regionOrId
+                : getAllRegionsList().find(r => r.id === Number(regionOrId));
+            const regionId = region ? region.id : Number(regionOrId);
+            const assignments = getAssignments();
 
-            return getAssignments().find(
-                assignment => assignment.rmId === rmId
+            const savedHit = assignments.find(assignment =>
+                (region && assignment.regionName && matchRegionNames(assignment.regionName, region.name)) ||
+                assignment.regionId === regionId
             );
+            if (savedHit) return savedHit;
 
+            if (region && region.manager && String(region.manager).trim() !== "" && String(region.manager).trim() !== "-") {
+                const movedAway = assignments.find(a =>
+                    a.rmName && a.rmName.trim().toLowerCase() === String(region.manager).trim().toLowerCase() &&
+                    a.regionName && !matchRegionNames(a.regionName, region.name)
+                );
+                if (!movedAway) {
+                    return {
+                        regionId: region.id,
+                        regionName: region.name,
+                        rmName: region.manager
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        function getAssignedRegion(rmOrId) {
+            const rm = typeof rmOrId === "object" && rmOrId !== null
+                ? rmOrId
+                : getAllRMList().find(item => item.id === Number(rmOrId));
+            const rmId = rm ? rm.id : Number(rmOrId);
+            const assignments = getAssignments();
+
+            const savedHit = assignments.find(assignment =>
+                (rm && assignment.rmName && assignment.rmName.trim().toLowerCase() === rm.name.trim().toLowerCase()) ||
+                assignment.rmId === rmId
+            );
+            if (savedHit) return savedHit;
+
+            if (rm && rm.assignedRegion && String(rm.assignedRegion).trim() !== "" && String(rm.assignedRegion).trim() !== "-") {
+                const regObj = getAllRegionsList().find(r => matchRegionNames(r.name, rm.assignedRegion));
+                const regionReplaced = assignments.find(a =>
+                    a.regionName && matchRegionNames(a.regionName, rm.assignedRegion) &&
+                    a.rmName && a.rmName.trim().toLowerCase() !== rm.name.trim().toLowerCase()
+                );
+                if (!regionReplaced) {
+                    return {
+                        regionId: regObj ? regObj.id : null,
+                        regionName: regObj ? regObj.name : rm.assignedRegion,
+                        rmId: rm.id,
+                        rmName: rm.name
+                    };
+                }
+            }
+
+            return null;
         }
 
         /* STEP NAVIGATION */
@@ -1916,13 +2150,27 @@
                 return window.EatzMasterData.getAllRegions().map(r => ({
                     id: r.id,
                     name: r.name,
+                    manager: r.manager || "-",
                     branches: Number(r.branch || 0)
                 }));
             }
-            return regionData;
+            return [...regionData].sort((a, b) => b.id - a.id);
         }
 
         function getAllRMList() {
+            if (window.EatzMasterData && typeof window.EatzMasterData.getAllRMs === "function") {
+                return window.EatzMasterData.getAllRMs().map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    nik: item.nik || "-",
+                    gender: item.gender || "-",
+                    phone: item.phone || "-",
+                    address: item.address || "-",
+                    photo: item.photo || "",
+                    assignedRegion: item.region && item.region !== "-" ? item.region : ""
+                }));
+            }
+
             let saved = [];
             try {
                 const raw = JSON.parse(localStorage.getItem("eatz_rm_data") || "[]");
@@ -1930,13 +2178,13 @@
             } catch {}
             const merged = [];
             const seen = new Set();
-            saved.forEach((item, idx) => {
+            [...saved].reverse().forEach((item, idx) => {
                 if (!item || !item.name) return;
                 const key = item.name.trim().toLowerCase();
                 if (seen.has(key)) return;
                 seen.add(key);
                 merged.push({
-                    id: Number(item.id) || (1000 + idx),
+                    id: Number(item.id) || (1000 + saved.length - idx),
                     name: item.name,
                     nik: item.nik || "-",
                     gender: item.gender || "-",
@@ -1946,7 +2194,7 @@
                     assignedRegion: item.region && item.region !== "-" ? item.region : ""
                 });
             });
-            rmData.forEach(item => {
+            [...rmData].sort((a, b) => b.id - a.id).forEach(item => {
                 const key = item.name.trim().toLowerCase();
                 if (seen.has(key)) return;
                 seen.add(key);
@@ -2005,7 +2253,7 @@
 
             visible.forEach(region => {
 
-                const assigned = getAssignedRM(region.id);
+                const assigned = getAssignedRM(region);
 
                 const row = document.createElement("tr");
 
@@ -2092,7 +2340,7 @@
 
                 if (!region) return;
 
-                const assignment = getAssignedRM(region.id);
+                const assignment = getAssignedRM(region);
 
                 document.getElementById("detailRegionName").textContent =
                     region.name;
@@ -2184,12 +2432,15 @@
 
             visible.forEach(rm => {
 
-                const assignment = getAssignedRegion(rm.id);
+                const assignment = getAssignedRegion(rm);
 
                 const assignedToCurrentRegion =
                     assignment &&
                     selectedRegion &&
-                    assignment.regionId === selectedRegion.id;
+                    (
+                        assignment.regionId === selectedRegion.id ||
+                        (assignment.regionName && matchRegionNames(assignment.regionName, selectedRegion.name))
+                    );
 
                 const status = assignment
                     ? `Sudah ditugaskan${assignedToCurrentRegion ? " ke region ini" : ""}`
@@ -2263,26 +2514,49 @@
 
         }
 
-        /* PILIH RM */
+        /* PILIH RM & DETAIL SAMPING */
 
-        function renderSelectedRMPreview() {
+        function renderRMDetailPanel(rm) {
             const card = document.getElementById("selectedRMPreview");
+            const layout = document.getElementById("rmStepLayout");
             if (!card) return;
-            if (!selectedRM) {
+            if (!rm) {
                 card.classList.remove("show");
+                if (layout) layout.classList.remove("has-detail");
                 return;
             }
-            const assignment = getAssignedRegion(selectedRM.id);
-            document.getElementById("previewRMName").textContent = selectedRM.name;
-            document.getElementById("previewRMNik").textContent = selectedRM.nik;
-            document.getElementById("previewRMPhone").textContent = selectedRM.phone;
-            document.getElementById("previewRMGender").textContent = selectedRM.gender;
-            document.getElementById("previewRMAddress").textContent = selectedRM.address;
+            const assignment = getAssignedRegion(rm);
+            const photoBox = document.getElementById("previewRMPhoto");
+            if (photoBox) {
+                photoBox.innerHTML = rm.photo
+                    ? `<img src="${escapeHTML(rm.photo)}" alt="Foto ${escapeHTML(rm.name)}">`
+                    : `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <circle cx="8.5" cy="9.5" r="1.5"/>
+                            <path d="m21 16-5-5-6 6-3-3-4 4"/>
+                       </svg>`;
+            }
+            document.getElementById("previewRMName").textContent = rm.name;
+            document.getElementById("previewRMNik").textContent = rm.nik || "-";
+            document.getElementById("previewRMPhone").textContent = rm.phone || "-";
+            document.getElementById("previewRMGender").textContent = rm.gender || "-";
+            document.getElementById("previewRMAddress").textContent = rm.address || "-";
             document.getElementById("previewRMStatus").textContent = assignment
                 ? `Ditugaskan ke ${assignment.regionName}`
                 : "Belum ditugaskan";
             card.classList.add("show");
+            if (layout) layout.classList.add("has-detail");
         }
+
+        function renderSelectedRMPreview() {
+            renderRMDetailPanel(selectedRM);
+        }
+
+        function closeRMDetailPanel() {
+            renderRMDetailPanel(null);
+        }
+
+        document.getElementById("closeRMDetailCard").addEventListener("click", closeRMDetailPanel);
 
         document.getElementById("rmTableBody").addEventListener(
             "change",
@@ -2302,7 +2576,7 @@
             }
         );
 
-        /* DETAIL RM */
+        /* DETAIL RM (TAMPILKAN DI PANEL SAMPING) */
 
         document.getElementById("rmTableBody").addEventListener(
             "click",
@@ -2318,29 +2592,7 @@
 
                 if (!rm) return;
 
-                const assignment = getAssignedRegion(rm.id);
-
-                document.getElementById("detailRMName").textContent =
-                    rm.name;
-
-                document.getElementById("detailRMNIK").textContent =
-                    rm.nik;
-
-                document.getElementById("detailRMGender").textContent =
-                    rm.gender;
-
-                document.getElementById("detailRMPhone").textContent =
-                    rm.phone;
-
-                document.getElementById("detailRMAddress").textContent =
-                    rm.address;
-
-                document.getElementById("detailRMStatus").textContent =
-                    assignment
-                        ? `Ditugaskan ke ${assignment.regionName}`
-                        : "Belum ditugaskan";
-
-                openModal("rmDetailModal");
+                renderRMDetailPanel(rm);
 
             }
         );
@@ -2501,11 +2753,12 @@
 
                 }
 
-                const assignment = getAssignedRegion(selectedRM.id);
+                const assignment = getAssignedRegion(selectedRM);
 
                 if (
                     assignment &&
-                    assignment.regionId !== selectedRegion.id
+                    assignment.regionId !== selectedRegion.id &&
+                    !(assignment.regionName && matchRegionNames(assignment.regionName, selectedRegion.name))
                 ) {
 
                     showAssignError("Regional Manager tersebut sudah ditugaskan ke region lain.");
@@ -2584,16 +2837,21 @@
                 const assignments = getAssignments();
 
                 const existingRegionAssignment = assignments.find(
-                    assignment => assignment.regionId === selectedRegion.id
+                    assignment =>
+                        assignment.regionId === selectedRegion.id ||
+                        (assignment.regionName && matchRegionNames(assignment.regionName, selectedRegion.name))
                 );
 
                 const existingRMAssignment = assignments.find(
-                    assignment => assignment.rmId === selectedRM.id
+                    assignment =>
+                        assignment.rmId === selectedRM.id ||
+                        (assignment.rmName && assignment.rmName.trim().toLowerCase() === selectedRM.name.trim().toLowerCase())
                 );
 
                 if (
                     existingRegionAssignment &&
-                    existingRegionAssignment.rmId !== selectedRM.id
+                    existingRegionAssignment.rmId !== selectedRM.id &&
+                    !(existingRegionAssignment.rmName && existingRegionAssignment.rmName.trim().toLowerCase() === selectedRM.name.trim().toLowerCase())
                 ) {
 
                     showAssignError("Region ini sudah memiliki Regional Manager.");
@@ -2603,7 +2861,8 @@
 
                 if (
                     existingRMAssignment &&
-                    existingRMAssignment.regionId !== selectedRegion.id
+                    existingRMAssignment.regionId !== selectedRegion.id &&
+                    !(existingRMAssignment.regionName && matchRegionNames(existingRMAssignment.regionName, selectedRegion.name))
                 ) {
 
                     showAssignError("Regional Manager ini sudah ditugaskan ke region lain.");
@@ -2622,7 +2881,9 @@
                 const updatedAssignments = assignments.filter(
                     assignment =>
                         assignment.regionId !== selectedRegion.id &&
-                        assignment.rmId !== selectedRM.id
+                        !(assignment.regionName && matchRegionNames(assignment.regionName, selectedRegion.name)) &&
+                        assignment.rmId !== selectedRM.id &&
+                        !(assignment.rmName && assignment.rmName.trim().toLowerCase() === selectedRM.name.trim().toLowerCase())
                 );
 
                 updatedAssignments.push(newAssignment);
@@ -2717,6 +2978,8 @@
                 document.querySelectorAll(".modal-backdrop.show").forEach(modal => {
                     modal.classList.remove("show");
                 });
+
+                closeRMDetailPanel();
 
             }
 

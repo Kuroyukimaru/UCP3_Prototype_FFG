@@ -359,6 +359,39 @@
         return canonicalRegionKey(a) === canonicalRegionKey(b);
     }
 
+    const BASE_GM_RMS = [
+        { id: 1, name: 'Nachma Olivia', assignment: 'Belum ditugaskan', region: '-', nik: '3404011234567801', gender: 'Perempuan', phone: '082384402771', address: 'Jl. Kaliurang KM. 7, Sleman, Yogyakarta', photo: '' },
+        { id: 2, name: 'Aini Rana Salsabil', assignment: 'Belum ditugaskan', region: '-', nik: '3404011234567802', gender: 'Perempuan', phone: '082384402772', address: 'Jl. Affandi No. 24, Sleman, Yogyakarta', photo: '' },
+        { id: 3, name: 'Julia Rahmah', assignment: 'Belum ditugaskan', region: '-', nik: '3310200102030123', gender: 'Perempuan', phone: '082384402770', address: 'Jl. Laksda Adi Sucipto KM. 6, Sleman, Yogyakarta', photo: '' },
+        { id: 4, name: 'Citra Lestari', assignment: 'Belum ditugaskan', region: '-', nik: '3404011234567804', gender: 'Perempuan', phone: '081284402704', address: 'Jl. Magelang KM. 5, Sleman, Yogyakarta', photo: '' },
+        { id: 5, name: 'Dewi Anggraini', assignment: 'Belum ditugaskan', region: '-', nik: '3404011234567805', gender: 'Perempuan', phone: '081284402705', address: 'Jl. Parangtritis KM. 4, Bantul, Yogyakarta', photo: '' },
+        { id: 6, name: 'Rani Oktavia', assignment: 'Belum ditugaskan', region: '-', nik: '3404011234567806', gender: 'Perempuan', phone: '081284402706', address: 'Jl. Palagan Tentara Pelajar No. 18, Sleman, Yogyakarta', photo: '' },
+        { id: 7, name: 'Regina Rana Nabila', assignment: 'Aktif', region: 'Yogyakarta', nik: '3404011234567807', gender: 'Perempuan', phone: '081284402707', address: 'Jl. Malioboro No. 52, Kota Yogyakarta', photo: '' },
+        { id: 8, name: 'Putri Aulia Syafira Arif', assignment: 'Aktif', region: 'Jawa Barat', nik: '3273011234567808', gender: 'Perempuan', phone: '081284402708', address: 'Jl. Dago No. 88, Kota Bandung, Jawa Barat', photo: '' },
+        { id: 9, name: 'Faradila Fasya', assignment: 'Aktif', region: 'Sumatera Barat', nik: '1371011234567809', gender: 'Perempuan', phone: '081284402709', address: 'Jl. Khatib Sulaiman No. 41, Kota Padang, Sumatera Barat', photo: '' },
+        { id: 10, name: 'Nadia Putri', assignment: 'Aktif', region: 'DKI Jakarta', nik: '3171011234567810', gender: 'Perempuan', phone: '081284402710', address: 'Jl. Sudirman Kav. 21, Jakarta Selatan, DKI Jakarta', photo: '' },
+        { id: 11, name: 'Alya Rahma', assignment: 'Aktif', region: 'Jawa Tengah', nik: '3374011234567811', gender: 'Perempuan', phone: '081284402711', address: 'Jl. Pandanaran No. 65, Kota Semarang, Jawa Tengah', photo: '' },
+        { id: 12, name: 'Dinda Maharani', assignment: 'Aktif', region: 'Jawa Timur', nik: '3578011234567812', gender: 'Perempuan', phone: '081284402712', address: 'Jl. Tunjungan No. 19, Kota Surabaya, Jawa Timur', photo: '' },
+        { id: 13, name: 'Salsabila Putri', assignment: 'Aktif', region: 'Sulawesi Selatan', nik: '7371011234567813', gender: 'Perempuan', phone: '081284402713', address: 'Jl. Ahmad Yani No. 33, Kota Makassar, Sulawesi Selatan', photo: '' },
+        { id: 14, name: 'Nabila Azzahra', assignment: 'Aktif', region: 'Sumatera Utara', nik: '1271011234567814', gender: 'Perempuan', phone: '081284402714', address: 'Jl. Imam Bonjol No. 12, Kota Medan, Sumatera Utara', photo: '' },
+        { id: 15, name: 'Rizka Amelia', assignment: 'Aktif', region: 'Kalimantan Timur', nik: '6472011234567815', gender: 'Perempuan', phone: '081284402715', address: 'Jl. Gajah Mada No. 27, Kota Samarinda, Kalimantan Timur', photo: '' },
+        { id: 16, name: 'Intan Permata', assignment: 'Aktif', region: 'Bali', nik: '5171011234567816', gender: 'Perempuan', phone: '081284402716', address: 'Jl. Teuku Umar No. 45, Kota Denpasar, Bali', photo: '' },
+        { id: 17, name: 'Siti Nurhaliza', assignment: 'Aktif', region: 'Aceh', nik: '1171011234567817', gender: 'Perempuan', phone: '081284402717', address: 'Jl. T. Nyak Arief No. 14, Banda Aceh, Aceh', photo: '' },
+        { id: 18, name: 'Aulia Rahmawati', assignment: 'Aktif', region: 'Sumatera Selatan', nik: '1671011234567818', gender: 'Perempuan', phone: '081284402718', address: 'Jl. Kapten A. Rivai No. 30, Kota Palembang, Sumatera Selatan', photo: '' },
+        { id: 19, name: 'Anisa Putri', assignment: 'Aktif', region: 'Lampung', nik: '1871011234567819', gender: 'Perempuan', phone: '081284402719', address: 'Jl. Raden Intan No. 50, Bandar Lampung, Lampung', photo: '' },
+        { id: 20, name: 'Nisa Amalia', assignment: 'Aktif', region: 'Kalimantan Barat', nik: '6171011234567820', gender: 'Perempuan', phone: '081284402720', address: 'Jl. Ahmad Yani No. 77, Kota Pontianak, Kalimantan Barat', photo: '' },
+        { id: 21, name: 'Maya Safitri', assignment: 'Aktif', region: 'Banten', nik: '3673011234567821', gender: 'Perempuan', phone: '081284402721', address: 'Jl. Veteran No. 15, Kota Serang, Banten', photo: '' }
+    ];
+
+    function getSavedRMs() {
+        try {
+            const raw = JSON.parse(localStorage.getItem('eatz_rm_data') || '[]');
+            return Array.isArray(raw) ? raw.filter(r => r && r.name) : [];
+        } catch {
+            return [];
+        }
+    }
+
     function getSavedRegions() {
         try {
             const raw = JSON.parse(localStorage.getItem('eatzRegions') || '[]');
@@ -377,6 +410,15 @@
         }
     }
 
+    function sortNewestFirst(list) {
+        return [...list].sort((a, b) => {
+            if (Boolean(a.isNew) !== Boolean(b.isNew)) return a.isNew ? -1 : 1;
+            const timeDiff = (Number(b._sortOrder) || 0) - (Number(a._sortOrder) || 0);
+            if (timeDiff !== 0) return timeDiff;
+            return (Number(b.id) || 0) - (Number(a.id) || 0);
+        });
+    }
+
     function getAllRegions() {
         const saved = getSavedRegions();
         const assignments = getSavedAssignments();
@@ -393,6 +435,7 @@
             const customBiz = Array.isArray(item.businesses) && item.businesses.length
                 ? item.businesses
                 : ['Dine-in', 'Coffee Shop'];
+            const parsedTime = Date.parse(item.createdAt || '');
             merged.push({
                 id: Number(item.id) || (1000 + idx),
                 name: String(item.name).trim(),
@@ -400,6 +443,8 @@
                 branch: branchCount,
                 branchesList: Array.isArray(item.branches) ? item.branches : [],
                 businesses: customBiz,
+                createdAt: item.createdAt || '',
+                _sortOrder: Number.isFinite(parsedTime) ? parsedTime : (Number(item.id) || (1000000 + idx)),
                 isNew: true
             });
         });
@@ -408,7 +453,12 @@
             const key = canonicalRegionKey(item.name);
             if (seen.has(key)) return;
             seen.add(key);
-            merged.push({ ...item, businesses: [...(item.businesses || [])], isNew: false });
+            merged.push({
+                ...item,
+                businesses: [...(item.businesses || [])],
+                _sortOrder: Number(item.id) || 0,
+                isNew: false
+            });
         });
 
         try {
@@ -433,6 +483,12 @@
             );
             if (assignHit && assignHit.rmName) {
                 reg.manager = assignHit.rmName;
+            } else if (reg.manager && reg.manager !== '-') {
+                const movedAway = assignments.find(a =>
+                    a.rmName && a.rmName.trim().toLowerCase() === String(reg.manager).trim().toLowerCase() &&
+                    a.regionName && !regionsMatch(a.regionName, reg.name)
+                );
+                if (movedAway) reg.manager = '-';
             }
             if (regionsMatch(reg.name, 'Yogyakarta')) {
                 const yogyaLiveCount = readRawBranchesList().filter(b => regionsMatch(b.region, reg.name)).length;
@@ -443,7 +499,74 @@
                 : 'Belum Ditugaskan';
         });
 
-        return merged;
+        return sortNewestFirst(merged);
+    }
+
+    function getAllRMs() {
+        const saved = getSavedRMs();
+        const assignments = getSavedAssignments();
+        const regions = getAllRegions();
+        const merged = [];
+        const seen = new Set();
+
+        saved.forEach((item, idx) => {
+            const key = String(item.name || '').trim().toLowerCase();
+            if (!key || seen.has(key)) return;
+            seen.add(key);
+            const parsedTime = Date.parse(item.createdAt || '');
+            const rawRegion = item.region && String(item.region).trim() !== '' ? String(item.region).trim() : '-';
+            const matchedRegion = rawRegion !== '-' ? regions.find(r => regionsMatch(r.name, rawRegion)) : null;
+            const resolvedRegion = matchedRegion ? matchedRegion.name : rawRegion;
+            merged.push({
+                id: Number(item.id) || (1000 + idx),
+                name: String(item.name).trim(),
+                assignment: item.assignment || (resolvedRegion !== '-' ? 'Aktif' : 'Belum ditugaskan'),
+                region: resolvedRegion,
+                nik: item.nik || '',
+                gender: item.gender || '',
+                phone: item.phone || '',
+                address: item.address || '',
+                photo: item.photo || '',
+                createdAt: item.createdAt || '',
+                _sortOrder: Number.isFinite(parsedTime) ? parsedTime : (Number(item.id) || (1000000 + idx)),
+                isNew: true
+            });
+        });
+
+        BASE_GM_RMS.forEach(item => {
+            const key = item.name.trim().toLowerCase();
+            if (seen.has(key)) return;
+            seen.add(key);
+            merged.push({
+                ...item,
+                _sortOrder: Number(item.id) || 0,
+                isNew: false
+            });
+        });
+
+        merged.forEach(rm => {
+            const rmNameKey = rm.name.trim().toLowerCase();
+            const assignHit = assignments.find(a =>
+                (a.rmName && a.rmName.trim().toLowerCase() === rmNameKey) ||
+                (a.rmId && Number(a.rmId) === Number(rm.id))
+            );
+            if (assignHit && assignHit.regionName) {
+                const matched = regions.find(r => regionsMatch(r.name, assignHit.regionName));
+                rm.assignment = 'Aktif';
+                rm.region = matched ? matched.name : assignHit.regionName;
+            } else if (rm.region && rm.region !== '-') {
+                const reassigned = assignments.find(a =>
+                    a.regionName && regionsMatch(a.regionName, rm.region) &&
+                    a.rmName && a.rmName.trim().toLowerCase() !== rmNameKey
+                );
+                if (reassigned) {
+                    rm.assignment = 'Belum ditugaskan';
+                    rm.region = '-';
+                }
+            }
+        });
+
+        return sortNewestFirst(merged);
     }
 
     function getRegionNamesForBusinesses(selectedBusinesses) {
@@ -2430,13 +2553,16 @@
 
     window.EatzMasterData = {
         BASE_GM_REGIONS,
+        BASE_GM_RMS,
         BASE_MENUS,
         BASE_BRANCHES,
         canonicalRegionKey,
         regionsMatch,
+        getSavedRMs,
         getSavedRegions,
         getSavedAssignments,
         getAllRegions,
+        getAllRMs,
         getAllRegionNames,
         getRegionNamesForBusinesses,
         populateRegionSelect,

@@ -1006,128 +1006,31 @@
            DATA REGION
         ========================================= */
 
-        const regionData = [
-            {
-                id: 1,
-                name: "Yogyakarta",
-                manager: "Regina Rana Nabila",
-                branch: 30
-            },
-            {
-                id: 2,
-                name: "Jawa Barat",
-                manager: "Putri Aulia Syafira Arif",
-                branch: 5
-            },
-            {
-                id: 3,
-                name: "Sumatra Barat",
-                manager: "Faradila Fasya",
-                branch: 3
-            },
-            {
-                id: 4,
-                name: "Papua",
-                manager: "Basna Yanti",
-                branch: 2
-            },
-            {
-                id: 5,
-                name: "Nusa Tenggara Barat",
-                manager: "Lyvia Ayuning",
-                branch: 2
-            },
-            {
-                id: 6,
-                name: "Jakarta",
-                manager: "Nadia Putri",
-                branch: 8
-            },
-            {
-                id: 7,
-                name: "Jawa Tengah",
-                manager: "Alya Rahma",
-                branch: 4
-            },
-            {
-                id: 8,
-                name: "Jawa Timur",
-                manager: "Dinda Maharani",
-                branch: 6
-            },
-            {
-                id: 9,
-                name: "Sulawesi Selatan",
-                manager: "Salsabila Putri",
-                branch: 3
-            },
-            {
-                id: 10,
-                name: "Sumatra Utara",
-                manager: "Nabila Azzahra",
-                branch: 4
-            },
-            {
-                id: 11,
-                name: "Kalimantan Timur",
-                manager: "Rizka Amelia",
-                branch: 2
-            },
-            {
-                id: 12,
-                name: "Bali",
-                manager: "Intan Permata",
-                branch: 5
-            },
-            {
-                id: 13,
-                name: "Aceh",
-                manager: "Siti Nurhaliza",
-                branch: 2
-            },
-            {
-                id: 14,
-                name: "Sumatra Selatan",
-                manager: "Aulia Rahmawati",
-                branch: 3
-            },
-            {
-                id: 15,
-                name: "Sulawesi Utara",
-                manager: "-",
-                branch: 2
-            },
-            {
-                id: 16,
-                name: "Kalimantan Selatan",
-                manager: "-",
-                branch: 3
-            },
-            {
-                id: 17,
-                name: "Riau",
-                manager: "-",
-                branch: 2
-            },
-            {
-                id: 18,
-                name: "Lampung",
-                manager: "Anisa Putri",
-                branch: 4
-            },
-            {
-                id: 19,
-                name: "Maluku",
-                manager: "-",
-                branch: 1
-            },
-            {
-                id: 20,
-                name: "Kalimantan Barat",
-                manager: "Nisa Amalia",
-                branch: 2
-            }
-        ];
+        const regionData = (window.EatzMasterData && Array.isArray(window.EatzMasterData.BASE_GM_REGIONS))
+            ? window.EatzMasterData.BASE_GM_REGIONS.map(item => ({ ...item }))
+            : [
+                { id: 1, name: "Yogyakarta", manager: "Regina Rana Nabila", branch: 30 },
+                { id: 2, name: "Jawa Barat", manager: "Putri Aulia Syafira Arif", branch: 5 },
+                { id: 3, name: "Sumatera Barat", manager: "Faradila Fasya", branch: 3 },
+                { id: 4, name: "DKI Jakarta", manager: "Nadia Putri", branch: 8 },
+                { id: 5, name: "Jawa Tengah", manager: "Alya Rahma", branch: 4 },
+                { id: 6, name: "Jawa Timur", manager: "Dinda Maharani", branch: 6 },
+                { id: 7, name: "Sulawesi Selatan", manager: "Salsabila Putri", branch: 3 },
+                { id: 8, name: "Sumatera Utara", manager: "Nabila Azzahra", branch: 4 },
+                { id: 9, name: "Kalimantan Timur", manager: "Rizka Amelia", branch: 2 },
+                { id: 10, name: "Bali", manager: "Intan Permata", branch: 5 },
+                { id: 11, name: "Aceh", manager: "Siti Nurhaliza", branch: 2 },
+                { id: 12, name: "Sumatera Selatan", manager: "Aulia Rahmawati", branch: 3 },
+                { id: 13, name: "Sulawesi Utara", manager: "-", branch: 2 },
+                { id: 14, name: "Kalimantan Selatan", manager: "-", branch: 3 },
+                { id: 15, name: "Riau", manager: "-", branch: 2 },
+                { id: 16, name: "Lampung", manager: "Anisa Putri", branch: 4 },
+                { id: 17, name: "Kalimantan Barat", manager: "Nisa Amalia", branch: 2 },
+                { id: 18, name: "Banten", manager: "Maya Safitri", branch: 3 },
+                { id: 19, name: "Bengkulu", manager: "-", branch: 2 },
+                { id: 20, name: "Bangka Belitung", manager: "-", branch: 4 },
+                { id: 21, name: "Kepulauan Riau", manager: "-", branch: 2 }
+            ];
 
 
         /* =========================================
@@ -1141,7 +1044,7 @@
         let statusFilter = "all";
         let currentPage = 1;
         let rowsPerPage = 5;
-        let sortAscending = true;
+        let sortAscending = false;
 
         const baseRegionData = regionData.map(item => ({ ...item }));
 
@@ -1228,10 +1131,14 @@
             let filteredData = getFilteredRegion();
 
             filteredData.sort((a, b) => {
-                if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
-                return sortAscending
-                    ? a.id - b.id
-                    : b.id - a.id;
+                if (sortAscending) {
+                    if (Boolean(a.isNew) !== Boolean(b.isNew)) return a.isNew ? 1 : -1;
+                    const diff = (Number(a._sortOrder) || 0) - (Number(b._sortOrder) || 0);
+                    return diff !== 0 ? diff : a.id - b.id;
+                }
+                if (Boolean(a.isNew) !== Boolean(b.isNew)) return a.isNew ? -1 : 1;
+                const diff = (Number(b._sortOrder) || 0) - (Number(a._sortOrder) || 0);
+                return diff !== 0 ? diff : b.id - a.id;
             });
 
             const totalItems = filteredData.length;

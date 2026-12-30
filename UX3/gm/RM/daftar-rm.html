@@ -750,37 +750,138 @@
             box-shadow: none;
         }
 
-        /* DETAIL MODAL */
+        /* DETAIL PAGE VIEW (FULL CONTENT, NOT SIDE DRAWER) */
 
-        /* RIGHT SIDE DRAWER (DETAIL RM) */
+        .rm-detail-view[hidden],
+        #rmListView[hidden] {
+            display: none !important;
+        }
 
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 3000;
-            display: none;
-            align-items: stretch;
-            justify-content: flex-end;
+        .detail-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
             padding: 0;
-            background: rgba(25, 24, 23, .45);
-            backdrop-filter: blur(4px);
+            border: 0;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
         }
 
-        .modal-backdrop.show {
+        .detail-back-btn:hover {
+            color: var(--primary);
+        }
+
+        .detail-page-title {
+            margin-bottom: 22px;
+            color: var(--secondary);
+            font-size: 24px;
+            font-weight: 850;
+        }
+
+        .detail-layout-grid {
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .detail-card {
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            box-shadow: 4px 4px 10px var(--shadow-dark),
+                        -4px -4px 10px var(--shadow-light);
+            overflow: hidden;
+        }
+
+        .detail-card-head {
+            padding: 12px 18px;
+            background: #E8E3DC;
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .detail-photo-card .detail-card-head {
+            text-align: center;
+        }
+
+        .detail-photo-body {
+            padding: 28px 24px;
             display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FAF8F5;
         }
 
-        .modal-card {
-            width: min(440px, 100vw);
-            height: 100vh;
-            max-height: 100vh;
-            overflow-y: auto;
-            padding: 26px 24px 32px;
-            border-radius: 20px 0 0 20px;
-            background: var(--background);
-            box-shadow: -8px 0 28px rgba(0, 0, 0, .2);
+        .detail-photo-frame {
+            width: 155px;
+            height: 155px;
+            border: 1.5px dashed #BFB8B0;
+            border-radius: 10px;
+            background: #F4F1EC;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #5A544E;
+        }
+
+        .detail-photo-frame svg {
+            width: 58px;
+            height: 58px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .detail-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-cards-stack {
             display: flex;
             flex-direction: column;
+            gap: 16px;
+        }
+
+        .detail-card-body {
+            padding: 16px 20px;
+            background: #FAF8F5;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .detail-info-row {
+            display: grid;
+            grid-template-columns: 150px 16px minmax(0, 1fr);
+            align-items: start;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .detail-info-label {
+            color: var(--text);
+            font-weight: 750;
+        }
+
+        .detail-info-colon {
+            color: var(--text);
+            font-weight: 750;
+            text-align: center;
+        }
+
+        .detail-info-value {
+            color: var(--secondary);
+            font-weight: 750;
+            overflow-wrap: anywhere;
         }
 
         .svg-icon {
@@ -807,88 +908,10 @@
             flex-shrink: 0;
         }
 
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .modal-header h2 {
-            color: var(--secondary);
-            font-size: 18px;
-            font-weight: 850;
-        }
-
-        .modal-close {
-            width: 30px;
-            height: 30px;
-            border: 0;
-            border-radius: 8px;
-            background: var(--surface);
-            color: var(--secondary);
-            font-size: 20px;
-            box-shadow: 3px 3px 6px var(--shadow-dark),
-                        -3px -3px 6px var(--shadow-light);
-        }
-
-        .detail-profile {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            margin-bottom: 18px;
-        }
-
-        .detail-profile .photo-circle {
-            width: 48px;
-            height: 48px;
-        }
-
-        .detail-profile .photo-circle i {
-            font-size: 44px;
-        }
-
-        .detail-profile h3 {
-            color: var(--secondary);
-            font-size: 15px;
-            font-weight: 850;
-        }
-
-        .detail-profile p {
-            margin-top: 3px;
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        .detail-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .detail-item {
-            padding: 11px 13px;
-            border-radius: 8px;
-            background: var(--surface);
-            box-shadow: inset 3px 3px 6px var(--shadow-dark),
-                        inset -3px -3px 6px var(--shadow-light);
-        }
-
-        .detail-item span {
-            display: block;
-            margin-bottom: 4px;
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 650;
-        }
-
-        .detail-item strong {
-            color: var(--secondary);
-            font-size: 12px;
-            font-weight: 800;
+        @media (max-width: 900px) {
+            .detail-layout-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* RESPONSIVE */
@@ -999,7 +1022,7 @@
         <header class="page-header">
 
             <div class="page-heading">
-                <h1>RM &amp; Regional</h1>
+                <h1 id="headerPageTitle">RM &amp; Regional</h1>
                 <p>General Manager</p>
             </div>
 
@@ -1018,18 +1041,19 @@
         <!-- PAGE CONTENT -->
         <section class="page-content">
 
-            <div class="page-breadcrumb" aria-label="Breadcrumb">
-                <span>RM &amp; Regional</span>
-                <span>&rsaquo;</span>
-                <strong>Regional Manager</strong>
-            </div>
-
-            <div class="page-heading">
-                <div>
-                    <h2 class="content-title">Daftar Regional Manager</h2>
-                    <p class="subtitle">Kelola akun Regional Manager serta pantau region yang ditugaskan.</p>
+            <div id="rmListView">
+                <div class="page-breadcrumb" aria-label="Breadcrumb">
+                    <span>RM &amp; Regional</span>
+                    <span>&rsaquo;</span>
+                    <strong>Regional Manager</strong>
                 </div>
-            </div>
+
+                <div class="page-heading">
+                    <div>
+                        <h2 class="content-title">Daftar Regional Manager</h2>
+                        <p class="subtitle">Kelola akun Regional Manager serta pantau region yang ditugaskan.</p>
+                    </div>
+                </div>
 
             <!-- TOOLBAR -->
             <section class="toolbar">
@@ -1184,210 +1208,139 @@
                 </div>
 
             </section>
+            </div>
+
+            <!-- DETAIL REGIONAL MANAGER (FULL VIEW) -->
+            <div id="rmDetailView" class="rm-detail-view" hidden>
+                <div class="page-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 14px;">
+                    <span>&rsaquo;</span>
+                    <a href="#" id="breadcrumbBackLink">RM &amp; Regional</a>
+                    <span>&rsaquo;</span>
+                    <strong>Detail Regional Manager</strong>
+                </div>
+
+                <div>
+                    <button type="button" class="detail-back-btn" id="backToListBtn">
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                        <span>Kembali</span>
+                    </button>
+                </div>
+
+                <h2 class="detail-page-title">Detail Regional Manager</h2>
+
+                <div class="detail-layout-grid">
+                    <!-- KIRI: FOTO PROFIL -->
+                    <div class="detail-card detail-photo-card">
+                        <div class="detail-card-head">Foto Profil</div>
+                        <div class="detail-photo-body">
+                            <div class="detail-photo-frame" id="detailPhotoBox">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <circle cx="8.5" cy="9.5" r="1.5"/>
+                                    <path d="m21 16-5-5-6 6-3-3-4 4"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KANAN: 4 KARTU INFORMASI -->
+                    <div class="detail-cards-stack">
+                        <div class="detail-card">
+                            <div class="detail-card-head">Informasi Identitas</div>
+                            <div class="detail-card-body">
+                                <div class="detail-info-row">
+                                    <span class="detail-info-label">Nama</span>
+                                    <span class="detail-info-colon">:</span>
+                                    <span class="detail-info-value" id="detailFullName">-</span>
+                                </div>
+                                <div class="detail-info-row">
+                                    <span class="detail-info-label">NIK</span>
+                                    <span class="detail-info-colon">:</span>
+                                    <span class="detail-info-value" id="detailNik">-</span>
+                                </div>
+                                <div class="detail-info-row">
+                                    <span class="detail-info-label">Jenis Kelamin</span>
+                                    <span class="detail-info-colon">:</span>
+                                    <span class="detail-info-value" id="detailGender">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-card-head">Kontak</div>
+                            <div class="detail-card-body">
+                                <div class="detail-info-row">
+                                    <span class="detail-info-label">Nomor Telepon</span>
+                                    <span class="detail-info-colon">:</span>
+                                    <span class="detail-info-value" id="detailPhone">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-card-head">Alamat</div>
+                            <div class="detail-card-body">
+                                <div class="detail-info-row">
+                                    <span class="detail-info-label">Alamat</span>
+                                    <span class="detail-info-colon">:</span>
+                                    <span class="detail-info-value" id="detailAddress">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-card-head">Penugasan</div>
+                            <div class="detail-card-body">
+                                <div class="detail-info-row">
+                                    <span class="detail-info-label">Status</span>
+                                    <span class="detail-info-colon">:</span>
+                                    <span class="detail-info-value" id="detailStatus">-</span>
+                                </div>
+                                <div class="detail-info-row">
+                                    <span class="detail-info-label">Region</span>
+                                    <span class="detail-info-colon">:</span>
+                                    <span class="detail-info-value" id="detailRegion">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </section>
 
     </main>
-
-    <!-- DETAIL RM SIDE DRAWER -->
-    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-
-        <div class="modal-card">
-
-            <div class="modal-header">
-                <h2 id="drawerTitle">Detail Regional Manager</h2>
-
-                <button
-                    type="button"
-                    class="modal-close"
-                    id="closeDetail"
-                    aria-label="Tutup detail">
-                    ×
-                </button>
-            </div>
-
-            <div class="detail-section">
-                <div class="detail-section-title">Foto Profil</div>
-                <div class="detail-profile" style="margin-bottom:0;">
-                    <div class="photo-circle" id="detailPhotoBox">
-                        <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
-                    </div>
-                    <div>
-                        <h3 id="detailName">Nama RM</h3>
-                        <p id="detailAssignment" style="margin-top:4px;">Assignment</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="detail-section">
-                <div class="detail-section-title">Informasi Identitas</div>
-                <div class="detail-kv-grid">
-                    <span class="detail-kv-label">Nama Lengkap</span>
-                    <span class="detail-kv-value" id="detailFullName">-</span>
-                    <span class="detail-kv-label">NIK</span>
-                    <span class="detail-kv-value" id="detailNik">-</span>
-                    <span class="detail-kv-label">Jenis Kelamin</span>
-                    <span class="detail-kv-value" id="detailGender">-</span>
-                </div>
-            </div>
-
-            <div class="detail-section">
-                <div class="detail-section-title">Kontak</div>
-                <div class="detail-kv-grid">
-                    <span class="detail-kv-label">Nomor Telepon</span>
-                    <span class="detail-kv-value" id="detailPhone">-</span>
-                </div>
-            </div>
-
-            <div class="detail-section">
-                <div class="detail-section-title">Alamat</div>
-                <div class="detail-kv-grid">
-                    <span class="detail-kv-label">Alamat Lengkap</span>
-                    <span class="detail-kv-value" id="detailAddress">-</span>
-                </div>
-            </div>
-
-            <div class="detail-section" style="margin-bottom:0;">
-                <div class="detail-section-title">Penugasan</div>
-                <div class="detail-kv-grid">
-                    <span class="detail-kv-label">Status</span>
-                    <span class="detail-kv-value" id="detailStatus">-</span>
-                    <span class="detail-kv-label">Region</span>
-                    <span class="detail-kv-value" id="detailRegion">-</span>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
 
     <script>
         /* =========================================
            DATA REGIONAL MANAGER
         ========================================= */
 
-        const rmData = [
-            {
-                id: 1,
-                name: "Nachma Olivia",
-                assignment: "Belum ditugaskan",
-                region: "-"
-            },
-            {
-                id: 2,
-                name: "Aini Rana Salsabil",
-                assignment: "Belum ditugaskan",
-                region: "-"
-            },
-            {
-                id: 3,
-                name: "Regina Rana Nabila",
-                assignment: "Aktif",
-                region: "Yogyakarta"
-            },
-            {
-                id: 4,
-                name: "Putri Aulia Syafira Arif",
-                assignment: "Aktif",
-                region: "Jawa Barat"
-            },
-            {
-                id: 5,
-                name: "Faradila Fasya",
-                assignment: "Aktif",
-                region: "Sumatra Barat"
-            },
-            {
-                id: 6,
-                name: "Nadia Putri",
-                assignment: "Aktif",
-                region: "Jakarta"
-            },
-            {
-                id: 7,
-                name: "Alya Rahma",
-                assignment: "Belum ditugaskan",
-                region: "-"
-            },
-            {
-                id: 8,
-                name: "Dinda Maharani",
-                assignment: "Aktif",
-                region: "Bandung"
-            },
-            {
-                id: 9,
-                name: "Salsabila Putri",
-                assignment: "Aktif",
-                region: "Surabaya"
-            },
-            {
-                id: 10,
-                name: "Nabila Azzahra",
-                assignment: "Belum ditugaskan",
-                region: "-"
-            },
-            {
-                id: 11,
-                name: "Rizka Amelia",
-                assignment: "Aktif",
-                region: "Semarang"
-            },
-            {
-                id: 12,
-                name: "Intan Permata",
-                assignment: "Aktif",
-                region: "Malang"
-            },
-            {
-                id: 13,
-                name: "Siti Nurhaliza",
-                assignment: "Belum ditugaskan",
-                region: "-"
-            },
-            {
-                id: 14,
-                name: "Aulia Rahmawati",
-                assignment: "Aktif",
-                region: "Medan"
-            },
-            {
-                id: 15,
-                name: "Citra Lestari",
-                assignment: "Aktif",
-                region: "Makassar"
-            },
-            {
-                id: 16,
-                name: "Dewi Anggraini",
-                assignment: "Belum ditugaskan",
-                region: "-"
-            },
-            {
-                id: 17,
-                name: "Maya Safitri",
-                assignment: "Aktif",
-                region: "Palembang"
-            },
-            {
-                id: 18,
-                name: "Anisa Putri",
-                assignment: "Aktif",
-                region: "Solo"
-            },
-            {
-                id: 19,
-                name: "Rani Oktavia",
-                assignment: "Belum ditugaskan",
-                region: "-"
-            },
-            {
-                id: 20,
-                name: "Nisa Amalia",
-                assignment: "Aktif",
-                region: "Yogyakarta"
-            }
-        ];
+        const rmData = (window.EatzMasterData && Array.isArray(window.EatzMasterData.BASE_GM_RMS))
+            ? window.EatzMasterData.BASE_GM_RMS.map(item => ({ ...item }))
+            : [
+                { id: 1, name: "Nachma Olivia", assignment: "Belum ditugaskan", region: "-" },
+                { id: 2, name: "Aini Rana Salsabil", assignment: "Belum ditugaskan", region: "-" },
+                { id: 3, name: "Julia Rahmah", assignment: "Belum ditugaskan", region: "-" },
+                { id: 4, name: "Citra Lestari", assignment: "Belum ditugaskan", region: "-" },
+                { id: 5, name: "Dewi Anggraini", assignment: "Belum ditugaskan", region: "-" },
+                { id: 6, name: "Rani Oktavia", assignment: "Belum ditugaskan", region: "-" },
+                { id: 7, name: "Regina Rana Nabila", assignment: "Aktif", region: "Yogyakarta" },
+                { id: 8, name: "Putri Aulia Syafira Arif", assignment: "Aktif", region: "Jawa Barat" },
+                { id: 9, name: "Faradila Fasya", assignment: "Aktif", region: "Sumatera Barat" },
+                { id: 10, name: "Nadia Putri", assignment: "Aktif", region: "DKI Jakarta" },
+                { id: 11, name: "Alya Rahma", assignment: "Aktif", region: "Jawa Tengah" },
+                { id: 12, name: "Dinda Maharani", assignment: "Aktif", region: "Jawa Timur" },
+                { id: 13, name: "Salsabila Putri", assignment: "Aktif", region: "Sulawesi Selatan" },
+                { id: 14, name: "Nabila Azzahra", assignment: "Aktif", region: "Sumatera Utara" },
+                { id: 15, name: "Rizka Amelia", assignment: "Aktif", region: "Kalimantan Timur" },
+                { id: 16, name: "Intan Permata", assignment: "Aktif", region: "Bali" },
+                { id: 17, name: "Siti Nurhaliza", assignment: "Aktif", region: "Aceh" },
+                { id: 18, name: "Aulia Rahmawati", assignment: "Aktif", region: "Sumatera Selatan" },
+                { id: 19, name: "Anisa Putri", assignment: "Aktif", region: "Lampung" },
+                { id: 20, name: "Nisa Amalia", assignment: "Aktif", region: "Kalimantan Barat" },
+                { id: 21, name: "Maya Safitri", assignment: "Aktif", region: "Banten" }
+            ];
 
 
         /* =========================================
@@ -1401,7 +1354,7 @@
         let searchKeyword = "";
         let currentPage = 1;
         let rowsPerPage = 5;
-        let sortAscending = true;
+        let sortAscending = false;
 
 
         /* =========================================
@@ -1466,6 +1419,10 @@
         }
 
         function getAllRMData() {
+            if (window.EatzMasterData && typeof window.EatzMasterData.getAllRMs === "function") {
+                return window.EatzMasterData.getAllRMs();
+            }
+
             let savedRMs = [];
             let savedAssignments = [];
             try {
@@ -1485,6 +1442,7 @@
                 const key = item.name.trim().toLowerCase();
                 if (seenNames.has(key)) return;
                 seenNames.add(key);
+                const parsedTime = Date.parse(item.createdAt || "");
                 merged.push({
                     id: Number(item.id) || (1000 + idx),
                     name: item.name,
@@ -1495,6 +1453,8 @@
                     phone: item.phone || "",
                     address: item.address || "",
                     photo: item.photo || "",
+                    createdAt: item.createdAt || "",
+                    _sortOrder: Number.isFinite(parsedTime) ? parsedTime : (Number(item.id) || (1000000 + idx)),
                     isNew: true
                 });
             });
@@ -1503,7 +1463,7 @@
                 const key = item.name.trim().toLowerCase();
                 if (seenNames.has(key)) return;
                 seenNames.add(key);
-                merged.push({ ...item, isNew: false });
+                merged.push({ ...item, _sortOrder: Number(item.id) || 0, isNew: false });
             });
 
             merged.forEach(rm => {
@@ -1565,10 +1525,14 @@
             let filteredData = getFilteredRM();
 
             filteredData.sort((a, b) => {
-                if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
-                return sortAscending
-                    ? a.id - b.id
-                    : b.id - a.id;
+                if (sortAscending) {
+                    if (Boolean(a.isNew) !== Boolean(b.isNew)) return a.isNew ? 1 : -1;
+                    const diff = (Number(a._sortOrder) || 0) - (Number(b._sortOrder) || 0);
+                    return diff !== 0 ? diff : a.id - b.id;
+                }
+                if (Boolean(a.isNew) !== Boolean(b.isNew)) return a.isNew ? -1 : 1;
+                const diff = (Number(b._sortOrder) || 0) - (Number(a._sortOrder) || 0);
+                return diff !== 0 ? diff : b.id - a.id;
             });
 
             const totalItems = filteredData.length;
@@ -1798,7 +1762,12 @@
             filteredAssignment = "Semua Assignment";
             currentPage = 1;
             rowsPerPage = 5;
-            sortAscending = true;
+            sortAscending = false;
+
+            const sortIconWrap = document.getElementById("sortIconWrap");
+            if (sortIconWrap) {
+                sortIconWrap.innerHTML = '<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/></svg>';
+            }
 
             document.getElementById("searchRM").value = "";
 
@@ -1893,8 +1862,12 @@
 
 
         /* =========================================
-           DETAIL REGIONAL MANAGER
+           DETAIL REGIONAL MANAGER (FULL VIEW)
         ========================================= */
+
+        const rmListView = document.getElementById("rmListView");
+        const rmDetailView = document.getElementById("rmDetailView");
+        const headerPageTitle = document.getElementById("headerPageTitle");
 
         function showRMDetail(id) {
             const rm = getAllRMData().find(item => item.id === Number(id));
@@ -1906,15 +1879,14 @@
             const details = getRmDetails(rm);
             const photoBox = document.getElementById("detailPhotoBox");
             if (photoBox) {
-                photoBox.style.overflow = "hidden";
                 photoBox.innerHTML = rm.photo
-                    ? `<img src="${rm.photo}" alt="${rm.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
-                    : `<svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>`;
+                    ? `<img src="${rm.photo}" alt="Foto ${rm.name}">`
+                    : `<svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <circle cx="8.5" cy="9.5" r="1.5"/>
+                            <path d="m21 16-5-5-6 6-3-3-4 4"/>
+                       </svg>`;
             }
-
-            document.getElementById("detailName").textContent = rm.name;
-            const badgeHtml = `<span class="status-pill ${rm.assignment === "Aktif" ? "active" : "idle"}">${rm.assignment}</span>`;
-            document.getElementById("detailAssignment").innerHTML = badgeHtml;
 
             document.getElementById("detailFullName").textContent = rm.name;
             document.getElementById("detailNik").textContent = details.nik;
@@ -1924,7 +1896,16 @@
             document.getElementById("detailStatus").textContent = rm.assignment;
             document.getElementById("detailRegion").textContent = rm.region;
 
-            document.getElementById("detailModal").classList.add("show");
+            if (headerPageTitle) headerPageTitle.textContent = "Regional Manager";
+            rmListView.hidden = true;
+            rmDetailView.hidden = false;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function closeDetailView() {
+            if (headerPageTitle) headerPageTitle.textContent = "RM & Regional";
+            rmDetailView.hidden = true;
+            rmListView.hidden = false;
         }
 
         tableBody.addEventListener("click", event => {
@@ -1937,24 +1918,10 @@
             showRMDetail(button.dataset.id);
         });
 
-
-        /* =========================================
-           CLOSE DETAIL MODAL
-        ========================================= */
-
-        function closeDetailModal() {
-            document.getElementById("detailModal").classList.remove("show");
-        }
-
-        document.getElementById("closeDetail").addEventListener(
-            "click",
-            closeDetailModal
-        );
-
-        document.getElementById("detailModal").addEventListener("click", event => {
-            if (event.target.id === "detailModal") {
-                closeDetailModal();
-            }
+        document.getElementById("backToListBtn").addEventListener("click", closeDetailView);
+        document.getElementById("breadcrumbBackLink").addEventListener("click", (event) => {
+            event.preventDefault();
+            closeDetailView();
         });
 
 
@@ -1996,7 +1963,7 @@
                 rowsSelect.classList.remove("open");
                 rowsTrigger.setAttribute("aria-expanded", "false");
 
-                closeDetailModal();
+                closeDetailView();
             }
         });
 
