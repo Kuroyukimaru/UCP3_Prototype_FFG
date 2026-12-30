@@ -7,6 +7,24 @@
 (() => {
     'use strict';
 
+    /* MICROSOFT CLARITY TRACKING (ucp3prototypeffg.vercel.app) */
+    (function initClarity() {
+        if (typeof window === 'undefined' || typeof document === 'undefined') return;
+        if (window.clarity || !/^https?:$/i.test(window.location?.protocol || '')) return;
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r);
+            t.async = 1;
+            t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0];
+            if (y && y.parentNode) {
+                y.parentNode.insertBefore(t, y);
+            } else if (l.head) {
+                l.head.appendChild(t);
+            }
+        })(window, document, 'clarity', 'script', '101cu23qepf');
+    })();
+
     const SESSION_KEY = 'eatz_chillz_session';
     const SCRIPT_URL = document.currentScript?.src || '';
     const ROOT_URL = SCRIPT_URL
