@@ -543,9 +543,37 @@
             cursor: not-allowed;
         }
 
-        /* TAMBAH BM / TAMBAH STAFF FORM LAYOUT (SESUAI WIREFRAME R02) */
+        /* BACK LINK */
+        .back-inline-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding: 4px 4px 4px 0;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--secondary);
+            font-size: 13.5px;
+            font-weight: 750;
+            transition: .18s ease;
+        }
+
+        .back-inline-btn:hover {
+            color: var(--primary);
+        }
+
+        .back-inline-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* TAMBAH BM / TAMBAH STAFF FORM LAYOUT */
         .form-card {
-            overflow: hidden;
+            overflow: visible;
             padding: 0;
         }
 
@@ -553,33 +581,54 @@
             padding: 13px 20px;
             background: #EFEBE6;
             border-bottom: 1px solid var(--line);
+            border-radius: 15px 15px 0 0;
             color: var(--secondary);
             font-size: 15px;
             font-weight: 800;
         }
 
-        .person-form-panel {
-            padding: 28px;
+        .form-card-head.center {
+            text-align: center;
         }
 
-        .person-form-grid {
+        .person-two-cards {
             display: grid;
-            grid-template-columns: 220px minmax(0, 1fr);
-            gap: 28px;
-            align-items: start;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .person-two-cards > .form-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-card-body {
+            flex: 1;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-card-body {
+            flex: 1;
+            padding: 22px 24px;
         }
 
         .photo-upload-box {
-            border: 1px dashed #B9AFA7;
-            border-radius: 16px;
-            background: #EFECE8;
-            height: 215px;
+            width: 100%;
+            height: 220px;
+            border: 1.5px dashed #B9AFA7;
+            border-radius: 14px;
+            background: #FFFFFF;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            color: var(--muted);
+            color: var(--secondary);
             overflow: hidden;
             margin-bottom: 10px;
             cursor: pointer;
@@ -598,10 +647,10 @@
         }
 
         .photo-upload-box svg {
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             stroke: var(--secondary);
-            stroke-width: 1.8;
+            stroke-width: 1.6;
             fill: none;
         }
 
@@ -610,12 +659,45 @@
             color: var(--muted);
             font-size: 11.5px;
             font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .upload-photo-btn {
+            width: 100%;
+            min-height: 40px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            transition: .18s ease;
+        }
+
+        .upload-photo-btn:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .upload-photo-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
         }
 
         .fields-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px 20px;
+            gap: 16px 20px;
         }
 
         .field-span-2 {
@@ -637,7 +719,8 @@
         }
 
         .neu-input,
-        .neu-select {
+        .neu-select,
+        .neu-textarea {
             width: 100%;
             border: 1px solid rgba(255, 255, 255, .85);
             border-radius: 10px;
@@ -650,19 +733,108 @@
             transition: border-color .16s ease;
         }
 
+        .neu-textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
         .neu-select {
             padding-right: 34px;
         }
 
         .neu-input:focus,
-        .neu-select:focus {
+        .neu-select:focus,
+        .neu-textarea:focus {
             border-color: var(--primary);
         }
 
         .neu-input.invalid,
-        .neu-select.invalid {
+        .neu-select.invalid,
+        .neu-textarea.invalid {
             border-color: var(--danger);
             background: #FFF9F9;
+        }
+
+        .info-card-body .eatz-select-wrap {
+            width: 100%;
+            height: 45px;
+            border-radius: 10px;
+            background: var(--card-white);
+            border: 1px solid rgba(255, 255, 255, .85);
+            box-shadow: inset 2px 2px 5px rgba(163, 155, 148, .18), inset -2px -2px 5px rgba(255, 255, 255, .9);
+        }
+
+        .info-card-body .eatz-select-wrap.open {
+            border-color: var(--primary);
+        }
+
+        .info-card-body .field-label {
+            display: block;
+        }
+
+        .phone-input-group {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--card-white);
+            box-shadow: inset 2px 2px 5px rgba(163, 155, 148, .18), inset -2px -2px 5px rgba(255, 255, 255, .9);
+            overflow: hidden;
+            transition: border-color .16s ease;
+        }
+
+        .phone-input-group:focus-within {
+            border-color: var(--primary);
+        }
+
+        .phone-input-group.invalid {
+            border-color: var(--danger);
+            background: #FFF9F9;
+        }
+
+        .phone-prefix {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 14px;
+            background: #EFEBE6;
+            border-right: 1px solid var(--line);
+            color: var(--secondary);
+            font-size: 13.5px;
+            font-weight: 800;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .phone-input-group input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 13.5px;
+            padding: 11px 14px;
+        }
+
+        .field-helper-row {
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .field-hint {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .field-helper-row .field-hint {
+            margin-top: 0;
         }
 
         .gender-group {
@@ -674,7 +846,7 @@
         .gender-pill {
             flex: 1;
             min-width: 120px;
-            height: 42px;
+            height: 43px;
             padding: 0 12px;
             border: 1px solid var(--line);
             border-radius: 10px;
@@ -689,7 +861,7 @@
         }
 
         .char-counter {
-            margin-top: 4px;
+            margin-top: 0;
             text-align: right;
             font-size: 11px;
             font-weight: 700;
@@ -898,7 +1070,7 @@
         .toast.info { background: var(--info); }
 
         @media (max-width: 960px) {
-            .person-form-grid,
+            .person-two-cards,
             .detail-cards-grid,
             .detail-profile-body {
                 grid-template-columns: 1fr;
@@ -1047,41 +1219,68 @@
 
             <!-- VIEW 2: TAMBAH BRANCH MANAGER -->
             <section class="view-section" id="viewAddBm">
+                <button type="button" class="back-inline-btn" data-nav="list">
+                    <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    <span>Kembali</span>
+                </button>
+
                 <div class="section-top-row">
                     <h2>Tambah Branch Manager</h2>
                 </div>
 
-                <div class="neu-card person-form-panel">
-                    <form id="bmForm" novalidate>
-                        <div class="person-form-grid">
-                            <div>
+                <form id="bmForm" novalidate>
+                    <div class="person-two-cards">
+                        <!-- FOTO PROFIL -->
+                        <div class="neu-card form-card">
+                            <div class="form-card-head center">Foto Profil</div>
+                            <div class="photo-card-body">
                                 <div class="photo-upload-box" id="bmPhotoBox" role="button" tabindex="0" title="Klik untuk unggah foto JPG/PNG">
-                                    <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="15" height="15" rx="2"/>
+                                        <circle cx="8" cy="9" r="1.5"/>
+                                        <path d="m18 14-4-4-5 5-2-2-4 4"/>
+                                        <path d="M20 3v6M17 6h6"/>
+                                    </svg>
                                 </div>
                                 <input type="file" id="bmPhotoInput" accept=".jpg,.jpeg,.png" hidden>
-                                <p class="photo-caption">Format JPG, PNG maksimal 2 MB</p>
+                                <p class="photo-caption">JPG atau PNG, Maks 2 MB</p>
+                                <button type="button" class="upload-photo-btn" id="bmPhotoBtn">
+                                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <span>Unggah Foto</span>
+                                </button>
                                 <div class="field-error" id="errBmPhoto" style="text-align:center;">Ukuran foto maksimal 2 MB (JPG/PNG)!</div>
                             </div>
+                        </div>
 
-                            <div>
+                        <!-- INFORMASI BRANCH MANAGER -->
+                        <div class="neu-card form-card">
+                            <div class="form-card-head center">Informasi Branch Manager</div>
+                            <div class="info-card-body">
                                 <div class="fields-grid-2">
                                     <div>
                                         <label class="field-label" for="bmName">Nama Branch Manager <span class="req">*</span></label>
-                                        <input type="text" id="bmName" class="neu-input" placeholder="Jhon Doe" required>
-                                        <div class="field-error" id="errBmName">Nama Branch Manager wajib diisi !</div>
+                                        <input type="text" id="bmName" class="neu-input" placeholder="Masukkan Nama" required>
+                                        <div class="field-error" id="errBmName">Nama Branch Manager wajib diisi!</div>
                                     </div>
 
                                     <div>
                                         <label class="field-label" for="bmNik">NIK <span class="req">*</span></label>
-                                        <input type="text" id="bmNik" class="neu-input" placeholder="xxxxxxxxxxxxxxxx" maxlength="16" inputmode="numeric" required>
-                                        <div class="char-counter"><span id="bmNikCount">0</span>/16</div>
-                                        <div class="field-error" id="errBmNik">NIK harus 16 digit angka yang belum terdaftar !</div>
+                                        <input type="text" id="bmNik" class="neu-input" placeholder="Masukkan 16 digit NIK" maxlength="16" inputmode="numeric" required>
+                                        <div class="field-helper-row">
+                                            <span class="field-hint">Hanya angka, tepat 16 digit</span>
+                                            <div class="char-counter"><span id="bmNikCount">0</span>/16</div>
+                                        </div>
+                                        <div class="field-error" id="errBmNik">NIK harus 16 digit angka yang belum terdaftar!</div>
                                     </div>
 
                                     <div>
                                         <label class="field-label" for="bmPhone">Nomor Telepon <span class="req">*</span></label>
-                                        <input type="text" id="bmPhone" class="neu-input" placeholder="08xxxxxxxxxx" maxlength="13" inputmode="numeric" required>
-                                        <div class="field-error" id="errBmPhone">Nomor telepon harus diawali 08 dan terdiri dari 11–13 digit angka !</div>
+                                        <div class="phone-input-group" id="bmPhoneGroup">
+                                            <span class="phone-prefix">+62</span>
+                                            <input type="text" id="bmPhone" placeholder="812 23456 7890" maxlength="12" inputmode="numeric" required>
+                                        </div>
+                                        <div class="field-hint">Hanya angka, minimal 10 digit</div>
+                                        <div class="field-error" id="errBmPhone">Nomor telepon minimal 10 digit angka dan diawali angka 8!</div>
                                     </div>
 
                                     <div>
@@ -1100,58 +1299,85 @@
 
                                     <div class="field-span-2">
                                         <label class="field-label" for="bmAddress">Alamat <span class="req">*</span></label>
-                                        <input type="text" id="bmAddress" class="neu-input" placeholder="Jl. Nama Jalan, Kota, Provinsi" required>
-                                        <div class="field-error" id="errBmAddress">Alamat wajib diisi !</div>
+                                        <textarea id="bmAddress" class="neu-textarea" placeholder="Masukkan alamat lengkap" required></textarea>
+                                        <div class="field-error" id="errBmAddress">Alamat wajib diisi!</div>
                                     </div>
-                                </div>
-
-                                <div class="form-actions-bar">
-                                    <button type="button" class="btn btn-secondary" data-nav="list">Batal</button>
-                                    <button type="submit" class="btn btn-primary" id="saveBmBtn">Simpan</button>
                                 </div>
                             </div>
                         </div>
-                    </form>
-                </div>
+                    </div>
+
+                    <div class="form-actions-bar">
+                        <button type="button" class="btn btn-secondary" data-nav="list">Batal</button>
+                        <button type="submit" class="btn btn-primary" id="saveBmBtn">Simpan</button>
+                    </div>
+                </form>
             </section>
 
             <!-- VIEW 3: TAMBAH STAFF -->
             <section class="view-section" id="viewAddStaff">
+                <button type="button" class="back-inline-btn" data-nav="list">
+                    <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    <span>Kembali</span>
+                </button>
+
                 <div class="section-top-row">
                     <h2>Tambah Staff</h2>
                 </div>
 
-                <div class="neu-card person-form-panel">
-                    <form id="staffForm" novalidate>
-                        <div class="person-form-grid">
-                            <div>
+                <form id="staffForm" novalidate>
+                    <div class="person-two-cards">
+                        <!-- FOTO PROFIL -->
+                        <div class="neu-card form-card">
+                            <div class="form-card-head center">Foto Profil</div>
+                            <div class="photo-card-body">
                                 <div class="photo-upload-box" id="stPhotoBox" role="button" tabindex="0" title="Klik untuk unggah foto JPG/PNG">
-                                    <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="15" height="15" rx="2"/>
+                                        <circle cx="8" cy="9" r="1.5"/>
+                                        <path d="m18 14-4-4-5 5-2-2-4 4"/>
+                                        <path d="M20 3v6M17 6h6"/>
+                                    </svg>
                                 </div>
                                 <input type="file" id="stPhotoInput" accept=".jpg,.jpeg,.png" hidden>
-                                <p class="photo-caption">Format JPG, PNG maksimal 2 MB</p>
+                                <p class="photo-caption">JPG atau PNG, Maks 2 MB</p>
+                                <button type="button" class="upload-photo-btn" id="stPhotoBtn">
+                                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <span>Unggah Foto</span>
+                                </button>
                                 <div class="field-error" id="errStPhoto" style="text-align:center;">Ukuran foto maksimal 2 MB (JPG/PNG)!</div>
                             </div>
+                        </div>
 
-                            <div>
+                        <!-- INFORMASI STAFF -->
+                        <div class="neu-card form-card">
+                            <div class="form-card-head center">Informasi Staff</div>
+                            <div class="info-card-body">
                                 <div class="fields-grid-2">
                                     <div>
                                         <label class="field-label" for="stName">Nama Staff <span class="req">*</span></label>
-                                        <input type="text" id="stName" class="neu-input" placeholder="Jhon Doe" required>
-                                        <div class="field-error" id="errStName">Nama Staff wajib diisi !</div>
+                                        <input type="text" id="stName" class="neu-input" placeholder="Masukkan Nama" required>
+                                        <div class="field-error" id="errStName">Nama Staff wajib diisi!</div>
                                     </div>
 
                                     <div>
                                         <label class="field-label" for="stNik">NIK <span class="req">*</span></label>
-                                        <input type="text" id="stNik" class="neu-input" placeholder="xxxxxxxxxxxxxxxx" maxlength="16" inputmode="numeric" required>
-                                        <div class="char-counter"><span id="stNikCount">0</span>/16</div>
-                                        <div class="field-error" id="errStNik">NIK harus 16 digit angka yang belum terdaftar !</div>
+                                        <input type="text" id="stNik" class="neu-input" placeholder="Masukkan 16 digit NIK" maxlength="16" inputmode="numeric" required>
+                                        <div class="field-helper-row">
+                                            <span class="field-hint">Hanya angka, tepat 16 digit</span>
+                                            <div class="char-counter"><span id="stNikCount">0</span>/16</div>
+                                        </div>
+                                        <div class="field-error" id="errStNik">NIK harus 16 digit angka yang belum terdaftar!</div>
                                     </div>
 
                                     <div>
                                         <label class="field-label" for="stPhone">Nomor Telepon <span class="req">*</span></label>
-                                        <input type="text" id="stPhone" class="neu-input" placeholder="08xxxxxxxxxx" maxlength="13" inputmode="numeric" required>
-                                        <div class="field-error" id="errStPhone">Nomor telepon harus diawali 08 dan terdiri dari 11–13 digit angka !</div>
+                                        <div class="phone-input-group" id="stPhoneGroup">
+                                            <span class="phone-prefix">+62</span>
+                                            <input type="text" id="stPhone" placeholder="812 23456 7890" maxlength="12" inputmode="numeric" required>
+                                        </div>
+                                        <div class="field-hint">Hanya angka, minimal 10 digit</div>
+                                        <div class="field-error" id="errStPhone">Nomor telepon minimal 10 digit angka dan diawali angka 8!</div>
                                     </div>
 
                                     <div>
@@ -1168,13 +1394,13 @@
                                         </div>
                                     </div>
 
-                                    <div>
+                                    <div class="field-span-2">
                                         <label class="field-label" for="stAddress">Alamat <span class="req">*</span></label>
-                                        <input type="text" id="stAddress" class="neu-input" placeholder="Jl. Nama Jalan, Kota, Provinsi" required>
-                                        <div class="field-error" id="errStAddress">Alamat wajib diisi !</div>
+                                        <textarea id="stAddress" class="neu-textarea" placeholder="Masukkan alamat lengkap" required></textarea>
+                                        <div class="field-error" id="errStAddress">Alamat wajib diisi!</div>
                                     </div>
 
-                                    <div>
+                                    <div class="field field-span-2">
                                         <label class="field-label" for="stRole">Role <span class="req">*</span></label>
                                         <select id="stRole" class="neu-select" required>
                                             <option value="">Pilih Role Staff</option>
@@ -1184,22 +1410,27 @@
                                             <option value="Waiter">Waiter</option>
                                             <option value="Cleaning">Cleaning</option>
                                         </select>
-                                        <div class="field-error" id="errStRole">Role Staff wajib dipilih !</div>
+                                        <div class="field-error" id="errStRole">Role Staff wajib dipilih!</div>
                                     </div>
-                                </div>
-
-                                <div class="form-actions-bar">
-                                    <button type="button" class="btn btn-secondary" data-nav="list">Batal</button>
-                                    <button type="submit" class="btn btn-primary" id="saveStaffBtn">Simpan</button>
                                 </div>
                             </div>
                         </div>
-                    </form>
-                </div>
+                    </div>
+
+                    <div class="form-actions-bar">
+                        <button type="button" class="btn btn-secondary" data-nav="list">Batal</button>
+                        <button type="submit" class="btn btn-primary" id="saveStaffBtn">Simpan</button>
+                    </div>
+                </form>
             </section>
 
             <!-- VIEW 4: DETAIL PERSONEL -->
             <section class="view-section" id="viewDetail">
+                <button type="button" class="back-inline-btn" data-nav="list">
+                    <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    <span>Kembali</span>
+                </button>
+
                 <div class="section-top-row">
                     <h2>Detail Personel</h2>
                 </div>
@@ -1332,6 +1563,27 @@
         statusReturnToList: false
     };
 
+    function matchesSessionRegion(regionVal) {
+        const current = session.region || "";
+        if (!current) return true;
+        if (window.EatzMasterData && typeof window.EatzMasterData.regionsMatch === "function") {
+            return window.EatzMasterData.regionsMatch(regionVal, current);
+        }
+        return String(regionVal || "").toLowerCase() === current.toLowerCase();
+    }
+
+    function loadBranchesForSync() {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getAllBranches === "function") {
+            return window.EatzMasterData.getAllBranches();
+        }
+        try {
+            const raw = JSON.parse(localStorage.getItem("eatz_branches") || "[]");
+            return Array.isArray(raw) ? raw : [];
+        } catch {
+            return [];
+        }
+    }
+
     function loadStaff() {
         try {
             const raw = localStorage.getItem(STAFF_STORAGE_KEY);
@@ -1349,6 +1601,24 @@
                 });
                 if (updated) localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
             }
+
+            // Sinkronkan status 1 BM = 1 Cabang dari daftar cabang aktif
+            const branches = loadBranchesForSync();
+            let synced = false;
+            list.forEach(s => {
+                if (s.role === "Branch Manager" && !s.branchId) {
+                    const branchHit = branches.find(b =>
+                        String(b.bm || "").trim().toLowerCase() === String(s.name || "").trim().toLowerCase()
+                    );
+                    if (branchHit) {
+                        s.branchId = branchHit.id;
+                        s.branchName = branchHit.name;
+                        synced = true;
+                    }
+                }
+            });
+            if (synced) localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
+
             return list;
         } catch {
             return [...DEFAULT_STAFF];
@@ -1385,6 +1655,16 @@
         document.getElementById("viewAddBm").classList.toggle("active", viewName === "addBm");
         document.getElementById("viewAddStaff").classList.toggle("active", viewName === "addStaff");
         document.getElementById("viewDetail").classList.toggle("active", viewName === "detail");
+        const crumbCurrent = document.querySelector(".page-container > .eatz-breadcrumb strong");
+        if (crumbCurrent) {
+            const labels = {
+                list: "Personel",
+                addBm: "Tambah Branch Manager",
+                addStaff: "Tambah Staff",
+                detail: "Detail Personel"
+            };
+            crumbCurrent.textContent = labels[viewName] || "Personel";
+        }
         window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -1445,7 +1725,7 @@
     }
 
     function renderStaffList() {
-        const list = loadStaff().filter(s => (s.region || "").toLowerCase() === (session.region || "").toLowerCase());
+        const list = loadStaff().filter(s => matchesSessionRegion(s.region));
         const kw = state.search.trim().toLowerCase();
 
         const filtered = list.filter(s => {
@@ -1535,12 +1815,14 @@
         switchView("detail");
     }
 
-    function setupPhotoPicker(boxId, inputId, errId, stateKey) {
+    function setupPhotoPicker(boxId, btnId, inputId, errId, stateKey) {
         const box = document.getElementById(boxId);
+        const btn = document.getElementById(btnId);
         const input = document.getElementById(inputId);
         const err = document.getElementById(errId);
 
         box.addEventListener("click", () => input.click());
+        if (btn) btn.addEventListener("click", () => input.click());
         box.addEventListener("keydown", e => {
             if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
@@ -1558,8 +1840,32 @@
             }
             const reader = new FileReader();
             reader.onload = ev => {
-                state[stateKey] = ev.target.result;
-                box.innerHTML = `<img src="${state[stateKey]}" alt="Preview Foto">`;
+                const rawUrl = ev.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 360;
+                    const scale = Math.min(1, maxDim / Math.max(img.width || maxDim, img.height || maxDim));
+                    const w = Math.max(1, Math.round((img.width || maxDim) * scale));
+                    const h = Math.max(1, Math.round((img.height || maxDim) * scale));
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    if (ctx) {
+                        ctx.fillStyle = "#FFFFFF";
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        try { state[stateKey] = canvas.toDataURL("image/jpeg", 0.78); } catch { state[stateKey] = rawUrl; }
+                    } else {
+                        state[stateKey] = rawUrl;
+                    }
+                    box.innerHTML = `<img src="${state[stateKey]}" alt="Preview Foto">`;
+                };
+                img.onerror = () => {
+                    state[stateKey] = rawUrl;
+                    box.innerHTML = `<img src="${state[stateKey]}" alt="Preview Foto">`;
+                };
+                img.src = rawUrl;
             };
             reader.readAsDataURL(file);
         });
@@ -1567,13 +1873,25 @@
 
     function resetPhotoBox(boxId, stateKey) {
         state[stateKey] = "";
-        document.getElementById(boxId).innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>`;
+        document.getElementById(boxId).innerHTML = `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="15" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m18 14-4-4-5 5-2-2-4 4"/><path d="M20 3v6M17 6h6"/></svg>`;
     }
 
-    setupPhotoPicker("bmPhotoBox", "bmPhotoInput", "errBmPhoto", "bmPhotoData");
-    setupPhotoPicker("stPhotoBox", "stPhotoInput", "errStPhoto", "stPhotoData");
+    setupPhotoPicker("bmPhotoBox", "bmPhotoBtn", "bmPhotoInput", "errBmPhoto", "bmPhotoData");
+    setupPhotoPicker("stPhotoBox", "stPhotoBtn", "stPhotoInput", "errStPhoto", "stPhotoData");
 
-    function bindPersonLiveInputs(nameId, errNameId, nikId, countId, errNikId, phoneId, errPhoneId, label) {
+    function normalizePhoneDigitsAfter62(rawValue) {
+        let digits = String(rawValue || "").replace(/\D/g, "");
+        if (digits.startsWith("62")) digits = digits.slice(2);
+        else if (digits.startsWith("0")) digits = digits.slice(1);
+        return digits.slice(0, 12);
+    }
+
+    function buildStoredPhone(digitsAfter62) {
+        const clean = normalizePhoneDigitsAfter62(digitsAfter62);
+        return clean ? "0" + clean : "";
+    }
+
+    function bindPersonLiveInputs(nameId, errNameId, nikId, countId, errNikId, phoneId, phoneGroupId, errPhoneId, addressId, errAddressId, label) {
         document.getElementById(nameId).addEventListener("input", e => {
             const errEl = document.getElementById(errNameId);
             if (window.EatzValidators.hasDigits(e.target.value)) {
@@ -1591,7 +1909,7 @@
             document.getElementById(countId).textContent = String(e.target.value.length);
             const errEl = document.getElementById(errNikId);
             if (hadNonDigit) {
-                errEl.textContent = "NIK tidak boleh berisi huruf atau karakter selain angka !";
+                errEl.textContent = "NIK tidak boleh berisi huruf atau karakter selain angka!";
                 errEl.classList.add("show");
                 e.target.classList.add("invalid");
             } else {
@@ -1600,28 +1918,42 @@
             }
         });
         document.getElementById(phoneId).addEventListener("input", e => {
-            const hadNonDigit = /[^\d]/.test(e.target.value);
-            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 13);
+            const hadNonDigit = /[^\d\s]/.test(e.target.value);
+            e.target.value = normalizePhoneDigitsAfter62(e.target.value);
             const errEl = document.getElementById(errPhoneId);
+            const groupEl = document.getElementById(phoneGroupId);
             if (hadNonDigit) {
-                errEl.textContent = "Nomor telepon hanya boleh berisi angka !";
+                errEl.textContent = "Nomor telepon hanya boleh berisi angka!";
                 errEl.classList.add("show");
-                e.target.classList.add("invalid");
+                if (groupEl) groupEl.classList.add("invalid");
             } else {
                 errEl.classList.remove("show");
+                if (groupEl) groupEl.classList.remove("invalid");
+            }
+        });
+        document.getElementById(addressId).addEventListener("input", e => {
+            if (e.target.value.trim()) {
                 e.target.classList.remove("invalid");
+                document.getElementById(errAddressId).classList.remove("show");
             }
         });
     }
 
-    bindPersonLiveInputs("bmName", "errBmName", "bmNik", "bmNikCount", "errBmNik", "bmPhone", "errBmPhone", "Nama Branch Manager");
-    bindPersonLiveInputs("stName", "errStName", "stNik", "stNikCount", "errStNik", "stPhone", "errStPhone", "Nama Staff");
+    bindPersonLiveInputs("bmName", "errBmName", "bmNik", "bmNikCount", "errBmNik", "bmPhone", "bmPhoneGroup", "errBmPhone", "bmAddress", "errBmAddress", "Nama Branch Manager");
+    bindPersonLiveInputs("stName", "errStName", "stNik", "stNikCount", "errStNik", "stPhone", "stPhoneGroup", "errStPhone", "stAddress", "errStAddress", "Nama Staff");
+
+    document.getElementById("stRole").addEventListener("change", e => {
+        if (e.target.value) {
+            e.target.classList.remove("invalid");
+            document.getElementById("errStRole").classList.remove("show");
+        }
+    });
 
     document.getElementById("btnGoAddBm").addEventListener("click", () => {
         document.getElementById("bmForm").reset();
         resetPhotoBox("bmPhotoBox", "bmPhotoData");
         document.getElementById("bmNikCount").textContent = "0";
-        ["bmName", "bmNik", "bmPhone", "bmAddress"].forEach(id => document.getElementById(id).classList.remove("invalid"));
+        ["bmName", "bmNik", "bmPhoneGroup", "bmAddress"].forEach(id => document.getElementById(id).classList.remove("invalid"));
         ["errBmPhoto", "errBmName", "errBmNik", "errBmPhone", "errBmAddress"].forEach(id => document.getElementById(id).classList.remove("show"));
         switchView("addBm");
     });
@@ -1630,7 +1962,11 @@
         document.getElementById("staffForm").reset();
         resetPhotoBox("stPhotoBox", "stPhotoData");
         document.getElementById("stNikCount").textContent = "0";
-        ["stName", "stNik", "stPhone", "stAddress", "stRole"].forEach(id => document.getElementById(id).classList.remove("invalid"));
+        const stRoleSelect = document.getElementById("stRole");
+        if (stRoleSelect && window.EatzUI && typeof window.EatzUI.syncSelect === "function") {
+            window.EatzUI.syncSelect(stRoleSelect);
+        }
+        ["stName", "stNik", "stPhoneGroup", "stAddress", "stRole"].forEach(id => document.getElementById(id).classList.remove("invalid"));
         ["errStPhoto", "errStName", "errStNik", "errStPhone", "errStAddress", "errStRole"].forEach(id => document.getElementById(id).classList.remove("show"));
         switchView("addStaff");
     });
@@ -1702,7 +2038,8 @@
         e.preventDefault();
         const name = document.getElementById("bmName").value.trim();
         const nik = document.getElementById("bmNik").value.trim();
-        const phone = document.getElementById("bmPhone").value.trim();
+        const rawPhoneDigits = normalizePhoneDigitsAfter62(document.getElementById("bmPhone").value);
+        const phone = buildStoredPhone(rawPhoneDigits);
         const gender = document.querySelector("input[name='bmGender']:checked")?.value || "Perempuan";
         const address = document.getElementById("bmAddress").value.trim();
 
@@ -1710,11 +2047,15 @@
         const extraNiks = list.map(s => s.nik);
         const nameErr = window.EatzValidators.validateName(name, "Nama Branch Manager");
         const nikErr = window.EatzValidators.validateNik(nik, extraNiks);
-        const phoneErr = window.EatzValidators.validatePhone(phone);
+        const phoneErr = !rawPhoneDigits
+            ? "Nomor telepon wajib diisi!"
+            : rawPhoneDigits.length < 10
+                ? "Nomor telepon minimal 10 digit angka setelah +62!"
+                : (!rawPhoneDigits.startsWith("8") ? "Nomor telepon setelah +62 harus diawali angka 8!" : window.EatzValidators.validatePhone(phone));
 
         let valid = true;
         document.getElementById("bmName").classList.toggle("invalid", Boolean(nameErr));
-        document.getElementById("errBmName").textContent = nameErr || "Nama Branch Manager wajib diisi !";
+        document.getElementById("errBmName").textContent = nameErr || "Nama Branch Manager wajib diisi!";
         document.getElementById("errBmName").classList.toggle("show", Boolean(nameErr));
         if (nameErr) valid = false;
 
@@ -1723,7 +2064,7 @@
         document.getElementById("errBmNik").classList.toggle("show", Boolean(nikErr));
         if (nikErr) valid = false;
 
-        document.getElementById("bmPhone").classList.toggle("invalid", Boolean(phoneErr));
+        document.getElementById("bmPhoneGroup").classList.toggle("invalid", Boolean(phoneErr));
         document.getElementById("errBmPhone").textContent = phoneErr || "";
         document.getElementById("errBmPhone").classList.toggle("show", Boolean(phoneErr));
         if (phoneErr) valid = false;
@@ -1762,7 +2103,8 @@
         e.preventDefault();
         const name = document.getElementById("stName").value.trim();
         const nik = document.getElementById("stNik").value.trim();
-        const phone = document.getElementById("stPhone").value.trim();
+        const rawPhoneDigits = normalizePhoneDigitsAfter62(document.getElementById("stPhone").value);
+        const phone = buildStoredPhone(rawPhoneDigits);
         const gender = document.querySelector("input[name='stGender']:checked")?.value || "Perempuan";
         const address = document.getElementById("stAddress").value.trim();
         const role = document.getElementById("stRole").value.trim();
@@ -1771,11 +2113,15 @@
         const extraNiks = list.map(s => s.nik);
         const nameErr = window.EatzValidators.validateName(name, "Nama Staff");
         const nikErr = window.EatzValidators.validateNik(nik, extraNiks);
-        const phoneErr = window.EatzValidators.validatePhone(phone);
+        const phoneErr = !rawPhoneDigits
+            ? "Nomor telepon wajib diisi!"
+            : rawPhoneDigits.length < 10
+                ? "Nomor telepon minimal 10 digit angka setelah +62!"
+                : (!rawPhoneDigits.startsWith("8") ? "Nomor telepon setelah +62 harus diawali angka 8!" : window.EatzValidators.validatePhone(phone));
 
         let valid = true;
         document.getElementById("stName").classList.toggle("invalid", Boolean(nameErr));
-        document.getElementById("errStName").textContent = nameErr || "Nama Staff wajib diisi !";
+        document.getElementById("errStName").textContent = nameErr || "Nama Staff wajib diisi!";
         document.getElementById("errStName").classList.toggle("show", Boolean(nameErr));
         if (nameErr) valid = false;
 
@@ -1784,7 +2130,7 @@
         document.getElementById("errStNik").classList.toggle("show", Boolean(nikErr));
         if (nikErr) valid = false;
 
-        document.getElementById("stPhone").classList.toggle("invalid", Boolean(phoneErr));
+        document.getElementById("stPhoneGroup").classList.toggle("invalid", Boolean(phoneErr));
         document.getElementById("errStPhone").textContent = phoneErr || "";
         document.getElementById("errStPhone").classList.toggle("show", Boolean(phoneErr));
         if (phoneErr) valid = false;

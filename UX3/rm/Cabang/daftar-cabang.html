@@ -225,25 +225,27 @@
         }
 
         /* BACK LINK */
+        .page-container.hide-root-crumb > .eatz-breadcrumb {
+            display: none !important;
+        }
+
         .back-inline-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             margin-bottom: 10px;
-            padding: 6px 12px;
-            border: 1px solid rgba(255, 255, 255, .85);
+            padding: 4px 4px 4px 0;
+            border: 0;
             border-radius: 8px;
-            background: var(--surface);
+            background: transparent;
             color: var(--secondary);
-            font-size: 12.5px;
-            font-weight: 700;
-            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            font-size: 13.5px;
+            font-weight: 750;
             transition: .18s ease;
         }
 
         .back-inline-btn:hover {
             color: var(--primary);
-            background: var(--accent);
         }
 
         .back-inline-btn svg {
@@ -690,7 +692,7 @@
         }
 
         .form-card {
-            overflow: hidden;
+            overflow: visible;
             padding: 0;
         }
 
@@ -698,6 +700,7 @@
             padding: 13px 20px;
             background: var(--accent);
             border-bottom: 1px solid rgba(233, 101, 43, .16);
+            border-radius: 15px 15px 0 0;
             color: var(--secondary);
             font-size: 15px;
             font-weight: 800;
@@ -799,83 +802,76 @@
             display: block;
         }
 
-        .bm-center-wrap {
-            max-width: 540px;
-            margin: 0 auto;
+        .bm-picker-wrap {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            text-align: center;
+            gap: 10px;
         }
 
         .bm-label-row {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .bm-info-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border: 1px solid rgba(233, 101, 43, .22);
-            border-radius: 10px;
-            background: var(--accent);
-            color: var(--text);
-            font-size: 11px;
-            font-weight: 600;
-            text-align: left;
-            max-width: 270px;
-            line-height: 1.3;
+        .bm-info-badge {
+            width: 18px;
+            height: 18px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--primary);
+            cursor: help;
         }
 
-        .bm-info-chip svg {
+        .bm-info-badge svg {
             width: 16px;
             height: 16px;
-            stroke: var(--primary);
+            stroke: currentColor;
             stroke-width: 1.8;
             fill: none;
-            flex-shrink: 0;
         }
 
-        .bm-center-wrap .neu-input {
-            width: 100%;
-            max-width: 460px;
-            background: var(--background);
-            border: 1px solid rgba(233, 101, 43, .20);
-            color: var(--secondary);
+        .bm-picker-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .bm-readonly-input {
+            flex: 1;
+            min-width: 220px;
+            background: #EFECE8;
+            border: 1px solid var(--line);
+            color: var(--muted);
             font-weight: 700;
-            text-align: center;
+            box-shadow: inset 2px 2px 5px rgba(163, 155, 148, .14);
+        }
+
+        .bm-readonly-input.has-value {
+            background: var(--card-white);
+            color: var(--secondary);
+            border-color: rgba(233, 101, 43, .35);
         }
 
         .bm-btn-row {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 14px;
+            gap: 10px;
             flex-wrap: wrap;
+            flex-shrink: 0;
         }
 
         .bm-btn-row .btn {
-            min-width: 140px;
+            min-width: 132px;
+            height: 42px;
+            min-height: 42px;
         }
 
         .bm-btn-row .btn svg {
             stroke: var(--primary);
-        }
-
-        #openNewBmBtn {
-            background: var(--accent);
-            color: var(--primary);
-            border-color: rgba(233, 101, 43, .25);
-        }
-
-        #openNewBmBtn:hover {
-            background: #FFE5D4;
         }
 
         .info-banner {
@@ -1125,17 +1121,40 @@
             align-items: start;
         }
 
+        .modal-card.wide {
+            width: min(880px, 100%);
+        }
+
+        .bm-two-cards {
+            display: grid;
+            grid-template-columns: 235px minmax(0, 1fr);
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .bm-photo-body {
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bm-info-body {
+            padding: 18px 20px;
+        }
+
         .photo-upload-box {
-            border: 1.5px dashed rgba(233, 101, 43, .45);
+            width: 100%;
+            border: 1.5px dashed #B9AFA7;
             border-radius: 14px;
-            background: var(--background);
+            background: #FFFFFF;
             height: 175px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            color: var(--muted);
+            color: var(--secondary);
             overflow: hidden;
             margin-bottom: 8px;
             cursor: pointer;
@@ -1154,10 +1173,10 @@
         }
 
         .photo-upload-box svg {
-            width: 44px;
-            height: 44px;
-            stroke: var(--primary);
-            stroke-width: 1.8;
+            width: 48px;
+            height: 48px;
+            stroke: var(--secondary);
+            stroke-width: 1.6;
             fill: none;
         }
 
@@ -1166,6 +1185,85 @@
             color: var(--muted);
             font-size: 11px;
             font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .upload-photo-btn {
+            width: 100%;
+            min-height: 38px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+            transition: .18s ease;
+        }
+
+        .upload-photo-btn:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .upload-photo-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .phone-input-group {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 10px;
+            background: var(--card-white);
+            box-shadow: inset 2px 2px 5px rgba(163, 155, 148, .18), inset -2px -2px 5px rgba(255, 255, 255, .9);
+            overflow: hidden;
+            transition: border-color .16s ease;
+        }
+
+        .phone-input-group:focus-within {
+            border-color: var(--primary);
+        }
+
+        .phone-input-group.invalid {
+            border-color: var(--danger);
+            background: #FFF9F9;
+        }
+
+        .phone-prefix {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+            background: #EFEBE6;
+            border-right: 1px solid var(--line);
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 800;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .phone-input-group input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 13.5px;
+            padding: 10px 12px;
         }
 
         .gender-group {
@@ -1247,7 +1345,8 @@
         @media (max-width: 960px) {
             .form-grid-2,
             .detail-cards-grid,
-            .bm-modal-grid {
+            .bm-modal-grid,
+            .bm-two-cards {
                 grid-template-columns: 1fr;
             }
         }
@@ -1391,8 +1490,25 @@
 
             <!-- VIEW 2: TAMBAH CABANG -->
             <section class="view-section" id="viewAdd">
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+                    <button type="button" class="crumb-link" data-nav="list" aria-label="Cabang">
+                        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5.5v-5.5h3V20H19V9.5"/></svg>
+                        <span>Cabang</span>
+                    </button>
+                    <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+                    <span class="crumb-current">Tambah Cabang</span>
+                </nav>
+
+                <button type="button" class="back-inline-btn" data-nav="list">
+                    <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    <span>Kembali</span>
+                </button>
+
                 <div class="section-heading">
-                    <h2>Tambah Cabang</h2>
+                    <div>
+                        <h2>Tambah Cabang</h2>
+                        <p>Buat data cabang baru dan tetapkan Branch Manager (BM).</p>
+                    </div>
                 </div>
 
                 <form id="branchForm" novalidate>
@@ -1402,14 +1518,14 @@
                             <div class="form-card-body">
                                 <div class="field">
                                     <label class="field-label" for="branchName">Nama Cabang <span class="req">*</span></label>
-                                    <input type="text" id="branchName" class="neu-input" placeholder="cabang kota" required>
+                                    <input type="text" id="branchName" class="neu-input" placeholder="Masukkan nama cabang" required>
                                     <div class="field-error" id="errBranchName">Nama cabang wajib diisi!</div>
                                 </div>
 
                                 <div class="field">
                                     <label class="field-label" for="branchBusiness">Bentuk Cabang <span class="req">*</span></label>
                                     <select id="branchBusiness" class="neu-select" required>
-                                        <option value="">pilih bentuk cabang</option>
+                                        <option value="">Pilih bentuk cabang</option>
                                         <option value="Dine-in">Dine-in</option>
                                         <option value="Coffee Shop">Coffee Shop</option>
                                         <option value="Express">Express</option>
@@ -1422,50 +1538,56 @@
                         </div>
 
                         <div class="neu-card form-card">
-                            <div class="form-card-head">Lokasi Cabang</div>
+                            <div class="form-card-head">Lokasi &amp; Kontak Cabang</div>
                             <div class="form-card-body">
                                 <div class="field">
                                     <label class="field-label" for="branchAddress">Alamat Cabang <span class="req">*</span></label>
-                                    <textarea id="branchAddress" class="neu-textarea" style="min-height:46px;" placeholder="Jl. xxxxx No. xx, xxxx" required></textarea>
+                                    <textarea id="branchAddress" class="neu-textarea" style="min-height:76px;" placeholder="Masukkan alamat lengkap cabang" required></textarea>
                                     <div class="field-error" id="errBranchAddress">Alamat cabang wajib diisi!</div>
                                 </div>
 
                                 <div class="field">
-                                    <label class="field-label" for="branchEmail">Kontak <span class="req">*</span></label>
+                                    <label class="field-label" for="branchEmail">Email Cabang <span class="req">*</span></label>
                                     <div class="input-icon-wrap">
                                         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                                         <input type="email" id="branchEmail" class="neu-input" placeholder="contoh@domain.com" required>
                                     </div>
-                                    <div class="field-error" id="errBranchEmail">Format email tidak valid !</div>
+                                    <div class="field-error" id="errBranchEmail">Format email tidak valid!</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="neu-card form-card">
-                        <div class="form-card-head" style="text-align:center;">Penanggung Jawab Cabang</div>
+                        <div class="form-card-head">Penanggung Jawab Cabang</div>
                         <div class="form-card-body">
-                            <div class="bm-center-wrap">
+                            <div class="bm-picker-wrap">
                                 <div class="bm-label-row">
                                     <label class="field-label" for="selectedBmDisplay" style="margin-bottom:0;">Nama Branch Manager <span class="req">*</span></label>
-                                    <div class="bm-info-chip">
+                                    <span class="bm-info-badge" title="Pilih BM dari daftar yang tersedia atau daftarkan BM baru jika belum ada." aria-label="Informasi pemilihan BM">
                                         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
-                                        <span>Pilih Branch Manager (BM) yang tersedia atau daftar yang baru.</span>
+                                    </span>
+                                </div>
+
+                                <div class="bm-picker-row">
+                                    <input type="text" id="selectedBmDisplay" class="neu-input bm-readonly-input" value="Belum Ada BM yang dipilih" readonly>
+                                    <div class="bm-btn-row">
+                                        <button type="button" class="btn btn-secondary" id="openPickBmBtn">
+                                            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+                                            <span>Pilih BM</span>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" id="openNewBmBtn">
+                                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                                            <span>Daftarkan BM</span>
+                                        </button>
                                     </div>
                                 </div>
 
-                                <input type="text" id="selectedBmDisplay" class="neu-input" value="Belum Ada BM yang dipilih" readonly>
-                                <div class="field-error" id="errBranchBm" style="margin-top:-6px;">Silakan pilih atau daftarkan Branch Manager terlebih dahulu!</div>
+                                <div class="field-error" id="errBranchBm">Silakan pilih atau daftarkan Branch Manager terlebih dahulu!</div>
 
-                                <div class="bm-btn-row">
-                                    <button type="button" class="btn btn-secondary" id="openPickBmBtn">
-                                        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
-                                        <span>Pilih BM</span>
-                                    </button>
-                                    <button type="button" class="btn btn-secondary" id="openNewBmBtn">
-                                        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
-                                        <span>BM</span>
-                                    </button>
+                                <div class="info-banner" style="margin-top:4px;">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
+                                    <span>Pilih BM dari daftar yang tersedia atau daftarkan BM baru jika belum ada.</span>
                                 </div>
                             </div>
                         </div>
@@ -1473,7 +1595,7 @@
 
                     <div class="form-actions-bar">
                         <button type="button" class="btn btn-secondary" id="cancelAddBtn">Batal</button>
-                        <button type="submit" class="btn btn-primary" id="saveBranchBtn">Simpan</button>
+                        <button type="submit" class="btn btn-primary" id="saveBranchBtn">Simpan Cabang</button>
                     </div>
                 </form>
             </section>
@@ -1644,12 +1766,12 @@
             <button type="button" class="modal-close" data-close-modal="bmProfileModal">×</button>
         </div>
         <div class="detail-info-list" style="padding:0 0 16px;">
-            <div class="detail-row"><span class="detail-key">Nama</span><span class="detail-val" id="profBmName">-</span></div>
-            <div class="detail-row"><span class="detail-key">NIK</span><span class="detail-val" id="profBmNik">-</span></div>
-            <div class="detail-row"><span class="detail-key">Jenis Kelamin</span><span class="detail-val" id="profBmGender">-</span></div>
-            <div class="detail-row"><span class="detail-key">No. Telepon</span><span class="detail-val" id="profBmPhone">-</span></div>
-            <div class="detail-row"><span class="detail-key">Alamat</span><span class="detail-val" id="profBmAddress">-</span></div>
-            <div class="detail-row"><span class="detail-key">Status Penugasan</span><span class="detail-val" id="profBmStatus">-</span></div>
+            <div class="detail-row"><span class="detail-key">Nama</span><span class="detail-colon">:</span><span class="detail-val" id="profBmName">-</span></div>
+            <div class="detail-row"><span class="detail-key">NIK</span><span class="detail-colon">:</span><span class="detail-val" id="profBmNik">-</span></div>
+            <div class="detail-row"><span class="detail-key">Jenis Kelamin</span><span class="detail-colon">:</span><span class="detail-val" id="profBmGender">-</span></div>
+            <div class="detail-row"><span class="detail-key">No. Telepon</span><span class="detail-colon">:</span><span class="detail-val" id="profBmPhone">-</span></div>
+            <div class="detail-row"><span class="detail-key">Alamat</span><span class="detail-colon">:</span><span class="detail-val" id="profBmAddress">-</span></div>
+            <div class="detail-row"><span class="detail-key">Status Penugasan</span><span class="detail-colon">:</span><span class="detail-val" id="profBmStatus">-</span></div>
         </div>
         <div class="form-actions-bar" style="margin-top:8px;">
             <button type="button" class="btn btn-secondary" data-close-modal="bmProfileModal">Tutup</button>
@@ -1657,76 +1779,98 @@
     </div>
 </div>
 
-<!-- MODAL TAMBAH BRANCH MANAGER BARU (SESUAI WIREFRAME R01) -->
+<!-- MODAL TAMBAH BRANCH MANAGER BARU -->
 <div class="modal-backdrop" id="newBmModal">
-    <div class="modal-card">
+    <div class="modal-card wide">
         <div class="modal-header">
             <h3>Tambah Branch Manager</h3>
             <button type="button" class="modal-close" data-close-modal="newBmModal">×</button>
         </div>
 
         <form id="newBmForm" novalidate>
-            <div class="bm-modal-grid">
-                <div>
-                    <div class="photo-upload-box" id="bmPhotoPreview" role="button" tabindex="0" title="Klik untuk unggah foto JPG/PNG">
-                        <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+            <div class="bm-two-cards">
+                <!-- FOTO PROFIL -->
+                <div class="neu-card form-card">
+                    <div class="form-card-head" style="text-align:center;">Foto Profil</div>
+                    <div class="bm-photo-body">
+                        <div class="photo-upload-box" id="bmPhotoPreview" role="button" tabindex="0" title="Klik untuk unggah foto JPG/PNG">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="15" height="15" rx="2"/>
+                                <circle cx="8" cy="9" r="1.5"/>
+                                <path d="m18 14-4-4-5 5-2-2-4 4"/>
+                                <path d="M20 3v6M17 6h6"/>
+                            </svg>
+                        </div>
+                        <input type="file" id="bmPhotoInput" accept=".jpg,.jpeg,.png" hidden>
+                        <p class="photo-caption">Format JPG, PNG, maks. 2 MB</p>
+                        <button type="button" class="upload-photo-btn" id="bmPhotoUploadBtn">
+                            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <span>Unggah Foto</span>
+                        </button>
+                        <div class="field-error" id="errBmPhoto" style="text-align:center;">Ukuran foto maksimal 2 MB dengan format JPG/PNG!</div>
                     </div>
-                    <input type="file" id="bmPhotoInput" accept=".jpg,.jpeg,.png" hidden>
-                    <p class="photo-caption">Format JPG, PNG maksimal 2 MB</p>
-                    <div class="field-error" id="errBmPhoto" style="text-align:center;">Ukuran foto maksimal 2 MB dengan format JPG/PNG!</div>
                 </div>
 
-                <div>
-                    <div class="form-grid-2" style="gap:12px;margin-bottom:12px;">
-                        <div class="field" style="margin-bottom:0;">
-                            <label class="field-label" for="newBmName">Nama Branch Manager <span class="req">*</span></label>
-                            <input type="text" id="newBmName" class="neu-input" placeholder="Jhon Doe" required>
-                            <div class="field-error" id="errNewBmName">Nama wajib diisi!</div>
-                        </div>
+                <!-- INFORMASI BRANCH MANAGER -->
+                <div class="neu-card form-card">
+                    <div class="form-card-head" style="text-align:center;">Informasi Branch Manager</div>
+                    <div class="bm-info-body">
+                        <div class="form-grid-2" style="gap:14px;margin-bottom:14px;">
+                            <div class="field" style="margin-bottom:0;">
+                                <label class="field-label" for="newBmName">Nama Branch Manager <span class="req">*</span></label>
+                                <input type="text" id="newBmName" class="neu-input" placeholder="Masukkan nama lengkap" required>
+                                <div class="field-error" id="errNewBmName">Nama wajib diisi!</div>
+                            </div>
 
-                        <div class="field" style="margin-bottom:0;">
-                            <label class="field-label" for="newBmNik">NIK <span class="req">*</span></label>
-                            <input type="text" id="newBmNik" class="neu-input" placeholder="xxxxxxxxxxxxxxxx" maxlength="16" inputmode="numeric" required>
-                            <div class="char-counter"><span id="nikCounter">0</span>/16</div>
-                            <div class="field-error" id="errNewBmNik">NIK harus terdiri dari 16 digit angka yang belum terdaftar!</div>
-                        </div>
-                    </div>
-
-                    <div class="form-grid-2" style="gap:12px;margin-bottom:12px;">
-                        <div class="field" style="margin-bottom:0;">
-                            <label class="field-label" for="newBmPhone">Nomor Telepon <span class="req">*</span></label>
-                            <input type="text" id="newBmPhone" class="neu-input" placeholder="08xxxxxxxxxx" maxlength="13" inputmode="numeric" required>
-                            <div class="field-error" id="errNewBmPhone">Nomor telepon harus diawali 08 dan terdiri dari 11–13 digit angka!</div>
-                        </div>
-
-                        <div class="field" style="margin-bottom:0;">
-                            <span class="field-label">Jenis Kelamin <span class="req">*</span></span>
-                            <div class="gender-group">
-                                <label class="gender-pill">
-                                    <input type="radio" name="newBmGender" value="Perempuan" checked>
-                                    <span>Perempuan</span>
-                                </label>
-                                <label class="gender-pill">
-                                    <input type="radio" name="newBmGender" value="Laki-laki">
-                                    <span>Laki - Laki</span>
-                                </label>
+                            <div class="field" style="margin-bottom:0;">
+                                <label class="field-label" for="newBmNik">NIK <span class="req">*</span></label>
+                                <input type="text" id="newBmNik" class="neu-input" placeholder="Masukkan 16 digit NIK" maxlength="16" inputmode="numeric" required>
+                                <div class="char-counter"><span id="nikCounter">0</span>/16</div>
+                                <div class="field-error" id="errNewBmNik">NIK harus terdiri dari 16 digit angka yang belum terdaftar!</div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="field" style="margin-bottom:0;">
-                        <label class="field-label" for="newBmAddress">Alamat <span class="req">*</span></label>
-                        <input type="text" id="newBmAddress" class="neu-input" placeholder="Jl. Nama Jalan, Kota, Provinsi" required>
-                        <div class="field-error" id="errNewBmAddress">Alamat wajib diisi!</div>
+                        <div class="form-grid-2" style="gap:14px;margin-bottom:14px;">
+                            <div class="field" style="margin-bottom:0;">
+                                <label class="field-label" for="newBmPhone">Nomor Telepon <span class="req">*</span></label>
+                                <div class="phone-input-group" id="newBmPhoneGroup">
+                                    <span class="phone-prefix">+62</span>
+                                    <input type="text" id="newBmPhone" placeholder="812 3456 7890" maxlength="12" inputmode="numeric" required>
+                                </div>
+                                <div class="field-error" id="errNewBmPhone">Nomor telepon minimal 10 digit angka dan diawali angka 8!</div>
+                            </div>
+
+                            <div class="field" style="margin-bottom:0;">
+                                <span class="field-label">Jenis Kelamin <span class="req">*</span></span>
+                                <div class="gender-group">
+                                    <label class="gender-pill">
+                                        <input type="radio" name="newBmGender" value="Perempuan" checked>
+                                        <span>Perempuan</span>
+                                    </label>
+                                    <label class="gender-pill">
+                                        <input type="radio" name="newBmGender" value="Laki-laki">
+                                        <span>Laki - Laki</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field" style="margin-bottom:0;">
+                            <label class="field-label" for="newBmAddress">Alamat <span class="req">*</span></label>
+                            <textarea id="newBmAddress" class="neu-textarea" style="min-height:84px;" placeholder="Masukkan alamat lengkap" required></textarea>
+                            <div class="field-error" id="errNewBmAddress">Alamat wajib diisi!</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="form-actions-bar" style="justify-content:space-between;margin-top:20px;">
-                <div class="info-banner" style="margin-top:0;flex:1;min-width:240px;max-width:440px;">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
-                    <span>Branch Manager baru akan langsung tersedia dan terpilih untuk cabang ini</span>
-                </div>
+            <div class="info-banner" style="margin-top:16px;">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
+                <span>BM yang didaftarkan dapat dipilih saat menambahkan cabang.</span>
+            </div>
+
+            <div class="form-actions-bar" style="margin-top:18px;">
+                <button type="button" class="btn btn-secondary" data-close-modal="newBmModal">Batal</button>
                 <button type="submit" class="btn btn-primary" style="min-width:120px;">Simpan</button>
             </div>
         </form>
@@ -1894,6 +2038,8 @@
 
     function switchView(viewName) {
         state.view = viewName;
+        const container = document.querySelector(".page-container");
+        if (container) container.classList.toggle("hide-root-crumb", viewName !== "list");
         document.getElementById("viewList").classList.toggle("active", viewName === "list");
         document.getElementById("viewAdd").classList.toggle("active", viewName === "add");
         document.getElementById("viewDetail").classList.toggle("active", viewName === "detail");
@@ -1952,9 +2098,18 @@
     /* =========================================
        VIEW 1: DAFTAR CABANG
     ========================================= */
+    function matchesSessionRegion(regionValue) {
+        const current = session.region || "";
+        if (!current) return true;
+        if (window.EatzMasterData && typeof window.EatzMasterData.regionsMatch === "function") {
+            return window.EatzMasterData.regionsMatch(regionValue, current);
+        }
+        return String(regionValue || "").toLowerCase() === current.toLowerCase();
+    }
+
     function renderBranchList() {
         const all = loadBranches();
-        const regional = all.filter(b => (b.region || "").toLowerCase() === (session.region || "").toLowerCase());
+        const regional = all.filter(b => matchesSessionRegion(b.region));
         const kw = state.search.trim().toLowerCase();
 
         const filtered = regional.filter(b => {
@@ -2038,12 +2193,20 @@
     /* =========================================
        MODAL PILIH BRANCH MANAGER
     ========================================= */
+    function isBmAssignedElsewhere(bm, allBranches) {
+        if (!bm) return false;
+        if (bm.branchId) return true;
+        const nameKey = String(bm.name || "").trim().toLowerCase();
+        return allBranches.some(b => String(b.bm || "").trim().toLowerCase() === nameKey);
+    }
+
     function renderPickBmTable() {
         const allStaff = loadStaff();
+        const allBranches = loadBranches();
         const bms = allStaff.filter(s =>
             s.role === "Branch Manager" &&
-            (!s.region || s.region.toLowerCase() === (session.region || "").toLowerCase()) &&
-            !s.branchId
+            (!s.region || matchesSessionRegion(s.region)) &&
+            !isBmAssignedElsewhere(s, allBranches)
         );
 
         const kw = state.bmModalSearch.trim().toLowerCase();
@@ -2110,7 +2273,14 @@
         document.getElementById("branchForm").reset();
         state.selectedBmId = null;
         state.selectedBmName = "";
-        document.getElementById("selectedBmDisplay").value = "Belum Ada BM yang dipilih";
+        state.tempPickedBmId = null;
+        const bmDisplay = document.getElementById("selectedBmDisplay");
+        bmDisplay.value = "Belum Ada BM yang dipilih";
+        bmDisplay.classList.remove("has-value");
+        const bizSelect = document.getElementById("branchBusiness");
+        if (bizSelect && window.EatzUI && typeof window.EatzUI.syncSelect === "function") {
+            window.EatzUI.syncSelect(bizSelect);
+        }
         clearBranchErrors();
     }
 
@@ -2231,12 +2401,26 @@
         if (!bm) return;
         state.selectedBmId = bm.id;
         state.selectedBmName = bm.name;
-        document.getElementById("selectedBmDisplay").value = bm.name;
-        document.getElementById("selectedBmDisplay").classList.remove("invalid");
+        const bmDisplay = document.getElementById("selectedBmDisplay");
+        bmDisplay.value = bm.name;
+        bmDisplay.classList.remove("invalid");
+        bmDisplay.classList.add("has-value");
         document.getElementById("errBranchBm").classList.remove("show");
         document.getElementById("pickBmModal").classList.remove("open");
         showToast(`BM ${bm.name} dipilih`, "success");
     });
+
+    function normalizePhoneDigitsAfter62(rawValue) {
+        let digits = String(rawValue || "").replace(/\D/g, "");
+        if (digits.startsWith("62")) digits = digits.slice(2);
+        else if (digits.startsWith("0")) digits = digits.slice(1);
+        return digits.slice(0, 12);
+    }
+
+    function buildStoredPhone(digitsAfter62) {
+        const clean = normalizePhoneDigitsAfter62(digitsAfter62);
+        return clean ? "0" + clean : "";
+    }
 
     /* NEW BM MODAL EVENTS */
     document.getElementById("openNewBmBtn").addEventListener("click", () => {
@@ -2244,8 +2428,16 @@
         state.newBmPhotoData = "";
         document.getElementById("nikCounter").textContent = "0";
         document.getElementById("bmPhotoPreview").innerHTML = `
-            <svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M14 14h6m-3-3 3 3-3 3"/></svg>
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="15" height="15" rx="2"/>
+                <circle cx="8" cy="9" r="1.5"/>
+                <path d="m18 14-4-4-5 5-2-2-4 4"/>
+                <path d="M20 3v6M17 6h6"/>
+            </svg>
         `;
+        ["newBmName", "newBmNik", "newBmPhoneGroup", "newBmAddress"].forEach(id => {
+            document.getElementById(id).classList.remove("invalid");
+        });
         ["errBmPhoto", "errNewBmName", "errNewBmNik", "errNewBmPhone", "errNewBmAddress"].forEach(id => {
             document.getElementById(id).classList.remove("show");
         });
@@ -2253,6 +2445,10 @@
     });
 
     document.getElementById("bmPhotoPreview").addEventListener("click", () => {
+        document.getElementById("bmPhotoInput").click();
+    });
+
+    document.getElementById("bmPhotoUploadBtn").addEventListener("click", () => {
         document.getElementById("bmPhotoInput").click();
     });
 
@@ -2274,8 +2470,32 @@
         }
         const reader = new FileReader();
         reader.onload = ev => {
-            state.newBmPhotoData = ev.target.result;
-            document.getElementById("bmPhotoPreview").innerHTML = `<img src="${state.newBmPhotoData}" alt="Preview Foto BM">`;
+            const rawUrl = ev.target.result;
+            const img = new Image();
+            img.onload = () => {
+                const maxDim = 360;
+                const scale = Math.min(1, maxDim / Math.max(img.width || maxDim, img.height || maxDim));
+                const w = Math.max(1, Math.round((img.width || maxDim) * scale));
+                const h = Math.max(1, Math.round((img.height || maxDim) * scale));
+                const canvas = document.createElement("canvas");
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext("2d");
+                if (ctx) {
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    try { state.newBmPhotoData = canvas.toDataURL("image/jpeg", 0.78); } catch { state.newBmPhotoData = rawUrl; }
+                } else {
+                    state.newBmPhotoData = rawUrl;
+                }
+                document.getElementById("bmPhotoPreview").innerHTML = `<img src="${state.newBmPhotoData}" alt="Preview Foto BM">`;
+            };
+            img.onerror = () => {
+                state.newBmPhotoData = rawUrl;
+                document.getElementById("bmPhotoPreview").innerHTML = `<img src="${state.newBmPhotoData}" alt="Preview Foto BM">`;
+            };
+            img.src = rawUrl;
         };
         reader.readAsDataURL(file);
     });
@@ -2309,16 +2529,17 @@
     });
 
     document.getElementById("newBmPhone").addEventListener("input", e => {
-        const hadNonDigit = /[^\d]/.test(e.target.value);
-        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 13);
+        const hadNonDigit = /[^\d\s]/.test(e.target.value);
+        e.target.value = normalizePhoneDigitsAfter62(e.target.value);
         const errEl = document.getElementById("errNewBmPhone");
+        const groupEl = document.getElementById("newBmPhoneGroup");
         if (hadNonDigit) {
             errEl.textContent = "Nomor telepon hanya boleh berisi angka!";
             errEl.classList.add("show");
-            e.target.classList.add("invalid");
+            if (groupEl) groupEl.classList.add("invalid");
         } else {
             errEl.classList.remove("show");
-            e.target.classList.remove("invalid");
+            if (groupEl) groupEl.classList.remove("invalid");
         }
     });
 
@@ -2326,7 +2547,8 @@
         e.preventDefault();
         const name = document.getElementById("newBmName").value.trim();
         const nik = document.getElementById("newBmNik").value.trim();
-        const phone = document.getElementById("newBmPhone").value.trim();
+        const rawPhoneDigits = normalizePhoneDigitsAfter62(document.getElementById("newBmPhone").value);
+        const phone = buildStoredPhone(rawPhoneDigits);
         const gender = document.querySelector("input[name='newBmGender']:checked")?.value || "Perempuan";
         const address = document.getElementById("newBmAddress").value.trim();
 
@@ -2346,8 +2568,12 @@
         document.getElementById("errNewBmNik").classList.toggle("show", Boolean(nikErr));
         if (nikErr) valid = false;
 
-        const phoneErr = window.EatzValidators.validatePhone(phone);
-        document.getElementById("newBmPhone").classList.toggle("invalid", Boolean(phoneErr));
+        const phoneErr = !rawPhoneDigits
+            ? "Nomor telepon wajib diisi!"
+            : rawPhoneDigits.length < 10
+                ? "Nomor telepon minimal 10 digit angka setelah +62!"
+                : (!rawPhoneDigits.startsWith("8") ? "Nomor telepon setelah +62 harus diawali angka 8!" : window.EatzValidators.validatePhone(phone));
+        document.getElementById("newBmPhoneGroup").classList.toggle("invalid", Boolean(phoneErr));
         document.getElementById("errNewBmPhone").textContent = phoneErr || "";
         document.getElementById("errNewBmPhone").classList.toggle("show", Boolean(phoneErr));
         if (phoneErr) valid = false;
@@ -2377,8 +2603,10 @@
 
         state.selectedBmId = newBm.id;
         state.selectedBmName = newBm.name;
-        document.getElementById("selectedBmDisplay").value = newBm.name;
-        document.getElementById("selectedBmDisplay").classList.remove("invalid");
+        const bmDisplay = document.getElementById("selectedBmDisplay");
+        bmDisplay.value = newBm.name;
+        bmDisplay.classList.remove("invalid");
+        bmDisplay.classList.add("has-value");
         document.getElementById("errBranchBm").classList.remove("show");
         document.getElementById("newBmModal").classList.remove("open");
         showToast(`BM ${newBm.name} berhasil didaftarkan & dipilih`, "success");
@@ -2394,6 +2622,35 @@
         } else {
             errEl.classList.remove("show");
             e.target.classList.remove("invalid");
+        }
+    });
+
+    document.getElementById("branchBusiness").addEventListener("change", e => {
+        if (e.target.value) {
+            e.target.classList.remove("invalid");
+            document.getElementById("errBranchBusiness").classList.remove("show");
+        }
+    });
+
+    document.getElementById("branchAddress").addEventListener("input", e => {
+        if (e.target.value.trim()) {
+            e.target.classList.remove("invalid");
+            document.getElementById("errBranchAddress").classList.remove("show");
+        }
+    });
+
+    document.getElementById("branchEmail").addEventListener("input", e => {
+        const val = e.target.value.trim();
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            e.target.classList.remove("invalid");
+            document.getElementById("errBranchEmail").classList.remove("show");
+        }
+    });
+
+    document.getElementById("newBmAddress").addEventListener("input", e => {
+        if (e.target.value.trim()) {
+            e.target.classList.remove("invalid");
+            document.getElementById("errNewBmAddress").classList.remove("show");
         }
     });
 
@@ -2443,6 +2700,17 @@
         }
 
         const branches = loadBranches();
+        const staffList = loadStaff();
+        const bmObj = staffList.find(s => Number(s.id) === Number(state.selectedBmId));
+        if (!bmObj || isBmAssignedElsewhere(bmObj, branches)) {
+            showToast("Branch Manager tersebut sudah bertugas di cabang lain (1 BM = 1 Cabang).", "error");
+            document.getElementById("selectedBmDisplay").classList.add("invalid");
+            document.getElementById("errBranchBm").textContent = "BM sudah ditugaskan ke cabang lain (1 BM maksimal 1 cabang)!";
+            document.getElementById("errBranchBm").classList.add("show");
+            document.getElementById("errorBranchModal").classList.add("open");
+            return;
+        }
+
         const nextId = branches.reduce((m, b) => Math.max(m, Number(b.id) || 0), 200) + 1;
         const todayStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
@@ -2461,13 +2729,9 @@
         branches.unshift(created);
         saveBranches(branches);
 
-        const staffList = loadStaff();
-        const bmObj = staffList.find(s => Number(s.id) === Number(state.selectedBmId));
-        if (bmObj) {
-            bmObj.branchId = nextId;
-            bmObj.branchName = name;
-            saveStaff(staffList);
-        }
+        bmObj.branchId = nextId;
+        bmObj.branchName = name;
+        saveStaff(staffList);
 
         document.getElementById("successBranchMessage").textContent =
             `Cabang ${name} dengan Branch Manager ${state.selectedBmName} berhasil dibuat pada ${todayStr}.`;
@@ -2502,6 +2766,18 @@
                 backdrop.classList.remove("open");
             }
         });
+    });
+
+    document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        const openModals = [...document.querySelectorAll(".modal-backdrop.open")];
+        if (!openModals.length) return;
+        const top = openModals[openModals.length - 1];
+        if (top.id === "successBranchModal") {
+            closeSuccessModalAndReturn();
+        } else {
+            top.classList.remove("open");
+        }
     });
 
     document.getElementById("mobileMenuBtn").addEventListener("click", e => {

@@ -929,6 +929,8 @@
             <section class="neu-card wizard-panel" id="panelStep2">
                 <h3 class="panel-title">Pilih BM / Staff</h3>
 
+                <div id="step2BmNotice" style="display:none;margin-bottom:14px;padding:11px 14px;border:1px solid rgba(233,101,43,.28);border-radius:10px;background:var(--accent);color:var(--secondary);font-size:12.5px;font-weight:700;"></div>
+
                 <div class="toolbar">
                     <div class="toolbar-left">
                         <div class="search-box">
@@ -1132,7 +1134,19 @@
         staffWin: 1
     };
 
+    function matchesSessionRegion(regionVal) {
+        const current = session.region || "";
+        if (!current) return true;
+        if (window.EatzMasterData && typeof window.EatzMasterData.regionsMatch === "function") {
+            return window.EatzMasterData.regionsMatch(regionVal, current);
+        }
+        return String(regionVal || "").toLowerCase() === current.toLowerCase();
+    }
+
     function loadBranches() {
+        if (window.EatzMasterData && typeof window.EatzMasterData.getAllBranches === "function") {
+            return window.EatzMasterData.getAllBranches();
+        }
         try {
             const raw = localStorage.getItem(BRANCH_STORAGE_KEY);
             let list = raw ? JSON.parse(raw) : [];
@@ -1147,7 +1161,31 @@
     }
 
     function saveBranches(list) {
+        if (window.EatzMasterData && typeof window.EatzMasterData.saveAllBranches === "function") {
+            window.EatzMasterData.saveAllBranches(list);
+            return;
+        }
         localStorage.setItem(BRANCH_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getBranchExistingBm(branch, staffList) {
+        if (!branch) return "";
+        const linkedBm = staffList.find(s => s.role === "Branch Manager" && Number(s.branchId) === Number(branch.id));
+        if (linkedBm) return linkedBm.name;
+        const bmText = String(branch.bm || "").trim();
+        if (bmText && bmText !== "-" && bmText.toLowerCase() !== "belum ditentukan") {
+            return bmText;
+        }
+        return "";
+    }
+
+    function getBmAssignedBranch(bm, branches) {
+        if (!bm) return null;
+        if (bm.branchId) {
+            return branches.find(b => Number(b.id) === Number(bm.branchId)) || { id: bm.branchId, name: bm.branchName || "Cabang lain" };
+        }
+        const nameKey = String(bm.name || "").trim().toLowerCase();
+        return branches.find(b => String(b.bm || "").trim().toLowerCase() === nameKey) || null;
     }
 
     function loadStaff() {
@@ -1158,6 +1196,19 @@
                 list = [...DEFAULT_STAFF];
                 localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
             }
+            const branches = loadBranches();
+            let synced = false;
+            list.forEach(s => {
+                if (s.role === "Branch Manager" && !s.branchId) {
+                    const matched = branches.find(b => String(b.bm || "").trim().toLowerCase() === String(s.name || "").trim().toLowerCase());
+                    if (matched) {
+                        s.branchId = matched.id;
+                        s.branchName = matched.name;
+                        synced = true;
+                    }
+                }
+            });
+            if (synced) localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
             return list;
         } catch {
             return [...DEFAULT_STAFF];
@@ -1281,7 +1332,7 @@
     }
 
     function renderStep1Branches() {
-        const all = loadBranches().filter(b => (b.region || "").toLowerCase() === (session.region || "").toLowerCase());
+        const all = loadBranches().filter(b => matchesSessionRegion(b.region));
         const staffList = loadStaff();
         const kw = state.branchSearch.trim().toLowerCase();
 
@@ -1337,9 +1388,26 @@
     }
 
     function renderStep2Staff() {
-        const all = loadStaff().filter(s =>
-            (s.region || "").toLowerCase() === (session.region || "").toLowerCase() &&
-            !s.branchId
+        const branches = loadBranches();
+        const staffAll = loadStaff();
+        const targetBranch = branches.find(b => Number(b.id) === Number(state.selectedBranchId));
+        const existingBranchBm = getBranchExistingBm(targetBranch, staffAll);
+
+        const noticeEl = document.getElementById("step2BmNotice");
+        if (noticeEl) {
+            if (existingBranchBm) {
+                noticeEl.style.display = "block";
+                noticeEl.textContent = `Cabang "${targetBranch.name}" sudah memiliki Branch Manager (${existingBranchBm}). Sesuai aturan 1 BM = 1 Cabang, pilihan Branch Manager dinonaktifkan dan Anda hanya dapat menugaskan Staff.`;
+            } else {
+                noticeEl.style.display = "none";
+                noticeEl.textContent = "";
+            }
+        }
+
+        const all = staffAll.filter(s =>
+            matchesSessionRegion(s.region) &&
+            !s.branchId &&
+            (s.role !== "Branch Manager" || !getBmAssignedBranch(s, branches))
         );
         const kw = state.staffSearch.trim().toLowerCase();
 
@@ -1364,12 +1432,16 @@
         } else {
             tbody.innerHTML = visible.map(s => {
                 const isBm = s.role === "Branch Manager";
-                const checked = state.selectedStaffIds.includes(Number(s.id));
+                const bmBlocked = isBm && Boolean(existingBranchBm);
+                const checked = !bmBlocked && state.selectedStaffIds.includes(Number(s.id));
                 const controlHtml = isBm
-                    ? `<input type="radio" name="pickBmAssignRadio" class="pick-bm-radio" value="${s.id}" ${checked ? "checked" : ""}>`
+                    ? `<input type="radio" name="pickBmAssignRadio" class="pick-bm-radio" value="${s.id}" ${checked ? "checked" : ""} ${bmBlocked ? 'disabled title="1 cabang hanya boleh memiliki 1 BM"' : ""}>`
                     : `<input type="checkbox" class="pick-staff-cb" value="${s.id}" ${checked ? "checked" : ""}>`;
+                const statusBadge = bmBlocked
+                    ? `<span class="pill pill-bm" title="Cabang sudah memiliki BM">Cabang sudah ber-BM</span>`
+                    : `<span class="pill pill-unassigned">Belum ditugaskan</span>`;
                 return `
-                    <tr>
+                    <tr${bmBlocked ? ' style="opacity:.62;"' : ""}>
                         <td class="center">
                             ${controlHtml}
                         </td>
@@ -1377,7 +1449,7 @@
                         <td class="center"><span class="pill ${isBm ? "pill-bm" : "pill-staff"}">${isBm ? "BM" : "Staff"}</span></td>
                         <td class="center">${isBm ? "-" : s.role}</td>
                         <td>-</td>
-                        <td class="center"><span class="pill pill-unassigned">Belum ditugaskan</span></td>
+                        <td class="center">${statusBadge}</td>
                         <td class="center">
                             <button type="button" class="eye-btn" data-staff-detail="${s.id}" title="Lihat Profil ${s.name}" aria-label="Profil ${s.name}">
                                 <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -1556,14 +1628,24 @@
         if (el.classList.contains("pick-bm-radio")) {
             const pid = Number(el.value);
             const branch = branches.find(b => Number(b.id) === Number(state.selectedBranchId));
-            const existingBm = staffList.find(s => s.role === "Branch Manager" && Number(s.branchId) === Number(state.selectedBranchId));
-            const branchHasBmText = branch && branch.bm && branch.bm !== "-" && branch.bm !== "Belum ditentukan";
-            if (existingBm || branchHasBmText) {
+            const existingBm = getBranchExistingBm(branch, staffList);
+            if (existingBm) {
                 el.checked = false;
                 showStatusModal(
                     false,
                     "Cabang Sudah Memiliki BM",
-                    `Cabang "${branch.name}" sudah memiliki Branch Manager (${existingBm ? existingBm.name : branch.bm}). 1 cabang hanya boleh memiliki 1 BM.`
+                    `Cabang "${branch.name}" sudah memiliki Branch Manager (${existingBm}). 1 cabang hanya boleh memiliki 1 BM.`
+                );
+                return;
+            }
+            const bmPerson = staffList.find(s => Number(s.id) === pid);
+            const bmExistingBranch = getBmAssignedBranch(bmPerson, branches);
+            if (bmExistingBranch) {
+                el.checked = false;
+                showStatusModal(
+                    false,
+                    "BM Sudah Bertugas",
+                    `${bmPerson.name} sudah ditugaskan di cabang "${bmExistingBranch.name}". 1 Branch Manager hanya boleh memegang 1 cabang.`
                 );
                 return;
             }
@@ -1638,11 +1720,33 @@
             return;
         }
 
-        // STEP 3: SIMPAN PENUGASAN
+        // STEP 3: SIMPAN PENUGASAN (ENFORCE 1 BM = 1 CABANG)
         const branches = loadBranches();
         const staffList = loadStaff();
         const targetBranch = branches.find(b => Number(b.id) === Number(state.selectedBranchId));
         if (!targetBranch) return;
+
+        const chosenBms = state.selectedStaffIds
+            .map(pid => staffList.find(s => Number(s.id) === pid))
+            .filter(p => p && p.role === "Branch Manager");
+
+        if (chosenBms.length > 1) {
+            showStatusModal(false, "Penugasan Ditolak", "1 cabang hanya boleh memiliki maksimal 1 Branch Manager.");
+            return;
+        }
+
+        if (chosenBms.length === 1) {
+            const existingBm = getBranchExistingBm(targetBranch, staffList);
+            if (existingBm) {
+                showStatusModal(false, "Cabang Sudah Memiliki BM", `Cabang "${targetBranch.name}" sudah dipimpin oleh ${existingBm}. 1 cabang hanya boleh memiliki 1 BM.`);
+                return;
+            }
+            const bmBranch = getBmAssignedBranch(chosenBms[0], branches);
+            if (bmBranch) {
+                showStatusModal(false, "BM Sudah Bertugas", `${chosenBms[0].name} sudah ditugaskan di "${bmBranch.name}". 1 BM hanya boleh memimpin 1 cabang.`);
+                return;
+            }
+        }
 
         const assignedNames = [];
         let branchChanged = false;

@@ -158,17 +158,41 @@
         }
 
         .content-title {
-            margin-bottom: 10px;
+            margin: 0;
             color: var(--secondary);
-            font-size: 23px;
-            font-weight: 850;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: left;
+        }
+
+        #rmListView > .page-heading {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 0 0 22px 0;
+            text-align: left;
+        }
+
+        #rmListView > .page-heading > div {
+            text-align: left;
+        }
+
+        #rmListView > .page-heading .subtitle {
+            margin: 6px 0 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
         }
 
         .page-breadcrumb {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 24px;
+            margin-bottom: 10px;
             color: var(--muted);
             font-size: 12px;
             font-weight: 700;
@@ -257,21 +281,32 @@
         /* TOOLBAR */
 
         .toolbar {
-            display: grid;
-            grid-template-columns: minmax(180px, 1fr) minmax(150px, auto) 46px auto;
-            gap: 14px;
+            display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
             margin-bottom: 21px;
         }
 
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
         .search-box {
-            height: 43px;
+            flex: 1;
+            min-width: 240px;
+            max-width: 440px;
+            height: 46px;
             padding: 0 14px;
             display: flex;
             align-items: center;
             gap: 11px;
-            border: 1px solid rgba(255, 255, 255, .8);
-            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .82);
+            border-radius: 12px;
             background: var(--surface);
             box-shadow: inset 3px 3px 6px var(--shadow-dark),
                         inset -3px -3px 6px var(--shadow-light);
@@ -918,8 +953,7 @@
 
         @media (max-width: 1000px) {
             .toolbar {
-                grid-template-columns: minmax(150px, 1fr) 125px 50px 120px;
-                gap: 9px;
+                gap: 10px;
             }
 
             .page-content {
@@ -952,16 +986,17 @@
             }
 
             .toolbar {
-                grid-template-columns: minmax(0, 1fr) 1fr;
+                flex-direction: column;
+                align-items: stretch;
                 gap: 10px;
             }
 
             .search-box {
-                grid-column: 1 / -1;
+                max-width: none;
             }
 
-            .refresh-button {
-                width: 100%;
+            .toolbar-actions {
+                justify-content: flex-end;
             }
 
             .table-footer {
@@ -1022,7 +1057,7 @@
         <header class="page-header">
 
             <div class="page-heading">
-                <h1 id="headerPageTitle">RM &amp; Regional</h1>
+                <h1 id="headerPageTitle">Regional Manager</h1>
                 <p>General Manager</p>
             </div>
 
@@ -1069,6 +1104,7 @@
                         autocomplete="off">
                 </div>
 
+                <div class="toolbar-actions">
                 <!-- FILTER ASSIGNMENT -->
                 <div class="filter-wrapper">
 
@@ -1130,6 +1166,7 @@
                     <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                     <span>Regional Manager</span>
                 </button>
+                </div>
 
             </section>
 
@@ -1903,7 +1940,7 @@
         }
 
         function closeDetailView() {
-            if (headerPageTitle) headerPageTitle.textContent = "RM & Regional";
+            if (headerPageTitle) headerPageTitle.textContent = "Regional Manager";
             rmDetailView.hidden = true;
             rmListView.hidden = false;
         }
@@ -1975,6 +2012,11 @@
         async function initializePage() {
             await loadSidebar();
             renderTable();
+            const params = new URLSearchParams(window.location.search);
+            const detailId = params.get("detailId");
+            if (detailId) {
+                showRMDetail(detailId);
+            }
         }
 
         initializePage();
