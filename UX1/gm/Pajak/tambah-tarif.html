@@ -293,6 +293,8 @@
             border-radius: 18px;
             background: var(--background);
             box-shadow: 7px 7px 18px rgba(163,155,148,.20), -7px -7px 18px rgba(255,255,255,.95);
+            max-height: 280px;
+            overflow-y: auto;
             animation: dropdownIn .18s ease;
         }
 
@@ -341,6 +343,14 @@
             margin-bottom: 5px;
             background: var(--accent);
             color: var(--primary);
+        }
+
+        .custom-select-empty {
+            padding: 12px 14px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
         }
 
         /* BUSINESS TYPE */
@@ -1162,68 +1172,72 @@
         const regionDropdown = document.getElementById("regionDropdown");
         const regionTrigger = document.getElementById("regionTrigger");
         const regionSelected = document.getElementById("regionSelected");
-        const regionMenu = document.getElementById("regionMenu");
-
-        if (regionMenu && window.EatzMasterData) {
-            const regs = window.EatzMasterData.getAllRegionNames();
-            regionMenu.innerHTML = `<button type="button" class="custom-select-option placeholder-option" data-value="">Pilih Region</button>` +
-                regs.map(name => `<button type="button" class="custom-select-option" data-value="${name}">${name}</button>`).join("");
-        }
-
-        const regionOptions = regionMenu.querySelectorAll(".custom-select-option");
-
-        function closeRegionDropdown() {
-            regionDropdown.classList.remove("open");
-            regionTrigger.setAttribute("aria-expanded", "false");
-        }
-
-        regionTrigger.addEventListener("click", () => {
-            const isOpen = regionDropdown.classList.toggle("open");
-            regionTrigger.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        regionOptions.forEach(option => {
-            option.addEventListener("click", () => {
-                const value = option.dataset.value;
-
-                regionInput.value = value;
-                regionSelected.textContent = value || "Pilih Region";
-
-                regionTrigger.classList.toggle("has-value", Boolean(value));
-
-                regionOptions.forEach(item => {
-                    item.classList.remove("selected");
-                });
-
-                option.classList.add("selected");
-                closeRegionDropdown();
-            });
-        });
-
-        document.addEventListener("click", event => {
-            if (!regionDropdown.contains(event.target)) {
-                closeRegionDropdown();
-            }
-        });
-
         /* STORAGE */
 
         const STORAGE_KEY = "eatz_tariffs";
+        const TARIFF_SEED_KEY = "eatz_tariffs_seed_v2";
+        const defaultTariffs = [
+            { id: 1, region: "Yogyakarta", business: "Dine-in", tax: 5, service: 7 },
+            { id: 2, region: "Sumatera Barat", business: "Express", tax: 5, service: null },
+            { id: 3, region: "Jawa Barat", business: "Express", tax: 5, service: null },
+            { id: 4, region: "Yogyakarta", business: "Drink Stall", tax: 5, service: null },
+            { id: 5, region: "Jawa Barat", business: "Snack Stall", tax: 5, service: null },
+            { id: 6, region: "DKI Jakarta", business: "Dine-in", tax: 10, service: 7 },
+            { id: 7, region: "DKI Jakarta", business: "Coffee Shop", tax: 10, service: 5 },
+            { id: 8, region: "Jawa Tengah", business: "Dine-in", tax: 5, service: 6 },
+            { id: 9, region: "Jawa Timur", business: "Coffee Shop", tax: 10, service: 5 },
+            { id: 10, region: "Bali", business: "Dine-in", tax: 10, service: 8 },
+            { id: 11, region: "Banten", business: "Express", tax: 5, service: null },
+            { id: 12, region: "Aceh", business: "Coffee Shop", tax: 5, service: 5 },
+            { id: 13, region: "Sulawesi Selatan", business: "Dine-in", tax: 10, service: 6 },
+            { id: 14, region: "Sumatera Utara", business: "Coffee Shop", tax: 8, service: 5 },
+            { id: 15, region: "Kalimantan Timur", business: "Express", tax: 5, service: null },
+            { id: 16, region: "Lampung", business: "Snack Stall", tax: 5, service: null },
+            { id: 17, region: "Sumatera Selatan", business: "Drink Stall", tax: 5, service: null },
+            { id: 18, region: "Bangka Belitung", business: "Snack Stall", tax: 5, service: null },
+            { id: 19, region: "Kepulauan Riau", business: "Drink Stall", tax: 5, service: null },
+            { id: 20, region: "Kalimantan Selatan", business: "Dine-in", tax: 8, service: 5 }
+        ];
 
         function getTariffs() {
             try {
                 const stored = localStorage.getItem(STORAGE_KEY);
 
-                if (!stored) {
-                    return [];
+                if (stored === null) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultTariffs));
+                    localStorage.setItem(TARIFF_SEED_KEY, "1");
+                    return [...defaultTariffs];
                 }
 
-                const data = JSON.parse(stored);
+                const parsed = JSON.parse(stored);
+                const list = Array.isArray(parsed) ? parsed : [...defaultTariffs];
+                let dirty = false;
 
-                return Array.isArray(data) ? data : [];
+                list.forEach(item => {
+                    if (item && String(item.region || "").trim().toLowerCase() === "di yogyakarta") {
+                        item.region = "Yogyakarta";
+                        dirty = true;
+                    }
+                });
+
+                if (!localStorage.getItem(TARIFF_SEED_KEY)) {
+                    defaultTariffs.forEach(seed => {
+                        if (!list.some(t => Number(t.id) === Number(seed.id))) {
+                            list.push(seed);
+                        }
+                    });
+                    localStorage.setItem(TARIFF_SEED_KEY, "1");
+                    dirty = true;
+                }
+
+                if (dirty) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                }
+
+                return list;
             } catch (error) {
                 console.error("Gagal membaca data tarif:", error);
-                return [];
+                return [...defaultTariffs];
             }
         }
 
@@ -1236,6 +1250,107 @@
                 return false;
             }
         }
+
+        /* REGION CUSTOM DROPDOWN (HANYA REGION YANG BELUM ADA PAJAK & SERVICE) */
+
+        const regionMenu = document.getElementById("regionMenu");
+
+        function regionsSame(a, b) {
+            if (window.EatzMasterData && typeof window.EatzMasterData.regionsMatch === "function") {
+                return window.EatzMasterData.regionsMatch(a, b);
+            }
+            return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+        }
+
+        function escapeRegionHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]);
+        }
+
+        function getAvailableRegions() {
+            const allRegions = window.EatzMasterData
+                ? window.EatzMasterData.getAllRegionNames()
+                : [];
+            const tariffs = getTariffs();
+
+            return allRegions.filter(regionName =>
+                !tariffs.some(item => regionsSame(item.region, regionName))
+            );
+        }
+
+        function closeRegionDropdown() {
+            regionDropdown.classList.remove("open");
+            regionTrigger.setAttribute("aria-expanded", "false");
+        }
+
+        function renderRegionOptions() {
+            if (!regionMenu) return;
+
+            const availableRegions = getAvailableRegions();
+            const currentValue = regionInput.value;
+
+            if (currentValue && !availableRegions.some(name => regionsSame(name, currentValue))) {
+                regionInput.value = "";
+                regionSelected.textContent = "Pilih Region";
+                regionTrigger.classList.remove("has-value");
+            }
+
+            const optionsHtml = availableRegions.length
+                ? availableRegions.map(name => {
+                    const safeName = escapeRegionHTML(name);
+                    const isSelected = regionsSame(name, regionInput.value);
+                    return `<button type="button" class="custom-select-option${isSelected ? " selected" : ""}" data-value="${safeName}">${safeName}</button>`;
+                }).join("")
+                : `<div class="custom-select-empty">Semua region sudah memiliki tarif pajak dan service.</div>`;
+
+            regionMenu.innerHTML =
+                `<button type="button" class="custom-select-option placeholder-option${!regionInput.value ? " selected" : ""}" data-value="">Pilih Region</button>` +
+                optionsHtml;
+        }
+
+        renderRegionOptions();
+
+        regionTrigger.addEventListener("click", () => {
+            renderRegionOptions();
+            const isOpen = regionDropdown.classList.toggle("open");
+            regionTrigger.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        if (regionMenu) {
+            regionMenu.addEventListener("click", event => {
+                const option = event.target.closest(".custom-select-option");
+                if (!option) return;
+
+                const value = option.dataset.value || "";
+                regionInput.value = value;
+                regionSelected.textContent = value || "Pilih Region";
+                regionTrigger.classList.toggle("has-value", Boolean(value));
+
+                regionMenu.querySelectorAll(".custom-select-option").forEach(item => {
+                    item.classList.remove("selected");
+                });
+
+                option.classList.add("selected");
+                closeRegionDropdown();
+            });
+        }
+
+        document.addEventListener("click", event => {
+            if (!regionDropdown.contains(event.target)) {
+                closeRegionDropdown();
+            }
+        });
+
+        window.addEventListener("storage", event => {
+            if (event.key === STORAGE_KEY || event.key === "eatzRegions") {
+                renderRegionOptions();
+            }
+        });
 
         /* ATURAN BENTUK USAHA */
 
@@ -1324,7 +1439,7 @@
 
         function isDuplicate(region, business, tariffs) {
             return tariffs.some(item =>
-                item.region === region &&
+                regionsSame(item.region, region) &&
                 item.business === business
             );
         }
@@ -1395,6 +1510,7 @@
                 return;
             }
 
+            renderRegionOptions();
             showSuccess(newTariff);
         });
 
